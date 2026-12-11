@@ -1,12 +1,14 @@
 extends Control
 ## Pantalla de inicio: elegir país. Primera versión, hecha desde código.
 
-const FONDO := Color("#15161a")
+const Tema = preload("res://scripts/tema.gd")
+const ESCENA := "res://scenes/escena.tscn"
 
 
 func _ready() -> void:
-	var fondo := ColorRect.new()
-	fondo.color = FONDO
+	theme = Tema.crear(Tema.NEUTRO)
+
+	var fondo := Panel.new()
 	fondo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(fondo)
 
@@ -20,41 +22,48 @@ func _ready() -> void:
 	columna.add_theme_constant_override("separation", 28)
 	margen.add_child(columna)
 
-	columna.add_child(_texto("¿Dónde te tocó nacer?", 64, Color.WHITE))
-	columna.add_child(_texto("La misma guerra, vista desde lados opuestos. Elige un país.", 30, Color("#c3c6cc")))
+	columna.add_child(_texto("¿Dónde te tocó nacer?", "Titulo"))
+	columna.add_child(_texto("La misma guerra, vista desde lados opuestos. Elige un país.", "TextoSuave"))
+
+	# Si hay una partida guardada, se puede seguir donde quedó.
+	if Juego.cargar() and not Contenido.pais(Juego.pais).is_empty():
+		var seguir := Button.new()
+		seguir.theme = Tema.crear(Contenido.pais(Juego.pais).get("colores", {}))
+		seguir.text = "Seguir con %s" % Contenido.pais(Juego.pais).get("nombre", "")
+		seguir.custom_minimum_size = Vector2(0, 96)
+		seguir.pressed.connect(_seguir)
+		columna.add_child(seguir)
 
 	for pais: Dictionary in Contenido.paises():
 		columna.add_child(_boton_pais(pais))
 
 
-func _texto(contenido: String, tamano: int, color: Color) -> Label:
+func _texto(contenido: String, variacion: String) -> Label:
 	var etiqueta := Label.new()
 	etiqueta.text = contenido
+	etiqueta.theme_type_variation = variacion
 	etiqueta.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	etiqueta.add_theme_font_size_override("font_size", tamano)
-	etiqueta.add_theme_color_override("font_color", color)
 	return etiqueta
 
 
+## Cada botón lleva el tema de su país: así ya se ven sus colores.
 func _boton_pais(pais: Dictionary) -> Button:
-	var colores: Dictionary = pais.get("colores", {})
 	var boton := Button.new()
+	boton.theme = Tema.crear(pais.get("colores", {}))
+	boton.theme_type_variation = "BotonSecundario"
 	boton.text = "%s\n%s" % [pais.get("nombre", "?"), pais.get("lema", "")]
+	boton.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	boton.custom_minimum_size = Vector2(0, 180)
-	boton.add_theme_font_size_override("font_size", 34)
-	boton.add_theme_color_override("font_color", Color.WHITE)
-	var caja := StyleBoxFlat.new()
-	caja.bg_color = Color(colores.get("fondo", "#383b41"))
-	caja.border_width_left = 10
-	caja.border_color = Color(colores.get("acento", "#f2c230"))
-	caja.set_corner_radius_all(6)
-	boton.add_theme_stylebox_override("normal", caja)
-	boton.add_theme_stylebox_override("hover", caja)
-	boton.add_theme_stylebox_override("pressed", caja)
 	boton.pressed.connect(_elegir.bind(pais.get("id", "")))
 	return boton
 
 
+## Elegir un país empieza una partida nueva desde el prólogo.
 func _elegir(id_pais: String) -> void:
-	# Etapa 1: aquí se abrirá el prólogo del país elegido.
-	print("Elegiste: ", id_pais, " (", Contenido.prologo(id_pais).size(), " pasos de prólogo cargados)")
+	Juego.nueva_partida(id_pais)
+	Juego.guardar()
+	get_tree().change_scene_to_file(ESCENA)
+
+
+func _seguir() -> void:
+	get_tree().change_scene_to_file(ESCENA)

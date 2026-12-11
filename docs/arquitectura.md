@@ -28,7 +28,7 @@ dos-lados/
 - `Juego` (autoload): estado de la partida (país, paso del prólogo, mes, recursos, marcas, red). Guarda en `user://partida.json`. Emite señales (`recursos_cambiaron`, `mes_cerrado`).
 - Pantallas (escenas): `Inicio` (elegir país), `Escena` (ilustración + texto), una escena por tipo de misión (`MisionRepartir`, `MisionTanque`, `MisionEnigma`, `MisionBatalla`), `Mes` (con pestañas Mes, Noticias, Red, Vida) y `Final`.
 - `Mapa`: dibuja Europa con polígonos por país y colores según la fecha (datos en `data/mapa.json`).
-- Tema visual: un `Theme` en `assets/tema_de.tres` y `assets/tema_pl.tres` con colores y fuentes de `docs/estilo-visual.md`.
+- Tema visual: `scripts/tema.gd` arma el `Theme` desde código con los colores de `data/paises.json` y las fuentes de `assets/fuentes/` (`Tema.crear(colores)`). Variaciones: `Titulo`, `Lugar`, `TextoSuave`, `Maquina` (Label) y `BotonSecundario` (Button). Muestra visual: `godot --path game --script res://tests/muestra_tema.gd -- <carpeta>` guarda un PNG por país. `tests/captura_prologo.gd -- <carpeta> [país]` recorre el prólogo y guarda un PNG por paso.
 
 ## Reglas de código
 - GDScript con tipado estático (`var dinero: int = 0`, `func cerrar_mes() -> void:`).

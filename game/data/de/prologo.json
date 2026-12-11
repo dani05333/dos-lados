@@ -31,6 +31,236 @@
       },
       "verificado": false,
       "fuentes": []
+    },
+    {
+      "id": "de-ejercito-escondido-1926",
+      "tipo": "repartir",
+      "lugar": "Berlín, 1926",
+      "titulo": "Misión: un ejército escondido",
+      "parrafos": [
+        "Te destinan a la Oficina de Armamento. El general Von Seeckt tiene un plan: si solo permiten 100.000 hombres, que cada uno sepa hacer el trabajo del de arriba. Y lo prohibido se hará lejos, donde nadie mire.",
+        "Tienes fondos secretos para algunos proyectos. Si gastas en todo, los inspectores aliados lo notarán."
+      ],
+      "puntos": 6,
+      "unidad": "fondos",
+      "gastar_todo": false,
+      "opciones": [
+        {"texto": "Escuela de tanques en Kazán", "detalle": "Una base oculta en la Unión Soviética, el otro país marginado de Europa.", "costo": 2, "maximo": 1, "efectos": {"Ejército": 2, "Ciencia": 1}},
+        {"texto": "Escuela de vuelo en Lipetsk", "detalle": "También en suelo soviético. Pilotos con pasaporte falso.", "costo": 2, "maximo": 1, "efectos": {"Ejército": 2, "Ciencia": 1}},
+        {"texto": "Formar a los sargentos como oficiales", "detalle": "Así el ejército podrá multiplicarse en poco tiempo.", "costo": 1, "maximo": 1, "efectos": {"Ejército": 2}},
+        {"texto": "Clubes de planeadores", "detalle": "Volar sin motor es legal. Miles de jóvenes aprenden.", "costo": 1, "maximo": 1, "efectos": {"Ejército": 1}},
+        {"texto": "«Tractores agrícolas»", "detalle": "Prototipos de tanque con nombre falso en los papeles.", "costo": 2, "maximo": 1, "efectos": {"Ciencia": 2, "Industria": 1}},
+        {"texto": "Maniobras con tanques de cartón", "detalle": "Automóviles disfrazados. Los soldados se ríen; los jefes toman notas.", "costo": 1, "maximo": 1, "efectos": {"Ejército": 1, "Ciencia": 1}}
+      ],
+      "real": "Alemania hizo las seis cosas. La escuela de Lipetsk funcionó de 1925 a 1933 y la de Kazán, de 1929 a 1933. Los aliados sospechaban y miraron hacia otro lado.",
+      "verificado": false,
+      "fuentes": []
+    },
+    {
+      "id": "de-paro-1932",
+      "tipo": "escena",
+      "lugar": "Berlín, invierno de 1932",
+      "titulo": "Seis millones sin trabajo",
+      "ilustracion": "calle",
+      "parrafos": [
+        "La bolsa de Nueva York se hundió en 1929 y los bancos estadounidenses reclamaron sus préstamos. Uno de cada tres trabajadores alemanes está en la calle.",
+        "Los partidos del centro se vacían. Crecen los comunistas, y más aún los nazis: Hitler promete trabajo, romper el tratado y un culpable para todo. Los judíos, menos del 1 % de la población, son su blanco preferido.",
+        "Tu hermano menor, Ernst, sin empleo desde hace dos años, llega a cenar con camisa parda. Tu madre no dice nada. Le sirve sopa."
+      ],
+      "verificado": false,
+      "fuentes": []
+    },
+    {
+      "id": "de-radio-1933",
+      "tipo": "escena",
+      "lugar": "Berlín, 30 de enero de 1933",
+      "titulo": "El hombre en la radio",
+      "ilustracion": "radio",
+      "parrafos": [
+        "Los conservadores convencen al anciano presidente Hindenburg de nombrar canciller a Hitler. Creen que podrán manejarlo. «En dos meses lo habremos arrinconado», presume uno de ellos.",
+        "En un mes arde el Parlamento y se suspenden los derechos. En dos, se abre Dachau. En seis, es ilegal cualquier partido que no sea el suyo.",
+        "En tu oficina, el mejor especialista en óptica, el doctor Rosen, condecorado en la guerra, encuentra su puesto ocupado. Es judío. Recoge su regla de cálculo y te da la mano. Nadie más se levanta."
+      ],
+      "noticia": {
+        "titulo": "Radio de Berlín",
+        "texto": "El gobierno ha decidido depurar la administración del Estado de elementos no arios."
+      },
+      "verificado": false,
+      "fuentes": []
+    },
+    {
+      "id": "de-tanque-1935",
+      "tipo": "tanque",
+      "lugar": "Berlín, 1935",
+      "titulo": "Misión: diseña el tanque",
+      "ilustracion": "taller",
+      "parrafos": [
+        "Hitler rompe Versalles en público: vuelve el servicio militar. Ya no hay que esconderse. El coronel Guderian golpea tu mesa: «No quiero fortalezas lentas. Quiero máquinas que se hablen».",
+        "Los puentes del ejército aguantan 22 toneladas. Elige bien qué sacrificas."
+      ],
+      "real": "El Panzer III que nació de estos debates llevó cinco tripulantes, radio y un cañón pequeño. No era el más fuerte: los franceses tenían tanques mejor blindados. Ganó por cómo se usaba. Y tardó tanto que en 1939 había menos de cien; casi todos los tanques alemanes eran modelos ligeros.",
+      "verificado": false,
+      "fuentes": []
+    },
+    {
+      "id": "de-sin-disparar-1936",
+      "tipo": "escena",
+      "lugar": "Alemania, 1936 a 1938",
+      "titulo": "Ganar sin disparar",
+      "ilustracion": "plaza",
+      "parrafos": [
+        "En marzo de 1936 unos batallones cruzan el Rin hacia la zona prohibida. Llevan órdenes de retirarse si los franceses se mueven. No se mueven.",
+        "En 1938 Austria es anexionada entre multitudes que aplauden. En Múnich, Londres y París le entregan a Hitler parte de Checoslovaquia sin invitar a los checos a la reunión. Tu general, Beck, había dimitido en protesta. Otros oficiales preparaban un golpe; el éxito de Múnich los deja sin excusa.",
+        "La noche del 9 de noviembre arden las sinagogas. Caminas al trabajo sobre vidrios. Ernst te cuenta, orgulloso, dónde estuvo. Detrás de él, una vecina barre lo que queda de su tienda."
+      ],
+      "verificado": false,
+      "fuentes": []
+    },
+    {
+      "id": "de-acero-1938",
+      "tipo": "repartir",
+      "lugar": "Berlín, 1938",
+      "titulo": "Misión: acero para una guerra",
+      "parrafos": [
+        "El país gasta en armas mucho más de lo que tiene. No hay divisas, falta petróleo, caucho y hierro. Cada tonelada que das a uno se la quitas a otro, y los tres ejércitos gritan a la vez."
+      ],
+      "puntos": 12,
+      "unidad": "cuotas de acero",
+      "gastar_todo": false,
+      "opciones": [
+        {"texto": "Divisiones blindadas", "detalle": "El puño de Guderian. Consumen mucho combustible.", "costo": 3, "maximo": 3, "efectos": {"Ejército": 2}},
+        {"texto": "Aviones", "detalle": "Göring exige prioridad, y suele conseguirla.", "costo": 2, "maximo": 3, "efectos": {"Ejército": 1, "Ciencia": 1}},
+        {"texto": "Combustible sintético", "detalle": "Gasolina a partir de carbón. Caro, lento, indispensable.", "costo": 2, "maximo": 2, "efectos": {"Ciencia": 1, "Industria": 2}},
+        {"texto": "Submarinos", "detalle": "El almirante Dönitz pide 300. Se ríen de él.", "costo": 2, "maximo": 2, "efectos": {"Ejército": 1}},
+        {"texto": "Muro del Oeste", "detalle": "Búnkeres frente a Francia, por si ataca mientras miras al este.", "costo": 2, "maximo": 2, "efectos": {"Ejército": 1}}
+      ],
+      "real": "Alemania entró en guerra con unos 57 submarinos, menos de la mitad aptos para el Atlántico, y con cientos de miles de caballos. Su economía estaba al límite: en parte por eso Hitler tenía prisa.",
+      "verificado": false,
+      "fuentes": []
+    },
+    {
+      "id": "de-pacto-1939",
+      "tipo": "escena",
+      "lugar": "Berlín, 23 de agosto de 1939",
+      "titulo": "El enemigo conveniente",
+      "ilustracion": "despacho",
+      "parrafos": [
+        "En marzo tus tropas entraron en Praga. Ahora Hitler quiere Polonia. Todo el Estado Mayor teme lo mismo: ingleses y franceses por un lado, soviéticos por el otro.",
+        "Entonces llega la noticia que nadie cree. Ribbentrop está en Moscú, brindando con Stalin. «¿Con los comunistas?», pregunta tu ayudante. «Con cualquiera», contestas.",
+        "Sobre la mesa hay un sobre gris: Caso Blanco. La fecha ya está escrita a mano."
+      ],
+      "noticia": {
+        "titulo": "Telegrama, muy secreto",
+        "texto": "FIRMADO PACTO DE NO AGRESIÓN CON LA URSS. POLONIA QUEDA AISLADA. ESPEREN ORDEN DE ATAQUE."
+      },
+      "verificado": false,
+      "fuentes": []
+    },
+    {
+      "id": "de-caso-blanco-1939",
+      "tipo": "repartir",
+      "lugar": "Cuartel general, finales de agosto de 1939",
+      "titulo": "Misión: Caso Blanco",
+      "parrafos": [
+        "Reparte diez grupos de divisiones. Polonia está rodeada por tres lados: la tentación es atacar por todos. Pero en algún sitio tiene que estar el golpe principal, y alguien debe vigilar a Francia."
+      ],
+      "puntos": 10,
+      "unidad": "grupos por asignar",
+      "gastar_todo": true,
+      "mapa": {"fecha": "1939-08-23", "vista": [14, 51.5, 18]},
+      "opciones": [
+        {"texto": "Silesia", "detalle": "El camino más corto a Varsovia.", "costo": 1, "maximo": 10, "posicion": [16.4, 51]},
+        {"texto": "Pomerania y Prusia", "detalle": "Cortar el corredor y bajar desde el norte.", "costo": 1, "maximo": 10, "posicion": [16.6, 53.8]},
+        {"texto": "Eslovaquia", "detalle": "Montaña. Un ataque por el flanco sur.", "costo": 1, "maximo": 10, "posicion": [20.2, 48.7]},
+        {"texto": "Frontera francesa", "detalle": "Defenderse, si Francia ataca.", "costo": 1, "maximo": 10, "posicion": [8.4, 50]}
+      ],
+      "real": "El golpe principal fue el del sur, con Von Rundstedt. En el oeste quedó una fuerza de segunda línea y sin tanques. Fue una apuesta enorme, y salió bien porque Francia no atacó.",
+      "verificado": false,
+      "fuentes": []
+    },
+    {
+      "id": "de-campana-1939",
+      "tipo": "batalla",
+      "lugar": "Polonia, septiembre de 1939",
+      "titulo": "Misión: la campaña",
+      "rondas": [
+        {
+          "fecha": "1 al 3 de septiembre",
+          "mapa": {"fecha": "1939-09-01", "vista": [19.5, 52, 15]},
+          "flechas": [
+            {"desde": [16.4, 51], "hasta": [18.6, 51.3], "bando": "eje"},
+            {"desde": [16.6, 53.6], "hasta": [18.3, 53.3], "bando": "eje"},
+            {"desde": [20.7, 54.3], "hasta": [20.5, 53.1], "bando": "eje"}
+          ],
+          "lugares": [{"nombre": "Mława", "posicion": [20.4, 53.1]}, {"nombre": "Varsovia", "posicion": [21, 52.23]}],
+          "texto": "A las 4:45 un acorazado abre fuego contra Dánzig. La radio dice que Polonia atacó primero; en tu oficina nadie lo comenta. En Mława, los búnkeres polacos frenan tu avance desde el norte.",
+          "opciones": [
+            {"texto": "Asalto frontal con tanques", "resultado": "Los cañones antitanque destrozan la primera oleada. Pierdes dos días y decenas de vehículos.", "puntos": 0},
+            {"texto": "Fijarlos y rodear por el este", "resultado": "La infantería los entretiene y el resto pasa de largo. Al verse casi cercados, se retiran.", "puntos": 1}
+          ],
+          "real": "Primero se probó el asalto, que fracasó. Después, el rodeo."
+        },
+        {
+          "fecha": "8 de septiembre",
+          "mapa": {"fecha": "1939-09-01", "vista": [19.8, 51.9, 12]},
+          "flechas": [
+            {"desde": [18.5, 51], "hasta": [20.5, 52.05], "bando": "eje"}
+          ],
+          "lugares": [{"nombre": "Varsovia", "posicion": [21, 52.23]}],
+          "texto": "La 4.ª División Panzer ha corrido más de doscientos kilómetros en ocho días. Está en los suburbios de Varsovia. El comandante pide permiso para entrar sin esperar a la infantería.",
+          "opciones": [
+            {"texto": "Que entre ya", "resultado": "Barricadas, tranvías volcados, cañones en los patios. Los tanques arden uno tras otro entre los edificios.", "puntos": 0},
+            {"texto": "Que espere a la infantería", "resultado": "La ciudad gana tiempo para fortificarse, pero conservas tus tanques. Los necesitarás mañana.", "puntos": 1}
+          ],
+          "real": "Entró, y perdió decenas de tanques en pocas horas. Fue una lección: los tanques solos no toman ciudades."
+        },
+        {
+          "fecha": "9 de septiembre",
+          "mapa": {"fecha": "1939-09-01", "vista": [19.5, 52, 12]},
+          "flechas": [
+            {"desde": [18.3, 52.5], "hasta": [19.3, 51.95], "bando": "aliados"},
+            {"desde": [20.6, 51.9], "hasta": [19.8, 52], "bando": "eje"}
+          ],
+          "lugares": [{"nombre": "Río Bzura", "posicion": [19.4, 52.3]}, {"nombre": "Varsovia", "posicion": [21, 52.23]}],
+          "texto": "Un ejército polaco que dabas por perdido ataca tu flanco junto al río Bzura. Una división retrocede. El mapa, por primera vez, tiembla.",
+          "opciones": [
+            {"texto": "Seguir hacia Varsovia", "resultado": "El flanco cede más. Hay regimientos enteros en retirada. Al final tienes que girar de todos modos, tarde y mal.", "puntos": 0},
+            {"texto": "Girar los blindados y cercarlos", "resultado": "Las radios hacen su trabajo: en dos días tres columnas cambian de dirección y la trampa se cierra.", "puntos": 1}
+          ],
+          "real": "Los alemanes giraron y lanzaron cientos de aviones. Fue la mayor batalla de la campaña."
+        }
+      ],
+      "finales": [
+        {"minimo": 3, "texto": "Ganaste rápido y con pocas pérdidas. El general te felicita: «Como un reloj»."},
+        {"minimo": 2, "texto": "Ganaste, con más bajas de las previstas. El informe habla de «lecciones»."},
+        {"minimo": 0, "texto": "Ganaste, pero pagando caro cada error. La superioridad era tanta que bastó."}
+      ],
+      "verificado": false,
+      "fuentes": []
+    },
+    {
+      "id": "de-varsovia-1939",
+      "tipo": "escena",
+      "lugar": "Varsovia, octubre de 1939",
+      "titulo": "Lo que no dicen los noticieros",
+      "ilustracion": "ruina",
+      "parrafos": [
+        "El 17 de septiembre los soviéticos entraron por el este. El 28 Varsovia se rindió. En Berlín suenan las campanas. Unos 16.000 alemanes y 66.000 soldados polacos han muerto.",
+        "Te envían a inspeccionar depósitos. En un pueblo ves a hombres de las SS ante una zanja. No hay ningún soldado enemigo: un maestro, un cura, familias judías. Ernst está entre los que llevan fusil. No te saluda.",
+        "Un general, Blaskowitz, escribe a sus superiores denunciando los asesinatos. Hitler se burla de él y acabará relevado. Su carta pasa por tu escritorio. Hay que sellarla como recibida.",
+        "Contaste cada tonelada de acero. Construiste bien. Ahora sabes para qué servía."
+      ],
+      "verificado": false,
+      "fuentes": []
+    },
+    {
+      "id": "de-fin-prologo",
+      "tipo": "fin",
+      "lugar": "Alemania, 1918 a 1939",
+      "titulo": "Fin del prólogo",
+      "parrafos": [],
+      "verificado": true,
+      "fuentes": []
     }
   ]
 }

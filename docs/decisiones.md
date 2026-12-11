@@ -9,3 +9,4 @@ Una línea por decisión: fecha, qué se decidió, por qué.
 - 2026-12-11 · Se descartó el formato «atlas con preguntas»: el usuario lo sintió como app de colegio. Nada de preguntas de examen.
 - 2026-12-11 · Fuente principal de fechas y lugares: Wikidata (CC0), con `tools/wikidata.ps1`. El texto se confirma en fuentes como el USHMM o el Avalon Project.
 - 2026-12-11 · Partimos del prototipo web «Dos lados del frente» (Alemania y Polonia, 1918 a 1940).
+- 2026-12-11 · El tema visual se arma desde código (`scripts/tema.gd`) con los colores de `paises.json`, en vez de archivos `.tres`: así cada color está en un solo lugar.

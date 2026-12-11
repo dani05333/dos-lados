@@ -25,8 +25,24 @@ func paises() -> Array:
 	return []
 
 
-func prologo(pais: String) -> Array:
-	var datos: Variant = leer(pais + "/prologo.json")
+## Datos de un país ("de", "pl"). Devuelve {} si no existe.
+func pais(id: String) -> Dictionary:
+	for p: Dictionary in paises():
+		if p.get("id", "") == id:
+			return p
+	return {}
+
+
+func prologo(id_pais: String) -> Array:
+	var datos: Variant = leer(id_pais + "/prologo.json")
 	if datos is Dictionary:
 		return datos.get("pasos", [])
 	return []
+
+
+## Un paso del prólogo por su número (empieza en 0). Devuelve {} si no hay más pasos.
+func paso(id_pais: String, numero: int) -> Dictionary:
+	var pasos: Array = prologo(id_pais)
+	if numero < 0 or numero >= pasos.size():
+		return {}
+	return pasos[numero]

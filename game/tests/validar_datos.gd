@@ -56,5 +56,22 @@ func _validar_prologo(ruta: String) -> void:
 			for campo in ["lugar", "titulo", "parrafos"]:
 				if not paso.has(campo):
 					errores.append("%s: falta «%s» en «%s»" % [ruta, campo, id])
+		if paso.get("tipo", "") == "repartir":
+			if not paso.get("puntos") is float:
+				errores.append("%s: falta «puntos» en «%s»" % [ruta, id])
+			var opciones: Array = paso.get("opciones", [])
+			if opciones.is_empty():
+				errores.append("%s: «%s» no tiene opciones" % [ruta, id])
+			for opcion: Dictionary in opciones:
+				for campo in ["texto", "costo", "maximo"]:
+					if not opcion.has(campo):
+						errores.append("%s: falta «%s» en una opción de «%s»" % [ruta, campo, id])
+		if paso.get("tipo", "") == "batalla":
+			var rondas: Array = paso.get("rondas", [])
+			if rondas.is_empty():
+				errores.append("%s: «%s» no tiene rondas" % [ruta, id])
+			for ronda: Dictionary in rondas:
+				if not ronda.has("texto") or ronda.get("opciones", []).size() < 2:
+					errores.append("%s: una ronda de «%s» necesita texto y al menos 2 opciones" % [ruta, id])
 		if not paso.has("verificado"):
 			errores.append("%s: falta «verificado» en «%s»" % [ruta, id])

@@ -31,6 +31,31 @@ game/data/
 }
 ```
 Los `id` son estables: nunca cambies un id existente (las partidas guardadas los usan).
+Todos los pasos llevan `lugar`, `titulo` y `parrafos` (en las misiones, la introducción). `fin` cierra el prólogo.
+
+### Misión «repartir»
+```json
+{"tipo": "repartir", "puntos": 6, "unidad": "fondos", "gastar_todo": false,
+ "mapa": {"fecha": "1939-08-23", "vista": [14, 51.5, 18]},       // opcional: reparto sobre el mapa
+ "opciones": [{"texto": "...", "detalle": "...", "costo": 2, "maximo": 1,
+               "efectos": {"Ejército": 2, "Ciencia": 1},          // indicadores del prólogo
+               "posicion": [16.4, 51]}]}                          // [longitud, latitud], solo con mapa
+```
+
+### Misión «batalla»
+```json
+{"tipo": "batalla", "rondas": [
+   {"fecha": "8 de septiembre", "mapa": {"fecha": "1939-09-01", "vista": [19.8, 51.9, 12]},
+    "flechas": [{"desde": [18.5, 51], "hasta": [20.5, 52.05], "bando": "eje"}],   // eje | aliados
+    "lugares": [{"nombre": "Varsovia", "posicion": [21, 52.23]}],
+    "texto": "...", "opciones": [{"texto": "...", "resultado": "...", "puntos": 1}], "real": "..."}],
+ "finales": [{"minimo": 3, "texto": "..."}, {"minimo": 0, "texto": "..."}]}       // el primero cuyo mínimo alcances
+```
+`vista` es [longitud, latitud, ancho en grados].
+
+### Misión «tanque»
+Por ahora solo introducción y `real`. Las piezas y los textos de resultado se definen al hacer su pantalla.
+Pendiente: los textos de resultado de «repartir» y «tanque» dependen de lo elegido y en el prototipo web estaban en el código; se pasan a datos al hacer cada pantalla.
 
 ## Mes
 ```json

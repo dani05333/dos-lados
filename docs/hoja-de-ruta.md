@@ -2,23 +2,24 @@
 
 Avanzar de a poco: cada etapa termina con algo que se puede jugar.
 
-## Etapa 0: preparar (en curso)
+## Etapa 0: preparar (lista)
 - [x] Proyecto, documentos, agentes y skills de Claude Code.
 - [x] Instalar Godot 4.8, Git y Node.js.
 - [x] Abrir `game/` en Godot y ver la pantalla de inicio.
 - [x] Herramienta de Wikidata para el historiador.
-- [ ] Conectar el MCP de Godot (lo hace el usuario, ver EMPIEZA-AQUI.md).
+- [x] Conectar el MCP de Godot (lo hace el usuario, ver EMPIEZA-AQUI.md).
 - [x] Primer commit en Git.
 
-## Etapa 1: el esqueleto
-- [ ] Autoloads `Contenido` y `Juego`, con guardado.
-- [ ] Tema visual de Alemania y Polonia con las fuentes.
-- [ ] Pantalla de inicio (elegir país) y pantalla de escena (ilustración + texto + Continuar).
-- [ ] Migrar las escenas del prólogo de Alemania a `data/de/prologo.json`.
+## Etapa 1: el esqueleto (lista)
+- [x] Autoloads `Contenido` y `Juego`, con guardado.
+- [x] Tema visual de Alemania y Polonia con las fuentes.
+- [x] Pantalla de inicio (elegir país) y pantalla de escena (ilustración + texto + Continuar).
+- [x] Migrar el prólogo de Alemania a `data/de/prologo.json` (escenas completas; de las misiones, todo menos los textos de resultado).
 
 ## Etapa 2: el prólogo completo
 - [ ] Mapa de Europa dibujado con polígonos.
-- [ ] Las cuatro misiones: repartir, tanque, Enigma, batalla.
+- [ ] Las cuatro misiones: repartir, tanque, Enigma, batalla (y pasar sus textos de resultado desde la versión web).
+- [ ] Pantalla de fin del prólogo: indicadores y aviso de personajes inventados.
 - [ ] Migrar el prólogo de Polonia.
 - [ ] Que los indicadores del prólogo influyan en las batallas.
 - [ ] El `historiador` verifica el acto 1.
