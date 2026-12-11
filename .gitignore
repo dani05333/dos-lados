@@ -1,0 +1,12 @@
+# Godot
+game/.godot/
+game/android/
+builds/
+*.tmp
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Claude Code: ajustes personales
+.claude/settings.local.json

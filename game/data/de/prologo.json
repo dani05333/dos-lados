@@ -1,0 +1,36 @@
+{
+  "pasos": [
+    {
+      "id": "de-tren-1918",
+      "tipo": "escena",
+      "lugar": "Berlín, diciembre de 1918",
+      "titulo": "El tren de vuelta",
+      "ilustracion": "tren",
+      "parrafos": [
+        "El tren entra en la estación con las ventanas rotas. Vienes del frente occidental. Hace un mes te dijeron que Alemania estaba ganando; después, que se había rendido.",
+        "El emperador huyó a Holanda. En la calle hay banderas rojas, ametralladoras en los tejados y mujeres haciendo fila por nabos. El bloqueo naval británico ha matado de hambre y enfermedad a cientos de miles.",
+        "Un soldado sin brazo reparte volantes: «No nos vencieron. Nos traicionaron desde dentro». Es mentira: los propios generales pidieron el armisticio porque el frente se hundía. Pero ves a mucha gente guardarse el papel en el bolsillo."
+      ],
+      "verificado": false,
+      "fuentes": []
+    },
+    {
+      "id": "de-versalles-1919",
+      "tipo": "escena",
+      "lugar": "Berlín, 1919 a 1923",
+      "titulo": "El tratado y el pan",
+      "ilustracion": "calle",
+      "parrafos": [
+        "En Versalles, los vencedores dictan las condiciones. Alemania pierde un 13 % de su territorio. Una franja polaca parte el país en dos. Tiene que pagar reparaciones enormes.",
+        "El ejército no puede pasar de 100.000 hombres. Sin tanques, sin aviones, sin submarinos. Tú eres de los pocos oficiales que se quedan.",
+        "En 1923 la moneda se derrumba. Te pagan dos veces al día y corres a gastarlo antes de que no valga nada."
+      ],
+      "noticia": {
+        "titulo": "Diario de Berlín, noviembre de 1923",
+        "texto": "Un kilo de pan cuesta ya más de doscientos mil millones de marcos. En Múnich fracasa un golpe dirigido por un agitador austríaco, Adolf Hitler. Se espera que pase años en prisión."
+      },
+      "verificado": false,
+      "fuentes": []
+    }
+  ]
+}

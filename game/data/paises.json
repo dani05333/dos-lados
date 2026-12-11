@@ -1,0 +1,18 @@
+{
+  "paises": [
+    {
+      "id": "de",
+      "nombre": "Alemania",
+      "lema": "Rearmar un país vencido",
+      "indicadores": ["Ejército", "Ciencia", "Industria"],
+      "colores": {"fondo": "#26282c", "fondo2": "#383b41", "acento": "#f2c230", "sobre_acento": "#1c1400", "suave": "#c3c6cc"}
+    },
+    {
+      "id": "pl",
+      "nombre": "Polonia",
+      "lema": "Defender un país recién nacido",
+      "indicadores": ["Ejército", "Ciencia", "Alianzas"],
+      "colores": {"fondo": "#7d1526", "fondo2": "#9b2437", "acento": "#ffffff", "sobre_acento": "#6d0f1f", "suave": "#f6cfd3"}
+    }
+  ]
+}
