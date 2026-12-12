@@ -10,3 +10,6 @@ desktop.ini
 
 # Claude Code: ajustes personales
 .claude/settings.local.json
+
+# Herramientas de Node
+node_modules/

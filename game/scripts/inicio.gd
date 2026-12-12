@@ -108,6 +108,7 @@ func _armar_mapa() -> void:
 	_mapa.offset_bottom = -356
 	add_child(_mapa)
 	_mapa.cargar(Contenido.mapa_europa())
+	_mapa.cargar_fronteras(Contenido.fronteras())
 	for b: Dictionary in Contenido.campana():
 		_mapa.agregar_marcador(b.get("id", ""), b.get("lugar", [0, 0]), b.get("rotulo", ""), b.get("rotulo_a_la_izquierda", false))
 	_estados = Campana.estados(_ids_campana(), Juego.mejores)

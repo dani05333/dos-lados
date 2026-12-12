@@ -1,0 +1,6 @@
+{
+  "name": "fronteras",
+  "private": true,
+  "description": "Arma las fronteras de 1939 para el mapa de Europa",
+  "dependencies": { "polygon-clipping": "0.15.7" }
+}

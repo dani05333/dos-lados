@@ -94,3 +94,6 @@ Pendiente: los textos de resultado de «repartir» y «tanque» dependen de lo e
 
 ## Introducción histórica (desde 2026-12-12)
 - `data/introduccion.json`: textos de botones (`saltar`, `siguiente`, `atras`, `empezar`) y `tarjetas` (`id`, `fecha`, `titulo`, `texto`, `lugar: [latitud, longitud]` al que se acerca el mapa, `fuentes`, `verificado`; opcional `pendiente`). Se ve sola una vez, después de la bienvenida; queda marcado en `user://partida.json` → `vio_introduccion`. Se vuelve a ver desde Información (`textos_inicio.json` → `info.introduccion`).
+
+## Fronteras (desde 2026-12-12)
+- `data/fronteras_1939.json` (generado con `tools/fronteras/`, no editar a mano): `fecha`, `fuente`, `nota`, `paises` (id → `nombre`, `color`) y `regiones` (`id`, `nombre`, `manda`: el país cuyo color lleva, `rotulo`: [latitud, longitud] del nombre, `poligonos`: listas planas lon, lat, lon, lat…). `validar_datos.gd` revisa que cada polígono se pueda dibujar.

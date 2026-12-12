@@ -24,6 +24,7 @@ func _init() -> void:
 	_validar_textos_batalla()
 	_validar_bienvenida()
 	_validar_introduccion()
+	_validar_fronteras()
 	_validar_tutorial()
 	_validar_lugares_y_notas()
 	_validar_campana()
@@ -343,3 +344,27 @@ func _validar_mejoras() -> void:
 	for r: Dictionary in datos.get("refuerzos", []):
 		if not tipos.has(r.get("tipo", "")) or int(r.get("costo", 0)) <= 0:
 			errores.append("mejoras.json: refuerzo mal escrito: %s" % r)
+
+
+## Cada región de fronteras_1939.json tiene país conocido, rótulo y polígonos que se pueden dibujar.
+func _validar_fronteras() -> void:
+	var datos: Variant = _leer("res://data/fronteras_1939.json")
+	if not datos is Dictionary:
+		return
+	var paises: Dictionary = datos.get("paises", {})
+	var regiones: Array = datos.get("regiones", [])
+	if paises.is_empty() or regiones.is_empty():
+		errores.append("fronteras_1939.json: faltan «paises» o «regiones»")
+		return
+	for r: Dictionary in regiones:
+		var id: String = r.get("id", "")
+		if not paises.has(id) or not paises.has(r.get("manda", "")):
+			errores.append("fronteras_1939.json: la región «%s» no tiene país en «paises»" % id)
+		if r.get("rotulo", []).size() != 2:
+			errores.append("fronteras_1939.json: a «%s» le falta el «rotulo»" % id)
+		for plano: Array in r.get("poligonos", []):
+			var puntos := PackedVector2Array()
+			for i in range(0, plano.size() - 1, 2):
+				puntos.append(Vector2(plano[i], plano[i + 1]))
+			if Geometry2D.triangulate_polygon(puntos).is_empty():
+				errores.append("fronteras_1939.json: un polígono de «%s» no se puede dibujar (%d puntos)" % [id, puntos.size()])
