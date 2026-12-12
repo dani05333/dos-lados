@@ -64,3 +64,32 @@ static func tipo_mejorado(tipo: Dictionary, ejercito: Dictionary, mejoras: Array
 			resultado[campo] = int(resultado.get(campo, 0)) + int(m.get("suma", 0)) * nivel(ejercito, m)
 	resultado["vida"] = int(resultado.get("vida", 0)) + nivel_experiencia
 	return resultado
+
+
+## Las mejoras de un país: las que tienen su «pais» (y las generales, sin país).
+static func mejoras_de(todas: Array, id_pais: String) -> Array:
+	return todas.filter(func(m: Dictionary) -> bool: return m.get("pais", "") in ["", id_pais])
+
+
+## Una mejora con fecha «desde» ("AAAA-MM-DD") no existe antes de esa fecha.
+## Las fechas se comparan como texto: funciona porque van de año a día.
+static func disponible(mejora: Dictionary, fecha: String) -> bool:
+	var desde: String = mejora.get("desde", "")
+	return desde.is_empty() or fecha.is_empty() or desde <= fecha
+
+
+## La fecha en la que está la guerra para un país: la de su batalla ganada más reciente,
+## o, si todavía no ganó ninguna, la de su primera batalla en la campaña.
+## «batallas»: lista de {"id", "jugador", "fecha_inicio"} en el orden de la campaña.
+static func fecha_del_pais(id_pais: String, batallas: Array, ganadas: Dictionary) -> String:
+	var primera := ""
+	var ultima_ganada := ""
+	for b: Dictionary in batallas:
+		if b.get("jugador", "") != id_pais:
+			continue
+		var fecha: String = b.get("fecha_inicio", "")
+		if primera.is_empty():
+			primera = fecha
+		if ganadas.has(b.get("id", "")) and fecha > ultima_ganada:
+			ultima_ganada = fecha
+	return ultima_ganada if not ultima_ganada.is_empty() else primera

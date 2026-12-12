@@ -106,3 +106,13 @@ func mejoras() -> Dictionary:
 func textos_laboratorio() -> Dictionary:
 	var datos: Variant = leer("textos_laboratorio.json")
 	return datos if datos is Dictionary else {}
+
+
+## Las batallas de la campaña en orden, con lo que hace falta para saber
+## en qué fecha está cada país: {"id", "jugador", "fecha_inicio"}.
+func batallas_con_fecha() -> Array:
+	var lista: Array = []
+	for b: Dictionary in campana():
+		var datos := batalla(b.get("id", ""))
+		lista.append({"id": b.get("id", ""), "jugador": datos.get("jugador", ""), "fecha_inicio": datos.get("fecha_inicio", "")})
+	return lista

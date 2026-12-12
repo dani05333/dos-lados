@@ -277,6 +277,18 @@ func _probar_laboratorio() -> void:
 	var infanteria := {"id": "infanteria", "ataque": 4, "defensa": 4, "vida": 10}
 	var mejor := Laboratorio.tipo_mejorado(infanteria, mejorado, [tiro], 2)
 	_igual([mejor["ataque"], mejor["defensa"], mejor["vida"]], [5, 4, 12], "mejoras y experiencia se suman al tipo")
+	var todas := [{"id": "a", "pais": "de"}, {"id": "b", "pais": "pl"}, {"id": "c"}]
+	_igual(Laboratorio.mejoras_de(todas, "de").map(func(m: Dictionary) -> String: return m["id"]), ["a", "c"],
+		"cada país ve sus mejoras y las generales")
+	_igual(Laboratorio.disponible({"desde": "1940-05-10"}, "1939-09-09"), false, "una mejora de 1940 no existe en 1939")
+	_igual(Laboratorio.disponible({"desde": "1939-09-01"}, "1939-09-09"), true, "una mejora de antes sí")
+	var batallas := [
+		{"id": "bzura", "jugador": "de", "fecha_inicio": "1939-09-09"},
+		{"id": "francia", "jugador": "de", "fecha_inicio": "1940-05-10"},
+	]
+	_igual(Laboratorio.fecha_del_pais("de", batallas, {}), "1939-09-09", "sin victorias, la fecha es la de su primera batalla")
+	_igual(Laboratorio.fecha_del_pais("de", batallas, {"francia": {}}), "1940-05-10", "con victorias, la de la más reciente")
+	_igual(Laboratorio.fecha_del_pais("pl", batallas, {}), "", "un país sin batallas no tiene fecha")
 
 
 func _igual(obtenido: Variant, esperado: Variant, que: String) -> void:

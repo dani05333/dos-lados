@@ -17,7 +17,7 @@ func _jugar() -> void:
 	var juego: Node = root.get_node("Juego")
 	juego.set("ruta_guardado", "user://captura_partida.json")
 	juego.call("poner_ejercito", "de", {"mando": 0, "botin": 0,
-		"experiencia": {"infanteria": 10}, "mejoras": {"tanque_ataque": 2, "infanteria_defensa": 1},
+		"experiencia": {"infanteria": 10}, "mejoras": {"de_panzer_iv": 2, "de_antitanque_37": 1},
 		"refuerzos": {"tanque": 1, "infanteria": 1}})
 	juego.call("guardar")
 	juego.set("batalla", "bzura")

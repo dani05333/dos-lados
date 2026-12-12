@@ -230,6 +230,11 @@ func _validar_mejoras() -> void:
 	for u: Dictionary in unidades.get("unidades", []):
 		tipos[u.get("id", "")] = u
 	var vistas: Dictionary = {}
+	var paises := {}
+	var lista_paises: Variant = _leer("res://data/paises.json")
+	if lista_paises is Dictionary:
+		for p: Dictionary in lista_paises.get("paises", []):
+			paises[p.get("id", "")] = true
 	for m: Dictionary in datos.get("mejoras", []):
 		for campo in ["id", "tipo", "campo", "suma", "niveles", "costo", "nombre", "descripcion"]:
 			if not m.has(campo):
@@ -241,6 +246,12 @@ func _validar_mejoras() -> void:
 			errores.append("mejoras.json: tipo desconocido en «%s»" % m.get("id", ""))
 		elif not tipos[m.get("tipo", "")].has(m.get("campo", "")):
 			errores.append("mejoras.json: «%s» mejora un campo que no existe" % m.get("id", ""))
+		if m.has("pais") and not paises.has(m.get("pais", "")):
+			errores.append("mejoras.json: país desconocido en «%s»" % m.get("id", ""))
+		if m.has("desde") and Fechas.sumar_dias(str(m.get("desde", "")), 0).is_empty():
+			errores.append("mejoras.json: fecha «desde» mal escrita en «%s» (va AAAA-MM-DD)" % m.get("id", ""))
+		if m.has("pais") and (not m.get("verificado", false) or m.get("fuentes", []).is_empty()):
+			errores.append("mejoras.json: «%s» es histórica y le falta «verificado» o «fuentes»" % m.get("id", ""))
 	for r: Dictionary in datos.get("refuerzos", []):
 		if not tipos.has(r.get("tipo", "")) or int(r.get("costo", 0)) <= 0:
 			errores.append("mejoras.json: refuerzo mal escrito: %s" % r)

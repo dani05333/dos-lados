@@ -13,7 +13,9 @@
     "ayuda": "Se pagan con puntos de mando, que se ganan venciendo.",
     "nivel": "Nivel {n} de {max}",
     "mejorar": "Mejorar · {costo}",
-    "completa": "Completa"
+    "completa": "Completa",
+    "llega": "Todavía no existe · llega en {mes} de {anio}",
+    "bloqueada": "Más adelante"
   },
   "refuerzos": {
     "titulo": "Refuerzos",

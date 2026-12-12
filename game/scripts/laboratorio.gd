@@ -9,6 +9,7 @@ extends Control
 const Tema = preload("res://scripts/tema.gd")
 const Reglas = preload("res://scripts/reglas/laboratorio.gd")
 const Recompensas = preload("res://scripts/reglas/recompensas.gd")
+const Fechas = preload("res://scripts/reglas/fechas.gd")
 const INICIO := "res://scenes/inicio.tscn"
 
 var _textos: Dictionary = {}
@@ -173,7 +174,10 @@ func _llenar_experiencia(ejercito: Dictionary) -> void:
 func _llenar_mejoras(ejercito: Dictionary) -> void:
 	var textos: Dictionary = _textos.get("mejoras", {})
 	_seccion(textos)
-	for mejora: Dictionary in _datos_mejoras.get("mejoras", []):
+	var fecha := Reglas.fecha_del_pais(_pais, Contenido.batallas_con_fecha(), Juego.mejores)
+	var meses: Array = Contenido.textos_batalla().get("meses", [])
+	for mejora: Dictionary in Reglas.mejoras_de(_datos_mejoras.get("mejoras", []), _pais):
+		var existe := Reglas.disponible(mejora, fecha)
 		var nivel := Reglas.nivel(ejercito, mejora)
 		var maximo := int(mejora.get("niveles", 1))
 		var tarjeta := PanelContainer.new()
@@ -188,12 +192,19 @@ func _llenar_mejoras(ejercito: Dictionary) -> void:
 		nombre.add_theme_font_size_override("font_size", 36)
 		izquierda.add_child(nombre)
 		izquierda.add_child(_texto(mejora.get("descripcion", ""), "TextoSuave"))
-		var nivel_texto: String = textos.get("nivel", "")
-		izquierda.add_child(_texto(nivel_texto.format({"n": nivel, "max": maximo}), "Lugar"))
+		if existe:
+			var nivel_texto: String = textos.get("nivel", "")
+			izquierda.add_child(_texto(nivel_texto.format({"n": nivel, "max": maximo}), "Lugar"))
+		else:
+			izquierda.add_child(_texto(Fechas.en_palabras(mejora.get("desde", ""), textos.get("llega", ""), meses), "Lugar"))
 		var boton := Button.new()
 		boton.custom_minimum_size = Vector2(190, 88)
 		boton.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		if nivel >= maximo:
+		if not existe:
+			boton.text = textos.get("bloqueada", "")
+			boton.disabled = true
+			tarjeta.modulate.a = 0.6
+		elif nivel >= maximo:
 			boton.text = textos.get("completa", "")
 			boton.disabled = true
 		else:

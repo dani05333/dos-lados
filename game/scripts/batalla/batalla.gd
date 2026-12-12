@@ -161,7 +161,10 @@ func _nueva_unidad(id_tipo: String, bando: String, casilla: Vector2i) -> Unidad:
 	unidad.base = tipo
 	if bando == jugador and not _ejercito.is_empty():
 		var nivel := Recompensas.nivel_de_experiencia(int(_ejercito.get("experiencia", {}).get(id_tipo, 0)))
-		tipo = Laboratorio.tipo_mejorado(tipo, _ejercito, Contenido.mejoras().get("mejoras", []), nivel)
+		var fecha: String = _datos.get("fecha_inicio", "")
+		var mejoras := Laboratorio.mejoras_de(Contenido.mejoras().get("mejoras", []), jugador).filter(
+			func(m: Dictionary) -> bool: return Laboratorio.disponible(m, fecha))
+		tipo = Laboratorio.tipo_mejorado(tipo, _ejercito, mejoras, nivel)
 	unidad.preparar(tipo, bando, _colores.get(bando, Color.GRAY), casilla, MapaHex.RADIO)
 	_capa_unidades.add_child(unidad)
 	unidades.append(unidad)
