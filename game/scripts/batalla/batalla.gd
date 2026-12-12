@@ -61,6 +61,11 @@ var _capa_unidades: Node2D
 var _hud: CanvasLayer
 var _boton_terminar: Button
 var _etiqueta_turno: Label
+## La tarjetita de abajo con los datos de la unidad tocada (tuya o enemiga).
+var _ficha: PanelContainer
+var _ficha_titulo: Label
+var _ficha_valores: Label
+var _ficha_movimiento: Label
 var _elegida: Unidad = null
 ## Casillas adonde puede ir la unidad elegida (ver reglas/movimiento.gd).
 var _alcance: Dictionary = {}
@@ -92,6 +97,7 @@ func _ready() -> void:
 
 	camara = CamaraMapa.new()
 	add_child(camara)
+	camara.zoom_cambiado.connect(func(valor: float) -> void: mapa.zoom_camara = valor)
 	camara.encuadrar(mapa.tamano())
 	camara.tocado.connect(_tocar)
 
@@ -108,6 +114,38 @@ func _empezar() -> void:
 	_ocupado = true
 	await _traer_refuerzos()
 	_ocupado = false
+	_actualizar_listas()
+
+
+## Marca qué unidades tuyas todavía pueden hacer algo (brillan) y cuáles ya no (grises).
+## En el turno del enemigo, o con la batalla terminada, ninguna brilla ni se ve gris.
+## Si ninguna puede hacer nada, el botón «Terminar turno» late para recordarte tocarlo.
+func _actualizar_listas(es_tu_turno: bool = true) -> void:
+	var quedan := false
+	for u in unidades:
+		if not is_instance_valid(u) or u.muerta():
+			continue
+		var tuya := u.bando == jugador and es_tu_turno and not terminada
+		u.lista = tuya and puede_actuar(u)
+		u.agotada = tuya and not u.lista
+		quedan = quedan or u.lista
+	_latir_boton_terminar(es_tu_turno and not terminada and not quedan)
+
+
+var _latido_boton: Tween
+
+
+func _latir_boton_terminar(encendido: bool) -> void:
+	if _latido_boton != null:
+		_latido_boton.kill()
+		_latido_boton = null
+	_boton_terminar.pivot_offset = _boton_terminar.size / 2.0
+	_boton_terminar.scale = Vector2.ONE
+	if not encendido:
+		return
+	_latido_boton = create_tween().set_loops()
+	_latido_boton.tween_property(_boton_terminar, "scale", Vector2(1.07, 1.07), 0.45).set_trans(Tween.TRANS_SINE)
+	_latido_boton.tween_property(_boton_terminar, "scale", Vector2.ONE, 0.45).set_trans(Tween.TRANS_SINE)
 
 
 # --- Avisos y diario ----------------------------------------------------------
@@ -303,6 +341,53 @@ func _armar_hud() -> void:
 	_hud.add_child(_panel_diario)
 	_panel_diario.armar(diario, _textos_generales.get("diario", {}), Vector2(20, 128))
 
+	# La ficha de la unidad tocada, encima del botón «Terminar turno». Empieza escondida.
+	_ficha = PanelContainer.new()
+	_ficha.theme = tema
+	_ficha.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	_ficha.offset_left = 20
+	_ficha.offset_right = -20
+	_ficha.offset_bottom = -132
+	_ficha.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_ficha.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_ficha.visible = false
+	_hud.add_child(_ficha)
+	var columna := VBoxContainer.new()
+	columna.add_theme_constant_override("separation", 2)
+	_ficha.add_child(columna)
+	_ficha_titulo = Label.new()
+	_ficha_titulo.theme_type_variation = "Titulo"
+	_ficha_titulo.add_theme_font_size_override("font_size", 36)
+	columna.add_child(_ficha_titulo)
+	_ficha_valores = Label.new()
+	columna.add_child(_ficha_valores)
+	_ficha_movimiento = Label.new()
+	_ficha_movimiento.theme_type_variation = "TextoSuave"
+	columna.add_child(_ficha_movimiento)
+
+
+## Muestra en la ficha qué es la unidad: «Tanques · Alemania», sus valores y cuánto se mueve.
+func _mostrar_ficha(unidad: Unidad) -> void:
+	var textos: Dictionary = _textos_generales.get("ficha", {})
+	var nombre_bando := unidad.bando
+	for b: Dictionary in _datos.get("bandos", []):
+		if b.get("id", "") == unidad.bando:
+			nombre_bando = b.get("nombre", unidad.bando)
+	_ficha_titulo.text = str(textos.get("titulo", "{tipo} · {bando}")).format({
+		"tipo": unidad.tipo.get("nombre", ""), "bando": nombre_bando})
+	_ficha_valores.text = str(textos.get("valores", "")).format({
+		"ataque": unidad.valor("ataque"), "defensa": unidad.valor("defensa"),
+		"vida": unidad.vida, "maximo": unidad.vida_maxima()})
+	var alcance := unidad.valor("alcance")
+	_ficha_movimiento.text = str(textos.get("movimiento", "")).format({"n": unidad.puntos_de_movimiento()}) \
+		+ " · " + str(textos.get("alcance_1" if alcance <= 1 else "alcance_n", "")).format({"n": alcance})
+	_ficha.visible = true
+
+
+func _ocultar_ficha() -> void:
+	if _ficha != null:
+		_ficha.visible = false
+
 
 ## El contador de turnos de la esquina: «3 / 8». Lo demás se avisa flotando.
 func _actualizar_turno() -> void:
@@ -329,6 +414,7 @@ func _tocar(punto_en_mapa: Vector2) -> void:
 		_soltar()
 		await _atacar(atacante, defensor)
 		_revisar_victoria()
+		_actualizar_listas()
 		return
 	if _elegida != null and _alcance.has(casilla) and unidad_en(casilla) == null:
 		_mover_elegida(casilla)
@@ -339,6 +425,9 @@ func _tocar(punto_en_mapa: Vector2) -> void:
 		return
 	_soltar()
 	mapa.elegida = casilla if mapa.dentro(casilla) else SIN_CASILLA
+	# Tocar una unidad que no se puede elegir (enemiga, o tuya que ya actuó) igual muestra qué es.
+	if unidad != null:
+		_mostrar_ficha(unidad)
 
 
 ## Una unidad tuya puede actuar si no atacó, y si todavía puede moverse o tiene a quién atacar.
@@ -357,6 +446,7 @@ func _elegir(unidad: Unidad) -> void:
 	_blancos = blancos_de(unidad)
 	mapa.alcance = _alcance
 	mapa.blancos = _blancos
+	_mostrar_ficha(unidad)
 
 
 func _soltar() -> void:
@@ -367,6 +457,7 @@ func _soltar() -> void:
 	_blancos = {}
 	mapa.alcance = {}
 	mapa.blancos = {}
+	_ocultar_ficha()
 
 
 ## Casillas adonde puede ir una unidad: no puede terminar sobre otra unidad,
@@ -409,6 +500,7 @@ func _mover_elegida(destino: Vector2i) -> void:
 	_ocupado = false
 	if _revisar_victoria():
 		return
+	_actualizar_listas()
 	# Si después de moverse tiene enemigos a su alcance, queda elegida para atacar.
 	if puede_actuar(unidad):
 		_elegir(unidad)
@@ -475,6 +567,7 @@ func _terminar_turno() -> void:
 	if _ocupado or terminada:
 		return
 	_soltar()
+	_actualizar_listas(false)
 	_ocupado = true
 	_boton_terminar.disabled = true
 	_avisar("turno_enemigo", {}, COLOR_AVISO_MALO)
@@ -499,6 +592,7 @@ func _terminar_turno() -> void:
 	await _llegadas()
 	_ocupado = false
 	_boton_terminar.disabled = false
+	_actualizar_listas()
 
 
 ## «Turno 3», y si queda poco tiempo, un aviso más grande.
@@ -594,6 +688,7 @@ func _terminar(victoria: bool) -> void:
 	terminada = true
 	ganada = victoria
 	_soltar()
+	_actualizar_listas(false)
 	_boton_terminar.disabled = true
 	var textos: Dictionary = _textos
 	_anotar(textos.get("victoria" if victoria else "derrota", ""), _textos_generales.get("diario", {}).get("final", ""))

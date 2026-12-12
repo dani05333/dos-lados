@@ -20,6 +20,15 @@ var terrenos: Dictionary = {}
 var lugares: Array = []
 var _fuente: Font
 var _rotulos: Node2D
+## El acercamiento de la cámara. Los nombres se dibujan más grandes cuando el mapa se aleja,
+## para verse siempre de TAMANO_ROTULO píxeles en la pantalla.
+var zoom_camara: float = 1.0:
+	set(valor):
+		zoom_camara = maxf(valor, 0.01)
+		if _rotulos != null:
+			_rotulos.queue_redraw()
+## Tamaño de los nombres de lugares en la pantalla (en píxeles), con cualquier acercamiento.
+const TAMANO_ROTULO := 26.0
 ## La casilla tocada. Vector2i(-1, -1) si no hay ninguna.
 var elegida := Vector2i(-1, -1):
 	set(valor):
@@ -49,11 +58,11 @@ func cargar(batalla: Dictionary, tipos_de_terreno: Dictionary) -> void:
 	filas = batalla.get("filas", [])
 	terrenos = tipos_de_terreno
 	lugares = batalla.get("lugares", [])
-	_fuente = Tema.fuente(Tema.FUENTE_TITULO, 700)
-	# Los nombres van en una capa propia, encima de las unidades (z_index 1), para que no queden tapados.
+	_fuente = Tema.fuente(Tema.FUENTE_TEXTO, 700)
+	# Los nombres van en una capa propia, encima del terreno pero debajo de las unidades:
+	# las unidades siempre se ven enteras (los nombres son grandes y podrían taparlas).
 	if _rotulos == null:
 		_rotulos = Node2D.new()
-		_rotulos.z_index = 1
 		_rotulos.draw.connect(_dibujar_lugares)
 		add_child(_rotulos)
 	_rotulos.queue_redraw()
@@ -160,12 +169,31 @@ func _dibujar_objetivo(c: Vector2) -> void:
 	draw_colored_polygon(PackedVector2Array([asta, asta + Vector2(22, 7), asta + Vector2(0, 14)]), COLOR_OBJETIVO)
 
 
-## El nombre de cada lugar, en el borde de abajo de su casilla, con borde oscuro para que se lea.
+## El nombre de cada lugar, sobre el borde de abajo de su casilla, en una etiqueta oscura.
+## Se ve siempre del mismo tamaño en la pantalla, aunque se aleje o acerque el mapa.
 func _dibujar_lugares() -> void:
+	# En la pantalla: TAMANO_ROTULO al acercar; algo menos con el mapa entero, para que no se pisen.
+	var en_pantalla := minf(TAMANO_ROTULO, TAMANO_ROTULO * 1.4 * zoom_camara)
+	var tamano := int(round(en_pantalla / zoom_camara))
+	var margen := Vector2(10, 3) / zoom_camara
+	var puestas: Array[Rect2] = []
 	for lugar: Dictionary in lugares:
 		var c: Array = lugar.get("casilla", [0, 0])
 		var centro := Hex.centro(Vector2i(int(c[0]), int(c[1])), RADIO)
 		var nombre: String = lugar.get("nombre", "")
-		var base := centro + Vector2(-RADIO * 1.5, RADIO * 0.87 + 14)
-		_rotulos.draw_string_outline(_fuente, base, nombre, HORIZONTAL_ALIGNMENT_CENTER, RADIO * 3.0, 26, 8, Color(0, 0, 0, 0.8))
-		_rotulos.draw_string(_fuente, base, nombre, HORIZONTAL_ALIGNMENT_CENTER, RADIO * 3.0, 26, Color.WHITE)
+		var medida := _fuente.get_string_size(nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, tamano)
+		var caja := Rect2(centro + Vector2(-medida.x / 2.0, RADIO * 0.87 - medida.y / 2.0) - margen, medida + margen * 2.0)
+		# Que no se salga por los costados del mapa (por ejemplo, un lugar en la última columna).
+		caja.position.x = clampf(caja.position.x, 0.0, maxf(0.0, tamano().x - caja.size.x))
+		# Si choca con un nombre ya puesto, baja hasta quedar libre.
+		var choca := true
+		while choca:
+			choca = false
+			for otra in puestas:
+				if otra.intersects(caja):
+					caja.position.y = otra.end.y + 2.0 / zoom_camara
+					choca = true
+		puestas.append(caja)
+		_rotulos.draw_rect(caja, Color(0.08, 0.09, 0.1, 0.78))
+		var base := Vector2(caja.position.x + margen.x, caja.position.y + margen.y + _fuente.get_ascent(tamano))
+		_rotulos.draw_string(_fuente, base, nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, tamano, Color.WHITE)

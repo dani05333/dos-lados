@@ -28,6 +28,32 @@ func _jugar() -> void:
 	camara.call("poner_zoom", 0.55)
 	await _segundos(3.0)
 	_foto("b_mapa_entero")
+	# La ficha: se elige la primera unidad del jugador (tanque, si hay) y después se acerca el mapa.
+	var elegida: Node = null
+	for u: Node in batalla.get("unidades"):
+		if u.get("bando") == batalla.get("jugador") and (elegida == null or u.get("tipo").get("id") == "tanque"):
+			elegida = u
+	if elegida != null:
+		batalla.call("_elegir", elegida)
+		await _segundos(0.4)
+		_foto("b1_ficha")
+		camara.call("poner_zoom", 1.1)
+		camara.position = elegida.get("position")
+		await _segundos(0.4)
+		_foto("b1_cerca")
+		# Mueve el tanque a la casilla alcanzable más lejana: debería quedar gris (si no tiene a quién atacar).
+		var alcance: Dictionary = batalla.get("_alcance")
+		var destino: Vector2i = elegida.get("casilla")
+		for c: Vector2i in alcance:
+			if c.distance_to(elegida.get("casilla")) > destino.distance_to(elegida.get("casilla")) and batalla.call("unidad_en", c) == null:
+				destino = c
+		batalla.call("_mover_elegida", destino)
+		await _segundos(1.5)
+		batalla.call("_soltar")
+		camara.call("poner_zoom", 0.9)
+		await _segundos(0.4)
+		_foto("b2_despues_de_mover")
+		camara.call("poner_zoom", 0.55)
 	batalla.call("_terminar_turno")
 	while batalla.get("_ocupado"):
 		await _segundos(0.2)

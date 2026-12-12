@@ -19,6 +19,13 @@
     "fecha_y_parte": "{fecha}, {parte}",
     "partes_del_dia": ["por la mañana", "por la tarde"]
   },
+  "ficha": {
+    "titulo": "{tipo} · {bando}",
+    "valores": "Ataque {ataque} · Defensa {defensa} · Vida {vida} de {maximo}",
+    "movimiento": "Se mueve {n} casillas",
+    "alcance_1": "ataca a la de al lado",
+    "alcance_n": "dispara a {n} casillas"
+  },
   "final": {
     "victoria": "Victoria",
     "derrota": "Derrota",

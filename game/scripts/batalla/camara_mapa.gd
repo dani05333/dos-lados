@@ -3,6 +3,8 @@ extends Camera2D
 ## Cuando el jugador toca sin arrastrar, avisa con la señal «tocado» y el punto del mapa.
 
 signal tocado(punto_en_mapa: Vector2)
+## Cada vez que cambia el acercamiento (para que los nombres del mapa mantengan su tamaño).
+signal zoom_cambiado(valor: float)
 
 const ZOOM_MINIMO := 0.5
 const ZOOM_MAXIMO := 2.0
@@ -40,6 +42,7 @@ func mapa_a_pantalla(punto: Vector2) -> Vector2:
 func poner_zoom(valor: float) -> void:
 	var z := clampf(valor, ZOOM_MINIMO, ZOOM_MAXIMO)
 	zoom = Vector2(z, z)
+	zoom_cambiado.emit(z)
 
 
 ## Mueve la cámara suavemente para que se vea un punto del mapa.

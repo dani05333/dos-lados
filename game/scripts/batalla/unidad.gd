@@ -1,11 +1,12 @@
 extends Node2D
 ## Una unidad en el mapa: una tarjeta con ataque (izquierda), defensa (derecha),
-## un símbolo de su tipo y una barra de vida. Por ahora todo dibujado con formas simples.
+## el dibujo de su tipo (tanque, soldado, cañón, jinete; ver siluetas.gd) y una barra de vida.
 
 const Tema = preload("res://scripts/tema.gd")
 const Hex = preload("res://scripts/reglas/hex.gd")
+const Siluetas = preload("res://scripts/batalla/siluetas.gd")
 
-const TAMANO := Vector2(88, 78)
+const TAMANO := Vector2(90, 84)
 const SEGUNDOS_POR_CASILLA := 0.14
 const AMARILLO := Color("#ffd34d")
 
@@ -37,6 +38,17 @@ var defiende: bool = false
 var elegida: bool = false:
 	set(valor):
 		elegida = valor
+		queue_redraw()
+## true si es tuya y en este turno todavía puede moverse o atacar: brilla con un borde dorado.
+var lista: bool = false:
+	set(valor):
+		lista = valor
+		set_process(lista)
+		queue_redraw()
+## true si es tuya y en este turno ya no puede hacer nada: se ve gris.
+var agotada: bool = false:
+	set(valor):
+		agotada = valor
 		queue_redraw()
 
 
@@ -126,50 +138,43 @@ func _numero_flotante(texto: String, tinta: Color) -> void:
 	tween.tween_callback(etiqueta.queue_free)
 
 
+func _ready() -> void:
+	set_process(lista)
+
+
+## Mientras está «lista», se redibuja para que el borde dorado brille despacio.
+func _process(_delta: float) -> void:
+	queue_redraw()
+
+
 func _draw() -> void:
 	var caja := Rect2(-TAMANO / 2.0, TAMANO)
-	var fondo := color.darkened(0.45) if movida or ataco else color
+	# Gris si ya no puede hacer nada en este turno.
+	var fondo := color.lerp(Color("#55585c"), 0.7).darkened(0.25) if agotada else color
 	draw_rect(Rect2(caja.position + Vector2(3, 4), caja.size), Color(0, 0, 0, 0.3))  # sombra
 	draw_rect(caja, fondo)
+	if lista and not elegida:
+		# Un halo dorado que late (más fuerte y más débil, una vez por segundo y medio).
+		var latido := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 1000.0 * TAU / 1.5)
+		draw_rect(caja.grow(5.0), Color(AMARILLO, 0.4 + 0.6 * latido), false, 7.0)
 	draw_rect(caja, AMARILLO if elegida else fondo.darkened(0.4), false, 5.0 if elegida else 2.0)
 
 	# Números arriba: ataque a la izquierda, defensa a la derecha.
-	var blanco := Color(1, 1, 1, 0.55 if movida or ataco else 1.0)
+	var blanco := Color(1, 1, 1, 0.5 if agotada else 1.0)
 	var arriba := caja.position.y + 28
 	draw_string(_fuente, Vector2(caja.position.x + 8, arriba), str(int(tipo.get("ataque", 0))),
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 26, _tinta("ataque", blanco))
 	draw_string(_fuente, Vector2(caja.position.x, arriba), str(int(tipo.get("defensa", 0))),
 		HORIZONTAL_ALIGNMENT_RIGHT, TAMANO.x - 8, 26, _tinta("defensa", blanco))
 
-	_dibujar_simbolo(Vector2(0, 6), blanco)
+	Siluetas.dibujar(self, str(tipo.get("id", "")), Vector2(0, 9), 1.05, blanco, fondo)
 
 	# Barra de vida abajo.
 	var maximo := float(tipo.get("vida", 10))
-	var barra := Rect2(caja.position.x + 8, caja.end.y - 14, TAMANO.x - 16, 7)
+	var barra := Rect2(caja.position.x + 8, caja.end.y - 11, TAMANO.x - 16, 6)
 	draw_rect(barra, Color(0, 0, 0, 0.45))
 	var verde := Color("#7bd36b") if vida / maximo > 0.5 else Color("#e5b83d")
 	draw_rect(Rect2(barra.position, Vector2(barra.size.x * vida / maximo, barra.size.y)), verde)
-
-
-## Símbolos inspirados en los mapas militares: X = infantería, óvalo = tanques, punto = artillería,
-## una sola diagonal = caballería.
-func _dibujar_simbolo(centro: Vector2, tinta: Color) -> void:
-	var r := Rect2(centro - Vector2(22, 12), Vector2(44, 24))
-	draw_rect(r, tinta, false, 2.5)
-	match tipo.get("id", ""):
-		"infanteria":
-			draw_line(r.position, r.end, tinta, 2.5)
-			draw_line(Vector2(r.position.x, r.end.y), Vector2(r.end.x, r.position.y), tinta, 2.5)
-		"tanque":
-			var ovalo := PackedVector2Array()
-			for i in 21:
-				var a := TAU * i / 20.0
-				ovalo.append(centro + Vector2(cos(a) * 15, sin(a) * 6))
-			draw_polyline(ovalo, tinta, 2.5, true)
-		"artilleria":
-			draw_circle(centro, 5.0, tinta)
-		"caballeria":
-			draw_line(Vector2(r.position.x, r.end.y), Vector2(r.end.x, r.position.y), tinta, 2.5)
 
 
 ## Dorado si ese valor subió con una mejora; si no, el color normal.
