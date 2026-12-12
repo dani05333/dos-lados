@@ -12,13 +12,14 @@ const Movimiento = preload("res://scripts/reglas/movimiento.gd")
 const Combate = preload("res://scripts/reglas/combate.gd")
 const Enemigo = preload("res://scripts/reglas/enemigo.gd")
 const Diario = preload("res://scripts/reglas/diario.gd")
+const Fechas = preload("res://scripts/reglas/fechas.gd")
 
 var _fallos: int = 0
 
 
 func _init() -> void:
 	# Primero, que cada script compile: si uno tiene errores, algunas pruebas podrían correr igual.
-	for script: Script in [Recursos, JuegoScript, ContenidoScript, Tema, Red, Hex, Movimiento, Combate, Enemigo, Diario]:
+	for script: Script in [Recursos, JuegoScript, ContenidoScript, Tema, Red, Hex, Movimiento, Combate, Enemigo, Diario, Fechas]:
 		_igual(script.can_instantiate(), true, "compila %s" % script.resource_path.get_file())
 	var r: Dictionary = Recursos.aplicar({"peligro": 9, "dinero": 1}, {"peligro": 5, "dinero": -4})
 	_igual(r["peligro"], 10, "el peligro no pasa de 10")
@@ -35,6 +36,7 @@ func _init() -> void:
 	_probar_combate()
 	_probar_enemigo()
 	_probar_diario()
+	_probar_fechas()
 
 	print("Pruebas: %s" % ("todo bien" if _fallos == 0 else "%d fallaron" % _fallos))
 	quit(0 if _fallos == 0 else 1)
@@ -182,16 +184,28 @@ func _probar_enemigo() -> void:
 
 func _probar_diario() -> void:
 	var diario := Diario.new()
-	diario.anotar(1, "Empieza la batalla.")
-	diario.anotar(1, "")
-	diario.anotar(2, "Cae una unidad.")
-	diario.anotar(2, "Cae otra.")
+	diario.anotar("9 de septiembre", "Empieza la batalla.")
+	diario.anotar("9 de septiembre", "")
+	diario.anotar("10 de septiembre", "Cae una unidad.")
+	diario.anotar("10 de septiembre", "Cae otra.")
 	_igual(diario.entradas.size(), 3, "el diario no anota textos vacíos")
 	_igual(diario.sin_leer, 3, "cuenta lo que no se ha leído")
 	diario.marcar_leido()
 	_igual(diario.sin_leer, 0, "al abrirlo queda todo leído")
-	_igual(diario.por_turno(), [[1, ["Empieza la batalla."]], [2, ["Cae una unidad.", "Cae otra."]]],
-		"agrupa las anotaciones por turno")
+	_igual(diario.agrupadas(), [["9 de septiembre", ["Empieza la batalla."]], ["10 de septiembre", ["Cae una unidad.", "Cae otra."]]],
+		"agrupa las anotaciones por día")
+
+
+func _probar_fechas() -> void:
+	_igual(Fechas.sumar_dias("1939-09-09", 7), "1939-09-16", "9 de septiembre más 7 días es el 16")
+	_igual(Fechas.sumar_dias("1939-09-28", 5), "1939-10-03", "cambia de mes")
+	_igual(Fechas.sumar_dias("1939-12-30", 3), "1940-01-02", "cambia de año")
+	_igual(Fechas.sumar_dias("1940-02-28", 1), "1940-02-29", "1940 es bisiesto")
+	_igual(Fechas.sumar_dias("1941-03-01", -1), "1941-02-28", "también resta días")
+	_igual(Fechas.sumar_dias("1939-13-01", 0), "", "una fecha mal escrita da vacío")
+	var meses := ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+		"agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+	_igual(Fechas.en_palabras("1939-09-09", "{dia} de {mes}", meses), "9 de septiembre", "la fecha en palabras")
 
 
 func _igual(obtenido: Variant, esperado: Variant, que: String) -> void:

@@ -86,5 +86,6 @@ Pendiente: los textos de resultado de «repartir» y «tanque» dependen de lo e
 - `data/batallas/<id>.json`: `id`, `nombre`, `ancho`, `alto`, `filas` (un texto por fila, una letra de terreno por casilla), `jugador` (id del bando que maneja el jugador), `bandos` (`id`, `nombre`, `color`) y `unidades` (`tipo`, `bando`, `casilla: [columna, fila]`).
 - Opcionales: `lugares` (`nombre`, `casilla`: se escriben sobre el mapa), `notas` (`turno` desde 2, `texto`: se anotan en el diario al empezar ese turno), `fecha`, `nota` (cómo se hizo el mapa). Una batalla real lleva `historica: true`, `verificado` y `fuentes` (ids de docs/historia/fuentes.md).
 - La caballería (`caballeria`) se dibuja con una sola diagonal.
+- Fechas: `fecha_inicio` ("AAAA-MM-DD") y `dias_por_turno` (1 si falta). Con fecha, el diario y el aviso de cada turno muestran el día («10 de septiembre») en vez de «Turno 2». Las notas ya no repiten la fecha en su texto. Los nombres de los meses están en `textos_batalla.json`.
 - Además, en la batalla: `objetivo` (`casilla` que hay que tomar y `turnos` para lograrlo), `defiende: true` en una unidad que no se mueve (solo ataca) y `textos` (`victoria`, `derrota`).
 - `tests/validar_datos.gd` revisa todo esto.

@@ -1,106 +1,287 @@
 extends Control
-## Pantalla de inicio: elegir país. Primera versión, hecha desde código.
+## Pantalla de inicio: el mapa de Europa con un marcador por batalla.
+## Tocas un marcador y abajo aparece su tarjeta (fecha, nombre, con qué bando juegas).
+## «Jugar» acerca el mapa al lugar de la batalla y la abre.
+## Al costado: Laboratorio (prototipos y versiones viejas) y Fuentes.
+## Siempre se juega con el bando que ganó la batalla en la realidad.
 
 const Tema = preload("res://scripts/tema.gd")
+const Iconos = preload("res://scripts/iconos.gd")
+const MapaEuropa = preload("res://scripts/inicio/mapa_europa.gd")
+
+const BATALLA := "res://scenes/batalla/batalla.tscn"
 const ESCENA := "res://scenes/escena.tscn"
 const PROTOTIPO := "res://scenes/prototipo/escena_animada.tscn"
 const PROTOTIPO_BASE := "res://scenes/prototipo/base_red.tscn"
-const BATALLA := "res://scenes/batalla/batalla.tscn"
+const FONDO := Color("#15161a")
+
+var _textos: Dictionary = {}
+var _mapa: MapaEuropa
+var _tarjeta: PanelContainer
+var _fecha: Label
+var _nombre: Label
+var _bando: Label
+var _elegida: String = ""
+var _capa_hojas: Control
+var _titulo: Control
+var _iconos: Array[Button] = []
 
 
 func _ready() -> void:
 	theme = Tema.crear(Tema.NEUTRO)
+	_textos = Contenido.textos_inicio()
 
-	var fondo := Panel.new()
+	var fondo := ColorRect.new()
+	fondo.color = FONDO
 	fondo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(fondo)
 
-	var margen := MarginContainer.new()
-	margen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	for lado in ["left", "right", "top", "bottom"]:
-		margen.add_theme_constant_override("margin_" + lado, 40)
-	add_child(margen)
+	_armar_mapa()
+	_armar_titulo()
+	_armar_iconos()
+	_armar_tarjeta()
 
+	_capa_hojas = Control.new()
+	_capa_hojas.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_capa_hojas.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_capa_hojas)
+
+	# Empieza elegida la primera batalla de la campaña.
+	var campana := Contenido.campana()
+	if not campana.is_empty():
+		_elegir_batalla(campana[0].get("id", ""))
+
+
+func _armar_titulo() -> void:
 	var columna := VBoxContainer.new()
-	columna.add_theme_constant_override("separation", 28)
-	margen.add_child(columna)
-
-	columna.add_child(_texto("¿Dónde te tocó nacer?", "Titulo"))
-	columna.add_child(_texto("La misma guerra, vista desde lados opuestos. Elige un país.", "TextoSuave"))
-
-	var bzura := Button.new()
-	bzura.text = "Batalla del Bzura (1939)"
-	bzura.custom_minimum_size = Vector2(0, 96)
-	bzura.pressed.connect(_abrir_batalla.bind("bzura"))
-	columna.add_child(bzura)
-
-	var hexagonos := Button.new()
-	hexagonos.text = "Probar: mapa de prueba"
-	hexagonos.theme_type_variation = "BotonSecundario"
-	hexagonos.custom_minimum_size = Vector2(0, 96)
-	hexagonos.pressed.connect(_abrir_batalla.bind(""))
-	columna.add_child(hexagonos)
-
-	# Si hay una partida guardada, se puede seguir donde quedó.
-	if Juego.cargar() and not Contenido.pais(Juego.pais).is_empty():
-		var seguir := Button.new()
-		seguir.theme = Tema.crear(Contenido.pais(Juego.pais).get("colores", {}))
-		seguir.text = "Seguir con %s" % Contenido.pais(Juego.pais).get("nombre", "")
-		seguir.custom_minimum_size = Vector2(0, 96)
-		seguir.pressed.connect(_seguir)
-		columna.add_child(seguir)
-
-	for pais: Dictionary in Contenido.paises():
-		columna.add_child(_boton_pais(pais))
-
-	# Prototipo de escena animada (para decidir hacia dónde va el juego).
-	var prototipo := Button.new()
-	prototipo.theme_type_variation = "BotonSecundario"
-	prototipo.text = "Probar el prototipo animado"
-	prototipo.custom_minimum_size = Vector2(0, 96)
-	prototipo.pressed.connect(func() -> void: get_tree().change_scene_to_file(PROTOTIPO))
-	columna.add_child(prototipo)
-
-	var base := Button.new()
-	base.theme = Tema.crear(Contenido.pais("pl").get("colores", {}))
-	base.text = "Probar: tu red en Varsovia"
-	base.custom_minimum_size = Vector2(0, 96)
-	base.pressed.connect(func() -> void: get_tree().change_scene_to_file(PROTOTIPO_BASE))
-	columna.add_child(base)
+	columna.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	columna.offset_left = 40
+	columna.offset_right = -40
+	columna.offset_top = 48
+	_titulo = columna
+	columna.add_theme_constant_override("separation", 4)
+	columna.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(columna)
+	var titulo := Label.new()
+	titulo.theme_type_variation = "Titulo"
+	titulo.text = _textos.get("titulo", "")
+	columna.add_child(titulo)
+	var subtitulo := Label.new()
+	subtitulo.theme_type_variation = "TextoSuave"
+	subtitulo.add_theme_font_size_override("font_size", 26)
+	subtitulo.text = _textos.get("subtitulo", "")
+	subtitulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	columna.add_child(subtitulo)
 
 
-func _texto(contenido: String, variacion: String) -> Label:
-	var etiqueta := Label.new()
-	etiqueta.text = contenido
-	etiqueta.theme_type_variation = variacion
-	etiqueta.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	return etiqueta
+func _armar_mapa() -> void:
+	_mapa = MapaEuropa.new()
+	_mapa.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_mapa.offset_top = 200
+	_mapa.offset_bottom = -356
+	add_child(_mapa)
+	_mapa.cargar(Contenido.mapa_europa())
+	for b: Dictionary in Contenido.campana():
+		_mapa.agregar_marcador(b.get("id", ""), b.get("lugar", [0, 0]), b.get("rotulo", ""))
+	_mapa.batalla_elegida.connect(_elegir_batalla)
 
 
-## Cada botón lleva el tema de su país: así ya se ven sus colores.
-func _boton_pais(pais: Dictionary) -> Button:
+## Los iconos redondos del costado derecho, sobre el mapa.
+func _armar_iconos() -> void:
+	var laboratorio := _boton_icono(Iconos.matraz, _abrir_laboratorio)
+	laboratorio.position = Vector2(get_viewport_rect().size.x - 120, 230)
+	var fuentes := _boton_icono(Iconos.info, _abrir_fuentes)
+	fuentes.position = Vector2(get_viewport_rect().size.x - 120, 336)
+
+
+func _boton_icono(dibujo: Callable, al_tocar: Callable) -> Button:
 	var boton := Button.new()
-	boton.theme = Tema.crear(pais.get("colores", {}))
-	boton.theme_type_variation = "BotonSecundario"
-	boton.text = "%s\n%s" % [pais.get("nombre", "?"), pais.get("lema", "")]
-	boton.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	boton.custom_minimum_size = Vector2(0, 180)
-	boton.pressed.connect(_elegir.bind(pais.get("id", "")))
+	boton.flat = true
+	boton.custom_minimum_size = Vector2(88, 88)
+	boton.size = Vector2(88, 88)
+	boton.focus_mode = Control.FOCUS_NONE
+	boton.pressed.connect(al_tocar)
+	_iconos.append(boton)
+	boton.draw.connect(func() -> void:
+		var c := boton.size / 2.0
+		boton.draw_circle(c, 42.0, Color(FONDO, 0.85))
+		boton.draw_arc(c, 42.0, 0.0, TAU, 48, Color(1, 1, 1, 0.25), 2.0, true)
+		dibujo.call(boton, c, Color.WHITE))
+	add_child(boton)
 	return boton
 
 
-## Elegir un país empieza una partida nueva desde el prólogo.
-func _elegir(id_pais: String) -> void:
-	Juego.nueva_partida(id_pais)
-	Juego.guardar()
-	get_tree().change_scene_to_file(ESCENA)
+func _armar_tarjeta() -> void:
+	_tarjeta = PanelContainer.new()
+	_tarjeta.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	_tarjeta.offset_left = 24
+	_tarjeta.offset_right = -24
+	_tarjeta.offset_top = -344
+	_tarjeta.offset_bottom = -24
+	add_child(_tarjeta)
+	var columna := VBoxContainer.new()
+	columna.add_theme_constant_override("separation", 6)
+	_tarjeta.add_child(columna)
+	_fecha = Label.new()
+	_fecha.theme_type_variation = "Lugar"
+	columna.add_child(_fecha)
+	_nombre = Label.new()
+	_nombre.theme_type_variation = "Titulo"
+	_nombre.add_theme_font_size_override("font_size", 48)
+	columna.add_child(_nombre)
+	_bando = Label.new()
+	_bando.theme_type_variation = "TextoSuave"
+	_bando.add_theme_font_size_override("font_size", 26)
+	_bando.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	columna.add_child(_bando)
+	var espacio := Control.new()
+	espacio.custom_minimum_size = Vector2(0, 10)
+	columna.add_child(espacio)
+	var jugar := Button.new()
+	jugar.text = _textos.get("jugar", "Jugar")
+	jugar.custom_minimum_size = Vector2(0, 96)
+	jugar.pressed.connect(_jugar)
+	columna.add_child(jugar)
 
 
-func _seguir() -> void:
-	get_tree().change_scene_to_file(ESCENA)
+## Llena la tarjeta con los datos de la batalla (de su propio JSON).
+func _elegir_batalla(id: String) -> void:
+	_elegida = id
+	_mapa.elegir(id)
+	var datos := Contenido.batalla(id)
+	var nombre_bando := ""
+	for b: Dictionary in datos.get("bandos", []):
+		if b.get("id", "") == datos.get("jugador", ""):
+			nombre_bando = b.get("nombre", "")
+	_fecha.text = datos.get("fecha", "")
+	_nombre.text = datos.get("nombre", "")
+	var plantilla: String = _textos.get("juegas_con", "")
+	_bando.text = plantilla.format({"bando": nombre_bando})
+	# Un pequeño salto para que se note el cambio.
+	_tarjeta.pivot_offset = _tarjeta.size / 2.0
+	var tween := _tarjeta.create_tween()
+	tween.tween_property(_tarjeta, "scale", Vector2(1.03, 1.03), 0.1)
+	tween.tween_property(_tarjeta, "scale", Vector2.ONE, 0.15)
 
 
-## Abre una batalla de data/batallas/ ("" = el mapa de prueba).
+## Acerca el mapa al marcador, oscurece la pantalla y abre la batalla.
+func _jugar() -> void:
+	if _elegida.is_empty():
+		return
+	var lugar: Array = [0, 0]
+	for b: Dictionary in Contenido.campana():
+		if b.get("id", "") == _elegida:
+			lugar = b.get("lugar", [0, 0])
+	_mapa.pivot_offset = _mapa.proyectar(lugar[1], lugar[0])
+	var negro := ColorRect.new()
+	negro.color = Color(0, 0, 0, 0)
+	negro.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(negro)
+	var tween := create_tween().set_parallel()
+	tween.tween_property(_mapa, "scale", Vector2(5, 5), 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	tween.tween_property(negro, "color:a", 1.0, 0.7).set_ease(Tween.EASE_IN)
+	for otro: Control in [_tarjeta, _titulo, _iconos[0], _iconos[1]]:
+		tween.tween_property(otro, "modulate:a", 0.0, 0.25)
+	await tween.finished
+	_abrir_batalla(_elegida)
+
+
 func _abrir_batalla(id: String) -> void:
 	Juego.batalla = id
 	get_tree().change_scene_to_file(BATALLA)
+
+
+# --- Hojas que suben desde abajo ------------------------------------------------
+
+func _abrir_laboratorio() -> void:
+	var lab: Dictionary = _textos.get("laboratorio", {})
+	var opciones: Dictionary = lab.get("opciones", {})
+	var contenido := VBoxContainer.new()
+	contenido.add_theme_constant_override("separation", 16)
+	contenido.add_child(_parrafo(lab.get("texto", ""), "TextoSuave"))
+	var acciones := {
+		"prueba": _abrir_batalla.bind(""),
+		"tren": func() -> void: get_tree().change_scene_to_file(PROTOTIPO),
+		"red": func() -> void: get_tree().change_scene_to_file(PROTOTIPO_BASE),
+		"prologo_de": _prologo.bind("de"),
+		"prologo_pl": _prologo.bind("pl"),
+	}
+	for clave: String in acciones:
+		var boton := Button.new()
+		boton.theme_type_variation = "BotonSecundario"
+		boton.text = opciones.get(clave, clave)
+		boton.custom_minimum_size = Vector2(0, 88)
+		boton.pressed.connect(acciones[clave])
+		contenido.add_child(boton)
+	_abrir_hoja(lab.get("titulo", ""), contenido)
+
+
+func _abrir_fuentes() -> void:
+	var fuentes: Dictionary = _textos.get("fuentes", {})
+	var contenido := VBoxContainer.new()
+	contenido.add_theme_constant_override("separation", 16)
+	for p: String in fuentes.get("parrafos", []):
+		contenido.add_child(_parrafo(p, ""))
+	_abrir_hoja(fuentes.get("titulo", ""), contenido)
+
+
+func _parrafo(texto: String, variacion: String) -> Label:
+	var etiqueta := Label.new()
+	etiqueta.text = texto
+	etiqueta.theme_type_variation = variacion
+	etiqueta.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	etiqueta.custom_minimum_size = Vector2(600, 0)
+	return etiqueta
+
+
+## Una hoja con título, contenido y «Cerrar», que sube desde abajo sobre un velo oscuro.
+func _abrir_hoja(titulo: String, contenido: Control) -> void:
+	var velo := ColorRect.new()
+	velo.color = Color(0, 0, 0, 0)
+	velo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_capa_hojas.add_child(velo)
+
+	var hoja := PanelContainer.new()
+	hoja.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	hoja.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_capa_hojas.add_child(hoja)
+	var columna := VBoxContainer.new()
+	columna.add_theme_constant_override("separation", 20)
+	hoja.add_child(columna)
+	var cabeza := Label.new()
+	cabeza.theme_type_variation = "Titulo"
+	cabeza.add_theme_font_size_override("font_size", 48)
+	cabeza.text = titulo
+	columna.add_child(cabeza)
+	columna.add_child(contenido)
+	var cerrar := Button.new()
+	cerrar.text = _textos.get("cerrar", "Cerrar")
+	cerrar.custom_minimum_size = Vector2(0, 96)
+	columna.add_child(cerrar)
+
+	var cerrar_hoja := func() -> void:
+		var salida := create_tween().set_parallel()
+		salida.tween_property(velo, "color:a", 0.0, 0.25)
+		salida.tween_property(hoja, "position:y", get_viewport_rect().size.y, 0.25).set_ease(Tween.EASE_IN)
+		await salida.finished
+		velo.queue_free()
+		hoja.queue_free()
+	cerrar.pressed.connect(cerrar_hoja)
+	velo.gui_input.connect(func(evento: InputEvent) -> void:
+		if evento is InputEventMouseButton and (evento as InputEventMouseButton).pressed:
+			cerrar_hoja.call())
+
+	# Espera un cuadro para conocer la altura de la hoja y la hace subir.
+	await get_tree().process_frame
+	var destino := hoja.position.y
+	hoja.position.y = get_viewport_rect().size.y
+	var entrada := create_tween().set_parallel()
+	entrada.tween_property(velo, "color:a", 0.55, 0.3)
+	entrada.tween_property(hoja, "position:y", destino, 0.35).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+
+## El prólogo antiguo (de cuando se elegía país), guardado en el laboratorio.
+func _prologo(id_pais: String) -> void:
+	Juego.nueva_partida(id_pais)
+	Juego.guardar()
+	get_tree().change_scene_to_file(ESCENA)

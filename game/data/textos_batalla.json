@@ -1,6 +1,7 @@
 {
   "avisos": {
     "turno": "Turno {n}",
+    "turno_fecha": "{fecha}",
     "turno_enemigo": "Turno del enemigo",
     "quedan_turnos": "Quedan {n} turnos",
     "ultimo_turno": "Último turno",
@@ -10,6 +11,10 @@
   "diario": {
     "titulo": "Diario",
     "vacio": "Todavía no hay nada anotado.",
-    "turno": "Turno {n}"
-  }
+    "turno": "Turno {n}",
+    "fecha": "{dia} de {mes}",
+    "final": "Al terminar"
+  },
+  "meses": ["enero", "febrero", "marzo", "abril", "mayo", "junio",
+            "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 }

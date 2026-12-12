@@ -2,6 +2,8 @@
   "id": "bzura",
   "nombre": "Batalla del Bzura",
   "fecha": "9 al 19 de septiembre de 1939",
+  "fecha_inicio": "1939-09-09",
+  "dias_por_turno": 1,
   "historica": true,
   "verificado": true,
   "fuentes": ["F001", "F002", "F003", "F004", "F005"],
@@ -68,8 +70,8 @@
     "derrota": "En la historia real, los alemanes aguantaron el golpe en el flanco y el cerco se cerró. Esta vez no llegaste a tiempo. Vuelve a intentarlo."
   },
   "notas": [
-    { "turno": 4, "texto": "12 de septiembre. La ofensiva polaca avanzó hacia Stryków y Ozorków, y tomó Łowicz." },
-    { "turno": 7, "texto": "Los polacos tienen el Bzura a la espalda y el Vístula a un lado. El 10.º Ejército, con muchos tanques, cierra el cerco al sureste de Sochaczew." },
-    { "turno": 8, "texto": "16 de septiembre. Empieza el ataque desde todos los lados. Cerca de 800 aviones apoyan a la infantería, y los polacos casi no pueden moverse de día." }
+    { "turno": 4, "texto": "La ofensiva polaca avanzó hacia Stryków y Ozorków, y tomó Łowicz." },
+    { "turno": 6, "texto": "Los polacos frenan su ofensiva y se repliegan detrás del Bzura, para no quedar cercados. Se pelea por Łowicz y por Sochaczew." },
+    { "turno": 8, "texto": "Empieza el ataque desde todos los lados. Cerca de 800 aviones apoyan a la infantería, y los polacos casi no pueden moverse de día." }
   ]
 }

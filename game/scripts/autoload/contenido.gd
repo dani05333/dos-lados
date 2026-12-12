@@ -80,3 +80,19 @@ func tipos_de_unidad() -> Dictionary:
 func textos_batalla() -> Dictionary:
 	var datos: Variant = leer("textos_batalla.json")
 	return datos if datos is Dictionary else {}
+
+
+func campana() -> Array:
+	var datos: Variant = leer("campana.json")
+	return datos.get("batallas", []) if datos is Dictionary else []
+
+
+func textos_inicio() -> Dictionary:
+	var datos: Variant = leer("textos_inicio.json")
+	return datos if datos is Dictionary else {}
+
+
+## Las costas de Europa (data/mapa_europa.json, hecho con herramientas/convertir_costas.gd).
+func mapa_europa() -> Dictionary:
+	var datos: Variant = leer("mapa_europa.json")
+	return datos if datos is Dictionary else {}

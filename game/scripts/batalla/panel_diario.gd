@@ -4,6 +4,7 @@ extends Control
 
 const Tema = preload("res://scripts/tema.gd")
 const Diario = preload("res://scripts/reglas/diario.gd")
+const Iconos = preload("res://scripts/iconos.gd")
 
 const PAPEL := Color("#f4f1ea")
 const TINTA := Color("#2a2620")
@@ -134,12 +135,11 @@ func _toque_en_velo(evento: InputEvent) -> void:
 func _llenar() -> void:
 	for hijo in _lista.get_children():
 		hijo.queue_free()
-	var grupos := diario.por_turno()
+	var grupos := diario.agrupadas()
 	if grupos.is_empty():
 		_lista.add_child(_texto(textos.get("vacio", ""), TINTA_SUAVE, Tema.FUENTE_TEXTO, 28))
 	for grupo: Array in grupos:
-		var turno: String = textos.get("turno", "Turno {n}")
-		_lista.add_child(_texto(turno.format({"n": grupo[0]}), TINTA_SUAVE, Tema.FUENTE_TITULO, 30))
+		_lista.add_child(_texto(grupo[0], TINTA_SUAVE, Tema.FUENTE_TITULO, 30))
 		for linea: String in grupo[1]:
 			_lista.add_child(_texto(linea, TINTA, Tema.FUENTE_MAQUINA, 28))
 
@@ -157,19 +157,6 @@ func _texto(contenido: String, color: Color, fuente: String, tamano: int) -> Lab
 
 ## Un librito abierto dibujado con líneas, y el punto rojo si hay algo sin leer.
 func _dibujar_icono() -> void:
-	var c := _boton.size / 2.0
-	var tinta := Color.WHITE
-	var izquierda := PackedVector2Array([c + Vector2(-2, -14), c + Vector2(-24, -18), c + Vector2(-24, 16), c + Vector2(-2, 20)])
-	var derecha := PackedVector2Array([c + Vector2(2, -14), c + Vector2(24, -18), c + Vector2(24, 16), c + Vector2(2, 20)])
-	_boton.draw_colored_polygon(izquierda, Color(1, 1, 1, 0.15))
-	_boton.draw_colored_polygon(derecha, Color(1, 1, 1, 0.15))
-	izquierda.append(izquierda[0])
-	derecha.append(derecha[0])
-	_boton.draw_polyline(izquierda, tinta, 3.0, true)
-	_boton.draw_polyline(derecha, tinta, 3.0, true)
-	for i in 3:
-		var y := -6.0 + i * 8.0
-		_boton.draw_line(c + Vector2(-19, y - 2), c + Vector2(-7, y), tinta, 2.0)
-		_boton.draw_line(c + Vector2(7, y), c + Vector2(19, y - 2), tinta, 2.0)
+	Iconos.libro(_boton, _boton.size / 2.0, Color.WHITE)
 	if diario != null and diario.sin_leer > 0:
 		_boton.draw_circle(Vector2(_boton.size.x - 14, 14), 11.0, ROJO)

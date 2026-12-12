@@ -2,6 +2,7 @@ extends SceneTree
 ## Revisa que los JSON de res://data/ sigan el formato de docs/datos.md. Correr con:
 ## godot --headless --path game --script res://tests/validar_datos.gd
 
+const Fechas = preload("res://scripts/reglas/fechas.gd")
 const TIPOS: Array[String] = ["escena", "repartir", "tanque", "enigma", "batalla", "fin"]
 
 var errores: Array[String] = []
@@ -22,6 +23,7 @@ func _init() -> void:
 	_validar_unidades()
 	_validar_textos_batalla()
 	_validar_lugares_y_notas()
+	_validar_campana()
 
 	if errores.is_empty():
 		print("Datos: todo bien")
@@ -193,3 +195,25 @@ func _validar_lugares_y_notas() -> void:
 				errores.append("%s: falta «verificado»" % ruta)
 			if batalla.get("fuentes", []).is_empty():
 				errores.append("%s: una batalla histórica necesita «fuentes»" % ruta)
+		var fecha: String = batalla.get("fecha_inicio", "")
+		if not fecha.is_empty() and Fechas.sumar_dias(fecha, 0) != fecha:
+			errores.append("%s: «fecha_inicio» debe ser una fecha AAAA-MM-DD válida" % ruta)
+
+
+## Cada batalla de la campaña existe y su marcador está dentro del mapa de Europa.
+func _validar_campana() -> void:
+	var campana: Variant = _leer("res://data/campana.json")
+	var mapa: Variant = _leer("res://data/mapa_europa.json")
+	if not campana is Dictionary or not mapa is Dictionary:
+		return
+	var limites: Array = mapa.get("limites", [])
+	if limites.size() != 4 or mapa.get("tierras", []).is_empty():
+		errores.append("mapa_europa.json: faltan «limites» o «tierras»")
+		return
+	for b: Dictionary in campana.get("batallas", []):
+		var id: String = b.get("id", "")
+		if not FileAccess.file_exists("res://data/batallas/%s.json" % id):
+			errores.append("campana.json: no existe la batalla «%s»" % id)
+		var lugar: Array = b.get("lugar", [])
+		if lugar.size() != 2 or lugar[1] < limites[0] or lugar[0] < limites[1] or lugar[1] > limites[2] or lugar[0] > limites[3]:
+			errores.append("campana.json: el marcador de «%s» está fuera del mapa" % id)

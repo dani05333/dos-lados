@@ -13,6 +13,7 @@ const Movimiento = preload("res://scripts/reglas/movimiento.gd")
 const Combate = preload("res://scripts/reglas/combate.gd")
 const Enemigo = preload("res://scripts/reglas/enemigo.gd")
 const Diario = preload("res://scripts/reglas/diario.gd")
+const Fechas = preload("res://scripts/reglas/fechas.gd")
 const Avisos = preload("res://scripts/batalla/avisos.gd")
 const PanelDiario = preload("res://scripts/batalla/panel_diario.gd")
 
@@ -99,8 +100,28 @@ func _avisar(clave: String, datos: Dictionary = {}, color: Color = Color.WHITE, 
 	_avisos.mostrar(_texto_aviso(clave, datos), color, grande)
 
 
-func _anotar(texto: String) -> void:
-	diario.anotar(turno, texto)
+## La fecha del turno actual ("1939-09-10"), o "" si la batalla no trae «fecha_inicio».
+## Cada turno avanza «dias_por_turno» días (1 si no se dice).
+func fecha_del_turno() -> String:
+	var inicio: String = _datos.get("fecha_inicio", "")
+	if inicio.is_empty():
+		return ""
+	return Fechas.sumar_dias(inicio, (turno - 1) * int(_datos.get("dias_por_turno", 1)))
+
+
+## El título del día para el diario y los avisos: «10 de septiembre», o «Turno 2» si no hay fecha.
+func titulo_del_turno() -> String:
+	var textos_diario: Dictionary = _textos_generales.get("diario", {})
+	var fecha := fecha_del_turno()
+	if not fecha.is_empty():
+		return Fechas.en_palabras(fecha, textos_diario.get("fecha", "{dia} de {mes}"), _textos_generales.get("meses", []))
+	var plantilla: String = textos_diario.get("turno", "Turno {n}")
+	return plantilla.format({"n": turno})
+
+
+## Anota en el diario bajo la fecha (o el turno) de hoy, o bajo «titulo» si se da uno.
+func _anotar(texto: String, titulo: String = "") -> void:
+	diario.anotar(titulo if not titulo.is_empty() else titulo_del_turno(), texto)
 	_panel_diario.actualizar()
 
 
@@ -367,11 +388,19 @@ func _avisar_turno() -> void:
 	if turnos_maximos > 0 and quedan == 1:
 		_avisar("ultimo_turno", {}, COLOR_AVISO_MALO, true)
 	elif turnos_maximos > 0 and quedan <= 3:
-		_avisar("turno", {"n": turno})
+		_avisar_dia()
 		_avisar("quedan_turnos", {"n": quedan}, COLOR_AVISO_MALO)
 	else:
-		_avisar("turno", {"n": turno})
+		_avisar_dia()
 	_anotar_notas_del_turno()
+
+
+## «Turno 3», o la fecha si la batalla la tiene.
+func _avisar_dia() -> void:
+	if fecha_del_turno().is_empty():
+		_avisar("turno", {"n": turno})
+	else:
+		_avisar("turno_fecha", {"fecha": titulo_del_turno()})
 
 
 ## Las notas que la batalla trae para este turno (lo que pasó de verdad en esos días).
@@ -447,7 +476,7 @@ func _terminar(victoria: bool) -> void:
 	_soltar()
 	_boton_terminar.disabled = true
 	var textos: Dictionary = _textos
-	_anotar(textos.get("victoria" if victoria else "derrota", ""))
+	_anotar(textos.get("victoria" if victoria else "derrota", ""), _textos_generales.get("diario", {}).get("final", ""))
 
 	var velo := ColorRect.new()
 	velo.color = Color(0, 0, 0, 0.0)

@@ -1,0 +1,26 @@
+{
+  "titulo": "Dos lados del frente",
+  "subtitulo": "La Segunda Guerra Mundial, batalla por batalla",
+  "juegas_con": "Juegas con {bando}, el bando que ganó",
+  "jugar": "Jugar",
+  "cerrar": "Cerrar",
+  "laboratorio": {
+    "titulo": "Laboratorio",
+    "texto": "Pruebas y versiones anteriores del juego.",
+    "opciones": {
+      "prueba": "Mapa de prueba",
+      "tren": "Escena animada: el tren de 1918",
+      "red": "Construir: tu red en Varsovia",
+      "prologo_de": "Prólogo antiguo: Alemania",
+      "prologo_pl": "Prólogo antiguo: Polonia"
+    }
+  },
+  "fuentes": {
+    "titulo": "Fuentes",
+    "parrafos": [
+      "Las costas del mapa son de Natural Earth, de dominio público.",
+      "El mapa no muestra fronteras: las de hoy no son las de 1939. Las de la época llegarán más adelante.",
+      "Cada hecho del diario de una batalla sale de fuentes revisadas, como Wikidata, museos y archivos. La lista completa está en el proyecto, en docs/historia/fuentes.md."
+    ]
+  }
+}

@@ -23,6 +23,11 @@ func _jugar() -> void:
 	camara.call("poner_zoom", 0.55)
 	await _segundos(3.0)
 	_foto("b_mapa_entero")
+	batalla.call("_terminar_turno")
+	while batalla.get("_ocupado"):
+		await _segundos(0.2)
+	await _segundos(0.3)
+	_foto("b2_segundo_dia")
 	batalla.get("_panel_diario").call("abrir")
 	await _segundos(0.6)
 	_foto("c_diario")

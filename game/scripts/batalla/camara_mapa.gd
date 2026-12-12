@@ -44,7 +44,7 @@ func poner_zoom(valor: float) -> void:
 
 ## Mueve la cámara suavemente para que se vea un punto del mapa.
 func seguir(punto: Vector2) -> void:
-	var destino := punto.clamp(Vector2.ZERO, limites)
+	var destino := _dentro_del_mapa(punto)
 	create_tween().tween_property(self, "position", destino, 0.35).set_ease(Tween.EASE_OUT)
 
 
@@ -119,16 +119,14 @@ func _movimiento_raton(movimiento: InputEventMouseMotion) -> void:
 
 
 func _mover(desplazamiento: Vector2) -> void:
-	position -= desplazamiento / zoom.x
-	position = position.clamp(Vector2.ZERO, limites)
+	position = _dentro_del_mapa(position - desplazamiento / zoom.x)
 
 
 ## Acerca o aleja dejando quieto el punto del mapa que está bajo «punto».
 func _zoom_en(punto: Vector2, valor: float) -> void:
 	var antes := pantalla_a_mapa(punto)
 	poner_zoom(valor)
-	position += antes - pantalla_a_mapa(punto)
-	position = position.clamp(Vector2.ZERO, limites)
+	position = _dentro_del_mapa(position + antes - pantalla_a_mapa(punto))
 
 
 func _distancia_dedos() -> float:
@@ -139,3 +137,17 @@ func _distancia_dedos() -> float:
 func _centro_dedos() -> Vector2:
 	var puntos: Array = _dedos.values()
 	return ((puntos[0] as Vector2) + (puntos[1] as Vector2)) / 2.0
+
+
+## Dónde puede estar el centro de la cámara para no mostrar fondo vacío:
+## si el mapa es más grande que la pantalla (en ese eje), el borde de la pantalla no pasa del borde del mapa;
+## si es más chico, queda centrado.
+func _dentro_del_mapa(punto: Vector2) -> Vector2:
+	var media := get_viewport_rect().size / 2.0 / zoom.x
+	var resultado := punto
+	for eje in 2:
+		if limites[eje] > media[eje] * 2.0:
+			resultado[eje] = clampf(punto[eje], media[eje], limites[eje] - media[eje])
+		else:
+			resultado[eje] = limites[eje] / 2.0
+	return resultado
