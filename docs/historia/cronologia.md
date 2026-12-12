@@ -52,3 +52,11 @@ Lista corta de los hechos que ya están en el juego, para no repetirlos ni contr
 - 29/12/1939: la 163.ª se retira por el hielo del lago Kiantajärvi hacia Juntusranta (F017).
 - 1/01/1940: la 9.ª División finlandesa corta a la 44.ª en bolsas («motti») en la carretera de Raate; el 7/01 quedan destruidas (F018).
 - Después: Vinogradov, comandante de la 44.ª, es fusilado por los soviéticos (F018).
+
+## Batalla de Sedán (mayo de 1940) — usada en `batallas/sedan.json`
+- 10/05/1940: Alemania ataca Francia, Bélgica y los Países Bajos.
+- 13/05/1940: bombardeo aéreo desde las 7:00, unas ocho horas; hacia las 15:00 cruzan el Mosa los primeros soldados; en Donchery, la 2.ª Panzer tiene el cruce más difícil (F027, F028).
+- 13/05/1940, hacia las 23:00: un puente aguanta 16 toneladas y pasan los primeros tanques (F027).
+- 14/05/1940: fracasa el contraataque francés hacia Chémery; la 71.ª División se retira sin órdenes (F028).
+- 15–17/05/1940: el Grossdeutschland toma las alturas de Stonne; el pueblo cambia de manos unas 17 veces; el B1 «Eure» destruye 13 tanques alemanes y recibe 140 impactos (F028, F029).
+- 21/05/1940: en Arras, el cañón de 88 mm frena a los tanques británicos (F031; usado como fecha de una mejora).

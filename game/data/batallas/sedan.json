@@ -1,0 +1,86 @@
+{
+  "id": "sedan",
+  "nombre": "Batalla de Sedán",
+  "fecha": "13 al 17 de mayo de 1940",
+  "fecha_inicio": "1940-05-13",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 2,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F026", "F027", "F028", "F029"],
+  "nota": "Mapa aproximado: Sedán, Donchery, Bazeilles, Frénois, Wadelincourt, Chéhéry, Bulson, Chémery y Stonne van por sus coordenadas (Wikidata, F026); la Marfée y el curso del Mosa, por su posición relativa (F027, F028). Cada hexágono mide unos 2 km. Dos turnos por día (mañana y tarde), desde el 13 de mayo. La posición de las unidades es de juego, no un orden de batalla exacto. La aviación alemana no está como unidad: aparece en el diario.",
+  "ancho": 16,
+  "alto": 13,
+  "filas": [
+    "BBBB....BBB..BBB",
+    "BB.......B......",
+    "RR..............",
+    "..RRC....C......",
+    "....RRRRRRRRC...",
+    "........BCB.RRRR",
+    "......BBBBB.....",
+    "......B.B.......",
+    ".........C......",
+    "..B.........B...",
+    "......C...BBBB..",
+    "........BBBBBB..",
+    "........BBCBBB.."
+  ],
+  "lugares": [
+    { "nombre": "Donchery",     "casilla": [4, 3] },
+    { "nombre": "Sedán",        "casilla": [9, 3] },
+    { "nombre": "Mosa",         "casilla": [6, 4] },
+    { "nombre": "Bazeilles",    "casilla": [12, 4] },
+    { "nombre": "Frénois",      "casilla": [7, 5] },
+    { "nombre": "Wadelincourt", "casilla": [9, 5] },
+    { "nombre": "La Marfée",    "casilla": [8, 6] },
+    { "nombre": "Chéhéry",      "casilla": [7, 7] },
+    { "nombre": "Bulson",       "casilla": [9, 8] },
+    { "nombre": "Chémery",      "casilla": [6, 10] },
+    { "nombre": "Stonne",       "casilla": [10, 12] }
+  ],
+  "jugador": "de",
+  "bandos": [
+    { "id": "de", "nombre": "Alemania", "color": "#5b6b7c" },
+    { "id": "fr", "nombre": "Francia",  "color": "#2747a8" }
+  ],
+  "objetivo": { "casilla": [10, 12], "turnos": 9 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "de", "casilla": [8, 3] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [9, 3] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [10, 3] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [13, 3] },
+    { "tipo": "tanque",     "bando": "de", "casilla": [9, 1] },
+    { "tipo": "tanque",     "bando": "de", "casilla": [10, 2] },
+    { "tipo": "tanque",     "bando": "de", "casilla": [11, 2] },
+    { "tipo": "tanque",     "bando": "de", "casilla": [12, 3] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [8, 1] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [11, 1] },
+    { "tipo": "tanque",     "bando": "de", "casilla": [4, 2], "llega": 3 },
+
+    { "tipo": "infanteria", "bando": "fr", "casilla": [9, 5], "defiende": true },
+    { "tipo": "infanteria", "bando": "fr", "casilla": [7, 5] },
+    { "tipo": "infanteria", "bando": "fr", "casilla": [5, 5] },
+    { "tipo": "infanteria", "bando": "fr", "casilla": [11, 6] },
+    { "tipo": "infanteria", "bando": "fr", "casilla": [13, 7] },
+    { "tipo": "artilleria", "bando": "fr", "casilla": [8, 6], "defiende": true },
+    { "tipo": "artilleria", "bando": "fr", "casilla": [9, 8] },
+    { "tipo": "infanteria", "bando": "fr", "casilla": [10, 12], "defiende": true },
+    { "tipo": "tanque",     "bando": "fr", "casilla": [6, 11], "llega": 3 },
+    { "tipo": "tanque",     "bando": "fr", "casilla": [8, 10], "llega": 4 },
+    { "tipo": "tanque",     "bando": "fr", "casilla": [11, 10], "llega": 5 }
+  ],
+  "textos": {
+    "inicio": "Cruza el Mosa y toma Stonne en 9 turnos",
+    "diario_inicio": "El 10 de mayo de 1940, Alemania atacó Francia, Bélgica y los Países Bajos. Las divisiones Panzer de Guderian cruzaron el bosque de las Ardenas y llegaron al río Mosa, en Sedán. Hoy, 13 de mayo, desde las 7 de la mañana, los aviones alemanes bombardean la orilla francesa durante unas ocho horas.",
+    "victoria": "17 de mayo de 1940. Stonne queda en manos alemanas. El frente francés se rompió en Sedán y el camino hacia el canal de la Mancha quedó abierto. Hubo miles de muertos y heridos en los dos bandos; las cifras exactas todavía se discuten.",
+    "derrota": "En la historia real, los alemanes cruzaron el Mosa en un día y aguantaron los contraataques franceses. Esta vez no lo lograste. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "Hacia las 15:00, los primeros soldados alemanes cruzan el Mosa. En Donchery, la 2.ª División Panzer es la que más sufre para cruzar." },
+    { "turno": 3, "texto": "Durante la noche, hacia las 23:00, un puente ya aguanta 16 toneladas y cruzan los primeros tanques. Por la mañana, un contraataque francés hacia Chémery fracasa." },
+    { "turno": 4, "texto": "La 71.ª División francesa se retira sin haber recibido la orden." },
+    { "turno": 5, "texto": "El regimiento Grossdeutschland sube a las alturas de Stonne. El pueblo cambiará de manos unas 17 veces." },
+    { "turno": 6, "texto": "En los combates por Stonne, el tanque francés B1 «Eure» destruye 13 tanques alemanes y recibe 140 impactos sin que lo perforen. Pero a los franceses les faltan radios fiables para coordinarse." }
+  ]
+}

@@ -14,7 +14,7 @@
     "nivel": "Nivel {n} de {max}",
     "mejorar": "Mejorar · {costo}",
     "completa": "Completa",
-    "llega": "Todavía no existe · llega en {mes} de {anio}",
+    "llega": "Todavía no existe · llega el {dia} de {mes} de {anio}",
     "bloqueada": "Más adelante",
     "sin_mejoras": "Las mejoras de este país todavía se están investigando con fuentes. Llegarán pronto."
   },

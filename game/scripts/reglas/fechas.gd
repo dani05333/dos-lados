@@ -48,3 +48,19 @@ static func en_palabras(fecha: String, plantilla: String, meses: Array) -> Strin
 	if partes.size() != 3 or meses.size() != 12:
 		return ""
 	return plantilla.format({"dia": int(partes[2]), "mes": meses[int(partes[1]) - 1], "anio": int(partes[0])})
+
+
+## La fecha de un turno. Con «turnos_por_dia» 2, los turnos 1 y 2 son el mismo día (mañana y tarde).
+static func del_turno(inicio: String, turno: int, dias_por_turno: int, turnos_por_dia: int) -> String:
+	if inicio.is_empty():
+		return ""
+	@warning_ignore("integer_division")
+	var dias := (turno - 1) / maxi(1, turnos_por_dia) * maxi(1, dias_por_turno)
+	return sumar_dias(inicio, dias)
+
+
+## Qué parte del día es un turno: 0 = mañana, 1 = tarde... o -1 si hay un solo turno por día.
+static func parte_del_dia(turno: int, turnos_por_dia: int) -> int:
+	if turnos_por_dia <= 1:
+		return -1
+	return (turno - 1) % turnos_por_dia

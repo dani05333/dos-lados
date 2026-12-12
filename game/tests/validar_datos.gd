@@ -146,9 +146,14 @@ func _validar_unidades() -> void:
 			var c: Array = u.get("casilla", [])
 			if c.size() != 2 or c[0] < 0 or c[1] < 0 or c[0] >= batalla.get("ancho", 0) or c[1] >= batalla.get("alto", 0):
 				errores.append("%s: una unidad está fuera del mapa: %s" % [ruta, c])
-			elif vistas.has(str(c)):
+			elif vistas.has(str(c) + str(u.get("llega", 1))):
 				errores.append("%s: dos unidades en la misma casilla %s" % [ruta, c])
-			vistas[str(c)] = true
+			vistas[str(c) + str(u.get("llega", 1))] = true
+			var llega := int(u.get("llega", 1))
+			if llega < 1 or (batalla.has("objetivo") and llega > int(batalla["objetivo"].get("turnos", 0))):
+				errores.append("%s: una unidad llega en un turno que no existe: %s" % [ruta, llega])
+		if int(batalla.get("turnos_por_dia", 1)) < 1:
+			errores.append("%s: «turnos_por_dia» tiene que ser 1 o más" % ruta)
 		var objetivo: Dictionary = batalla.get("objetivo", {})
 		if not objetivo.is_empty():
 			var o: Array = objetivo.get("casilla", [])
@@ -163,7 +168,7 @@ func _validar_textos_batalla() -> void:
 	var datos: Variant = _leer("res://data/textos_batalla.json")
 	if not datos is Dictionary:
 		return
-	for clave in ["turno", "turno_enemigo", "quedan_turnos", "ultimo_turno", "enemiga_destruida", "propia_destruida", "refuerzo"]:
+	for clave in ["turno", "turno_enemigo", "quedan_turnos", "ultimo_turno", "enemiga_destruida", "propia_destruida", "refuerzo", "refuerzo_enemigo"]:
 		if not datos.get("avisos", {}).has(clave):
 			errores.append("textos_batalla.json: falta el aviso «%s»" % clave)
 	for clave in ["titulo", "vacio", "turno"]:

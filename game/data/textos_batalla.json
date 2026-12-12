@@ -7,14 +7,17 @@
     "ultimo_turno": "Último turno",
     "enemiga_destruida": "Unidad enemiga destruida: {nombre}",
     "propia_destruida": "Perdiste una unidad: {nombre}",
-    "refuerzo": "Llegan refuerzos: {nombre}"
+    "refuerzo": "Llegan refuerzos: {nombre}",
+    "refuerzo_enemigo": "Llegan refuerzos enemigos: {nombre}"
   },
   "diario": {
     "titulo": "Diario",
     "vacio": "Todavía no hay nada anotado.",
     "turno": "Turno {n}",
     "fecha": "{dia} de {mes}",
-    "final": "Al terminar"
+    "final": "Al terminar",
+    "fecha_y_parte": "{fecha}, {parte}",
+    "partes_del_dia": ["por la mañana", "por la tarde"]
   },
   "final": {
     "victoria": "Victoria",

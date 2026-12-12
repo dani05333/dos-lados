@@ -233,6 +233,12 @@ func _probar_fechas() -> void:
 	_igual(Fechas.sumar_dias("1940-02-28", 1), "1940-02-29", "1940 es bisiesto")
 	_igual(Fechas.sumar_dias("1941-03-01", -1), "1941-02-28", "también resta días")
 	_igual(Fechas.sumar_dias("1939-13-01", 0), "", "una fecha mal escrita da vacío")
+	_igual(Fechas.del_turno("1940-05-13", 1, 1, 2), "1940-05-13", "turno 1: mañana del primer día")
+	_igual(Fechas.del_turno("1940-05-13", 2, 1, 2), "1940-05-13", "turno 2: tarde del mismo día")
+	_igual(Fechas.del_turno("1940-05-13", 3, 1, 2), "1940-05-14", "turno 3: el día siguiente")
+	_igual(Fechas.del_turno("1939-12-11", 3, 3, 1), "1939-12-17", "tres días por turno")
+	_igual([Fechas.parte_del_dia(1, 2), Fechas.parte_del_dia(2, 2), Fechas.parte_del_dia(3, 2)], [0, 1, 0], "mañana, tarde, mañana")
+	_igual(Fechas.parte_del_dia(5, 1), -1, "con un turno por día no hay mañana ni tarde")
 	var meses := ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
 		"agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 	_igual(Fechas.en_palabras("1939-09-09", "{dia} de {mes}", meses), "9 de septiembre", "la fecha en palabras")
@@ -299,7 +305,8 @@ func _probar_laboratorio() -> void:
 		{"id": "francia", "jugador": "de", "fecha_inicio": "1940-05-10"},
 	]
 	_igual(Laboratorio.fecha_del_pais("de", batallas, {}), "1939-09-09", "sin victorias, la fecha es la de su primera batalla")
-	_igual(Laboratorio.fecha_del_pais("de", batallas, {"francia": {}}), "1940-05-10", "con victorias, la de la más reciente")
+	_igual(Laboratorio.fecha_del_pais("de", batallas, {"bzura": {}}), "1940-05-10", "al ganar una, la fecha pasa a la próxima batalla")
+	_igual(Laboratorio.fecha_del_pais("de", batallas, {"bzura": {}, "francia": {}}), "1940-05-10", "si ganó todas, la de la última")
 	_igual(Laboratorio.fecha_del_pais("pl", batallas, {}), "", "un país sin batallas no tiene fecha")
 
 

@@ -78,18 +78,15 @@ static func disponible(mejora: Dictionary, fecha: String) -> bool:
 	return desde.is_empty() or fecha.is_empty() or desde <= fecha
 
 
-## La fecha en la que está la guerra para un país: la de su batalla ganada más reciente,
-## o, si todavía no ganó ninguna, la de su primera batalla en la campaña.
+## La fecha en la que está la guerra para un país: la de su próxima batalla sin ganar
+## (así puede comprar antes lo que ya existe en esa batalla), o, si ya las ganó todas, la de la última.
 ## «batallas»: lista de {"id", "jugador", "fecha_inicio"} en el orden de la campaña.
 static func fecha_del_pais(id_pais: String, batallas: Array, ganadas: Dictionary) -> String:
-	var primera := ""
-	var ultima_ganada := ""
+	var ultima := ""
 	for b: Dictionary in batallas:
 		if b.get("jugador", "") != id_pais:
 			continue
-		var fecha: String = b.get("fecha_inicio", "")
-		if primera.is_empty():
-			primera = fecha
-		if ganadas.has(b.get("id", "")) and fecha > ultima_ganada:
-			ultima_ganada = fecha
-	return ultima_ganada if not ultima_ganada.is_empty() else primera
+		ultima = b.get("fecha_inicio", "")
+		if not ganadas.has(b.get("id", "")):
+			return ultima
+	return ultima

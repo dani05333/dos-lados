@@ -50,6 +50,8 @@ var _panel_diario: PanelDiario
 ## El ejército guardado del país del jugador (vacío en el mapa de prueba).
 var _ejercito: Dictionary = {}
 var _colores: Dictionary = {}
+## Unidades de la batalla que entran en un turno posterior («llega»: n).
+var _por_llegar: Array = []
 var _perdidas: int = 0
 var _destruidas_por_tipo: Dictionary = {}
 ## Lo que se ganó al vencer (vacío si no hubo recompensa).
@@ -121,7 +123,7 @@ func fecha_del_turno() -> String:
 	var inicio: String = _datos.get("fecha_inicio", "")
 	if inicio.is_empty():
 		return ""
-	return Fechas.sumar_dias(inicio, (turno - 1) * int(_datos.get("dias_por_turno", 1)))
+	return Fechas.del_turno(inicio, turno, int(_datos.get("dias_por_turno", 1)), int(_datos.get("turnos_por_dia", 1)))
 
 
 ## El título del día para el diario y los avisos: «10 de septiembre», o «Turno 2» si no hay fecha.
@@ -129,7 +131,13 @@ func titulo_del_turno() -> String:
 	var textos_diario: Dictionary = _textos_generales.get("diario", {})
 	var fecha := fecha_del_turno()
 	if not fecha.is_empty():
-		return Fechas.en_palabras(fecha, textos_diario.get("fecha", "{dia} de {mes}"), _textos_generales.get("meses", []))
+		var dia := Fechas.en_palabras(fecha, textos_diario.get("fecha", "{dia} de {mes}"), _textos_generales.get("meses", []))
+		var parte := Fechas.parte_del_dia(turno, int(_datos.get("turnos_por_dia", 1)))
+		var partes: Array = textos_diario.get("partes_del_dia", [])
+		if parte >= 0 and parte < partes.size():
+			var con_parte: String = textos_diario.get("fecha_y_parte", "{fecha}, {parte}")
+			return con_parte.format({"fecha": dia, "parte": partes[parte]})
+		return dia
 	var plantilla: String = textos_diario.get("turno", "Turno {n}")
 	return plantilla.format({"n": turno})
 
@@ -149,6 +157,10 @@ func _crear_unidades() -> void:
 		Juego.cargar()
 		_ejercito = Juego.ejercito(jugador)
 	for u: Dictionary in _datos.get("unidades", []):
+		# Las que llegan en un turno posterior esperan su momento (ver _llegadas).
+		if int(u.get("llega", 1)) > 1:
+			_por_llegar.append(u)
+			continue
 		var lugar: Array = u.get("casilla", [0, 0])
 		var unidad := _nueva_unidad(u.get("tipo", ""), u.get("bando", ""), Vector2i(int(lugar[0]), int(lugar[1])))
 		unidad.defiende = u.get("defiende", false)
@@ -199,6 +211,41 @@ func _traer_refuerzos() -> void:
 		_avisar("refuerzo", {"nombre": tipos.get(lista[i], {}).get("nombre", "")}, COLOR_AVISO_BUENO)
 		await _esperar(0.35)
 
+
+
+## Al empezar un turno, entran las unidades que la batalla trae para ese turno
+## (de los dos bandos). Si su casilla está ocupada, caen en la libre más cercana.
+func _llegadas() -> void:
+	var tipos := Contenido.tipos_de_unidad()
+	for u: Dictionary in _por_llegar.duplicate():
+		if int(u.get("llega", 1)) != turno:
+			continue
+		_por_llegar.erase(u)
+		var bando: String = u.get("bando", "")
+		var lugar: Array = u.get("casilla", [0, 0])
+		var ocupadas: Dictionary = {}
+		var contrarias: Array[Vector2i] = []
+		for otra in unidades:
+			ocupadas[otra.casilla] = true
+			if otra.bando != bando:
+				contrarias.append(otra.casilla)
+		var casilla := Vector2i(int(lugar[0]), int(lugar[1]))
+		if ocupadas.has(casilla):
+			var libres := Movimiento.casillas_libres_cerca([casilla] as Array[Vector2i], 1, mapa.costos(), ocupadas,
+				Movimiento.alrededor(contrarias))
+			if libres.is_empty():
+				continue
+			casilla = libres[0]
+		var unidad := _nueva_unidad(u.get("tipo", ""), bando, casilla)
+		unidad.defiende = u.get("defiende", false)
+		camara.seguir(mapa.centro_de(casilla))
+		unidad.aparecer()
+		var nombre: String = tipos.get(u.get("tipo", ""), {}).get("nombre", "")
+		if bando == jugador:
+			_avisar("refuerzo", {"nombre": nombre}, COLOR_AVISO_BUENO)
+		else:
+			_avisar("refuerzo_enemigo", {"nombre": nombre}, COLOR_AVISO_MALO)
+		await _esperar(0.5)
 
 func unidad_en(casilla: Vector2i) -> Unidad:
 	for u in unidades:
@@ -446,9 +493,12 @@ func _terminar_turno() -> void:
 	for u in unidades:
 		u.movida = false
 		u.ataco = false
-	_boton_terminar.disabled = false
 	_actualizar_turno()
 	_avisar_turno()
+	_ocupado = true
+	await _llegadas()
+	_ocupado = false
+	_boton_terminar.disabled = false
 
 
 ## «Turno 3», y si queda poco tiempo, un aviso más grande.
@@ -532,7 +582,8 @@ func _revisar_victoria() -> bool:
 	if terminada:
 		return true
 	var en_objetivo := unidad_en(mapa.objetivo)
-	var quedan_enemigos := unidades.any(func(u: Unidad) -> bool: return u.bando != jugador)
+	var quedan_enemigos := unidades.any(func(u: Unidad) -> bool: return u.bando != jugador) \
+		or _por_llegar.any(func(u: Dictionary) -> bool: return u.get("bando", "") != jugador)
 	if (en_objetivo != null and en_objetivo.bando == jugador) or not quedan_enemigos:
 		_terminar(true)
 		return true

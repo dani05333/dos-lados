@@ -1,38 +1,30 @@
 # Hoja de ruta
 
-Avanzar de a poco: cada etapa termina con algo que se puede jugar.
+Avanzar de a poco: cada paso termina con algo que se puede jugar.
+Desde diciembre de 2026 el juego son **batallas por turnos en hexágonos**: siempre juegas el bando que ganó, y si pierdes reintentas (ver `decisiones.md`).
+Primero que funcione; después, que se vea bonito.
 
-## Etapa 0: preparar (lista)
-- [x] Proyecto, documentos, agentes y skills de Claude Code.
-- [x] Instalar Godot 4.8, Git y Node.js.
-- [x] Abrir `game/` en Godot y ver la pantalla de inicio.
-- [x] Herramienta de Wikidata para el historiador.
-- [x] Conectar el MCP de Godot (lo hace el usuario, ver EMPIEZA-AQUI.md).
-- [x] Primer commit en Git.
+## Hecho
+- [x] Preparar: proyecto, documentos, agentes, Godot 4.8, Git, Wikidata, MCP de Godot.
+- [x] Mapa de hexágonos, unidades, combate, enemigo, avisos flotantes y diario.
+- [x] Primera batalla real: el Bzura (Alemania, septiembre de 1939).
+- [x] Fechas en el diario.
+- [x] Pantalla de inicio con el mapa de Europa (costas de Natural Earth).
+- [x] Recompensas por país: puntos de mando, experiencia y botín de guerra.
+- [x] Laboratorio: mejoras históricas por país (con fuentes y bloqueo por fecha) y refuerzos.
+- [x] Campaña en orden: cada batalla se abre al ganar la anterior.
+- [x] Segunda batalla: Suomussalmi (Finlandia, diciembre de 1939). Terreno «hielo».
+- [x] Mejoras de Alemania, Polonia y Finlandia.
+- [x] Tercera batalla: Sedán (Alemania, mayo de 1940), con mañana y tarde, refuerzos a mitad de batalla y mejoras alemanas de 1940.
 
-## Etapa 1: el esqueleto (lista)
-- [x] Autoloads `Contenido` y `Juego`, con guardado.
-- [x] Tema visual de Alemania y Polonia con las fuentes.
-- [x] Pantalla de inicio (elegir país) y pantalla de escena (ilustración + texto + Continuar).
-- [x] Migrar el prólogo de Alemania a `data/de/prologo.json` (escenas completas; de las misiones, todo menos los textos de resultado).
+## Ahora
+- [ ] Probar la dificultad de las tres batallas y equilibrarlas.
 
-## Etapa 2: el prólogo completo
-- [ ] Mapa de Europa dibujado con polígonos.
-- [ ] Las cuatro misiones: repartir, tanque, Enigma, batalla (y pasar sus textos de resultado desde la versión web).
-- [ ] Pantalla de fin del prólogo: indicadores y aviso de personajes inventados.
-- [ ] Migrar el prólogo de Polonia.
-- [ ] Que los indicadores del prólogo influyan en las batallas.
-- [ ] El `historiador` verifica el acto 1.
-
-## Etapa 3: mes a mes
-- [ ] Pantalla de mes con pestañas, tarjetas de noticias, red en el plano y decisiones.
-- [ ] Equilibrar Alemania (hoy es demasiado fácil).
-- [ ] El `historiador` verifica el acto 2.
-
-## Etapa 4: en el celular
+## Después (en orden aproximado)
+- [ ] Más batallas terrestres de 1940–1941, cada una con el país que ganó (las aéreas o navales, como la Batalla de Inglaterra, no encajan con el mapa de hexágonos).
+- [ ] Fronteras de 1939 en el mapa de Europa.
+- [ ] Que se vea bonito: unidades dibujadas, terreno con textura, sonidos (radio, artillería, viento).
 - [ ] Exportar a Android (APK) y probar en un celular real.
-- [ ] Sonido: radio, máquina de escribir, sirenas.
 
-## Después
-- 1941 en adelante.
-- Más países: Francia, Reino Unido, Unión Soviética, Italia, Japón, Estados Unidos.
+## Guardado para más adelante
+- El prólogo y las escenas del juego anterior siguen en «Pruebas» (pantalla de inicio, icono de engranaje).
