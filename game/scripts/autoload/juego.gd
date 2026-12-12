@@ -10,6 +10,8 @@ const Recursos = preload("res://scripts/reglas/recursos.gd")
 const Recompensas = preload("res://scripts/reglas/recompensas.gd")
 const RUTA_GUARDADO := "user://partida.json"
 const VERSION := 1
+## Cuántas letras puede tener el nombre de quien juega.
+const LARGO_NOMBRE := 20
 
 var pais: String = ""
 var paso: int = 0          ## número del paso del prólogo (empieza en 0)
@@ -26,6 +28,10 @@ var de_prueba: bool = false
 var ejercitos: Dictionary = {}
 ## El mejor resultado de cada batalla ganada: id -> {"mando", "botin", "experiencia"}.
 var mejores: Dictionary = {}
+## El nombre que pone quien juega en la bienvenida. Vacío = no puso ninguno.
+var nombre: String = ""
+## true cuando ya vio la bienvenida (se muestra sola solo la primera vez).
+var vio_bienvenida: bool = false
 
 ## Dónde se guarda. Las pruebas lo cambian para no tocar tu partida real.
 var ruta_guardado: String = RUTA_GUARDADO
@@ -78,6 +84,8 @@ func a_diccionario() -> Dictionary:
 		"red": red,
 		"ejercitos": ejercitos,
 		"mejores": mejores,
+		"nombre": nombre,
+		"vio_bienvenida": vio_bienvenida,
 	}
 
 
@@ -90,6 +98,8 @@ func desde_diccionario(datos: Dictionary) -> void:
 	marcas = _numeros_enteros(datos.get("marcas", {}))
 	red = datos.get("red", [])
 	mejores = datos.get("mejores", {})
+	nombre = str(datos.get("nombre", ""))
+	vio_bienvenida = bool(datos.get("vio_bienvenida", false))
 	ejercitos = {}
 	var guardados: Dictionary = datos.get("ejercitos", {})
 	for id: String in guardados:
@@ -122,6 +132,16 @@ func cargar() -> bool:
 		return false
 	desde_diccionario(datos)
 	return true
+
+
+## El nombre para saludar: el que puso, o el de reserva («Comandante») si no puso ninguno.
+func nombre_para_mostrar(de_reserva: String) -> String:
+	return nombre if not nombre.is_empty() else de_reserva
+
+
+## Guarda el nombre sin espacios de más y sin pasar de LARGO_NOMBRE letras.
+func poner_nombre(nuevo: String) -> void:
+	nombre = nuevo.strip_edges().left(LARGO_NOMBRE).strip_edges()
 
 
 func borrar_guardado() -> void:

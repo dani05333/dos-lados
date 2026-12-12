@@ -1,0 +1,51 @@
+{
+  "nombre_de_reserva": "Comandante",
+  "pregunta_nombre": "¿Cómo te llamas?",
+  "pista_nombre": "Tu nombre (puedes dejarlo vacío)",
+  "siguiente": "Siguiente",
+  "atras": "Atrás",
+  "empezar": "Empezar",
+  "saltar": "Saltar",
+  "saludo_inicio": "Hola, {nombre}",
+  "paginas": [
+    {
+      "titulo": "Bienvenida",
+      "parrafos": [
+        "Europa, 1939. Vas a vivir la Segunda Guerra Mundial batalla por batalla.",
+        "En cada batalla mandas al bando que la ganó de verdad. Lo difícil es ganarla como ellos."
+      ],
+      "pide_nombre": true
+    },
+    {
+      "titulo": "El mapa",
+      "parrafos": [
+        "Cada marcador del mapa de Europa es una batalla. Tócalo y abajo verás la fecha y con qué bando juegas.",
+        "Las batallas van en orden. La siguiente se abre cuando ganas la anterior."
+      ]
+    },
+    {
+      "titulo": "La batalla",
+      "parrafos": [
+        "Se juega por turnos sobre un mapa de hexágonos. Toca una unidad tuya: se marcan las casillas adonde puede ir y los enemigos que puede atacar.",
+        "Cada unidad se mueve y después puede atacar. Atacar termina lo que hace ese turno.",
+        "Cuando acabes, toca «Terminar turno». Después mueve el enemigo."
+      ]
+    },
+    {
+      "titulo": "Cómo se gana",
+      "parrafos": [
+        "Llega con una unidad a la casilla de la banderita dorada antes de que se acaben los turnos. También ganas si no quedan enemigos.",
+        "Si pierdes, no pasa nada: reintentas cuantas veces quieras.",
+        "El diario de la batalla cuenta lo que pasó de verdad esos días."
+      ]
+    },
+    {
+      "titulo": "El laboratorio",
+      "parrafos": [
+        "Al ganar, cada país suma puntos de mando, botín de guerra y experiencia.",
+        "En el laboratorio (el matraz, arriba a la derecha) los gastas en mejoras de la época y en refuerzos para la próxima batalla.",
+        "Puedes volver a ver esta explicación con el botón de información."
+      ]
+    }
+  ]
+}

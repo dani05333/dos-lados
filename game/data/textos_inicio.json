@@ -16,8 +16,14 @@
       "tren": "Escena animada: el tren de 1918",
       "red": "Construir: tu red en Varsovia",
       "prologo_de": "Prólogo antiguo: Alemania",
-      "prologo_pl": "Prólogo antiguo: Polonia"
+      "prologo_pl": "Prólogo antiguo: Polonia",
+      "como_alguien_nuevo": "Ver la bienvenida como alguien nuevo"
     }
+  },
+  "info": {
+    "titulo": "Información",
+    "como_se_juega": "Cómo se juega",
+    "fuentes": "Fuentes"
   },
   "fuentes": {
     "titulo": "Fuentes",

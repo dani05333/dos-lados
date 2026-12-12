@@ -92,6 +92,12 @@ func textos_inicio() -> Dictionary:
 	return datos if datos is Dictionary else {}
 
 
+## La bienvenida para quien entra por primera vez (data/textos_bienvenida.json).
+func textos_bienvenida() -> Dictionary:
+	var datos: Variant = leer("textos_bienvenida.json")
+	return datos if datos is Dictionary else {}
+
+
 ## Las costas de Europa (data/mapa_europa.json, hecho con herramientas/convertir_costas.gd).
 func mapa_europa() -> Dictionary:
 	var datos: Variant = leer("mapa_europa.json")

@@ -22,6 +22,7 @@ func _init() -> void:
 	_validar_batallas()
 	_validar_unidades()
 	_validar_textos_batalla()
+	_validar_bienvenida()
 	_validar_lugares_y_notas()
 	_validar_campana()
 	_validar_mejoras()
@@ -177,6 +178,24 @@ func _validar_textos_batalla() -> void:
 	for clave in ["victoria", "derrota", "reintentar", "jugar_de_nuevo", "seguir", "volver"]:
 		if not datos.get("final", {}).has(clave):
 			errores.append("textos_batalla.json: falta «final.%s»" % clave)
+
+
+## La bienvenida: textos generales y páginas con título y al menos un párrafo.
+func _validar_bienvenida() -> void:
+	var datos: Variant = _leer("res://data/textos_bienvenida.json")
+	if not datos is Dictionary:
+		errores.append("textos_bienvenida.json: falta o está dañado")
+		return
+	for clave in ["nombre_de_reserva", "pregunta_nombre", "pista_nombre", "siguiente", "atras", "empezar", "saludo_inicio"]:
+		if str(datos.get(clave, "")) == "":
+			errores.append("textos_bienvenida.json: falta «%s»" % clave)
+	var paginas: Array = datos.get("paginas", [])
+	if paginas.size() < 2:
+		errores.append("textos_bienvenida.json: necesita al menos 2 páginas")
+	for i in paginas.size():
+		var pagina: Dictionary = paginas[i]
+		if str(pagina.get("titulo", "")) == "" or (pagina.get("parrafos", []) as Array).is_empty():
+			errores.append("textos_bienvenida.json: la página %d necesita «titulo» y «parrafos»" % (i + 1))
 
 
 ## Lugares con nombre dentro del mapa; notas con turno válido y texto.

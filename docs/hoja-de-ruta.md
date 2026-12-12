@@ -16,12 +16,17 @@ Primero que funcione; después, que se vea bonito.
 - [x] Segunda batalla: Suomussalmi (Finlandia, diciembre de 1939). Terreno «hielo».
 - [x] Mejoras de Alemania, Polonia y Finlandia.
 - [x] Tercera batalla: Sedán (Alemania, mayo de 1940), con mañana y tarde, refuerzos a mitad de batalla y mejoras alemanas de 1940.
+- [x] Bienvenida para quien entra por primera vez: saludo, nombre (opcional, se guarda) y cómo se juega. Se vuelve a ver desde el botón de información.
 
 ## Ahora
-- [ ] Bienvenida para quien entra por primera vez: saludo, poner su nombre (se guarda), y una explicación corta de cómo se juega (mapa, laboratorio, batallas por turnos, reintentar). Que se vea solo la primera vez y que se pueda volver a ver desde el botón de información. Así el usuario prueba el juego «como alguien nuevo» y propone mejoras.
+- [ ] Que se entienda la batalla: dibujos de unidades (tanque, soldado, cañón, jinete) en vez de símbolos militares, nombres de lugares legibles y una tarjeta al tocar una unidad.
+- [ ] Tutorial guiado en la primera batalla: qué tocar, cómo mover, atacar y terminar el turno, y cuál es la meta.
 - [ ] Probar la dificultad de las tres batallas y equilibrarlas.
 
 ## Después (en orden aproximado)
+- [ ] Introducción animada con el contexto (de 1918 a 1939 y cómo empieza la guerra).
+- [ ] Entre batallas, un resumen didáctico: qué pasó en esa batalla y en el resto de Europa.
+- [ ] Revisar el orden de la campaña desde el comienzo real de la guerra (1 de septiembre de 1939): ¿una batalla antes del Bzura, como Westerplatte o Mokra? Pasa por el historiador.
 - [ ] Más batallas terrestres de 1940–1941, cada una con el país que ganó (las aéreas o navales, como la Batalla de Inglaterra, no encajan con el mapa de hexágonos).
 - [ ] Fronteras de 1939 en el mapa de Europa.
 - [ ] Que se vea bonito: unidades dibujadas, terreno con textura, sonidos (radio, artillería, viento).

@@ -9,6 +9,7 @@ const Tema = preload("res://scripts/tema.gd")
 const Iconos = preload("res://scripts/iconos.gd")
 const MapaEuropa = preload("res://scripts/inicio/mapa_europa.gd")
 const Campana = preload("res://scripts/reglas/campana.gd")
+const Bienvenida = preload("res://scripts/inicio/bienvenida.gd")
 
 const BATALLA := "res://scenes/batalla/batalla.tscn"
 const LABORATORIO := "res://scenes/laboratorio.tscn"
@@ -29,6 +30,7 @@ var _elegida: String = ""
 var _capa_hojas: Control
 var _titulo: Control
 var _iconos: Array[Button] = []
+var _saludo: Label
 
 
 func _ready() -> void:
@@ -56,17 +58,25 @@ func _ready() -> void:
 	if not ids.is_empty():
 		_elegir_batalla(Campana.la_que_toca(ids, Juego.mejores))
 
+	# Quien entra por primera vez ve la bienvenida.
+	if not Juego.vio_bienvenida:
+		_abrir_bienvenida()
+
 
 func _armar_titulo() -> void:
 	var columna := VBoxContainer.new()
 	columna.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	columna.offset_left = 40
 	columna.offset_right = -40
-	columna.offset_top = 48
+	columna.offset_top = 28
 	_titulo = columna
 	columna.add_theme_constant_override("separation", 4)
 	columna.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(columna)
+	_saludo = Label.new()
+	_saludo.theme_type_variation = "Lugar"
+	columna.add_child(_saludo)
+	_poner_saludo()
 	var titulo := Label.new()
 	titulo.theme_type_variation = "Titulo"
 	titulo.text = _textos.get("titulo", "")
@@ -77,6 +87,15 @@ func _armar_titulo() -> void:
 	subtitulo.text = _textos.get("subtitulo", "")
 	subtitulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	columna.add_child(subtitulo)
+
+
+## «Hola, Ana» arriba del título (o «Hola, Comandante» si no puso nombre).
+## No se ve hasta que pasó por la bienvenida.
+func _poner_saludo() -> void:
+	var textos := Contenido.textos_bienvenida()
+	var plantilla: String = textos.get("saludo_inicio", "")
+	_saludo.text = plantilla.format({"nombre": Juego.nombre_para_mostrar(textos.get("nombre_de_reserva", ""))})
+	_saludo.visible = Juego.vio_bienvenida
 
 
 func _armar_mapa() -> void:
@@ -105,7 +124,7 @@ func _armar_iconos() -> void:
 	# Un punto dorado si algún país tiene algo para gastar.
 	if _hay_algo_para_gastar():
 		laboratorio.draw.connect(func() -> void: laboratorio.draw_circle(Vector2(76, 14), 10.0, Color(Tema.NEUTRO["acento"])))
-	var fuentes := _boton_icono(Iconos.info, _abrir_fuentes)
+	var fuentes := _boton_icono(Iconos.info, _abrir_info)
 	fuentes.position = Vector2(x, 336)
 	var pruebas := _boton_icono(Iconos.engranaje, _abrir_pruebas)
 	pruebas.position = Vector2(x, 442)
@@ -249,6 +268,7 @@ func _abrir_pruebas() -> void:
 		"red": func() -> void: get_tree().change_scene_to_file(PROTOTIPO_BASE),
 		"prologo_de": _prologo.bind("de"),
 		"prologo_pl": _prologo.bind("pl"),
+		"como_alguien_nuevo": _como_alguien_nuevo,
 	})
 	for clave: String in acciones:
 		var boton := Button.new()
@@ -258,6 +278,49 @@ func _abrir_pruebas() -> void:
 		boton.pressed.connect(acciones[clave])
 		contenido.add_child(boton)
 	_abrir_hoja(lab.get("titulo", ""), contenido)
+
+
+## El botón de información: «Cómo se juega» (la bienvenida otra vez) y «Fuentes».
+func _abrir_info() -> void:
+	var info: Dictionary = _textos.get("info", {})
+	var contenido := VBoxContainer.new()
+	contenido.add_theme_constant_override("separation", 16)
+	var acciones := {
+		"como_se_juega": func() -> void:
+			_cerrar_hojas()
+			_abrir_bienvenida(),
+		"fuentes": func() -> void:
+			_cerrar_hojas()
+			_abrir_fuentes(),
+	}
+	for clave: String in acciones:
+		var boton := Button.new()
+		boton.theme_type_variation = "BotonSecundario"
+		boton.text = info.get(clave, clave)
+		boton.custom_minimum_size = Vector2(0, 88)
+		boton.pressed.connect(acciones[clave])
+		contenido.add_child(boton)
+	_abrir_hoja(info.get("titulo", ""), contenido)
+
+
+func _abrir_bienvenida() -> void:
+	var bienvenida := Bienvenida.new()
+	bienvenida.terminada.connect(_poner_saludo)
+	add_child(bienvenida)
+
+
+## Borra el nombre y marca la bienvenida como no vista (lo demás de la partida se queda).
+func _como_alguien_nuevo() -> void:
+	Juego.poner_nombre("")
+	Juego.vio_bienvenida = false
+	Juego.guardar()
+	get_tree().reload_current_scene()
+
+
+## Quita al instante las hojas abiertas (para abrir otra cosa en su lugar).
+func _cerrar_hojas() -> void:
+	for hijo in _capa_hojas.get_children():
+		hijo.queue_free()
 
 
 func _abrir_fuentes() -> void:

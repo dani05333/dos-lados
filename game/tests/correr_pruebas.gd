@@ -59,6 +59,10 @@ func _probar_juego() -> void:
 	juego.sumar_recompensa("de", {"mando": 5, "botin": 2, "experiencia": {"tanque": 3}})
 	juego.sumar_recompensa("de", {"mando": 1, "botin": 0, "experiencia": {"tanque": 2, "infanteria": 1}})
 	_igual(juego.recursos["peligro"], 10, "Juego respeta el límite de peligro")
+	_igual(juego.nombre_para_mostrar("Comandante"), "Comandante", "sin nombre se usa el de reserva")
+	juego.poner_nombre("   Ana   ")
+	_igual(juego.nombre, "Ana", "el nombre se guarda sin espacios de más")
+	juego.vio_bienvenida = true
 	_igual(juego.guardar(), true, "Juego guarda la partida")
 
 	var otro: Node = JuegoScript.new()
@@ -71,12 +75,17 @@ func _probar_juego() -> void:
 	_igual(otro.ejercito("de")["mando"], 6, "se recuerdan los puntos de mando del país")
 	_igual(otro.ejercito("de")["experiencia"], {"tanque": 5, "infanteria": 1}, "se suma y se recuerda la experiencia")
 	_igual(otro.ejercito("pl")["mando"], 0, "otro país empieza sin nada")
+	_igual(otro.nombre_para_mostrar("Comandante"), "Ana", "se recuerda el nombre")
+	_igual(otro.vio_bienvenida, true, "se recuerda que ya vio la bienvenida")
+	otro.poner_nombre("Un nombre larguísimo que no entra")
+	_igual(otro.nombre.length() <= JuegoScript.LARGO_NOMBRE, true, "el nombre no pasa del largo máximo")
 
 	juego.borrar_guardado()
 	var vacio: Node = JuegoScript.new()
 	vacio.ruta_guardado = juego.ruta_guardado
 	_igual(vacio.cargar(), false, "sin guardado no hay partida")
 	_igual(vacio.hay_partida(), false, "una partida vacía no tiene país")
+	_igual(vacio.vio_bienvenida, false, "quien entra por primera vez no vio la bienvenida")
 	juego.free()
 	otro.free()
 	vacio.free()
@@ -88,6 +97,7 @@ func _probar_contenido() -> void:
 	_igual(contenido.pais("xx"), {}, "un país que no existe da vacío")
 	_igual(contenido.paso("de", 0).get("id", ""), "de-tren-1918", "Contenido da el primer paso")
 	_igual(contenido.paso("de", 9999), {}, "pasado el final no hay paso")
+	_igual((contenido.textos_bienvenida().get("paginas", []) as Array).size() >= 2, true, "la bienvenida tiene páginas")
 	contenido.free()
 
 
