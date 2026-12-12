@@ -7,6 +7,7 @@ signal recursos_cambiaron(recursos: Dictionary)
 signal mes_cerrado(mes: String)
 
 const Recursos = preload("res://scripts/reglas/recursos.gd")
+const Recompensas = preload("res://scripts/reglas/recompensas.gd")
 const RUTA_GUARDADO := "user://partida.json"
 const VERSION := 1
 
@@ -19,6 +20,10 @@ var marcas: Dictionary = {}        ## decisiones que se recuerdan: {"rosen": 1}
 var red: Array = []                ## contactos puestos en la red
 ## La batalla que se va a jugar (id de data/batallas/). Vacío = la de prueba. No se guarda (todavía).
 var batalla: String = ""
+## Lo que cada país fue ganando en las batallas: país -> {"mando", "botin", "experiencia": {tipo: n}, "mejoras": {id: nivel}}.
+var ejercitos: Dictionary = {}
+## El mejor resultado de cada batalla ganada: id -> {"mando", "botin", "experiencia"}.
+var mejores: Dictionary = {}
 
 ## Dónde se guarda. Las pruebas lo cambian para no tocar tu partida real.
 var ruta_guardado: String = RUTA_GUARDADO
@@ -69,6 +74,8 @@ func a_diccionario() -> Dictionary:
 		"recursos": recursos,
 		"marcas": marcas,
 		"red": red,
+		"ejercitos": ejercitos,
+		"mejores": mejores,
 	}
 
 
@@ -80,6 +87,17 @@ func desde_diccionario(datos: Dictionary) -> void:
 	recursos = _numeros_enteros(datos.get("recursos", {}))
 	marcas = _numeros_enteros(datos.get("marcas", {}))
 	red = datos.get("red", [])
+	mejores = datos.get("mejores", {})
+	ejercitos = {}
+	var guardados: Dictionary = datos.get("ejercitos", {})
+	for id: String in guardados:
+		var e: Dictionary = guardados[id]
+		ejercitos[id] = {
+			"mando": int(e.get("mando", 0)),
+			"botin": int(e.get("botin", 0)),
+			"experiencia": _numeros_enteros(e.get("experiencia", {})),
+			"mejoras": _numeros_enteros(e.get("mejoras", {})),
+		}
 
 
 func guardar() -> bool:
@@ -115,3 +133,22 @@ func _numeros_enteros(origen: Variant) -> Dictionary:
 		for clave: String in origen:
 			resultado[clave] = int(origen[clave])
 	return resultado
+
+
+## El ejército guardado de un país (vacío si todavía no ganó nada).
+func ejercito(id_pais: String) -> Dictionary:
+	return ejercitos.get(id_pais, {"mando": 0, "botin": 0, "experiencia": {}, "mejoras": {}})
+
+
+func sumar_recompensa(id_pais: String, ganado: Dictionary) -> void:
+	ejercitos[id_pais] = Recompensas.sumar(ejercito(id_pais), ganado)
+
+
+## Registra una victoria: el país gana solo lo que mejora el mejor resultado de esa batalla.
+## Devuelve lo que se ganó de verdad (puede venir vacío si ya habías ganado así o mejor).
+func registrar_victoria(id_batalla: String, id_pais: String, resultado: Dictionary) -> Dictionary:
+	var mejor: Dictionary = mejores.get(id_batalla, {})
+	var ganado := Recompensas.lo_que_mejora(mejor, resultado)
+	mejores[id_batalla] = Recompensas.el_mejor(mejor, resultado)
+	sumar_recompensa(id_pais, ganado)
+	return ganado

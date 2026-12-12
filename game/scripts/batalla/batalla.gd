@@ -14,6 +14,7 @@ const Combate = preload("res://scripts/reglas/combate.gd")
 const Enemigo = preload("res://scripts/reglas/enemigo.gd")
 const Diario = preload("res://scripts/reglas/diario.gd")
 const Fechas = preload("res://scripts/reglas/fechas.gd")
+const Recompensas = preload("res://scripts/reglas/recompensas.gd")
 const Avisos = preload("res://scripts/batalla/avisos.gd")
 const PanelDiario = preload("res://scripts/batalla/panel_diario.gd")
 
@@ -44,6 +45,12 @@ var _textos: Dictionary = {}
 var _textos_generales: Dictionary = {}
 var _avisos: Avisos
 var _panel_diario: PanelDiario
+## Para las recompensas: unidades tuyas perdidas y enemigas destruidas por cada tipo tuyo.
+var _perdidas: int = 0
+var _destruidas_por_tipo: Dictionary = {}
+## Lo que se ganó al vencer (vacío si no hubo recompensa).
+var recompensa: Dictionary = {}
+var _hubo_victoria_historica: bool = false
 var _capa_unidades: Node2D
 var _hud: CanvasLayer
 var _boton_terminar: Button
@@ -315,7 +322,7 @@ func _atacar(atacante: Unidad, defensor: Unidad) -> void:
 	defensor.recibir(dano)
 	await _esperar(0.4)
 	if defensor.muerta():
-		await _quitar(defensor)
+		await _quitar(defensor, atacante)
 	elif Combate.a_su_alcance(defensor.casilla, atacante.casilla, defensor.valor("alcance")):
 		await defensor.embestir(atacante.position)
 		var respuesta := Combate.contraataque(defensor.valor("ataque"), defensor.vida, defensor.vida_maxima(),
@@ -323,7 +330,7 @@ func _atacar(atacante: Unidad, defensor: Unidad) -> void:
 		atacante.recibir(respuesta)
 		await _esperar(0.4)
 	if atacante.muerta():
-		await _quitar(atacante)
+		await _quitar(atacante, defensor)
 	else:
 		atacante.ataco = true
 	_ocupado = false
@@ -333,8 +340,14 @@ func _defensa_terreno(unidad: Unidad) -> int:
 	return int(mapa.terreno(unidad.casilla).get("defensa", 0))
 
 
-func _quitar(unidad: Unidad) -> void:
+## Saca una unidad destruida. «por» es quien la destruyó (para la experiencia).
+func _quitar(unidad: Unidad, por: Unidad) -> void:
 	unidades.erase(unidad)
+	if unidad.bando == jugador:
+		_perdidas += 1
+	elif por != null and por.bando == jugador:
+		var tipo: String = por.tipo.get("id", "")
+		_destruidas_por_tipo[tipo] = int(_destruidas_por_tipo.get(tipo, 0)) + 1
 	var datos := {"nombre": unidad.tipo.get("nombre", "")}
 	if unidad.bando == jugador:
 		_avisar("propia_destruida", datos, COLOR_AVISO_MALO)
@@ -477,6 +490,8 @@ func _terminar(victoria: bool) -> void:
 	_boton_terminar.disabled = true
 	var textos: Dictionary = _textos
 	_anotar(textos.get("victoria" if victoria else "derrota", ""), _textos_generales.get("diario", {}).get("final", ""))
+	if victoria:
+		_dar_recompensa()
 
 	var velo := ColorRect.new()
 	velo.color = Color(0, 0, 0, 0.0)
@@ -505,6 +520,8 @@ func _terminar(victoria: bool) -> void:
 	texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	texto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	columna.add_child(texto)
+	for linea in _lineas_de_recompensa():
+		columna.add_child(linea)
 
 	# Si pierdes, la única forma de seguir es reintentar.
 	var reintentar := Button.new()
@@ -528,3 +545,55 @@ func _terminar(victoria: bool) -> void:
 	tween.tween_property(tarjeta, "modulate:a", 1.0, 0.25)
 	# El diario queda encima, para poder releer la batalla antes de seguir.
 	_hud.move_child(_panel_diario, -1)
+
+
+# --- Recompensas ----------------------------------------------------------------
+
+## Solo las batallas reales dan recompensa (el mapa de prueba no). Se guarda en la partida.
+func _dar_recompensa() -> void:
+	if not _datos.get("historica", false):
+		return
+	var vivas: Dictionary = {}
+	for u in _unidades_de(jugador):
+		var tipo: String = u.tipo.get("id", "")
+		vivas[tipo] = int(vivas.get(tipo, 0)) + 1
+	var resultado := Recompensas.calcular(turnos_maximos - turno, _perdidas, _destruidas_por_tipo, vivas)
+	Juego.cargar()
+	recompensa = Juego.registrar_victoria(id_batalla, jugador, resultado)
+	_hubo_victoria_historica = true
+	Juego.guardar()
+
+
+## Las líneas de «lo que ganaste» para la tarjeta final (vacío si no hubo recompensa).
+func _lineas_de_recompensa() -> Array[Label]:
+	var lineas: Array[Label] = []
+	if not _hubo_victoria_historica:
+		return lineas
+	var textos: Dictionary = _textos_generales.get("recompensas", {})
+	if Recompensas.esta_vacia(recompensa):
+		var nada := Label.new()
+		nada.text = textos.get("nada_nuevo", "")
+		nada.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		nada.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		nada.add_theme_font_size_override("font_size", 26)
+		nada.add_theme_color_override("font_color", Color(Tema.NEUTRO["suave"]))
+		lineas.append(nada)
+		return lineas
+	var tipos := Contenido.tipos_de_unidad()
+	var renglones: Array[String] = []
+	if int(recompensa["mando"]) > 0:
+		renglones.append(String(textos.get("mando", "")).format({"n": recompensa["mando"]}))
+	if int(recompensa["botin"]) > 0:
+		renglones.append(String(textos.get("botin", "")).format({"n": recompensa["botin"]}))
+	var experiencia: Dictionary = recompensa["experiencia"]
+	for tipo: String in experiencia:
+		renglones.append(String(textos.get("experiencia", "")).format({
+			"tipo": tipos.get(tipo, {}).get("nombre", tipo), "n": experiencia[tipo]}))
+	for i in renglones.size():
+		var etiqueta := Label.new()
+		etiqueta.text = renglones[i]
+		etiqueta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		etiqueta.add_theme_font_size_override("font_size", 28)
+		etiqueta.add_theme_color_override("font_color", COLOR_AVISO_BUENO if i == 0 else Color.WHITE)
+		lineas.append(etiqueta)
+	return lineas

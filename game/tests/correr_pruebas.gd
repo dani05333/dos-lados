@@ -13,13 +13,14 @@ const Combate = preload("res://scripts/reglas/combate.gd")
 const Enemigo = preload("res://scripts/reglas/enemigo.gd")
 const Diario = preload("res://scripts/reglas/diario.gd")
 const Fechas = preload("res://scripts/reglas/fechas.gd")
+const Recompensas = preload("res://scripts/reglas/recompensas.gd")
 
 var _fallos: int = 0
 
 
 func _init() -> void:
 	# Primero, que cada script compile: si uno tiene errores, algunas pruebas podrían correr igual.
-	for script: Script in [Recursos, JuegoScript, ContenidoScript, Tema, Red, Hex, Movimiento, Combate, Enemigo, Diario, Fechas]:
+	for script: Script in [Recursos, JuegoScript, ContenidoScript, Tema, Red, Hex, Movimiento, Combate, Enemigo, Diario, Fechas, Recompensas]:
 		_igual(script.can_instantiate(), true, "compila %s" % script.resource_path.get_file())
 	var r: Dictionary = Recursos.aplicar({"peligro": 9, "dinero": 1}, {"peligro": 5, "dinero": -4})
 	_igual(r["peligro"], 10, "el peligro no pasa de 10")
@@ -37,6 +38,7 @@ func _init() -> void:
 	_probar_enemigo()
 	_probar_diario()
 	_probar_fechas()
+	_probar_recompensas()
 
 	print("Pruebas: %s" % ("todo bien" if _fallos == 0 else "%d fallaron" % _fallos))
 	quit(0 if _fallos == 0 else 1)
@@ -50,6 +52,8 @@ func _probar_juego() -> void:
 	juego.avanzar_paso()
 	juego.poner_marca("rosen", 1)
 	juego.aplicar_efectos({"dinero": 4, "peligro": 12})
+	juego.sumar_recompensa("de", {"mando": 5, "botin": 2, "experiencia": {"tanque": 3}})
+	juego.sumar_recompensa("de", {"mando": 1, "botin": 0, "experiencia": {"tanque": 2, "infanteria": 1}})
 	_igual(juego.recursos["peligro"], 10, "Juego respeta el límite de peligro")
 	_igual(juego.guardar(), true, "Juego guarda la partida")
 
@@ -60,6 +64,9 @@ func _probar_juego() -> void:
 	_igual(otro.paso, 2, "se recuerda el paso del prólogo")
 	_igual(otro.marca("rosen"), 1, "se recuerdan las marcas")
 	_igual(otro.recursos["dinero"], 4, "se recuerdan los recursos")
+	_igual(otro.ejercito("de")["mando"], 6, "se recuerdan los puntos de mando del país")
+	_igual(otro.ejercito("de")["experiencia"], {"tanque": 5, "infanteria": 1}, "se suma y se recuerda la experiencia")
+	_igual(otro.ejercito("pl")["mando"], 0, "otro país empieza sin nada")
 
 	juego.borrar_guardado()
 	var vacio: Node = JuegoScript.new()
@@ -206,6 +213,35 @@ func _probar_fechas() -> void:
 	var meses := ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
 		"agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 	_igual(Fechas.en_palabras("1939-09-09", "{dia} de {mes}", meses), "9 de septiembre", "la fecha en palabras")
+
+
+func _probar_recompensas() -> void:
+	var r := Recompensas.calcular(3, 0, {"tanque": 2, "infanteria": 1}, {"tanque": 1, "artilleria": 1})
+	_igual(r["mando"], 8, "ganar con 3 turnos de sobra y sin pérdidas da 3 + 3 + 2 puntos de mando")
+	_igual(r["botin"], 3, "cada enemigo destruido da 1 de botín")
+	_igual(r["experiencia"], {"tanque": 3, "infanteria": 1, "artilleria": 1}, "experiencia por destruir y por sobrevivir")
+	_igual(Recompensas.calcular(0, 2, {}, {})["mando"], 3, "ganar justo y con pérdidas da 3")
+	var antes := {"mando": 1, "botin": 1, "experiencia": {"tanque": 4}, "mejoras": {"x": 1}}
+	var despues := Recompensas.sumar(antes, r)
+	_igual(despues["experiencia"]["tanque"], 7, "sumar junta la experiencia")
+	_igual(antes["experiencia"]["tanque"], 4, "sumar no cambia el original")
+	_igual(despues["mejoras"], {"x": 1}, "sumar no toca las mejoras")
+	_igual(Recompensas.nivel_de_experiencia(4), 0, "con 4 de experiencia todavía es nivel 0")
+	_igual(Recompensas.nivel_de_experiencia(10), 2, "con 10 es nivel 2")
+	_igual(Recompensas.nivel_de_experiencia(99), 3, "el nivel máximo es 3")
+	var mejor := {"mando": 8, "botin": 2, "experiencia": {"tanque": 3}}
+	var peor := {"mando": 5, "botin": 1, "experiencia": {"tanque": 2}}
+	_igual(Recompensas.esta_vacia(Recompensas.lo_que_mejora(mejor, peor)), true, "repetir peor no da nada")
+	var mejor_aun := {"mando": 10, "botin": 2, "experiencia": {"tanque": 3, "infanteria": 2}}
+	_igual(Recompensas.lo_que_mejora(mejor, mejor_aun), {"mando": 2, "botin": 0, "experiencia": {"infanteria": 2}},
+		"repetir mejor da solo la diferencia")
+	_igual(Recompensas.el_mejor(mejor, peor)["mando"], 8, "el mejor resultado no baja")
+	var juego: Node = JuegoScript.new()
+	juego.registrar_victoria("bzura", "de", mejor)
+	var otra_vez: Dictionary = juego.registrar_victoria("bzura", "de", mejor)
+	_igual(Recompensas.esta_vacia(otra_vez), true, "ganar igual por segunda vez no suma")
+	_igual(juego.ejercito("de")["mando"], 8, "el país se queda con lo de la primera vez")
+	juego.free()
 
 
 func _igual(obtenido: Variant, esperado: Variant, que: String) -> void:

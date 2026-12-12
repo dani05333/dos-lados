@@ -15,6 +15,12 @@
     "fecha": "{dia} de {mes}",
     "final": "Al terminar"
   },
+  "recompensas": {
+    "mando": "+{n} puntos de mando",
+    "botin": "+{n} de botín de guerra (material capturado)",
+    "experiencia": "Experiencia de {tipo}: +{n}",
+    "nada_nuevo": "Ya habías ganado esta batalla así o mejor: esta vez no hay recompensa nueva."
+  },
   "meses": ["enero", "febrero", "marzo", "abril", "mayo", "junio",
             "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 }

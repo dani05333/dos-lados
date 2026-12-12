@@ -15,6 +15,8 @@ func _jugar() -> void:
 	_carpeta = argumentos[0] if argumentos.size() > 0 else OS.get_user_data_dir()
 	root.size = Vector2i(720, 1280)
 	root.get_node("Juego").set("batalla", "bzura")
+	# Guarda en un archivo de prueba: así no cambia la partida real.
+	root.get_node("Juego").set("ruta_guardado", "user://captura_partida.json")
 	change_scene_to_file("res://scenes/batalla/batalla.tscn")
 	await _segundos(1.2)
 	_foto("a_inicio")
@@ -31,6 +33,13 @@ func _jugar() -> void:
 	batalla.get("_panel_diario").call("abrir")
 	await _segundos(0.6)
 	_foto("c_diario")
+	batalla.get("_panel_diario").call("cerrar_hoja")
+	await _segundos(0.4)
+	batalla.call("_terminar", true)
+	await _segundos(0.8)
+	_foto("d_victoria")
+	print("recompensa: ", batalla.get("recompensa"))
+	root.get_node("Juego").call("borrar_guardado")
 	quit()
 
 
