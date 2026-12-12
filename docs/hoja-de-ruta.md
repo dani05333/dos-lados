@@ -23,12 +23,13 @@ Primero que funcione; después, que se vea bonito.
 - [x] Introducción histórica (plan acordado el 12-12-2026): estilo noticiero sobre el mapa de Europa, 7–8 tarjetas cortas (año grande, 2–3 frases, el mapa se acerca al lugar): 1918 fin de la Gran Guerra · 1919 Versalles · 1929–33 crisis y Hitler · 1936–38 rearme, Renania, Austria, Sudetes · agosto de 1939 pacto germano-soviético · 1/9/1939 invasión de Polonia · 3/9/1939 Francia y Reino Unido declaran la guerra · paso a la primera batalla. Aparece después de la bienvenida y antes del mapa; se puede saltar y volver a ver desde el botón de información. Orden: 1) historiador verifica hechos (reusar lo útil de `data/de/prologo.json`, sin verificar), 2) guionista escribe, 3) pantalla en Godot, textos en JSON.
 - [x] Que se entienda la batalla: dibujos de unidades (tanque, soldado, cañón, jinete) en vez de símbolos militares, nombres de lugares legibles y una tarjeta al tocar una unidad.
 - [x] Tutorial guiado en la primera batalla: qué tocar, cómo mover, atacar y terminar el turno, y cuál es la meta.
-- [ ] Probar la dificultad de las tres batallas y equilibrarlas.
+- [ ] Probar la dificultad de las cuatro batallas (corredor, Bzura, Suomussalmi, Sedán) y equilibrarlas. El corredor es la del tutorial: debe ser la más fácil.
+- [ ] Revisar a mano el mapa de inicio: fichas de ejércitos (Polonia 1939 se ve cargada) y el cambio de fotos al ganar.
 
 ## Después (en orden aproximado)
 - [ ] Entre batallas, un resumen didáctico: qué pasó en esa batalla y en el resto de Europa.
 - [ ] Buscar fuente de museo o polaca para la carga de Krojanty y el corredor (hoy hay Kennedy, LeMO y una secundaria), y para el mito de la «puñalada» (tarjeta 1 de la intro).
-- [ ] Más batallas terrestres de 1940–1941, cada una con el país que ganó (las aéreas o navales, como la Batalla de Inglaterra, no encajan con el mapa de hexágonos).
+- [ ] Más batallas terrestres de 1940–1941, cada una con el país que ganó (por cada fecha nueva: sumar su foto en `tools/fronteras/fronteras.js` y sus ejércitos en `data/ejercitos.json`) (las aéreas o navales, como la Batalla de Inglaterra, no encajan con el mapa de hexágonos).
 - [x] Fronteras de 1939 en el mapa de Europa: cada país con su color y su nombre.
 - [x] El territorio cambia al ganar: el mapa pasa a cómo quedó Europa después de cada batalla (Polonia repartida, Finlandia, Francia ocupada), con una animación.
 - [x] Soldados en el mapa: dónde estaba cada ejército en esa fecha (verificado por el historiador), con una ficha al tocarlo.
