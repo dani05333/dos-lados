@@ -15,6 +15,7 @@ const Enemigo = preload("res://scripts/reglas/enemigo.gd")
 const Diario = preload("res://scripts/reglas/diario.gd")
 const Fechas = preload("res://scripts/reglas/fechas.gd")
 const Recompensas = preload("res://scripts/reglas/recompensas.gd")
+const Laboratorio = preload("res://scripts/reglas/laboratorio.gd")
 const Avisos = preload("res://scripts/batalla/avisos.gd")
 const PanelDiario = preload("res://scripts/batalla/panel_diario.gd")
 
@@ -46,6 +47,9 @@ var _textos_generales: Dictionary = {}
 var _avisos: Avisos
 var _panel_diario: PanelDiario
 ## Para las recompensas: unidades tuyas perdidas y enemigas destruidas por cada tipo tuyo.
+## El ejército guardado del país del jugador (vacío en el mapa de prueba).
+var _ejercito: Dictionary = {}
+var _colores: Dictionary = {}
 var _perdidas: int = 0
 var _destruidas_por_tipo: Dictionary = {}
 ## Lo que se ganó al vencer (vacío si no hubo recompensa).
@@ -98,6 +102,10 @@ func _empezar() -> void:
 	await _esperar(0.4)
 	_avisos.mostrar(_textos.get("inicio", ""), COLOR_AVISO_BUENO, true)
 	_anotar(_textos.get("diario_inicio", ""))
+	await _esperar(1.2)
+	_ocupado = true
+	await _traer_refuerzos()
+	_ocupado = false
 
 
 # --- Avisos y diario ----------------------------------------------------------
@@ -134,18 +142,59 @@ func _anotar(texto: String, titulo: String = "") -> void:
 
 func _crear_unidades() -> void:
 	jugador = _datos.get("jugador", "")
-	var colores: Dictionary = {}
 	for b: Dictionary in _datos.get("bandos", []):
-		colores[b.get("id", "")] = Color(b.get("color", "#888888"))
-	var tipos := Contenido.tipos_de_unidad()
+		_colores[b.get("id", "")] = Color(b.get("color", "#888888"))
+	# Solo en batallas reales, y si el bando del jugador es un país, se usa su ejército guardado.
+	if _datos.get("historica", false) and not Contenido.pais(jugador).is_empty():
+		Juego.cargar()
+		_ejercito = Juego.ejercito(jugador)
 	for u: Dictionary in _datos.get("unidades", []):
 		var lugar: Array = u.get("casilla", [0, 0])
-		var unidad := Unidad.new()
-		unidad.preparar(tipos.get(u.get("tipo", ""), {}), u.get("bando", ""),
-			colores.get(u.get("bando", ""), Color.GRAY), Vector2i(int(lugar[0]), int(lugar[1])), MapaHex.RADIO)
+		var unidad := _nueva_unidad(u.get("tipo", ""), u.get("bando", ""), Vector2i(int(lugar[0]), int(lugar[1])))
 		unidad.defiende = u.get("defiende", false)
-		_capa_unidades.add_child(unidad)
-		unidades.append(unidad)
+
+
+## Crea una unidad en el mapa. Si es del jugador, con las mejoras y la experiencia de su país.
+func _nueva_unidad(id_tipo: String, bando: String, casilla: Vector2i) -> Unidad:
+	var tipo: Dictionary = Contenido.tipos_de_unidad().get(id_tipo, {})
+	var unidad := Unidad.new()
+	unidad.base = tipo
+	if bando == jugador and not _ejercito.is_empty():
+		var nivel := Recompensas.nivel_de_experiencia(int(_ejercito.get("experiencia", {}).get(id_tipo, 0)))
+		tipo = Laboratorio.tipo_mejorado(tipo, _ejercito, Contenido.mejoras().get("mejoras", []), nivel)
+	unidad.preparar(tipo, bando, _colores.get(bando, Color.GRAY), casilla, MapaHex.RADIO)
+	_capa_unidades.add_child(unidad)
+	unidades.append(unidad)
+	return unidad
+
+
+## Los refuerzos pedidos en el Laboratorio caen junto a tus unidades al empezar.
+## Se gastan recién al ganar: si pierdes y reintentas, vuelven a llegar.
+func _traer_refuerzos() -> void:
+	var pedidos: Dictionary = _ejercito.get("refuerzos", {})
+	var lista: Array[String] = []
+	for tipo: String in pedidos:
+		for i in int(pedidos[tipo]):
+			lista.append(tipo)
+	if lista.is_empty():
+		return
+	var propias: Array[Vector2i] = []
+	var enemigas: Array[Vector2i] = []
+	var ocupadas: Dictionary = {}
+	for u in unidades:
+		ocupadas[u.casilla] = true
+		if u.bando == jugador:
+			propias.append(u.casilla)
+		else:
+			enemigas.append(u.casilla)
+	var lugares := Movimiento.casillas_libres_cerca(propias, lista.size(), mapa.costos(), ocupadas,
+		Movimiento.alrededor(enemigas))
+	var tipos := Contenido.tipos_de_unidad()
+	for i in mini(lugares.size(), lista.size()):
+		var unidad := _nueva_unidad(lista[i], jugador, lugares[i])
+		unidad.aparecer()
+		_avisar("refuerzo", {"nombre": tipos.get(lista[i], {}).get("nombre", "")}, COLOR_AVISO_BUENO)
+		await _esperar(0.35)
 
 
 func unidad_en(casilla: Vector2i) -> Unidad:
@@ -560,6 +609,9 @@ func _dar_recompensa() -> void:
 	var resultado := Recompensas.calcular(turnos_maximos - turno, _perdidas, _destruidas_por_tipo, vivas)
 	Juego.cargar()
 	recompensa = Juego.registrar_victoria(id_batalla, jugador, resultado)
+	var usado := Juego.ejercito(jugador)
+	usado["refuerzos"] = {}
+	Juego.poner_ejercito(jugador, usado)
 	_hubo_victoria_historica = true
 	Juego.guardar()
 

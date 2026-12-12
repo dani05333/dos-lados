@@ -6,7 +6,8 @@
     "quedan_turnos": "Quedan {n} turnos",
     "ultimo_turno": "Último turno",
     "enemiga_destruida": "Unidad enemiga destruida: {nombre}",
-    "propia_destruida": "Perdiste una unidad: {nombre}"
+    "propia_destruida": "Perdiste una unidad: {nombre}",
+    "refuerzo": "Llegan refuerzos: {nombre}"
   },
   "diario": {
     "titulo": "Diario",

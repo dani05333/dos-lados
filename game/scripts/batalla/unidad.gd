@@ -13,6 +13,8 @@ static var _fuente: Font
 
 ## Datos del tipo (de data/unidades.json): nombre, ataque, defensa, vida, movimiento, alcance.
 var tipo: Dictionary = {}
+## Los valores sin mejoras (para dibujar en dorado los números que subieron).
+var base: Dictionary = {}
 var bando: String = ""
 var color: Color = Color.GRAY
 var casilla := Vector2i.ZERO
@@ -40,6 +42,8 @@ var elegida: bool = false:
 
 func preparar(datos_tipo: Dictionary, id_bando: String, color_bando: Color, donde: Vector2i, radio: float) -> void:
 	tipo = datos_tipo
+	if base.is_empty():
+		base = datos_tipo
 	bando = id_bando
 	color = color_bando
 	casilla = donde
@@ -133,9 +137,9 @@ func _draw() -> void:
 	var blanco := Color(1, 1, 1, 0.55 if movida or ataco else 1.0)
 	var arriba := caja.position.y + 28
 	draw_string(_fuente, Vector2(caja.position.x + 8, arriba), str(int(tipo.get("ataque", 0))),
-		HORIZONTAL_ALIGNMENT_LEFT, -1, 26, blanco)
+		HORIZONTAL_ALIGNMENT_LEFT, -1, 26, _tinta("ataque", blanco))
 	draw_string(_fuente, Vector2(caja.position.x, arriba), str(int(tipo.get("defensa", 0))),
-		HORIZONTAL_ALIGNMENT_RIGHT, TAMANO.x - 8, 26, blanco)
+		HORIZONTAL_ALIGNMENT_RIGHT, TAMANO.x - 8, 26, _tinta("defensa", blanco))
 
 	_dibujar_simbolo(Vector2(0, 6), blanco)
 
@@ -166,3 +170,23 @@ func _dibujar_simbolo(centro: Vector2, tinta: Color) -> void:
 			draw_circle(centro, 5.0, tinta)
 		"caballeria":
 			draw_line(Vector2(r.position.x, r.end.y), Vector2(r.end.x, r.position.y), tinta, 2.5)
+
+
+## Dorado si ese valor subió con una mejora; si no, el color normal.
+func _tinta(campo: String, normal: Color) -> Color:
+	if int(tipo.get(campo, 0)) > int(base.get(campo, 0)):
+		return Color(AMARILLO, normal.a)
+	return normal
+
+
+## Aparece cayendo desde arriba con un rebote (para los refuerzos).
+func aparecer() -> void:
+	var destino := position
+	position = destino - Vector2(0, 90)
+	scale = Vector2(0.4, 0.4)
+	modulate.a = 0.0
+	var tween := create_tween().set_parallel()
+	tween.tween_property(self, "position", destino, 0.45).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "scale", Vector2.ONE, 0.3)
+	tween.tween_property(self, "modulate:a", 1.0, 0.2)
+	await tween.finished

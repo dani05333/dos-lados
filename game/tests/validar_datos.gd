@@ -163,7 +163,7 @@ func _validar_textos_batalla() -> void:
 	var datos: Variant = _leer("res://data/textos_batalla.json")
 	if not datos is Dictionary:
 		return
-	for clave in ["turno", "turno_enemigo", "quedan_turnos", "ultimo_turno", "enemiga_destruida", "propia_destruida"]:
+	for clave in ["turno", "turno_enemigo", "quedan_turnos", "ultimo_turno", "enemiga_destruida", "propia_destruida", "refuerzo"]:
 		if not datos.get("avisos", {}).has(clave):
 			errores.append("textos_batalla.json: falta el aviso «%s»" % clave)
 	for clave in ["titulo", "vacio", "turno"]:

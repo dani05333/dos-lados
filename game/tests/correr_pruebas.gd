@@ -158,6 +158,15 @@ func _probar_movimiento() -> void:
 	alcance = Movimiento.alcanzables(Vector2i(0, 0), 5, costos, nada, zona)
 	_igual(alcance.has(Vector2i(0, 2)), true, "puede llegar junto al enemigo")
 	_igual(alcance.has(Vector2i(0, 4)), false, "pero ahí se detiene y no pasa de largo")
+	var propias: Array[Vector2i] = [Vector2i(2, 2)]
+	var libres := Movimiento.casillas_libres_cerca(propias, 2, costos, {Vector2i(2, 3): true}, {})
+	_igual(libres.size(), 2, "encuentra lugar para 2 refuerzos")
+	_igual(libres.all(func(c: Vector2i) -> bool: return Hex.distancia(c, Vector2i(2, 2)) == 1), true,
+		"los refuerzos aparecen al lado de tus unidades")
+	_igual(Vector2i(2, 3) in libres or Vector2i(2, 1) in libres, false, "no en casillas ocupadas ni en el lago")
+	var zona_enemiga := Movimiento.alrededor([Vector2i(4, 2)] as Array[Vector2i])
+	var lejos := Movimiento.casillas_libres_cerca(propias, 6, costos, {}, zona_enemiga)
+	_igual(lejos.any(func(c: Vector2i) -> bool: return zona_enemiga.has(c)), false, "nunca junto a un enemigo")
 
 
 func _probar_combate() -> void:

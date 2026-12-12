@@ -57,3 +57,35 @@ static func alrededor(casillas: Array[Vector2i]) -> Dictionary:
 		for v in Hex.vecinos(c):
 			zona[v] = true
 	return zona
+
+
+## Casillas libres cerca de las «propias», para poner refuerzos: se busca en anillos
+## alrededor (primero las vecinas, después las de 2 pasos...). Sirven las casillas
+## que se pueden pisar y no tienen unidad; se prefieren las de costo 1 (llano, ciudad).
+## Nunca junto a un enemigo («zona»), para que no lleguen ya peleando.
+static func casillas_libres_cerca(propias: Array[Vector2i], cantidad: int, costos: Dictionary,
+		ocupadas: Dictionary, zona: Dictionary) -> Array[Vector2i]:
+	var elegidas: Array[Vector2i] = []
+	var vistas: Dictionary = {}
+	var anillo: Array[Vector2i] = propias.duplicate()
+	for c in propias:
+		vistas[c] = true
+	while elegidas.size() < cantidad and not anillo.is_empty():
+		var siguiente: Array[Vector2i] = []
+		for c in anillo:
+			for v in Hex.vecinos(c):
+				if vistas.has(v) or not costos.has(v):
+					continue
+				vistas[v] = true
+				siguiente.append(v)
+		# Primero las fáciles de pisar, después las demás.
+		for preferir_llano in [true, false]:
+			for v in siguiente:
+				var costo: int = costos[v]
+				if elegidas.size() >= cantidad or costo <= 0 or ocupadas.has(v) or zona.has(v) or v in elegidas:
+					continue
+				if preferir_llano and costo != 1:
+					continue
+				elegidas.append(v)
+		anillo = siguiente
+	return elegidas
