@@ -19,12 +19,12 @@ Primero que funcione; después, que se vea bonito.
 - [x] Bienvenida para quien entra por primera vez: saludo, nombre (opcional, se guarda) y cómo se juega. Se vuelve a ver desde el botón de información.
 
 ## Ahora
+- [ ] Introducción histórica (plan acordado el 12-12-2026): estilo noticiero sobre el mapa de Europa, 7–8 tarjetas cortas (año grande, 2–3 frases, el mapa se acerca al lugar): 1918 fin de la Gran Guerra · 1919 Versalles · 1929–33 crisis y Hitler · 1936–38 rearme, Renania, Austria, Sudetes · agosto de 1939 pacto germano-soviético · 1/9/1939 invasión de Polonia · 3/9/1939 Francia y Reino Unido declaran la guerra · paso a la primera batalla. Aparece después de la bienvenida y antes del mapa; se puede saltar y volver a ver desde el botón de información. Orden: 1) historiador verifica hechos (reusar lo útil de `data/de/prologo.json`, sin verificar), 2) guionista escribe, 3) pantalla en Godot, textos en JSON.
 - [x] Que se entienda la batalla: dibujos de unidades (tanque, soldado, cañón, jinete) en vez de símbolos militares, nombres de lugares legibles y una tarjeta al tocar una unidad.
 - [x] Tutorial guiado en la primera batalla: qué tocar, cómo mover, atacar y terminar el turno, y cuál es la meta.
 - [ ] Probar la dificultad de las tres batallas y equilibrarlas.
 
 ## Después (en orden aproximado)
-- [ ] Introducción animada con el contexto (de 1918 a 1939 y cómo empieza la guerra).
 - [ ] Entre batallas, un resumen didáctico: qué pasó en esa batalla y en el resto de Europa.
 - [ ] Revisar el orden de la campaña desde el comienzo real de la guerra (1 de septiembre de 1939): ¿una batalla antes del Bzura, como Westerplatte o Mokra? Pasa por el historiador.
 - [ ] Más batallas terrestres de 1940–1941, cada una con el país que ganó (las aéreas o navales, como la Batalla de Inglaterra, no encajan con el mapa de hexágonos).
