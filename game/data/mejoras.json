@@ -33,7 +33,24 @@
     { "id": "pl_brigada_caballeria", "pais": "pl", "tipo": "caballeria", "campo": "defensa", "suma": 1, "niveles": 2, "costo": 4,
       "nombre": "Brigada de caballería",
       "descripcion": "Cada brigada lleva su escuadrón de ametralladoras pesadas y cañones antitanque de 37 mm.",
-      "fuentes": ["F007"], "verificado": true }
+      "fuentes": ["F007"], "verificado": true },
+
+    { "id": "fi_esquiadores", "pais": "fi", "tipo": "infanteria", "campo": "movimiento", "suma": 1, "niveles": 1, "costo": 6,
+      "nombre": "Esquiadores",
+      "descripcion": "Se mueven en silencio entre los árboles, golpean una columna y desaparecen. Los soviéticos tenían esquís, pero casi nadie sabía usarlos.",
+      "fuentes": ["F019", "F023"], "verificado": true },
+    { "id": "fi_motti", "pais": "fi", "tipo": "infanteria", "campo": "ataque", "suma": 1, "niveles": 2, "costo": 4,
+      "nombre": "Tácticas de «motti»",
+      "descripcion": "Parten la columna de la carretera en bolsas aisladas y las destruyen una a una. Los cercados pasan hambre y frío.",
+      "fuentes": ["F017", "F018", "F019", "F023"], "verificado": true },
+    { "id": "fi_molotov", "pais": "fi", "tipo": "infanteria", "campo": "defensa", "suma": 1, "niveles": 2, "costo": 4,
+      "nombre": "Cóctel molotov",
+      "descripcion": "Botellas con gasolina que se lanzan contra los tanques. Los finlandeses le pusieron el nombre del ministro soviético Mólotov.",
+      "fuentes": ["F023", "F024"], "verificado": true },
+    { "id": "fi_suomi", "pais": "fi", "tipo": "infanteria", "campo": "ataque", "suma": 1, "niveles": 1, "costo": 5,
+      "nombre": "Subfusil Suomi",
+      "descripcion": "Un subfusil con cargador de tambor de 71 tiros, usado por primera vez en esta guerra. Todavía hay pocos.",
+      "fuentes": ["F021", "F022"], "verificado": true }
   ],
   "refuerzos": [
     { "tipo": "infanteria", "costo": 2 },
