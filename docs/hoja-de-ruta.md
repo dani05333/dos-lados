@@ -18,6 +18,7 @@ Primero que funcione; después, que se vea bonito.
 - [x] Tercera batalla: Sedán (Alemania, mayo de 1940), con mañana y tarde, refuerzos a mitad de batalla y mejoras alemanas de 1940.
 
 ## Ahora
+- [ ] Bienvenida para quien entra por primera vez: saludo, poner su nombre (se guarda), y una explicación corta de cómo se juega (mapa, laboratorio, batallas por turnos, reintentar). Que se vea solo la primera vez y que se pueda volver a ver desde el botón de información. Así el usuario prueba el juego «como alguien nuevo» y propone mejoras.
 - [ ] Probar la dificultad de las tres batallas y equilibrarlas.
 
 ## Después (en orden aproximado)
