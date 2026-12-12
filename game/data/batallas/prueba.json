@@ -1,0 +1,42 @@
+{
+  "id": "prueba",
+  "nombre": "Mapa de prueba",
+  "nota": "Mapa inventado para probar los hexágonos, las unidades y el combate. No representa un lugar ni una batalla real.",
+  "ancho": 10,
+  "alto": 14,
+  "filas": [
+    "..BB....LL",
+    ".BBB...LLL",
+    "..B...R...",
+    "......R.B.",
+    ".C...R..BB",
+    "....R....B",
+    "...R..C...",
+    "..R.....P.",
+    "..R..BB.PP",
+    "...R.BB...",
+    "....R.....",
+    ".B...R..C.",
+    "BBB...R...",
+    ".B.....R.."
+  ],
+  "jugador": "a",
+  "bandos": [
+    { "id": "a", "nombre": "Tu bando", "color": "#5b6b7c" },
+    { "id": "b", "nombre": "Enemigo",  "color": "#a8443a" }
+  ],
+  "objetivo": { "casilla": [6, 6], "turnos": 8 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "a", "casilla": [1, 11] },
+    { "tipo": "infanteria", "bando": "a", "casilla": [3, 12] },
+    { "tipo": "tanque",     "bando": "a", "casilla": [2, 10] },
+    { "tipo": "artilleria", "bando": "a", "casilla": [0, 12] },
+    { "tipo": "infanteria", "bando": "b", "casilla": [6, 6], "defiende": true },
+    { "tipo": "infanteria", "bando": "b", "casilla": [7, 5] },
+    { "tipo": "artilleria", "bando": "b", "casilla": [7, 4], "defiende": true }
+  ],
+  "textos": {
+    "victoria": "La ciudad es tuya.",
+    "derrota": "No llegaste a tiempo. Inténtalo de nuevo."
+  }
+}

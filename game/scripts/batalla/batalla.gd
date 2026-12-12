@@ -1,0 +1,423 @@
+extends Node2D
+## Pantalla de batalla: el mapa, las unidades y los turnos.
+## - Tu turno: cada unidad puede moverse y después atacar (atacar termina su turno).
+## - Turno del enemigo: lo decide reglas/enemigo.gd.
+## - Ganas si una unidad tuya entra a la casilla objetivo (o no quedan enemigos).
+##   Pierdes si se acaban los turnos o tus unidades. Si pierdes, reintentas.
+
+const Tema = preload("res://scripts/tema.gd")
+const MapaHex = preload("res://scripts/batalla/mapa_hex.gd")
+const Unidad = preload("res://scripts/batalla/unidad.gd")
+const CamaraMapa = preload("res://scripts/batalla/camara_mapa.gd")
+const Movimiento = preload("res://scripts/reglas/movimiento.gd")
+const Combate = preload("res://scripts/reglas/combate.gd")
+const Enemigo = preload("res://scripts/reglas/enemigo.gd")
+
+const SIN_CASILLA := Vector2i(-1, -1)
+const COLOR_FONDO := Color("#2b2f26")
+const INICIO := "res://scenes/inicio.tscn"
+
+@export var id_batalla: String = "prueba"
+
+var mapa: MapaHex
+var camara: CamaraMapa
+var unidades: Array[Unidad] = []
+## El bando que maneja el jugador (los demás los maneja el juego).
+var jugador: String = ""
+var turno: int = 1
+var turnos_maximos: int = 0
+## true cuando la batalla ya terminó (ganada o perdida).
+var terminada: bool = false
+var ganada: bool = false
+
+var _datos: Dictionary = {}
+var _capa_unidades: Node2D
+var _hud: CanvasLayer
+var _boton_terminar: Button
+var _etiqueta_turno: Label
+var _elegida: Unidad = null
+## Casillas adonde puede ir la unidad elegida (ver reglas/movimiento.gd).
+var _alcance: Dictionary = {}
+## Enemigos que la unidad elegida puede atacar: casilla -> Unidad.
+var _blancos: Dictionary = {}
+## true mientras algo se anima (una unidad camina, pelea, o juega el enemigo).
+var _ocupado: bool = false
+
+
+func _ready() -> void:
+	RenderingServer.set_default_clear_color(COLOR_FONDO)
+
+	_datos = Contenido.batalla(id_batalla)
+	mapa = MapaHex.new()
+	mapa.cargar(_datos, Contenido.terrenos())
+	var objetivo: Dictionary = _datos.get("objetivo", {})
+	var lugar: Array = objetivo.get("casilla", [-1, -1])
+	mapa.objetivo = Vector2i(int(lugar[0]), int(lugar[1]))
+	turnos_maximos = int(objetivo.get("turnos", 0))
+	add_child(mapa)
+
+	_capa_unidades = Node2D.new()
+	add_child(_capa_unidades)
+	_crear_unidades()
+
+	camara = CamaraMapa.new()
+	add_child(camara)
+	camara.encuadrar(mapa.tamano())
+	camara.tocado.connect(_tocar)
+
+	_armar_hud()
+
+
+func _crear_unidades() -> void:
+	jugador = _datos.get("jugador", "")
+	var colores: Dictionary = {}
+	for b: Dictionary in _datos.get("bandos", []):
+		colores[b.get("id", "")] = Color(b.get("color", "#888888"))
+	var tipos := Contenido.tipos_de_unidad()
+	for u: Dictionary in _datos.get("unidades", []):
+		var lugar: Array = u.get("casilla", [0, 0])
+		var unidad := Unidad.new()
+		unidad.preparar(tipos.get(u.get("tipo", ""), {}), u.get("bando", ""),
+			colores.get(u.get("bando", ""), Color.GRAY), Vector2i(int(lugar[0]), int(lugar[1])), MapaHex.RADIO)
+		unidad.defiende = u.get("defiende", false)
+		_capa_unidades.add_child(unidad)
+		unidades.append(unidad)
+
+
+func unidad_en(casilla: Vector2i) -> Unidad:
+	for u in unidades:
+		if u.casilla == casilla:
+			return u
+	return null
+
+
+# --- Pantalla (botones y textos encima del mapa) --------------------------
+
+func _armar_hud() -> void:
+	_hud = CanvasLayer.new()
+	add_child(_hud)
+	var tema := Tema.crear(Tema.NEUTRO)
+
+	var volver := Button.new()
+	volver.theme = tema
+	volver.theme_type_variation = "BotonSecundario"
+	volver.text = "‹"
+	volver.custom_minimum_size = Vector2(88, 88)
+	volver.position = Vector2(20, 20)
+	volver.pressed.connect(func() -> void: get_tree().change_scene_to_file(INICIO))
+	_hud.add_child(volver)
+
+	_etiqueta_turno = Label.new()
+	_etiqueta_turno.theme = tema
+	_etiqueta_turno.theme_type_variation = "Titulo"
+	_etiqueta_turno.add_theme_font_size_override("font_size", 40)
+	_etiqueta_turno.add_theme_color_override("font_outline_color", Color.BLACK)
+	_etiqueta_turno.add_theme_constant_override("outline_size", 10)
+	_etiqueta_turno.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_etiqueta_turno.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	_etiqueta_turno.offset_left = -400
+	_etiqueta_turno.offset_right = -24
+	_etiqueta_turno.offset_top = 32
+	_hud.add_child(_etiqueta_turno)
+
+	_boton_terminar = Button.new()
+	_boton_terminar.theme = tema
+	_boton_terminar.text = "Terminar turno"
+	_boton_terminar.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	_boton_terminar.offset_left = -320
+	_boton_terminar.offset_top = -116
+	_boton_terminar.offset_right = -20
+	_boton_terminar.offset_bottom = -20
+	_boton_terminar.pressed.connect(_terminar_turno)
+	_hud.add_child(_boton_terminar)
+	_actualizar_turno("")
+
+
+## Muestra «Turno 2 / 8», o un aviso como «Turno del enemigo».
+func _actualizar_turno(aviso: String) -> void:
+	if not aviso.is_empty():
+		_etiqueta_turno.text = aviso
+	elif turnos_maximos > 0:
+		_etiqueta_turno.text = "Turno %d / %d" % [turno, turnos_maximos]
+	else:
+		_etiqueta_turno.text = "Turno %d" % turno
+
+
+# --- Tu turno ---------------------------------------------------------------
+
+## Qué hace un toque en el mapa:
+## - en un enemigo marcado en rojo: la unidad elegida lo ataca;
+## - en una casilla iluminada: la unidad elegida camina hasta ahí;
+## - en una unidad tuya que todavía puede hacer algo: la elige;
+## - en cualquier otro lado: suelta la unidad y solo marca la casilla.
+func _tocar(punto_en_mapa: Vector2) -> void:
+	if _ocupado or terminada:
+		return
+	var casilla := mapa.casilla_en(punto_en_mapa)
+	if _elegida != null and _blancos.has(casilla):
+		var atacante := _elegida
+		var defensor: Unidad = _blancos[casilla]
+		_soltar()
+		await _atacar(atacante, defensor)
+		_revisar_victoria()
+		return
+	if _elegida != null and _alcance.has(casilla) and unidad_en(casilla) == null:
+		_mover_elegida(casilla)
+		return
+	var unidad := unidad_en(casilla)
+	if unidad != null and unidad != _elegida and puede_actuar(unidad):
+		_elegir(unidad)
+		return
+	_soltar()
+	mapa.elegida = casilla if mapa.dentro(casilla) else SIN_CASILLA
+
+
+## Una unidad tuya puede actuar si no atacó, y si todavía puede moverse o tiene a quién atacar.
+func puede_actuar(unidad: Unidad) -> bool:
+	if unidad.bando != jugador or unidad.ataco:
+		return false
+	return not unidad.movida or not blancos_de(unidad).is_empty()
+
+
+func _elegir(unidad: Unidad) -> void:
+	_soltar()
+	_elegida = unidad
+	unidad.elegida = true
+	mapa.elegida = SIN_CASILLA
+	_alcance = {} if unidad.movida else calcular_alcance(unidad)
+	_blancos = blancos_de(unidad)
+	mapa.alcance = _alcance
+	mapa.blancos = _blancos
+
+
+func _soltar() -> void:
+	if _elegida != null and is_instance_valid(_elegida):
+		_elegida.elegida = false
+	_elegida = null
+	_alcance = {}
+	_blancos = {}
+	mapa.alcance = {}
+	mapa.blancos = {}
+
+
+## Casillas adonde puede ir una unidad: no puede terminar sobre otra unidad,
+## no pasa por enemigos y se detiene al llegar junto a uno.
+func calcular_alcance(unidad: Unidad) -> Dictionary:
+	var enemigas: Array[Vector2i] = []
+	var bloqueadas: Dictionary = {}
+	for u in unidades:
+		if u.bando != unidad.bando:
+			enemigas.append(u.casilla)
+			bloqueadas[u.casilla] = true
+	var alcance := Movimiento.alcanzables(unidad.casilla, unidad.puntos_de_movimiento(),
+		mapa.costos(), bloqueadas, Movimiento.alrededor(enemigas))
+	for u in unidades:
+		if u != unidad:
+			alcance.erase(u.casilla)
+	return alcance
+
+
+## Enemigos a los que una unidad puede atacar desde donde está: casilla -> Unidad.
+func blancos_de(unidad: Unidad) -> Dictionary:
+	var resultado: Dictionary = {}
+	for u in unidades:
+		if u.bando != unidad.bando and Combate.a_su_alcance(unidad.casilla, u.casilla, unidad.valor("alcance")):
+			resultado[u.casilla] = u
+	return resultado
+
+
+func _mover_elegida(destino: Vector2i) -> void:
+	var unidad := _elegida
+	var camino := Movimiento.ruta(_alcance, destino)
+	_soltar()
+	_ocupado = true
+	await unidad.mover_por(camino, MapaHex.RADIO)
+	unidad.movida = true
+	_ocupado = false
+	if _revisar_victoria():
+		return
+	# Si después de moverse tiene enemigos a su alcance, queda elegida para atacar.
+	if puede_actuar(unidad):
+		_elegir(unidad)
+
+
+# --- Combate ----------------------------------------------------------------
+
+## Un ataque completo: embestida, daño, y contraataque si el defensor sobrevive y alcanza.
+func _atacar(atacante: Unidad, defensor: Unidad) -> void:
+	_ocupado = true
+	await atacante.embestir(defensor.position)
+	var dano := Combate.dano(atacante.valor("ataque"), atacante.vida, atacante.vida_maxima(),
+		defensor.valor("defensa"), _defensa_terreno(defensor), randi_range(-1, 1))
+	defensor.recibir(dano)
+	await _esperar(0.4)
+	if defensor.muerta():
+		await _quitar(defensor)
+	elif Combate.a_su_alcance(defensor.casilla, atacante.casilla, defensor.valor("alcance")):
+		await defensor.embestir(atacante.position)
+		var respuesta := Combate.contraataque(defensor.valor("ataque"), defensor.vida, defensor.vida_maxima(),
+			atacante.valor("defensa"), _defensa_terreno(atacante), randi_range(-1, 1))
+		atacante.recibir(respuesta)
+		await _esperar(0.4)
+	if atacante.muerta():
+		await _quitar(atacante)
+	else:
+		atacante.ataco = true
+	_ocupado = false
+
+
+func _defensa_terreno(unidad: Unidad) -> int:
+	return int(mapa.terreno(unidad.casilla).get("defensa", 0))
+
+
+func _quitar(unidad: Unidad) -> void:
+	unidades.erase(unidad)
+	await unidad.morir()
+
+
+func _esperar(segundos: float) -> void:
+	await get_tree().create_timer(segundos).timeout
+
+
+# --- Turno del enemigo --------------------------------------------------------
+
+func _terminar_turno() -> void:
+	if _ocupado or terminada:
+		return
+	_soltar()
+	_ocupado = true
+	_boton_terminar.disabled = true
+	_actualizar_turno("Turno del enemigo")
+	await _jugar_enemigo()
+	_ocupado = false
+	if terminada:
+		return
+	if _unidades_de(jugador).is_empty():
+		_terminar(false)
+		return
+	turno += 1
+	if turnos_maximos > 0 and turno > turnos_maximos:
+		_terminar(false)
+		return
+	for u in unidades:
+		u.movida = false
+		u.ataco = false
+	_boton_terminar.disabled = false
+	_actualizar_turno("")
+
+
+## Cada unidad enemiga, una por una: se acerca (si no está defendiendo) y ataca si puede.
+func _jugar_enemigo() -> void:
+	for unidad: Unidad in unidades.duplicate():
+		if not is_instance_valid(unidad) or unidad.muerta() or unidad.bando == jugador:
+			continue
+		var tuyas := _unidades_de(jugador)
+		if tuyas.is_empty():
+			return
+		var casillas_tuyas: Array = []
+		for u in tuyas:
+			casillas_tuyas.append(u.casilla)
+		if not unidad.defiende:
+			var alcance := calcular_alcance(unidad)
+			var destino := Enemigo.mejor_destino(unidad.casilla, alcance.keys(), casillas_tuyas,
+				unidad.valor("alcance"), _defensas())
+			if destino != unidad.casilla:
+				camara.seguir(mapa.centro_de(destino))
+				await unidad.mover_por(Movimiento.ruta(alcance, destino), MapaHex.RADIO)
+		var candidatos: Array = []
+		for u in tuyas:
+			candidatos.append({"casilla": u.casilla, "vida": u.vida})
+		var elegido := Enemigo.elegir_objetivo(unidad.casilla, unidad.valor("alcance"), candidatos)
+		if elegido >= 0:
+			camara.seguir(tuyas[elegido].position)
+			await _atacar(unidad, tuyas[elegido])
+			_ocupado = true  # _atacar lo apaga, pero el turno del enemigo sigue
+		await _esperar(0.25)
+
+
+func _unidades_de(bando: String) -> Array[Unidad]:
+	var lista: Array[Unidad] = []
+	for u in unidades:
+		if u.bando == bando:
+			lista.append(u)
+	return lista
+
+
+func _defensas() -> Dictionary:
+	var resultado: Dictionary = {}
+	for y in mapa.alto:
+		for x in mapa.ancho:
+			var c := Vector2i(x, y)
+			resultado[c] = int(mapa.terreno(c).get("defensa", 0))
+	return resultado
+
+
+# --- Fin de la batalla ------------------------------------------------------
+
+## Ganas si una unidad tuya está en el objetivo o no quedan enemigos. Devuelve true si ganaste.
+func _revisar_victoria() -> bool:
+	if terminada:
+		return true
+	var en_objetivo := unidad_en(mapa.objetivo)
+	var quedan_enemigos := unidades.any(func(u: Unidad) -> bool: return u.bando != jugador)
+	if (en_objetivo != null and en_objetivo.bando == jugador) or not quedan_enemigos:
+		_terminar(true)
+		return true
+	return false
+
+
+func _terminar(victoria: bool) -> void:
+	terminada = true
+	ganada = victoria
+	_soltar()
+	_boton_terminar.disabled = true
+	var textos: Dictionary = _datos.get("textos", {})
+
+	var velo := ColorRect.new()
+	velo.color = Color(0, 0, 0, 0.0)
+	velo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_hud.add_child(velo)
+	velo.create_tween().tween_property(velo, "color:a", 0.55, 0.4)
+
+	var centro := CenterContainer.new()
+	centro.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_hud.add_child(centro)
+	var tarjeta := PanelContainer.new()
+	tarjeta.theme = Tema.crear(Tema.NEUTRO)
+	tarjeta.custom_minimum_size = Vector2(600, 0)
+	centro.add_child(tarjeta)
+	var columna := VBoxContainer.new()
+	columna.add_theme_constant_override("separation", 24)
+	tarjeta.add_child(columna)
+
+	var titulo := Label.new()
+	titulo.theme_type_variation = "Titulo"
+	titulo.text = "Victoria" if victoria else "Derrota"
+	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	columna.add_child(titulo)
+	var texto := Label.new()
+	texto.text = textos.get("victoria" if victoria else "derrota", "")
+	texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	texto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	columna.add_child(texto)
+
+	# Si pierdes, la única forma de seguir es reintentar.
+	var reintentar := Button.new()
+	reintentar.text = "Reintentar" if not victoria else "Jugar de nuevo"
+	reintentar.custom_minimum_size = Vector2(0, 96)
+	reintentar.pressed.connect(func() -> void: get_tree().reload_current_scene())
+	columna.add_child(reintentar)
+	if victoria:
+		var volver := Button.new()
+		volver.theme_type_variation = "BotonSecundario"
+		volver.text = "Volver al inicio"
+		volver.custom_minimum_size = Vector2(0, 96)
+		volver.pressed.connect(func() -> void: get_tree().change_scene_to_file(INICIO))
+		columna.add_child(volver)
+
+	tarjeta.scale = Vector2(0.8, 0.8)
+	tarjeta.pivot_offset = Vector2(300, 150)
+	tarjeta.modulate.a = 0.0
+	var tween := tarjeta.create_tween().set_parallel()
+	tween.tween_property(tarjeta, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(tarjeta, "modulate:a", 1.0, 0.25)

@@ -46,3 +46,31 @@ func paso(id_pais: String, numero: int) -> Dictionary:
 	if numero < 0 or numero >= pasos.size():
 		return {}
 	return pasos[numero]
+
+
+## Los tipos de terreno, indexados por su letra en el mapa ("." llano, "B" bosque...).
+func terrenos() -> Dictionary:
+	var por_letra: Dictionary = {}
+	var datos: Variant = leer("terrenos.json")
+	if datos is Dictionary:
+		for t: Dictionary in datos.get("terrenos", []):
+			por_letra[t.get("letra", "")] = t
+	return por_letra
+
+
+## Una batalla de data/batallas/. Devuelve {} si no existe.
+func batalla(id: String) -> Dictionary:
+	var datos: Variant = leer("batallas/%s.json" % id)
+	if datos is Dictionary:
+		return datos
+	return {}
+
+
+## Los tipos de unidad (infantería, tanques...), indexados por su id.
+func tipos_de_unidad() -> Dictionary:
+	var por_id: Dictionary = {}
+	var datos: Variant = leer("unidades.json")
+	if datos is Dictionary:
+		for u: Dictionary in datos.get("unidades", []):
+			por_id[u.get("id", "")] = u
+	return por_id

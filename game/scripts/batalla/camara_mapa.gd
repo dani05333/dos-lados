@@ -1,0 +1,141 @@
+extends Camera2D
+## Cámara del mapa: arrastrar para mover, pellizcar (o rueda del ratón) para acercar.
+## Cuando el jugador toca sin arrastrar, avisa con la señal «tocado» y el punto del mapa.
+
+signal tocado(punto_en_mapa: Vector2)
+
+const ZOOM_MINIMO := 0.5
+const ZOOM_MAXIMO := 2.0
+## Si el dedo se mueve menos que esto, cuenta como toque y no como arrastre.
+const TOLERANCIA_TOQUE := 16.0
+
+## Tamaño del mapa: el centro de la cámara no sale de ahí.
+var limites := Vector2.ZERO
+
+## Dedos apoyados en la pantalla: índice -> posición.
+var _dedos: Dictionary = {}
+var _distancia_pellizco: float = 0.0
+var _inicio_toque := Vector2.ZERO
+var _se_movio: bool = false
+var _raton_apretado: bool = false
+
+
+## Centra el mapa y lo ajusta para que entre a lo ancho.
+func encuadrar(tamano_mapa: Vector2) -> void:
+	limites = tamano_mapa
+	position = tamano_mapa / 2.0
+	poner_zoom(get_viewport_rect().size.x / tamano_mapa.x)
+
+
+## Pasa de un punto de la pantalla a un punto del mapa.
+func pantalla_a_mapa(punto: Vector2) -> Vector2:
+	return position + (punto - get_viewport_rect().size / 2.0) / zoom.x
+
+
+## Y al revés: de un punto del mapa a la pantalla.
+func mapa_a_pantalla(punto: Vector2) -> Vector2:
+	return (punto - position) * zoom.x + get_viewport_rect().size / 2.0
+
+
+func poner_zoom(valor: float) -> void:
+	var z := clampf(valor, ZOOM_MINIMO, ZOOM_MAXIMO)
+	zoom = Vector2(z, z)
+
+
+## Mueve la cámara suavemente para que se vea un punto del mapa.
+func seguir(punto: Vector2) -> void:
+	var destino := punto.clamp(Vector2.ZERO, limites)
+	create_tween().tween_property(self, "position", destino, 0.35).set_ease(Tween.EASE_OUT)
+
+
+func _unhandled_input(evento: InputEvent) -> void:
+	if evento is InputEventScreenTouch:
+		_toque(evento as InputEventScreenTouch)
+	elif evento is InputEventScreenDrag:
+		_arrastre_dedo(evento as InputEventScreenDrag)
+	elif evento is InputEventMouseButton:
+		_boton_raton(evento as InputEventMouseButton)
+	elif evento is InputEventMouseMotion:
+		_movimiento_raton(evento as InputEventMouseMotion)
+
+
+func _toque(toque: InputEventScreenTouch) -> void:
+	if toque.pressed:
+		_dedos[toque.index] = toque.position
+		if _dedos.size() == 1:
+			_inicio_toque = toque.position
+			_se_movio = false
+		elif _dedos.size() == 2:
+			_se_movio = true  # con dos dedos ya no es un toque
+			_distancia_pellizco = _distancia_dedos()
+	else:
+		_dedos.erase(toque.index)
+		if _dedos.is_empty() and not _se_movio:
+			tocado.emit(pantalla_a_mapa(toque.position))
+
+
+func _arrastre_dedo(arrastre: InputEventScreenDrag) -> void:
+	_dedos[arrastre.index] = arrastre.position
+	if _dedos.size() >= 2:
+		var nueva := _distancia_dedos()
+		if _distancia_pellizco > 0.0:
+			_zoom_en(_centro_dedos(), zoom.x * nueva / _distancia_pellizco)
+		_distancia_pellizco = nueva
+		return
+	if arrastre.position.distance_to(_inicio_toque) > TOLERANCIA_TOQUE:
+		_se_movio = true
+	if _se_movio:
+		_mover(arrastre.relative)
+
+
+## En el celular, Godot también inventa eventos de ratón a partir de los dedos.
+## Esos los ignoramos (device = DEVICE_ID_EMULATION) para no mover el mapa dos veces.
+func _boton_raton(boton: InputEventMouseButton) -> void:
+	if boton.device == InputEvent.DEVICE_ID_EMULATION:
+		return
+	match boton.button_index:
+		MOUSE_BUTTON_WHEEL_UP:
+			if boton.pressed:
+				_zoom_en(boton.position, zoom.x * 1.1)
+		MOUSE_BUTTON_WHEEL_DOWN:
+			if boton.pressed:
+				_zoom_en(boton.position, zoom.x / 1.1)
+		MOUSE_BUTTON_LEFT:
+			_raton_apretado = boton.pressed
+			if boton.pressed:
+				_inicio_toque = boton.position
+				_se_movio = false
+			elif not _se_movio:
+				tocado.emit(pantalla_a_mapa(boton.position))
+
+
+func _movimiento_raton(movimiento: InputEventMouseMotion) -> void:
+	if movimiento.device == InputEvent.DEVICE_ID_EMULATION or not _raton_apretado:
+		return
+	if movimiento.position.distance_to(_inicio_toque) > TOLERANCIA_TOQUE:
+		_se_movio = true
+	if _se_movio:
+		_mover(movimiento.relative)
+
+
+func _mover(desplazamiento: Vector2) -> void:
+	position -= desplazamiento / zoom.x
+	position = position.clamp(Vector2.ZERO, limites)
+
+
+## Acerca o aleja dejando quieto el punto del mapa que está bajo «punto».
+func _zoom_en(punto: Vector2, valor: float) -> void:
+	var antes := pantalla_a_mapa(punto)
+	poner_zoom(valor)
+	position += antes - pantalla_a_mapa(punto)
+	position = position.clamp(Vector2.ZERO, limites)
+
+
+func _distancia_dedos() -> float:
+	var puntos: Array = _dedos.values()
+	return (puntos[0] as Vector2).distance_to(puntos[1] as Vector2)
+
+
+func _centro_dedos() -> Vector2:
+	var puntos: Array = _dedos.values()
+	return ((puntos[0] as Vector2) + (puntos[1] as Vector2)) / 2.0

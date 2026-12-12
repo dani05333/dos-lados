@@ -1,0 +1,7 @@
+{
+  "unidades": [
+    { "id": "infanteria", "nombre": "Infantería", "ataque": 4, "defensa": 4, "vida": 10, "movimiento": 3, "alcance": 1 },
+    { "id": "tanque",     "nombre": "Tanques",    "ataque": 7, "defensa": 5, "vida": 10, "movimiento": 5, "alcance": 1 },
+    { "id": "artilleria", "nombre": "Artillería", "ataque": 6, "defensa": 2, "vida": 8,  "movimiento": 2, "alcance": 2 }
+  ]
+}

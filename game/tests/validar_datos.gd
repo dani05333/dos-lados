@@ -18,6 +18,9 @@ func _init() -> void:
 			if FileAccess.file_exists(ruta):
 				_validar_prologo(ruta)
 
+	_validar_batallas()
+	_validar_unidades()
+
 	if errores.is_empty():
 		print("Datos: todo bien")
 	else:
@@ -75,3 +78,76 @@ func _validar_prologo(ruta: String) -> void:
 					errores.append("%s: una ronda de «%s» necesita texto y al menos 2 opciones" % [ruta, id])
 		if not paso.has("verificado"):
 			errores.append("%s: falta «verificado» en «%s»" % [ruta, id])
+
+
+## Cada mapa de batalla: tantas filas como «alto», cada una con «ancho» letras de terrenos.json.
+func _validar_batallas() -> void:
+	var letras: Dictionary = {}
+	var terrenos: Variant = _leer("res://data/terrenos.json")
+	if terrenos is Dictionary:
+		for t: Dictionary in terrenos.get("terrenos", []):
+			for campo in ["id", "letra", "nombre", "color", "movimiento", "defensa"]:
+				if not t.has(campo):
+					errores.append("terrenos.json: falta «%s» en %s" % [campo, t.get("id", "?")])
+			letras[t.get("letra", "")] = true
+	for archivo in DirAccess.get_files_at("res://data/batallas"):
+		if not archivo.ends_with(".json"):
+			continue
+		var ruta := "res://data/batallas/" + archivo
+		var batalla: Variant = _leer(ruta)
+		if not batalla is Dictionary:
+			continue
+		var ancho := int(batalla.get("ancho", 0))
+		var filas: Array = batalla.get("filas", [])
+		if filas.size() != int(batalla.get("alto", 0)):
+			errores.append("%s: hay %d filas y «alto» dice %d" % [ruta, filas.size(), int(batalla.get("alto", 0))])
+		for i in filas.size():
+			var fila: String = filas[i]
+			if fila.length() != ancho:
+				errores.append("%s: la fila %d tiene %d casillas y no %d" % [ruta, i, fila.length(), ancho])
+			for letra in fila:
+				if not letras.has(letra):
+					errores.append("%s: letra de terreno desconocida «%s» en la fila %d" % [ruta, letra, i])
+
+
+## Unidades: tipos completos, y en cada batalla, unidades de tipos y bandos que existan, dentro del mapa.
+func _validar_unidades() -> void:
+	var tipos: Dictionary = {}
+	var datos: Variant = _leer("res://data/unidades.json")
+	if datos is Dictionary:
+		for u: Dictionary in datos.get("unidades", []):
+			for campo in ["id", "nombre", "ataque", "defensa", "vida", "movimiento", "alcance"]:
+				if not u.has(campo):
+					errores.append("unidades.json: falta «%s» en %s" % [campo, u.get("id", "?")])
+			tipos[u.get("id", "")] = true
+	for archivo in DirAccess.get_files_at("res://data/batallas"):
+		if not archivo.ends_with(".json"):
+			continue
+		var ruta := "res://data/batallas/" + archivo
+		var batalla: Variant = _leer(ruta)
+		if not batalla is Dictionary:
+			continue
+		var bandos: Dictionary = {}
+		for b: Dictionary in batalla.get("bandos", []):
+			bandos[b.get("id", "")] = true
+		if not bandos.has(batalla.get("jugador", "")):
+			errores.append("%s: «jugador» no es ninguno de los bandos" % ruta)
+		var vistas: Dictionary = {}
+		for u: Dictionary in batalla.get("unidades", []):
+			if not tipos.has(u.get("tipo", "")):
+				errores.append("%s: tipo de unidad desconocido «%s»" % [ruta, u.get("tipo", "")])
+			if not bandos.has(u.get("bando", "")):
+				errores.append("%s: bando desconocido «%s»" % [ruta, u.get("bando", "")])
+			var c: Array = u.get("casilla", [])
+			if c.size() != 2 or c[0] < 0 or c[1] < 0 or c[0] >= batalla.get("ancho", 0) or c[1] >= batalla.get("alto", 0):
+				errores.append("%s: una unidad está fuera del mapa: %s" % [ruta, c])
+			elif vistas.has(str(c)):
+				errores.append("%s: dos unidades en la misma casilla %s" % [ruta, c])
+			vistas[str(c)] = true
+		var objetivo: Dictionary = batalla.get("objetivo", {})
+		if not objetivo.is_empty():
+			var o: Array = objetivo.get("casilla", [])
+			if o.size() != 2 or o[0] < 0 or o[1] < 0 or o[0] >= batalla.get("ancho", 0) or o[1] >= batalla.get("alto", 0):
+				errores.append("%s: el objetivo está fuera del mapa" % ruta)
+			if int(objetivo.get("turnos", 0)) <= 0:
+				errores.append("%s: el objetivo necesita «turnos» mayor que 0" % ruta)

@@ -1,0 +1,65 @@
+{
+  "ciudad": "Varsovia",
+  "rio": {"nombre": "Vístula", "puntos": [[562, 0], [552, 140], [570, 300], [556, 450], [566, 560]]},
+  "recursos_iniciales": {"dinero": 6, "comida": 5, "salud": 7, "red": 0, "peligro": 2, "ayudados": 0},
+  "segundos_por_mes": 45,
+  "cierre_de_mes": {"dinero": 1, "comida": -1},
+  "barrios": [
+    {"id": "zol", "nombre": "Żoliborz", "rect": [150, 14, 270, 118], "lugares": 3},
+    {"id": "wol", "nombre": "Wola", "rect": [14, 146, 190, 176], "lugares": 3},
+    {"id": "mur", "nombre": "Muranów", "rect": [214, 146, 150, 126], "lugares": 2},
+    {"id": "sta", "nombre": "Stare Miasto", "rect": [374, 146, 154, 126], "lugares": 2},
+    {"id": "sro", "nombre": "Śródmieście", "rect": [214, 284, 314, 130], "lugares": 3, "pieza_inicial": "tra"},
+    {"id": "och", "nombre": "Ochota", "rect": [14, 334, 190, 212], "lugares": 3},
+    {"id": "mok", "nombre": "Mokotów", "rect": [214, 426, 314, 120], "lugares": 3},
+    {"id": "pra", "nombre": "Praga", "rect": [596, 40, 110, 480], "lugares": 3}
+  ],
+  "piezas": [
+    {"id": "tra", "letra": "T", "nombre": "Trabajo en los tranvías", "detalle": "Tu empleo con un nombre que no es el tuyo. Un sueldo pequeño, pero seguro.", "color": "#c9a36a", "costo": 0, "construible": false, "produce": {"dinero": 1}, "cada": 8, "riesgo": 0, "construir": 0},
+    {"id": "cel", "letra": "C", "nombre": "Célula", "detalle": "Cinco personas que solo se conocen entre sí.", "color": "#9fc5e8", "costo": 1, "produce": {"red": 1}, "cada": 12, "riesgo": 1, "construir": 5},
+    {"id": "neg", "letra": "M", "nombre": "Mercado negro", "detalle": "Comida traída del campo a escondidas.", "color": "#e5b94f", "costo": 2, "produce": {"comida": 2}, "cada": 10, "riesgo": 2, "construir": 6},
+    {"id": "imp", "letra": "I", "nombre": "Imprenta", "detalle": "Un boletín clandestino que pasa de mano en mano.", "color": "#f4f1ea", "costo": 3, "produce": {"red": 2}, "cada": 16, "riesgo": 3, "construir": 8},
+    {"id": "esc", "letra": "E", "nombre": "Escondite", "detalle": "Un cuarto seguro para quien huye. Cuesta comida.", "color": "#93c47d", "costo": 2, "produce": {"ayudados": 1, "comida": -1}, "cada": 20, "riesgo": 2, "construir": 6},
+    {"id": "pap", "letra": "P", "nombre": "Papeles falsos", "detalle": "Documentos que despistan a la policía.", "color": "#e06666", "costo": 2, "produce": {"peligro": -1}, "cada": 18, "riesgo": 1, "construir": 6}
+  ],
+  "meses": [
+    {
+      "id": "1939-10",
+      "titulo": "Octubre de 1939",
+      "mundo": "Polonia ha sido repartida entre Alemania y la URSS. El 6 de octubre se rinden en Kock las últimas tropas polacas. En el frente occidental nadie ataca: los franceses la llaman «la guerra de broma».",
+      "decision": {
+        "texto": "Un antiguo compañero te cita en un sótano. La organización secreta te pide que jures lealtad. Desde ese momento, tu vida dejará de ser solo tuya.",
+        "opciones": [
+          {"texto": "Jurar hoy mismo", "resultado": "Repites el juramento a la luz de una vela, con la mano sobre un crucifijo. Te dan un seudónimo.", "efectos": {"red": 2, "peligro": 1}},
+          {"texto": "Pedir unas semanas para instalarte", "resultado": "Primero, un trabajo y un piso seguro. Te dan tres semanas. Juras en noviembre.", "efectos": {"dinero": 1, "red": 1}}
+        ]
+      },
+      "verificado": false
+    },
+    {
+      "id": "1939-11",
+      "titulo": "Noviembre de 1939",
+      "mundo": "En Cracovia, los alemanes arrestan a 183 profesores universitarios convocados a una falsa conferencia. El 30 de noviembre la URSS invade Finlandia.",
+      "decision": {
+        "texto": "El señor Lewin, tu vecino relojero, vende sus relojes antes de que se los confisquen. Te ofrece el mejor, de oro, por la mitad de lo que vale: necesita efectivo.",
+        "opciones": [
+          {"texto": "Pagarle el precio justo", "resultado": "Le pagas lo que vale. Él insiste en que es demasiado; tú insistes más.", "efectos": {"dinero": -3, "ayudados": 1}, "marcas": {"lewin": 1}},
+          {"texto": "Comprarlo a mitad de precio", "resultado": "Es un buen negocio. Lewin cuenta los billetes dos veces, sin mirarte.", "efectos": {"dinero": -1}, "marcas": {"lewin": 0}},
+          {"texto": "Guardárselo sin comprarlo", "resultado": "Lo escondes bajo una tabla del suelo. Se lo devolverás cuando todo esto pase.", "efectos": {"peligro": 1, "ayudados": 1}, "marcas": {"lewin": 2}}
+        ]
+      },
+      "verificado": false
+    }
+  ],
+  "finales": {
+    "peligro": {"titulo": "Te detienen", "texto": "Te detienen en la calle, con papeles que ya no sirven. En la cárcel de Pawiak alguien reconoce tu cara. Zofia lleva paquetes cada semana a la puerta; nunca sabe si llegan.", "consejo": "El peligro llegó a 10. Los papeles falsos lo bajan; no acumules tanto riesgo en un barrio."},
+    "salud": {"titulo": "No pudiste más", "texto": "El hambre y el tifus pueden más que tú. Zofia te cuida, pero en el hospital ya no queda medicina.", "consejo": "Tu salud llegó a 0. Necesitas comida: el mercado negro ayuda."},
+    "prototipo": {"titulo": "Fin del prototipo", "texto": "Aquí termina esta prueba: dos meses de la Varsovia ocupada. El juego completo seguiría mes a mes hasta diciembre de 1940.", "consejo": ""}
+  },
+  "avisos": {
+    "registro": "Registro en %s: perdiste %s.",
+    "cierre": "Sueldo, raciones y vigilancia: %s.",
+    "sin_dinero": "No te alcanza el dinero.",
+    "preparando": "Todavía se está preparando."
+  }
+}

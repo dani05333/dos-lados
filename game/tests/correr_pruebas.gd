@@ -6,11 +6,19 @@ const Recursos = preload("res://scripts/reglas/recursos.gd")
 const JuegoScript = preload("res://scripts/autoload/juego.gd")
 const ContenidoScript = preload("res://scripts/autoload/contenido.gd")
 const Tema = preload("res://scripts/tema.gd")
+const Red = preload("res://scripts/reglas/red.gd")
+const Hex = preload("res://scripts/reglas/hex.gd")
+const Movimiento = preload("res://scripts/reglas/movimiento.gd")
+const Combate = preload("res://scripts/reglas/combate.gd")
+const Enemigo = preload("res://scripts/reglas/enemigo.gd")
 
 var _fallos: int = 0
 
 
 func _init() -> void:
+	# Primero, que cada script compile: si uno tiene errores, algunas pruebas podrían correr igual.
+	for script: Script in [Recursos, JuegoScript, ContenidoScript, Tema, Red, Hex, Movimiento, Combate, Enemigo]:
+		_igual(script.can_instantiate(), true, "compila %s" % script.resource_path.get_file())
 	var r: Dictionary = Recursos.aplicar({"peligro": 9, "dinero": 1}, {"peligro": 5, "dinero": -4})
 	_igual(r["peligro"], 10, "el peligro no pasa de 10")
 	_igual(r["dinero"], 0, "el dinero no baja de 0")
@@ -20,6 +28,11 @@ func _init() -> void:
 	_probar_juego()
 	_probar_contenido()
 	_probar_tema()
+	_probar_red()
+	_probar_hex()
+	_probar_movimiento()
+	_probar_combate()
+	_probar_enemigo()
 
 	print("Pruebas: %s" % ("todo bien" if _fallos == 0 else "%d fallaron" % _fallos))
 	quit(0 if _fallos == 0 else 1)
@@ -73,6 +86,96 @@ func _probar_tema() -> void:
 	var letra_boton: Font = tema.get_font("font", "Button")
 	var alto: float = caja.get_minimum_size().y + letra_boton.get_height(Tema.TAMANO_BOTON)
 	_igual(alto >= 88, true, "los botones miden al menos 88 px de alto")
+
+
+func _probar_red() -> void:
+	var imprenta := {"costo": 3, "produce": {"red": 2}, "riesgo": 3}
+	_igual(Red.produccion(imprenta, 2), {"red": 4}, "una pieza de nivel 2 produce el doble")
+	_igual(Red.riesgo(imprenta, 3), 5, "cada nivel extra suma 1 de riesgo")
+	_igual(Red.riesgo({"riesgo": 0}, 3), 0, "una pieza sin riesgo sigue sin riesgo")
+	_igual(Red.costo_mejora(imprenta, 1), 6, "mejorar a nivel 2 cuesta el doble")
+	_igual(Red.probabilidad_registro(0, 9), 0.0, "un barrio sin riesgo nunca tiene registro")
+	_igual(Red.probabilidad_registro(40, 10) <= 0.9, true, "un registro nunca es seguro")
+	var cierre := Red.cierre_de_mes({"comida": 1}, 9, {"dinero": 1, "comida": -1})
+	_igual(cierre.get("peligro"), 1, "una red con mucho riesgo sube el peligro")
+	_igual(cierre.get("salud"), -1, "sin comida baja la salud")
+
+
+func _probar_hex() -> void:
+	var bien := true
+	for x in 10:
+		for y in 14:
+			var c := Vector2i(x, y)
+			if Hex.desde_punto(Hex.centro(c, 56.0), 56.0) != c:
+				bien = false
+			if Hex.desde_punto(Hex.centro(c, 56.0) + Vector2(30, 20), 56.0) != c:
+				bien = false
+	_igual(bien, true, "tocar cerca del centro de una casilla da esa casilla")
+	_igual(Hex.vecinos(Vector2i(3, 4)).size(), 6, "cada casilla tiene 6 vecinas")
+	var a_un_paso := true
+	for v in Hex.vecinos(Vector2i(3, 4)) + Hex.vecinos(Vector2i(4, 4)):
+		if Hex.distancia(v, Vector2i(3, 4)) != 1 and Hex.distancia(v, Vector2i(4, 4)) != 1:
+			a_un_paso = false
+	_igual(a_un_paso, true, "las vecinas están a 1 paso")
+	_igual(Hex.distancia(Vector2i(0, 0), Vector2i(3, 0)), 3, "tres columnas son tres pasos")
+	_igual(Hex.distancia(Vector2i(0, 0), Vector2i(0, 5)), 5, "cinco filas son cinco pasos")
+
+
+func _probar_movimiento() -> void:
+	# Un mapa de 5×5 de llano (costo 1), con un bosque (costo 2) y un lago (0) en (2, 1).
+	var costos: Dictionary = {}
+	for x in 5:
+		for y in 5:
+			costos[Vector2i(x, y)] = 1
+	costos[Vector2i(1, 0)] = 2
+	costos[Vector2i(2, 1)] = 0
+	var nada: Dictionary = {}
+	var alcance := Movimiento.alcanzables(Vector2i(0, 0), 1, costos, nada, nada)
+	_igual(alcance.has(Vector2i(0, 1)), true, "con 1 punto llega al llano vecino")
+	_igual(alcance.has(Vector2i(1, 0)), false, "con 1 punto no entra al bosque")
+	alcance = Movimiento.alcanzables(Vector2i(2, 0), 3, costos, nada, nada)
+	_igual(alcance.has(Vector2i(2, 1)), false, "nunca entra al lago")
+	var ruta := Movimiento.ruta(alcance, Vector2i(2, 2))
+	_igual(ruta.size(), 3, "rodea el lago por un camino de 3 casillas")
+	_igual(ruta[-1], Vector2i(2, 2), "la ruta termina en el destino")
+	var enemigo: Dictionary = {Vector2i(0, 2): true}
+	alcance = Movimiento.alcanzables(Vector2i(0, 0), 5, costos, enemigo, nada)
+	_igual(alcance.has(Vector2i(0, 2)), false, "no entra donde hay un enemigo")
+	var zona := Movimiento.alrededor([Vector2i(0, 3)] as Array[Vector2i])
+	alcance = Movimiento.alcanzables(Vector2i(0, 0), 5, costos, nada, zona)
+	_igual(alcance.has(Vector2i(0, 2)), true, "puede llegar junto al enemigo")
+	_igual(alcance.has(Vector2i(0, 4)), false, "pero ahí se detiene y no pasa de largo")
+
+
+func _probar_combate() -> void:
+	var sano := Combate.dano(4, 10, 10, 4, 0, 0)
+	_igual(sano, 4, "infantería contra infantería en llano quita 4")
+	_igual(Combate.dano(4, 10, 10, 4, 2, 0) < sano, true, "el bosque protege")
+	_igual(Combate.dano(4, 5, 10, 4, 0, 0) < sano, true, "una unidad herida pega más suave")
+	_igual(Combate.dano(1, 1, 10, 9, 3, -1), 1, "un ataque siempre quita al menos 1")
+	_igual(Combate.contraataque(4, 10, 10, 4, 0, 0), 2, "el contraataque pega la mitad")
+	_igual(Combate.a_su_alcance(Vector2i(0, 0), Vector2i(2, 0), 2), true, "la artillería alcanza a 2 casillas")
+	_igual(Combate.a_su_alcance(Vector2i(0, 0), Vector2i(2, 0), 1), false, "la infantería solo alcanza a 1")
+
+
+func _probar_enemigo() -> void:
+	var candidatos := [
+		{"casilla": Vector2i(1, 0), "vida": 8},
+		{"casilla": Vector2i(0, 1), "vida": 3},
+		{"casilla": Vector2i(5, 5), "vida": 1},
+	]
+	_igual(Enemigo.elegir_objetivo(Vector2i(0, 0), 1, candidatos), 1, "ataca al más débil que esté a su alcance")
+	_igual(Enemigo.elegir_objetivo(Vector2i(9, 0), 1, candidatos), -1, "si nadie está a su alcance, no ataca")
+	var lejos: Array = [Vector2i(0, 13)]
+	_igual(Enemigo.mejor_destino(Vector2i(0, 0), [Vector2i(0, 1)], lejos, 1, {}), Vector2i(0, 0),
+		"si todos están lejos, se queda quieto")
+	var cerca: Array = [Vector2i(0, 4)]
+	var opciones: Array = [Vector2i(0, 0), Vector2i(0, 1), Vector2i(0, 2), Vector2i(0, 3)]
+	_igual(Enemigo.mejor_destino(Vector2i(0, 0), opciones, cerca, 1, {}), Vector2i(0, 3),
+		"se acerca hasta quedar a distancia de ataque")
+	var con_bosque: Array = [Vector2i(0, 2), Vector2i(1, 2)]
+	_igual(Enemigo.mejor_destino(Vector2i(0, 0), con_bosque, [Vector2i(0, 5)], 3, {Vector2i(1, 2): 2}),
+		Vector2i(1, 2), "a igual distancia, prefiere el bosque")
 
 
 func _igual(obtenido: Variant, esperado: Variant, que: String) -> void:

@@ -79,3 +79,10 @@ Pendiente: los textos de resultado de «repartir» y «tanque» dependen de lo e
 - `es_cierta`: `true`, `false` o `null` (no se puede opinar, por ejemplo una carta).
 - `si`: condición sobre una marca (`"rosen=1"`, `"oster!=1"`) o `null`.
 - `efectos`: salud, comida, dinero, peligro, red, ayudados, criterio.
+
+## Batallas en hexágonos (desde 2026-12-12)
+- `data/terrenos.json`: `terrenos` con `id`, `letra` (la que se usa en el mapa), `nombre`, `color`, `movimiento` (costo para entrar; 0 = no se puede) y `defensa`.
+- `data/unidades.json`: `unidades` con `id`, `nombre`, `ataque`, `defensa`, `vida`, `movimiento` (puntos por turno) y `alcance` (casillas a las que puede atacar).
+- `data/batallas/<id>.json`: `id`, `nombre`, `ancho`, `alto`, `filas` (un texto por fila, una letra de terreno por casilla), `jugador` (id del bando que maneja el jugador), `bandos` (`id`, `nombre`, `color`) y `unidades` (`tipo`, `bando`, `casilla: [columna, fila]`).
+- Además, en la batalla: `objetivo` (`casilla` que hay que tomar y `turnos` para lograrlo), `defiende: true` en una unidad que no se mueve (solo ataca) y `textos` (`victoria`, `derrota`).
+- `tests/validar_datos.gd` revisa todo esto.

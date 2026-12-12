@@ -1,0 +1,19 @@
+{
+  "paso": "de-tren-1918",
+  "volante": {
+    "texto": "No nos vencieron. Nos traicionaron desde dentro.",
+    "pregunta": "El soldado sin brazo te pone un volante delante. No dice nada. Espera.",
+    "opciones": [
+      {
+        "texto": "Guardarlo en el bolsillo",
+        "resultado": "Lo doblas en cuatro. Casi no pesa. Esa noche, al colgar el abrigo en casa de tu madre, lo vuelves a encontrar.",
+        "marcas": {"volante": 1}
+      },
+      {
+        "texto": "Dejarlo caer",
+        "resultado": "El papel cae al andén. Antes de que llegues a la salida, alguien detrás de ti se agacha a recogerlo.",
+        "marcas": {"volante": 0}
+      }
+    ]
+  }
+}

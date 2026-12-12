@@ -3,6 +3,9 @@ extends Control
 
 const Tema = preload("res://scripts/tema.gd")
 const ESCENA := "res://scenes/escena.tscn"
+const PROTOTIPO := "res://scenes/prototipo/escena_animada.tscn"
+const PROTOTIPO_BASE := "res://scenes/prototipo/base_red.tscn"
+const BATALLA := "res://scenes/batalla/batalla.tscn"
 
 
 func _ready() -> void:
@@ -25,6 +28,12 @@ func _ready() -> void:
 	columna.add_child(_texto("¿Dónde te tocó nacer?", "Titulo"))
 	columna.add_child(_texto("La misma guerra, vista desde lados opuestos. Elige un país.", "TextoSuave"))
 
+	var hexagonos := Button.new()
+	hexagonos.text = "Probar: batalla en hexágonos"
+	hexagonos.custom_minimum_size = Vector2(0, 96)
+	hexagonos.pressed.connect(func() -> void: get_tree().change_scene_to_file(BATALLA))
+	columna.add_child(hexagonos)
+
 	# Si hay una partida guardada, se puede seguir donde quedó.
 	if Juego.cargar() and not Contenido.pais(Juego.pais).is_empty():
 		var seguir := Button.new()
@@ -36,6 +45,21 @@ func _ready() -> void:
 
 	for pais: Dictionary in Contenido.paises():
 		columna.add_child(_boton_pais(pais))
+
+	# Prototipo de escena animada (para decidir hacia dónde va el juego).
+	var prototipo := Button.new()
+	prototipo.theme_type_variation = "BotonSecundario"
+	prototipo.text = "Probar el prototipo animado"
+	prototipo.custom_minimum_size = Vector2(0, 96)
+	prototipo.pressed.connect(func() -> void: get_tree().change_scene_to_file(PROTOTIPO))
+	columna.add_child(prototipo)
+
+	var base := Button.new()
+	base.theme = Tema.crear(Contenido.pais("pl").get("colores", {}))
+	base.text = "Probar: tu red en Varsovia"
+	base.custom_minimum_size = Vector2(0, 96)
+	base.pressed.connect(func() -> void: get_tree().change_scene_to_file(PROTOTIPO_BASE))
+	columna.add_child(base)
 
 
 func _texto(contenido: String, variacion: String) -> Label:
