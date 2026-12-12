@@ -59,6 +59,8 @@ var _ocupado: bool = false
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(COLOR_FONDO)
 
+	if not Juego.batalla.is_empty():
+		id_batalla = Juego.batalla
 	_datos = Contenido.batalla(id_batalla)
 	_textos = _datos.get("textos", {})
 	_textos_generales = Contenido.textos_batalla()
@@ -369,6 +371,14 @@ func _avisar_turno() -> void:
 		_avisar("quedan_turnos", {"n": quedan}, COLOR_AVISO_MALO)
 	else:
 		_avisar("turno", {"n": turno})
+	_anotar_notas_del_turno()
+
+
+## Las notas que la batalla trae para este turno (lo que pasó de verdad en esos días).
+func _anotar_notas_del_turno() -> void:
+	for nota: Dictionary in _datos.get("notas", []):
+		if int(nota.get("turno", 0)) == turno:
+			_anotar(nota.get("texto", ""))
 
 
 ## Cada unidad enemiga, una por una: se acerca (si no está defendiendo) y ataca si puede.

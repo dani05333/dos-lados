@@ -28,10 +28,17 @@ func _ready() -> void:
 	columna.add_child(_texto("¿Dónde te tocó nacer?", "Titulo"))
 	columna.add_child(_texto("La misma guerra, vista desde lados opuestos. Elige un país.", "TextoSuave"))
 
+	var bzura := Button.new()
+	bzura.text = "Batalla del Bzura (1939)"
+	bzura.custom_minimum_size = Vector2(0, 96)
+	bzura.pressed.connect(_abrir_batalla.bind("bzura"))
+	columna.add_child(bzura)
+
 	var hexagonos := Button.new()
-	hexagonos.text = "Probar: batalla en hexágonos"
+	hexagonos.text = "Probar: mapa de prueba"
+	hexagonos.theme_type_variation = "BotonSecundario"
 	hexagonos.custom_minimum_size = Vector2(0, 96)
-	hexagonos.pressed.connect(func() -> void: get_tree().change_scene_to_file(BATALLA))
+	hexagonos.pressed.connect(_abrir_batalla.bind(""))
 	columna.add_child(hexagonos)
 
 	# Si hay una partida guardada, se puede seguir donde quedó.
@@ -91,3 +98,9 @@ func _elegir(id_pais: String) -> void:
 
 func _seguir() -> void:
 	get_tree().change_scene_to_file(ESCENA)
+
+
+## Abre una batalla de data/batallas/ ("" = el mapa de prueba).
+func _abrir_batalla(id: String) -> void:
+	Juego.batalla = id
+	get_tree().change_scene_to_file(BATALLA)

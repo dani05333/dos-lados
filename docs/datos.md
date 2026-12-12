@@ -84,5 +84,7 @@ Pendiente: los textos de resultado de «repartir» y «tanque» dependen de lo e
 - `data/terrenos.json`: `terrenos` con `id`, `letra` (la que se usa en el mapa), `nombre`, `color`, `movimiento` (costo para entrar; 0 = no se puede) y `defensa`.
 - `data/unidades.json`: `unidades` con `id`, `nombre`, `ataque`, `defensa`, `vida`, `movimiento` (puntos por turno) y `alcance` (casillas a las que puede atacar).
 - `data/batallas/<id>.json`: `id`, `nombre`, `ancho`, `alto`, `filas` (un texto por fila, una letra de terreno por casilla), `jugador` (id del bando que maneja el jugador), `bandos` (`id`, `nombre`, `color`) y `unidades` (`tipo`, `bando`, `casilla: [columna, fila]`).
+- Opcionales: `lugares` (`nombre`, `casilla`: se escriben sobre el mapa), `notas` (`turno` desde 2, `texto`: se anotan en el diario al empezar ese turno), `fecha`, `nota` (cómo se hizo el mapa). Una batalla real lleva `historica: true`, `verificado` y `fuentes` (ids de docs/historia/fuentes.md).
+- La caballería (`caballeria`) se dibuja con una sola diagonal.
 - Además, en la batalla: `objetivo` (`casilla` que hay que tomar y `turnos` para lograrlo), `defiende: true` en una unidad que no se mueve (solo ataca) y `textos` (`victoria`, `derrota`).
 - `tests/validar_datos.gd` revisa todo esto.

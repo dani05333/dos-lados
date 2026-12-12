@@ -2,6 +2,7 @@ extends Node2D
 ## Dibuja el mapa de hexágonos de una batalla. Solo dibuja: no maneja toques.
 
 const Hex = preload("res://scripts/reglas/hex.gd")
+const Tema = preload("res://scripts/tema.gd")
 
 const RADIO := 56.0
 const COLOR_BORDE := Color(0, 0, 0, 0.25)
@@ -15,6 +16,10 @@ var alto: int = 0
 ## Para cada fila, un texto con una letra por casilla (ver data/terrenos.json).
 var filas: Array = []
 var terrenos: Dictionary = {}
+## Nombres de lugares para escribir en el mapa: [{"nombre": "Kutno", "casilla": [x, y]}].
+var lugares: Array = []
+var _fuente: Font
+var _rotulos: Node2D
 ## La casilla tocada. Vector2i(-1, -1) si no hay ninguna.
 var elegida := Vector2i(-1, -1):
 	set(valor):
@@ -43,6 +48,15 @@ func cargar(batalla: Dictionary, tipos_de_terreno: Dictionary) -> void:
 	alto = int(batalla.get("alto", 0))
 	filas = batalla.get("filas", [])
 	terrenos = tipos_de_terreno
+	lugares = batalla.get("lugares", [])
+	_fuente = Tema.fuente(Tema.FUENTE_TITULO, 700)
+	# Los nombres van en una capa propia, encima de las unidades (z_index 1), para que no queden tapados.
+	if _rotulos == null:
+		_rotulos = Node2D.new()
+		_rotulos.z_index = 1
+		_rotulos.draw.connect(_dibujar_lugares)
+		add_child(_rotulos)
+	_rotulos.queue_redraw()
 	queue_redraw()
 
 
@@ -144,3 +158,14 @@ func _dibujar_objetivo(c: Vector2) -> void:
 	var asta := c + Vector2(22, -40)
 	draw_line(asta, asta + Vector2(0, 34), Color.BLACK, 3.0)
 	draw_colored_polygon(PackedVector2Array([asta, asta + Vector2(22, 7), asta + Vector2(0, 14)]), COLOR_OBJETIVO)
+
+
+## El nombre de cada lugar, en el borde de abajo de su casilla, con borde oscuro para que se lea.
+func _dibujar_lugares() -> void:
+	for lugar: Dictionary in lugares:
+		var c: Array = lugar.get("casilla", [0, 0])
+		var centro := Hex.centro(Vector2i(int(c[0]), int(c[1])), RADIO)
+		var nombre: String = lugar.get("nombre", "")
+		var base := centro + Vector2(-RADIO * 1.5, RADIO * 0.87 + 14)
+		_rotulos.draw_string_outline(_fuente, base, nombre, HORIZONTAL_ALIGNMENT_CENTER, RADIO * 3.0, 26, 8, Color(0, 0, 0, 0.8))
+		_rotulos.draw_string(_fuente, base, nombre, HORIZONTAL_ALIGNMENT_CENTER, RADIO * 3.0, 26, Color.WHITE)

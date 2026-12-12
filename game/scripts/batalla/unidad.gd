@@ -147,7 +147,8 @@ func _draw() -> void:
 	draw_rect(Rect2(barra.position, Vector2(barra.size.x * vida / maximo, barra.size.y)), verde)
 
 
-## Símbolos inspirados en los mapas militares: X = infantería, óvalo = tanques, punto = artillería.
+## Símbolos inspirados en los mapas militares: X = infantería, óvalo = tanques, punto = artillería,
+## una sola diagonal = caballería.
 func _dibujar_simbolo(centro: Vector2, tinta: Color) -> void:
 	var r := Rect2(centro - Vector2(22, 12), Vector2(44, 24))
 	draw_rect(r, tinta, false, 2.5)
@@ -163,3 +164,5 @@ func _dibujar_simbolo(centro: Vector2, tinta: Color) -> void:
 			draw_polyline(ovalo, tinta, 2.5, true)
 		"artilleria":
 			draw_circle(centro, 5.0, tinta)
+		"caballeria":
+			draw_line(Vector2(r.position.x, r.end.y), Vector2(r.end.x, r.position.y), tinta, 2.5)

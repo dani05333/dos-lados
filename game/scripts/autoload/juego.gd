@@ -17,6 +17,8 @@ var indicadores: Dictionary = {}   ## del prólogo: {"Ejército": 2, ...}
 var recursos: Dictionary = {}      ## del acto 2: salud, comida, dinero, peligro...
 var marcas: Dictionary = {}        ## decisiones que se recuerdan: {"rosen": 1}
 var red: Array = []                ## contactos puestos en la red
+## La batalla que se va a jugar (id de data/batallas/). Vacío = la de prueba. No se guarda (todavía).
+var batalla: String = ""
 
 ## Dónde se guarda. Las pruebas lo cambian para no tocar tu partida real.
 var ruta_guardado: String = RUTA_GUARDADO

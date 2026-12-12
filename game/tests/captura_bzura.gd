@@ -1,0 +1,38 @@
+extends SceneTree
+## Abre la batalla del Bzura y guarda imágenes: el comienzo, el mapa alejado y el diario.
+## Necesita ventana (no usar --headless). Correr con:
+## godot --path game --script res://tests/captura_bzura.gd -- <carpeta>
+
+var _carpeta: String = ""
+
+
+func _init() -> void:
+	_jugar.call_deferred()
+
+
+func _jugar() -> void:
+	var argumentos := OS.get_cmdline_user_args()
+	_carpeta = argumentos[0] if argumentos.size() > 0 else OS.get_user_data_dir()
+	root.size = Vector2i(720, 1280)
+	root.get_node("Juego").set("batalla", "bzura")
+	change_scene_to_file("res://scenes/batalla/batalla.tscn")
+	await _segundos(1.2)
+	_foto("a_inicio")
+	var batalla: Node = current_scene
+	var camara: Camera2D = batalla.get("camara")
+	camara.call("poner_zoom", 0.55)
+	await _segundos(3.0)
+	_foto("b_mapa_entero")
+	batalla.get("_panel_diario").call("abrir")
+	await _segundos(0.6)
+	_foto("c_diario")
+	quit()
+
+
+func _segundos(cuanto: float) -> void:
+	await create_timer(cuanto).timeout
+	await RenderingServer.frame_post_draw
+
+
+func _foto(nombre: String) -> void:
+	root.get_texture().get_image().save_png("%s/bzura_%s.png" % [_carpeta, nombre])

@@ -1,0 +1,75 @@
+{
+  "id": "bzura",
+  "nombre": "Batalla del Bzura",
+  "fecha": "9 al 19 de septiembre de 1939",
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F001", "F002", "F003", "F004", "F005"],
+  "nota": "Mapa aproximado: ciudades ubicadas por sus coordenadas (Wikidata) y ríos trazados a mano entre ellas. Cada hexágono mide unos 7 km. Un turno = un día, desde el 9 de septiembre. La posición de las unidades es de juego, no un orden de batalla exacto.",
+  "ancho": 16,
+  "alto": 13,
+  "filas": [
+    "RRRRR...........",
+    "....RRC.........",
+    "......RRRR...RRR",
+    "......C...RRRBBB",
+    "..........RBBBBB",
+    "..........R.BBB.",
+    "..C......RRC....",
+    "...RRRRRR.......",
+    "...RC...C.......",
+    ".CR.............",
+    ".CRR..C.........",
+    "...R.C..........",
+    "...R............"
+  ],
+  "lugares": [
+    { "nombre": "Płock",     "casilla": [6, 1] },
+    { "nombre": "Vístula",   "casilla": [8, 2] },
+    { "nombre": "Gąbin",     "casilla": [6, 3] },
+    { "nombre": "Kampinos",  "casilla": [14, 4] },
+    { "nombre": "Kutno",     "casilla": [2, 6] },
+    { "nombre": "Sochaczew", "casilla": [11, 6] },
+    { "nombre": "Bzura",     "casilla": [5, 7] },
+    { "nombre": "Piątek",    "casilla": [4, 8] },
+    { "nombre": "Łowicz",    "casilla": [8, 8] },
+    { "nombre": "Łęczyca",   "casilla": [1, 9] },
+    { "nombre": "Ozorków",   "casilla": [1, 10] },
+    { "nombre": "Głowno",    "casilla": [6, 10] },
+    { "nombre": "Stryków",   "casilla": [5, 11] }
+  ],
+  "jugador": "de",
+  "bandos": [
+    { "id": "de", "nombre": "Alemania", "color": "#5b6b7c" },
+    { "id": "pl", "nombre": "Polonia",  "color": "#9b2437" }
+  ],
+  "objetivo": { "casilla": [11, 6], "turnos": 8 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "de", "casilla": [2, 11] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [5, 10] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [7, 10] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [6, 11] },
+    { "tipo": "tanque",     "bando": "de", "casilla": [9, 10] },
+    { "tipo": "tanque",     "bando": "de", "casilla": [11, 9] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [12, 8] },
+
+    { "tipo": "infanteria", "bando": "pl", "casilla": [1, 9] },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [4, 8] },
+    { "tipo": "caballeria", "bando": "pl", "casilla": [6, 8] },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [8, 8] },
+    { "tipo": "caballeria", "bando": "pl", "casilla": [3, 6] },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [11, 6], "defiende": true },
+    { "tipo": "artilleria", "bando": "pl", "casilla": [11, 4], "defiende": true }
+  ],
+  "textos": {
+    "inicio": "Toma Sochaczew en 8 turnos y cierra la salida hacia Varsovia",
+    "diario_inicio": "Alemania invadió Polonia el 1 de septiembre de 1939. Ahora, el 9, dos ejércitos polacos atacan por sorpresa el flanco del 8.º Ejército, junto al río Bzura. Hay que contenerlos y cercarlos.",
+    "victoria": "19 de septiembre. Los polacos cercados se rinden: entre 100.000 y 170.000 soldados quedan prisioneros, y mueren unos 8.000 alemanes. Grupos polacos escapan de noche por el bosque de Kampinos hacia Varsovia. Tres días después, en Boryszew, cerca de Sochaczew, soldados alemanes fusilan a 50 prisioneros polacos de Bydgoszcz.",
+    "derrota": "En la historia real, los alemanes aguantaron el golpe en el flanco y el cerco se cerró. Esta vez no llegaste a tiempo. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 4, "texto": "12 de septiembre. La ofensiva polaca avanzó hacia Stryków y Ozorków, y tomó Łowicz." },
+    { "turno": 7, "texto": "Los polacos tienen el Bzura a la espalda y el Vístula a un lado. El 10.º Ejército, con muchos tanques, cierra el cerco al sureste de Sochaczew." },
+    { "turno": 8, "texto": "16 de septiembre. Empieza el ataque desde todos los lados. Cerca de 800 aviones apoyan a la infantería, y los polacos casi no pueden moverse de día." }
+  ]
+}

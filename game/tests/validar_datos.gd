@@ -21,6 +21,7 @@ func _init() -> void:
 	_validar_batallas()
 	_validar_unidades()
 	_validar_textos_batalla()
+	_validar_lugares_y_notas()
 
 	if errores.is_empty():
 		print("Datos: todo bien")
@@ -165,3 +166,30 @@ func _validar_textos_batalla() -> void:
 	for clave in ["titulo", "vacio", "turno"]:
 		if not datos.get("diario", {}).has(clave):
 			errores.append("textos_batalla.json: falta «diario.%s»" % clave)
+
+
+## Lugares con nombre dentro del mapa; notas con turno válido y texto.
+## Una batalla con historia real necesita «verificado» y «fuentes».
+func _validar_lugares_y_notas() -> void:
+	for archivo in DirAccess.get_files_at("res://data/batallas"):
+		if not archivo.ends_with(".json"):
+			continue
+		var ruta := "res://data/batallas/" + archivo
+		var batalla: Variant = _leer(ruta)
+		if not batalla is Dictionary:
+			continue
+		for lugar: Dictionary in batalla.get("lugares", []):
+			var c: Array = lugar.get("casilla", [])
+			if lugar.get("nombre", "") == "" or c.size() != 2 or c[0] < 0 or c[1] < 0 \
+					or c[0] >= batalla.get("ancho", 0) or c[1] >= batalla.get("alto", 0):
+				errores.append("%s: lugar mal puesto: %s" % [ruta, lugar])
+		var turnos := int(batalla.get("objetivo", {}).get("turnos", 0))
+		for nota: Dictionary in batalla.get("notas", []):
+			var t := int(nota.get("turno", 0))
+			if t < 2 or (turnos > 0 and t > turnos) or nota.get("texto", "") == "":
+				errores.append("%s: nota con turno fuera de rango o sin texto: %s" % [ruta, nota])
+		if batalla.get("historica", false):
+			if not batalla.has("verificado"):
+				errores.append("%s: falta «verificado»" % ruta)
+			if batalla.get("fuentes", []).is_empty():
+				errores.append("%s: una batalla histórica necesita «fuentes»" % ruta)

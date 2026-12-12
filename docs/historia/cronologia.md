@@ -1,4 +1,4 @@
-# Cronología usada en el juego
+﻿# Cronología usada en el juego
 
 Lista corta de los hechos que ya están en el juego, para no repetirlos ni contradecirlos. Detalle completo en los JSON. ✔ = verificado con fuente; ○ = sin verificar (todo el prototipo).
 
@@ -33,3 +33,14 @@ Lista corta de los hechos que ya están en el juego, para no repetirlos ni contr
 - ○ 10/1940 gueto de Varsovia; Hendaya y Montoire; Italia invade Grecia; deportación de Baden.
 - ○ 11/1940 cierre del gueto (16/11); Coventry; Mólotov en Berlín.
 - ○ 12/1940 Operación Compass; Directiva 21 (Barbarroja).
+
+## Batalla del Bzura (9 a 19 de septiembre de 1939)
+- ✔ 09/09 contraataque polaco (ejércitos Poznań y Pomorze) contra el flanco del 8.º Ejército (F001, F002, F003).
+- ✔ 12/09 ofensiva polaca hacia Stryków y Ozorków; toma de Łowicz (F003, F004).
+- ✔ 16/09 ataque concéntrico alemán con unos 800 aviones (F002, F004).
+- ✔ 19/09 rendición de los cercados: entre 100.000 y 170.000 prisioneros; unos 8.000 alemanes muertos (F002, F003, F004).
+- ✔ 22/09 Boryszew: 50 prisioneros polacos fusilados (F005).
+- ✔ Huida de restos polacos por el bosque de Kampinos hacia Varsovia (F003, F004).
+- ○ Pendiente: Sochaczew tomada el 15/09 (solo Wikipedia).
+- ○ Pendiente: Śladów, 18/09 (solo Wikipedia; cifras discutidas).
+- ○ Pendiente: refuerzos alemanes del 11/09 (solo Wikipedia).
