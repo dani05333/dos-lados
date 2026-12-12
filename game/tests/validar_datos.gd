@@ -23,6 +23,7 @@ func _init() -> void:
 	_validar_unidades()
 	_validar_textos_batalla()
 	_validar_bienvenida()
+	_validar_introduccion()
 	_validar_tutorial()
 	_validar_lugares_y_notas()
 	_validar_campana()
@@ -224,6 +225,38 @@ func _validar_bienvenida() -> void:
 		var pagina: Dictionary = paginas[i]
 		if str(pagina.get("titulo", "")) == "" or (pagina.get("parrafos", []) as Array).is_empty():
 			errores.append("textos_bienvenida.json: la página %d necesita «titulo» y «parrafos»" % (i + 1))
+
+
+## La introducción: textos de los botones y tarjetas con fecha, titular, texto,
+## «lugar» [latitud, longitud] dentro del mapa de Europa, «fuentes» y «verificado».
+func _validar_introduccion() -> void:
+	var datos: Variant = _leer("res://data/introduccion.json")
+	if not datos is Dictionary:
+		errores.append("introduccion.json: falta o está dañado")
+		return
+	for clave in ["saltar", "siguiente", "atras", "empezar"]:
+		if str(datos.get(clave, "")) == "":
+			errores.append("introduccion.json: falta «%s»" % clave)
+	var limites: Array = [-180.0, -90.0, 180.0, 90.0]
+	var mapa: Variant = _leer("res://data/mapa_europa.json")
+	if mapa is Dictionary and (mapa.get("limites", []) as Array).size() == 4:
+		limites = mapa.get("limites", [])
+	var tarjetas: Array = datos.get("tarjetas", [])
+	if tarjetas.is_empty():
+		errores.append("introduccion.json: no tiene tarjetas")
+	for i in tarjetas.size():
+		var tarjeta: Dictionary = tarjetas[i]
+		var nombre := "la tarjeta %d (%s)" % [i + 1, tarjeta.get("id", "sin id")]
+		for campo in ["id", "fecha", "titulo", "texto"]:
+			if str(tarjeta.get(campo, "")) == "":
+				errores.append("introduccion.json: a %s le falta «%s»" % [nombre, campo])
+		if not tarjeta.get("fuentes") is Array or not tarjeta.has("verificado"):
+			errores.append("introduccion.json: a %s le falta «fuentes» o «verificado»" % nombre)
+		var lugar: Variant = tarjeta.get("lugar")
+		if not lugar is Array or (lugar as Array).size() != 2 or not lugar[0] is float or not lugar[1] is float:
+			errores.append("introduccion.json: «lugar» de %s debe ser [latitud, longitud]" % nombre)
+		elif lugar[1] < limites[0] or lugar[0] < limites[1] or lugar[1] > limites[2] or lugar[0] > limites[3]:
+			errores.append("introduccion.json: «lugar» de %s está fuera del mapa" % nombre)
 
 
 ## Lugares con nombre dentro del mapa; notas con turno válido y texto.

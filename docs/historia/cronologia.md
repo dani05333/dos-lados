@@ -34,6 +34,18 @@ Lista corta de los hechos que ya están en el juego, para no repetirlos ni contr
 - ○ 11/1940 cierre del gueto (16/11); Coventry; Mólotov en Berlín.
 - ○ 12/1940 Operación Compass; Directiva 21 (Barbarroja).
 
+## Introducción histórica (1918 a 1939)
+- ✔ 11/11/1918 armisticio en Compiègne; el káiser huye a Holanda (F033, F034). ○ mito de la «traición desde dentro» (solo Wikipedia, F035).
+- ✔ 28/06/1919 Versalles: 13 % del territorio, franja para Polonia, 100.000 hombres, culpa de la guerra (F036, F037).
+- ✔ 1929 crac; 1932 seis millones sin trabajo, nazis cerca del 37 %; 30/01/1933 Hitler canciller; ley habilitante (F038, F039).
+- ✔ 1935 servicio militar; 1936 Renania; 1938 Austria y Múnich; 15/03/1939 resto de Checoslovaquia (F040, F041, F046).
+- ✔ 23/08/1939 pacto y protocolo secreto (F041, F042); 01/09 Gleiwitz y Westerplatte (F043, F044); 03/09 Reino Unido y Francia declaran la guerra; 17/09 invasión soviética (F041, F045).
+
+## El corredor polaco (1 a 4 de septiembre de 1939)
+- ✔ 01/09 Guderian entra en el corredor; al anochecer, carga de Krojanty contra infantería (no contra tanques: el mito nace de periodistas al día siguiente) (F050).
+- ✔ 02/09 cruce del Brda; la 9.ª y 27.ª divisiones y la Brigada Pomorska quedan aisladas (F048).
+- ✔ 03/09 se unen el 3.er y el 4.º Ejército en el Vístula; unos 15.000 prisioneros según los alemanes (F048, F044).
+
 ## Batalla del Bzura (9 a 19 de septiembre de 1939)
 - ✔ 09/09 contraataque polaco (ejércitos Poznań y Pomorze) contra el flanco del 8.º Ejército (F001, F002, F003).
 - ✔ 12/09 ofensiva polaca hacia Stryków y Ozorków; toma de Łowicz (F003, F004).

@@ -92,6 +92,12 @@ func textos_inicio() -> Dictionary:
 	return datos if datos is Dictionary else {}
 
 
+## La introducción histórica estilo noticiero (data/introduccion.json).
+func introduccion() -> Dictionary:
+	var datos: Variant = leer("introduccion.json")
+	return datos if datos is Dictionary else {}
+
+
 ## La bienvenida para quien entra por primera vez (data/textos_bienvenida.json).
 func textos_bienvenida() -> Dictionary:
 	var datos: Variant = leer("textos_bienvenida.json")

@@ -43,6 +43,12 @@ func agregar_marcador(id: String, lugar: Array, rotulo: String, a_la_izquierda: 
 	return marcador
 
 
+## Muestra u oculta los marcadores (la introducción los oculta mientras se acerca el mapa).
+func mostrar_marcadores(mostrar: bool) -> void:
+	for m in _marcadores:
+		m.visible = mostrar
+
+
 func elegir(id: String) -> void:
 	for m in _marcadores:
 		m.elegido = m.id == id

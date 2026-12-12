@@ -10,6 +10,7 @@ const Iconos = preload("res://scripts/iconos.gd")
 const MapaEuropa = preload("res://scripts/inicio/mapa_europa.gd")
 const Campana = preload("res://scripts/reglas/campana.gd")
 const Bienvenida = preload("res://scripts/inicio/bienvenida.gd")
+const Introduccion = preload("res://scripts/inicio/introduccion.gd")
 
 const BATALLA := "res://scenes/batalla/batalla.tscn"
 const LABORATORIO := "res://scenes/laboratorio.tscn"
@@ -58,9 +59,11 @@ func _ready() -> void:
 	if not ids.is_empty():
 		_elegir_batalla(Campana.la_que_toca(ids, Juego.mejores))
 
-	# Quien entra por primera vez ve la bienvenida.
+	# Quien entra por primera vez ve la bienvenida y después la introducción histórica.
 	if not Juego.vio_bienvenida:
 		_abrir_bienvenida()
+	elif not Juego.vio_introduccion:
+		_abrir_introduccion.call_deferred()
 
 
 func _armar_titulo() -> void:
@@ -281,7 +284,7 @@ func _abrir_pruebas() -> void:
 	_abrir_hoja(lab.get("titulo", ""), contenido)
 
 
-## El botón de información: «Cómo se juega» (la bienvenida otra vez) y «Fuentes».
+## El botón de información: «Cómo se juega» (la bienvenida otra vez), la introducción y «Fuentes».
 func _abrir_info() -> void:
 	var info: Dictionary = _textos.get("info", {})
 	var contenido := VBoxContainer.new()
@@ -290,6 +293,9 @@ func _abrir_info() -> void:
 		"como_se_juega": func() -> void:
 			_cerrar_hojas()
 			_abrir_bienvenida(),
+		"introduccion": func() -> void:
+			_cerrar_hojas()
+			_abrir_introduccion(),
 		"fuentes": func() -> void:
 			_cerrar_hojas()
 			_abrir_fuentes(),
@@ -306,8 +312,49 @@ func _abrir_info() -> void:
 
 func _abrir_bienvenida() -> void:
 	var bienvenida := Bienvenida.new()
-	bienvenida.terminada.connect(_poner_saludo)
+	bienvenida.terminada.connect(_al_terminar_bienvenida)
 	add_child(bienvenida)
+
+
+func _al_terminar_bienvenida() -> void:
+	_poner_saludo()
+	if not Juego.vio_introduccion:
+		_abrir_introduccion()
+
+
+## La introducción histórica sobre el mapa. Mientras dura se esconden la tarjeta,
+## el título, los iconos y los marcadores.
+func _abrir_introduccion() -> void:
+	_mostrar_interfaz(false)
+	var intro := Introduccion.new()
+	intro.mapa = _mapa
+	intro.terminada.connect(_al_terminar_introduccion)
+	add_child(intro)
+
+
+## Al terminar vuelve todo. Con «Empezar la batalla» elige la primera batalla y la abre.
+func _al_terminar_introduccion(empezar: bool) -> void:
+	var ids := _ids_campana()
+	if empezar and not ids.is_empty():
+		_mapa.mostrar_marcadores(true)
+		_elegir_batalla(ids[0])
+		_jugar()
+	else:
+		_mostrar_interfaz(true)
+
+
+func _mostrar_interfaz(mostrar: bool) -> void:
+	_mapa.mostrar_marcadores(mostrar)
+	var tween := create_tween().set_parallel()
+	var controles: Array[Control] = [_tarjeta, _titulo]
+	controles.append_array(_iconos)
+	for control in controles:
+		control.visible = true
+		tween.tween_property(control, "modulate:a", 1.0 if mostrar else 0.0, 0.3)
+	if not mostrar:
+		await tween.finished
+		for control in controles:
+			control.visible = false
 
 
 ## Abre la primera batalla de la campaña con el tutorial otra vez (de prueba: sin recompensas).
@@ -323,6 +370,7 @@ func _repetir_tutorial() -> void:
 func _como_alguien_nuevo() -> void:
 	Juego.poner_nombre("")
 	Juego.vio_bienvenida = false
+	Juego.vio_introduccion = false
 	Juego.vio_tutorial = false
 	Juego.guardar()
 	get_tree().reload_current_scene()

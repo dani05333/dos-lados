@@ -1,0 +1,75 @@
+{
+  "id": "corredor",
+  "nombre": "El corredor polaco",
+  "fecha": "1 al 4 de septiembre de 1939",
+  "fecha_inicio": "1939-09-01",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 2,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F036", "F044", "F048", "F050", "F051", "F002"],
+  "nota": "Mapa aproximado: Chojnice, Krojanty, Czersk, Tuchola y Świecie van por sus coordenadas (Wikidata, F051); los ríos Brda, Wda y Vístula y el bosque de Tuchola, trazados a mano entre ellas. Cada hexágono mide unos 7 km. Dos turnos por día (mañana y tarde), desde el 1 de septiembre. La posición de las unidades es de juego, no un orden de batalla exacto. Es la primera batalla: lleva el tutorial y es más fácil que las demás.",
+  "ancho": 16,
+  "alto": 13,
+  "filas": [
+    "....RBBB.RBBB..R",
+    "..B.RBB.BRBB...R",
+    "...B.RBBCRBB...R",
+    "..B..RBBBBRBB.R.",
+    "...C.BRBBBRBP.R.",
+    "....BBRPBBRBB.R.",
+    "....B.CRBBR..R..",
+    "...B..PRB..R.R..",
+    ".....B.RB..RR...",
+    "...B...R...CR...",
+    "..B....R.B..R...",
+    ".......R.....R..",
+    "....B..R..B..R.."
+  ],
+  "lugares": [
+    { "nombre": "Czersk",   "casilla": [8, 2] },
+    { "nombre": "Krojanty", "casilla": [4, 3] },
+    { "nombre": "Chojnice", "casilla": [3, 4] },
+    { "nombre": "Brda",     "casilla": [6, 4] },
+    { "nombre": "Tuchola",  "casilla": [6, 6] },
+    { "nombre": "Wda",      "casilla": [10, 5] },
+    { "nombre": "Vístula",  "casilla": [13, 6] },
+    { "nombre": "Świecie",  "casilla": [11, 9] }
+  ],
+  "jugador": "de",
+  "bandos": [
+    { "id": "de", "nombre": "Alemania", "color": "#5b6b7c" },
+    { "id": "pl", "nombre": "Polonia",  "color": "#9b2437" }
+  ],
+  "objetivo": { "casilla": [11, 9], "turnos": 8 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "de", "casilla": [0, 2] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [1, 4] },
+    { "tipo": "tanque",     "bando": "de", "casilla": [1, 6] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [0, 7] },
+    { "tipo": "tanque",     "bando": "de", "casilla": [2, 8] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [2, 10] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [15, 2], "llega": 5 },
+    { "tipo": "infanteria", "bando": "de", "casilla": [15, 5], "llega": 5 },
+
+    { "tipo": "infanteria", "bando": "pl", "casilla": [3, 4] },
+    { "tipo": "caballeria", "bando": "pl", "casilla": [4, 3] },
+    { "tipo": "caballeria", "bando": "pl", "casilla": [5, 9] },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [6, 6], "defiende": true },
+    { "tipo": "artilleria", "bando": "pl", "casilla": [8, 5] },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [8, 8] },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [11, 9], "defiende": true }
+  ],
+  "textos": {
+    "inicio": "Cruza el corredor y llega a Świecie, junto al Vístula, en 8 turnos",
+    "diario_inicio": "Hacia las 4:45, el acorazado Schleswig-Holstein dispara sobre la Westerplatte, en Dánzig: empieza la guerra. Aquí, en el oeste, los tanques de Guderian entran en el corredor polaco, la franja que separa Prusia Oriental del resto de Alemania. Tienen que cruzarlo hasta el Vístula.",
+    "victoria": "3 de septiembre. Las tropas alemanas que cruzaron el corredor se encuentran junto al Vístula con las que bajan de Prusia Oriental: el corredor queda cortado. Los alemanes informan de unos 15.000 prisioneros. El resto del Ejército Pomorze se retira hacia el sur; días después volverá a pelear en el Bzura.",
+    "derrota": "En la historia real, los alemanes cruzaron el corredor en tres días. Esta vez no llegaste a tiempo. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "Al anochecer, cerca de Krojanty, los ulanos polacos cargan a caballo contra infantería alemana y la dispersan. Llegan vehículos blindados y los barren con sus ametralladoras; muere su coronel. Al día siguiente, periodistas ven los caballos muertos y escriben que cargaron contra tanques. Es un mito: allí no había tanques." },
+    { "turno": 3, "texto": "Los alemanes cruzan el río Brda. La línea fuerte que temían encontrar no aparece." },
+    { "turno": 4, "texto": "Dos divisiones polacas, la 9.ª y la 27.ª, y la Brigada de Caballería Pomorska quedan aisladas en el corredor." },
+    { "turno": 5, "texto": "Por el Vístula llegan tropas del 3.er Ejército, que bajan desde Prusia Oriental. Los dos ejércitos alemanes están por unirse." }
+  ]
+}
