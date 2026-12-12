@@ -223,8 +223,9 @@ func _jugar() -> void:
 	_abrir_batalla(_elegida)
 
 
-func _abrir_batalla(id: String) -> void:
+func _abrir_batalla(id: String, de_prueba: bool = false) -> void:
 	Juego.batalla = id
+	Juego.de_prueba = de_prueba
 	get_tree().change_scene_to_file(BATALLA)
 
 
@@ -232,17 +233,23 @@ func _abrir_batalla(id: String) -> void:
 
 func _abrir_pruebas() -> void:
 	var lab: Dictionary = _textos.get("pruebas", {})
-	var opciones: Dictionary = lab.get("opciones", {})
+	var opciones: Dictionary = lab.get("opciones", {}).duplicate()
 	var contenido := VBoxContainer.new()
 	contenido.add_theme_constant_override("separation", 16)
 	contenido.add_child(_parrafo(lab.get("texto", ""), "TextoSuave"))
-	var acciones := {
-		"prueba": _abrir_batalla.bind(""),
+	var acciones := {}
+	# Cada batalla de la campaña, para probarla sin haber ganado las anteriores.
+	var plantilla: String = opciones.get("batalla", "{nombre}")
+	for id: String in _ids_campana():
+		opciones["batalla_" + id] = plantilla.format({"nombre": Contenido.batalla(id).get("nombre", id)})
+		acciones["batalla_" + id] = _abrir_batalla.bind(id, true)
+	acciones.merge({
+		"prueba": _abrir_batalla.bind("", true),
 		"tren": func() -> void: get_tree().change_scene_to_file(PROTOTIPO),
 		"red": func() -> void: get_tree().change_scene_to_file(PROTOTIPO_BASE),
 		"prologo_de": _prologo.bind("de"),
 		"prologo_pl": _prologo.bind("pl"),
-	}
+	})
 	for clave: String in acciones:
 		var boton := Button.new()
 		boton.theme_type_variation = "BotonSecundario"

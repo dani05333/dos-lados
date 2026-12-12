@@ -20,6 +20,8 @@ var marcas: Dictionary = {}        ## decisiones que se recuerdan: {"rosen": 1}
 var red: Array = []                ## contactos puestos en la red
 ## La batalla que se va a jugar (id de data/batallas/). Vacío = la de prueba. No se guarda (todavía).
 var batalla: String = ""
+## true si la batalla se abrió desde «Pruebas»: no da recompensas ni cuenta para la campaña.
+var de_prueba: bool = false
 ## Lo que cada país fue ganando en las batallas: país -> {"mando", "botin", "experiencia": {tipo: n}, "mejoras": {id: nivel}}.
 var ejercitos: Dictionary = {}
 ## El mejor resultado de cada batalla ganada: id -> {"mando", "botin", "experiencia"}.

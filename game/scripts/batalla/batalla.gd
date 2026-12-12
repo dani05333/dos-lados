@@ -634,7 +634,7 @@ func _terminar(victoria: bool) -> void:
 	# Si ganas, lo principal es seguir la campaña (en el mapa se abre la batalla siguiente).
 	if victoria:
 		var seguir := Button.new()
-		seguir.text = palabras.get("seguir", "")
+		seguir.text = palabras.get("volver" if Juego.de_prueba else "seguir", "")
 		seguir.custom_minimum_size = Vector2(0, 96)
 		seguir.pressed.connect(func() -> void: get_tree().change_scene_to_file(INICIO))
 		columna.add_child(seguir)
@@ -663,6 +663,10 @@ func _terminar(victoria: bool) -> void:
 func _dar_recompensa() -> void:
 	if not _datos.get("historica", false):
 		return
+	# Desde «Pruebas»: se avisa en la tarjeta final, pero no se guarda nada.
+	_hubo_victoria_historica = true
+	if Juego.de_prueba:
+		return
 	var vivas: Dictionary = {}
 	for u in _unidades_de(jugador):
 		var tipo: String = u.tipo.get("id", "")
@@ -683,9 +687,9 @@ func _lineas_de_recompensa() -> Array[Label]:
 	if not _hubo_victoria_historica:
 		return lineas
 	var textos: Dictionary = _textos_generales.get("recompensas", {})
-	if Recompensas.esta_vacia(recompensa):
+	if Juego.de_prueba or Recompensas.esta_vacia(recompensa):
 		var nada := Label.new()
-		nada.text = textos.get("nada_nuevo", "")
+		nada.text = textos.get("de_prueba" if Juego.de_prueba else "nada_nuevo", "")
 		nada.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		nada.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		nada.add_theme_font_size_override("font_size", 26)

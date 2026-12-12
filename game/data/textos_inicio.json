@@ -11,6 +11,7 @@
     "titulo": "Pruebas",
     "texto": "Pruebas y versiones anteriores del juego.",
     "opciones": {
+      "batalla": "Probar: {nombre}",
       "prueba": "Mapa de prueba",
       "tren": "Escena animada: el tren de 1918",
       "red": "Construir: tu red en Varsovia",

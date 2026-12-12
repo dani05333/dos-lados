@@ -24,13 +24,15 @@
     "derrota": "Derrota",
     "reintentar": "Reintentar",
     "jugar_de_nuevo": "Jugar de nuevo",
-    "seguir": "Seguir la campaña"
+    "seguir": "Seguir la campaña",
+    "volver": "Volver al inicio"
   },
   "recompensas": {
     "mando": "+{n} puntos de mando",
     "botin": "+{n} de botín de guerra (material capturado)",
     "experiencia": "Experiencia de {tipo}: +{n}",
-    "nada_nuevo": "Ya habías ganado esta batalla así o mejor: esta vez no hay recompensa nueva."
+    "nada_nuevo": "Ya habías ganado esta batalla así o mejor: esta vez no hay recompensa nueva.",
+    "de_prueba": "Batalla abierta desde Pruebas: no da recompensas ni avanza la campaña."
   },
   "meses": ["enero", "febrero", "marzo", "abril", "mayo", "junio",
             "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
