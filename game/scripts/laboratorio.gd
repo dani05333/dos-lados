@@ -83,7 +83,7 @@ func _ready() -> void:
 
 ## Empieza en el primer país que tenga algo para gastar (o en el primero de la lista).
 func _pais_inicial() -> String:
-	var paises := Contenido.paises()
+	var paises := Contenido.paises_jugables()
 	for p: Dictionary in paises:
 		var e := Juego.ejercito(p.get("id", ""))
 		if int(e.get("mando", 0)) > 0 or int(e.get("botin", 0)) > 0:
@@ -96,7 +96,7 @@ func _elegir_pais(id: String) -> void:
 	theme = Tema.crear(Contenido.pais(id).get("colores", {}))
 	for hijo in _pestanas.get_children():
 		hijo.queue_free()
-	for p: Dictionary in Contenido.paises():
+	for p: Dictionary in Contenido.paises_jugables():
 		var pestana := Button.new()
 		pestana.text = p.get("nombre", "")
 		pestana.custom_minimum_size = Vector2(0, 88)
@@ -176,7 +176,10 @@ func _llenar_mejoras(ejercito: Dictionary) -> void:
 	_seccion(textos)
 	var fecha := Reglas.fecha_del_pais(_pais, Contenido.batallas_con_fecha(), Juego.mejores)
 	var meses: Array = Contenido.textos_batalla().get("meses", [])
-	for mejora: Dictionary in Reglas.mejoras_de(_datos_mejoras.get("mejoras", []), _pais):
+	var lista := Reglas.mejoras_de(_datos_mejoras.get("mejoras", []), _pais)
+	if lista.is_empty():
+		_contenido.add_child(_texto(textos.get("sin_mejoras", ""), "TextoSuave"))
+	for mejora: Dictionary in lista:
 		var existe := Reglas.disponible(mejora, fecha)
 		var nivel := Reglas.nivel(ejercito, mejora)
 		var maximo := int(mejora.get("niveles", 1))

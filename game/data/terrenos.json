@@ -5,6 +5,7 @@
     { "id": "rio",     "letra": "R", "nombre": "Río",     "color": "#5b8fb0", "movimiento": 3, "defensa": -1 },
     { "id": "ciudad",  "letra": "C", "nombre": "Ciudad",  "color": "#a39a8a", "movimiento": 1, "defensa": 3 },
     { "id": "pantano", "letra": "P", "nombre": "Pantano", "color": "#7c8a6a", "movimiento": 3, "defensa": 1 },
-    { "id": "lago",    "letra": "L", "nombre": "Lago",    "color": "#4f7fa3", "movimiento": 0, "defensa": 0 }
+    { "id": "lago",    "letra": "L", "nombre": "Lago",    "color": "#4f7fa3", "movimiento": 0, "defensa": 0 },
+    { "id": "hielo",   "letra": "H", "nombre": "Lago helado", "color": "#c9d8e2", "movimiento": 2, "defensa": -1 }
   ]
 }

@@ -1,0 +1,76 @@
+{
+  "id": "suomussalmi",
+  "nombre": "Batalla de Suomussalmi",
+  "fecha": "11 de diciembre de 1939 al 7 de enero de 1940",
+  "fecha_inicio": "1939-12-11",
+  "dias_por_turno": 3,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F016", "F017", "F018"],
+  "nota": "Mapa aproximado: el pueblo, el lago Kiantajärvi y Juntusranta van por sus coordenadas (Wikidata, F016); el resto (lagos de la carretera de Raate, Hulkonniemi, Piispajärvi) por su posición relativa según F017 y F018. Casi todo es bosque. Un turno = tres días, desde el 11 de diciembre. La posición de las unidades es de juego, no un orden de batalla exacto. Puolanka queda unos 60 km al oeste, fuera del mapa: el camino del borde izquierdo va hacia allá.",
+  "ancho": 16,
+  "alto": 13,
+  "filas": [
+    "BBBBBBBBBBHHBBBB",
+    "BBBB.BBBBHH.BB.B",
+    "BBBBBBBBBHHBPBBB",
+    "BBPPBBBBHHBBBBBB",
+    "BBBBBBBHHBBBPBBB",
+    "BBBBB.HHBBBBBBBB",
+    "BBBBBBHHBBHBPPBB",
+    "......C.........",
+    "BBBPBBBBBBHBBBBB",
+    "BBBBBBBBBBBBBPBB",
+    "BBBPBBBBHHBBBBBB",
+    "BBBBBBBBHHBBBPBB",
+    "BBBBBBBBBBBBBBBB"
+  ],
+  "lugares": [
+    { "nombre": "Piispajärvi",   "casilla": [4, 1] },
+    { "nombre": "Kiantajärvi",   "casilla": [10, 1] },
+    { "nombre": "Juntusranta",   "casilla": [14, 1] },
+    { "nombre": "Hulkonniemi",   "casilla": [5, 5] },
+    { "nombre": "Suomussalmi",   "casilla": [6, 7] },
+    { "nombre": "hacia Puolanka", "casilla": [1, 7] },
+    { "nombre": "Kuivasjärvi",   "casilla": [10, 6] },
+    { "nombre": "Kuormajärvi",   "casilla": [10, 8] },
+    { "nombre": "carretera de Raate", "casilla": [12, 7] },
+    { "nombre": "Raate",         "casilla": [15, 7] },
+    { "nombre": "Vuokkijärvi",   "casilla": [8, 10] }
+  ],
+  "jugador": "fi",
+  "bandos": [
+    { "id": "fi", "nombre": "Finlandia",      "color": "#2f5d8a" },
+    { "id": "su", "nombre": "Unión Soviética", "color": "#8a2a22" }
+  ],
+  "objetivo": { "casilla": [6, 7], "turnos": 9 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "fi", "casilla": [2, 6] },
+    { "tipo": "infanteria", "bando": "fi", "casilla": [2, 8] },
+    { "tipo": "infanteria", "bando": "fi", "casilla": [3, 3] },
+    { "tipo": "infanteria", "bando": "fi", "casilla": [5, 10] },
+    { "tipo": "infanteria", "bando": "fi", "casilla": [9, 4] },
+    { "tipo": "infanteria", "bando": "fi", "casilla": [9, 8] },
+    { "tipo": "infanteria", "bando": "fi", "casilla": [11, 9] },
+
+    { "tipo": "infanteria", "bando": "su", "casilla": [6, 7], "defiende": true },
+    { "tipo": "infanteria", "bando": "su", "casilla": [5, 5] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [7, 8] },
+    { "tipo": "artilleria", "bando": "su", "casilla": [5, 8], "defiende": true },
+    { "tipo": "tanque",     "bando": "su", "casilla": [12, 7] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [13, 7] },
+    { "tipo": "tanque",     "bando": "su", "casilla": [14, 7] },
+    { "tipo": "artilleria", "bando": "su", "casilla": [15, 7] }
+  ],
+  "textos": {
+    "inicio": "Recupera Suomussalmi en 9 turnos y no dejes pasar a los que vienen por la carretera de Raate",
+    "diario_inicio": "Es la Guerra de Invierno. El 8 de diciembre de 1939, la 163.ª División soviética llegó al pueblo de Suomussalmi, que estaba quemado. El 11, el grupo del coronel Siilasvuo ataca para rodearlo: no logra tomarlo, pero corta la carretera de Raate, por donde avanza la 44.ª División.",
+    "victoria": "7 de enero de 1940. La 163.ª División huyó por el hielo del lago y la 44.ª quedó destrozada en la carretera de Raate, con casi todo su material pesado abandonado en el camino. Murieron miles de soldados soviéticos, muchos por el frío; las cifras discrepan mucho. Al comandante de la 44.ª, Vinogradov, lo fusilaron después los propios soviéticos.",
+    "derrota": "En la historia real, los finlandeses rodearon el pueblo y cortaron la carretera, y las dos divisiones soviéticas quedaron atrapadas en el bosque. Esta vez no lo lograste. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 6, "texto": "El 27 de diciembre, el destacamento de Kari ataca Hulkonniemi desde el oeste." },
+    { "turno": 7, "texto": "El 29 de diciembre, la 163.ª División se retira por el hielo del lago Kiantajärvi, hacia Juntusranta." },
+    { "turno": 8, "texto": "El 1 de enero, la 9.ª División finlandesa ataca a la 44.ª en la carretera de Raate y la corta en bolsas aisladas, los «motti»." }
+  ]
+}

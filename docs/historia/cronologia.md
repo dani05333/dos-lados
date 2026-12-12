@@ -44,3 +44,11 @@ Lista corta de los hechos que ya están en el juego, para no repetirlos ni contr
 - ○ Pendiente: Sochaczew tomada el 15/09 (solo Wikipedia).
 - ○ Pendiente: Śladów, 18/09 (solo Wikipedia; cifras discutidas).
 - ○ Pendiente: refuerzos alemanes del 11/09 (solo Wikipedia).
+
+## Batalla de Suomussalmi (Guerra de Invierno) — usada en `batallas/suomussalmi.json`
+- 8/12/1939: la 163.ª División soviética llega al pueblo quemado de Suomussalmi (F017).
+- 11/12/1939: el grupo del coronel Siilasvuo ataca para rodear el pueblo; no lo toma, pero corta la carretera de Raate (F017).
+- 27/12/1939: el destacamento de Kari ataca Hulkonniemi desde el oeste (F017).
+- 29/12/1939: la 163.ª se retira por el hielo del lago Kiantajärvi hacia Juntusranta (F017).
+- 1/01/1940: la 9.ª División finlandesa corta a la 44.ª en bolsas («motti») en la carretera de Raate; el 7/01 quedan destruidas (F018).
+- Después: Vinogradov, comandante de la 44.ª, es fusilado por los soviéticos (F018).

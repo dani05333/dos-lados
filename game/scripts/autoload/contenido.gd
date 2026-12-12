@@ -116,3 +116,15 @@ func batallas_con_fecha() -> Array:
 		var datos := batalla(b.get("id", ""))
 		lista.append({"id": b.get("id", ""), "jugador": datos.get("jugador", ""), "fecha_inicio": datos.get("fecha_inicio", "")})
 	return lista
+
+
+## Los países que juegas en la campaña (los que ganaron alguna batalla), en orden de aparición.
+func paises_jugables() -> Array:
+	var lista: Array = []
+	var vistos := {}
+	for b: Dictionary in batallas_con_fecha():
+		var id: String = b.get("jugador", "")
+		if not vistos.has(id) and not pais(id).is_empty():
+			vistos[id] = true
+			lista.append(pais(id))
+	return lista

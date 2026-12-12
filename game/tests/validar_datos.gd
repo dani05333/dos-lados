@@ -169,6 +169,9 @@ func _validar_textos_batalla() -> void:
 	for clave in ["titulo", "vacio", "turno"]:
 		if not datos.get("diario", {}).has(clave):
 			errores.append("textos_batalla.json: falta «diario.%s»" % clave)
+	for clave in ["victoria", "derrota", "reintentar", "jugar_de_nuevo", "seguir"]:
+		if not datos.get("final", {}).has(clave):
+			errores.append("textos_batalla.json: falta «final.%s»" % clave)
 
 
 ## Lugares con nombre dentro del mapa; notas con turno válido y texto.

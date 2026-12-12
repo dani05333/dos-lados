@@ -39,9 +39,13 @@ static func alcanzables(origen: Vector2i, puntos: int, costos: Dictionary,
 
 
 ## Las casillas que hay que recorrer para llegar a «destino», sin contar el origen.
+## Si el destino ya trae su «camino» guardado (porque se borraron casillas de paso), usa ese.
 static func ruta(alcance: Dictionary, destino: Vector2i) -> Array[Vector2i]:
 	var camino: Array[Vector2i] = []
 	if not alcance.has(destino):
+		return camino
+	if alcance[destino].has("camino"):
+		camino.assign(alcance[destino]["camino"])
 		return camino
 	var actual := destino
 	while alcance[actual]["desde"] != actual:

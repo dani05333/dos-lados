@@ -15,13 +15,14 @@ const Diario = preload("res://scripts/reglas/diario.gd")
 const Fechas = preload("res://scripts/reglas/fechas.gd")
 const Recompensas = preload("res://scripts/reglas/recompensas.gd")
 const Laboratorio = preload("res://scripts/reglas/laboratorio.gd")
+const Campana = preload("res://scripts/reglas/campana.gd")
 
 var _fallos: int = 0
 
 
 func _init() -> void:
 	# Primero, que cada script compile: si uno tiene errores, algunas pruebas podrían correr igual.
-	for script: Script in [Recursos, JuegoScript, ContenidoScript, Tema, Red, Hex, Movimiento, Combate, Enemigo, Diario, Fechas, Recompensas, Laboratorio]:
+	for script: Script in [Recursos, JuegoScript, ContenidoScript, Tema, Red, Hex, Movimiento, Combate, Enemigo, Diario, Fechas, Recompensas, Laboratorio, Campana]:
 		_igual(script.can_instantiate(), true, "compila %s" % script.resource_path.get_file())
 	var r: Dictionary = Recursos.aplicar({"peligro": 9, "dinero": 1}, {"peligro": 5, "dinero": -4})
 	_igual(r["peligro"], 10, "el peligro no pasa de 10")
@@ -41,6 +42,7 @@ func _init() -> void:
 	_probar_fechas()
 	_probar_recompensas()
 	_probar_laboratorio()
+	_probar_campana()
 
 	print("Pruebas: %s" % ("todo bien" if _fallos == 0 else "%d fallaron" % _fallos))
 	quit(0 if _fallos == 0 else 1)
@@ -151,6 +153,16 @@ func _probar_movimiento() -> void:
 	var ruta := Movimiento.ruta(alcance, Vector2i(2, 2))
 	_igual(ruta.size(), 3, "rodea el lago por un camino de 3 casillas")
 	_igual(ruta[-1], Vector2i(2, 2), "la ruta termina en el destino")
+	# Pasar por una casilla con una unidad propia: se borra del alcance, pero el camino guardado sigue sirviendo.
+	var llano := {}
+	for x in 4:
+		llano[Vector2i(x, 0)] = 1
+	var por_fila := Movimiento.alcanzables(Vector2i(0, 0), 3, llano, {}, {})
+	for d: Vector2i in por_fila:
+		por_fila[d]["camino"] = Movimiento.ruta(por_fila, d)
+	por_fila.erase(Vector2i(1, 0))
+	_igual(Movimiento.ruta(por_fila, Vector2i(2, 0)), [Vector2i(1, 0), Vector2i(2, 0)] as Array[Vector2i],
+		"se puede pasar por una casilla propia aunque no se pueda terminar ahí")
 	var enemigo: Dictionary = {Vector2i(0, 2): true}
 	alcance = Movimiento.alcanzables(Vector2i(0, 0), 5, costos, enemigo, nada)
 	_igual(alcance.has(Vector2i(0, 2)), false, "no entra donde hay un enemigo")
@@ -297,3 +309,16 @@ func _igual(obtenido: Variant, esperado: Variant, que: String) -> void:
 	else:
 		_fallos += 1
 		print("  MAL ", que, ": esperaba ", esperado, " y salió ", obtenido)
+
+
+func _probar_campana() -> void:
+	print("Campaña")
+	var ids := ["bzura", "suomussalmi", "sedan"]
+	_igual(Campana.estados(ids, {}), {"bzura": "actual", "suomussalmi": "bloqueada", "sedan": "bloqueada"},
+		"al empezar solo se puede jugar la primera")
+	_igual(Campana.estados(ids, {"bzura": {}}), {"bzura": "ganada", "suomussalmi": "actual", "sedan": "bloqueada"},
+		"ganar una abre la siguiente")
+	_igual(Campana.la_que_toca(ids, {"bzura": {}}), "suomussalmi", "toca la primera sin ganar")
+	_igual(Campana.la_que_toca(ids, {"bzura": {}, "suomussalmi": {}, "sedan": {}}), "sedan", "si ganaste todas, la última")
+	_igual(Campana.anterior(ids, "suomussalmi"), "bzura", "para abrir una hay que ganar la anterior")
+	_igual(Campana.anterior(ids, "bzura"), "", "la primera no necesita nada")

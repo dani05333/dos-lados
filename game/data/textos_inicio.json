@@ -3,6 +3,9 @@
   "subtitulo": "La Segunda Guerra Mundial, batalla por batalla",
   "juegas_con": "Juegas con {bando}, el bando que ganó",
   "jugar": "Jugar",
+  "jugar_otra_vez": "Jugar otra vez",
+  "boton_bloqueada": "Bloqueada",
+  "bloqueada": "Se abre al ganar {anterior}.",
   "cerrar": "Cerrar",
   "pruebas": {
     "titulo": "Pruebas",

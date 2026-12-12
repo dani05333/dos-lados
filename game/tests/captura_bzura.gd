@@ -1,9 +1,10 @@
 extends SceneTree
-## Abre la batalla del Bzura y guarda imágenes: el comienzo, el mapa alejado y el diario.
+## Abre una batalla real (por defecto el Bzura) y guarda imágenes: el comienzo, el mapa alejado y el diario.
 ## Necesita ventana (no usar --headless). Correr con:
-## godot --path game --script res://tests/captura_bzura.gd -- <carpeta>
+## godot --path game --script res://tests/captura_bzura.gd -- <carpeta> [id de batalla]
 
 var _carpeta: String = ""
+var _id: String = "bzura"
 
 
 func _init() -> void:
@@ -14,7 +15,9 @@ func _jugar() -> void:
 	var argumentos := OS.get_cmdline_user_args()
 	_carpeta = argumentos[0] if argumentos.size() > 0 else OS.get_user_data_dir()
 	root.size = Vector2i(720, 1280)
-	root.get_node("Juego").set("batalla", "bzura")
+	if argumentos.size() > 1:
+		_id = argumentos[1]
+	root.get_node("Juego").set("batalla", _id)
 	# Guarda en un archivo de prueba: así no cambia la partida real.
 	root.get_node("Juego").set("ruta_guardado", "user://captura_partida.json")
 	change_scene_to_file("res://scenes/batalla/batalla.tscn")
@@ -49,4 +52,4 @@ func _segundos(cuanto: float) -> void:
 
 
 func _foto(nombre: String) -> void:
-	root.get_texture().get_image().save_png("%s/bzura_%s.png" % [_carpeta, nombre])
+	root.get_texture().get_image().save_png("%s/%s_%s.png" % [_carpeta, _id, nombre])

@@ -8,6 +8,7 @@ extends Control
 const Tema = preload("res://scripts/tema.gd")
 const Iconos = preload("res://scripts/iconos.gd")
 const MapaEuropa = preload("res://scripts/inicio/mapa_europa.gd")
+const Campana = preload("res://scripts/reglas/campana.gd")
 
 const BATALLA := "res://scenes/batalla/batalla.tscn"
 const LABORATORIO := "res://scenes/laboratorio.tscn"
@@ -22,6 +23,8 @@ var _tarjeta: PanelContainer
 var _fecha: Label
 var _nombre: Label
 var _bando: Label
+var _boton_jugar: Button
+var _estados: Dictionary = {}
 var _elegida: String = ""
 var _capa_hojas: Control
 var _titulo: Control
@@ -30,6 +33,7 @@ var _iconos: Array[Button] = []
 
 func _ready() -> void:
 	theme = Tema.crear(Tema.NEUTRO)
+	Juego.cargar()
 	_textos = Contenido.textos_inicio()
 
 	var fondo := ColorRect.new()
@@ -47,10 +51,10 @@ func _ready() -> void:
 	_capa_hojas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_capa_hojas)
 
-	# Empieza elegida la primera batalla de la campaña.
-	var campana := Contenido.campana()
-	if not campana.is_empty():
-		_elegir_batalla(campana[0].get("id", ""))
+	# Empieza elegida la batalla que toca jugar.
+	var ids := _ids_campana()
+	if not ids.is_empty():
+		_elegir_batalla(Campana.la_que_toca(ids, Juego.mejores))
 
 
 func _armar_titulo() -> void:
@@ -83,8 +87,14 @@ func _armar_mapa() -> void:
 	add_child(_mapa)
 	_mapa.cargar(Contenido.mapa_europa())
 	for b: Dictionary in Contenido.campana():
-		_mapa.agregar_marcador(b.get("id", ""), b.get("lugar", [0, 0]), b.get("rotulo", ""))
+		_mapa.agregar_marcador(b.get("id", ""), b.get("lugar", [0, 0]), b.get("rotulo", ""), b.get("rotulo_a_la_izquierda", false))
+	_estados = Campana.estados(_ids_campana(), Juego.mejores)
+	_mapa.poner_estados(_estados)
 	_mapa.batalla_elegida.connect(_elegir_batalla)
+
+
+func _ids_campana() -> Array:
+	return Contenido.campana().map(func(b: Dictionary) -> String: return b.get("id", ""))
 
 
 ## Los iconos redondos del costado derecho, sobre el mapa.
@@ -153,11 +163,11 @@ func _armar_tarjeta() -> void:
 	var espacio := Control.new()
 	espacio.custom_minimum_size = Vector2(0, 10)
 	columna.add_child(espacio)
-	var jugar := Button.new()
-	jugar.text = _textos.get("jugar", "Jugar")
-	jugar.custom_minimum_size = Vector2(0, 96)
-	jugar.pressed.connect(_jugar)
-	columna.add_child(jugar)
+	_boton_jugar = Button.new()
+	_boton_jugar.text = _textos.get("jugar", "Jugar")
+	_boton_jugar.custom_minimum_size = Vector2(0, 96)
+	_boton_jugar.pressed.connect(_jugar)
+	columna.add_child(_boton_jugar)
 
 
 ## Llena la tarjeta con los datos de la batalla (de su propio JSON).
@@ -173,6 +183,17 @@ func _elegir_batalla(id: String) -> void:
 	_nombre.text = datos.get("nombre", "")
 	var plantilla: String = _textos.get("juegas_con", "")
 	_bando.text = plantilla.format({"bando": nombre_bando})
+	_boton_jugar.disabled = false
+	_boton_jugar.text = _textos.get("jugar", "Jugar")
+	match _estados.get(id, ""):
+		Campana.GANADA:
+			_boton_jugar.text = _textos.get("jugar_otra_vez", "")
+		Campana.BLOQUEADA:
+			var anterior := Contenido.batalla(Campana.anterior(_ids_campana(), id))
+			var aviso: String = _textos.get("bloqueada", "")
+			_bando.text = aviso.format({"anterior": anterior.get("nombre", "")})
+			_boton_jugar.text = _textos.get("boton_bloqueada", "")
+			_boton_jugar.disabled = true
 	# Un pequeño salto para que se note el cambio.
 	_tarjeta.pivot_offset = _tarjeta.size / 2.0
 	var tween := _tarjeta.create_tween()
@@ -182,7 +203,7 @@ func _elegir_batalla(id: String) -> void:
 
 ## Acerca el mapa al marcador, oscurece la pantalla y abre la batalla.
 func _jugar() -> void:
-	if _elegida.is_empty():
+	if _elegida.is_empty() or _boton_jugar.disabled:
 		return
 	var lugar: Array = [0, 0]
 	for b: Dictionary in Contenido.campana():

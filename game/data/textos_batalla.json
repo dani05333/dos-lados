@@ -16,6 +16,13 @@
     "fecha": "{dia} de {mes}",
     "final": "Al terminar"
   },
+  "final": {
+    "victoria": "Victoria",
+    "derrota": "Derrota",
+    "reintentar": "Reintentar",
+    "jugar_de_nuevo": "Jugar de nuevo",
+    "seguir": "Seguir la campaña"
+  },
   "recompensas": {
     "mando": "+{n} puntos de mando",
     "botin": "+{n} de botín de guerra (material capturado)",

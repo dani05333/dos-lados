@@ -15,7 +15,8 @@
     "mejorar": "Mejorar · {costo}",
     "completa": "Completa",
     "llega": "Todavía no existe · llega en {mes} de {anio}",
-    "bloqueada": "Más adelante"
+    "bloqueada": "Más adelante",
+    "sin_mejoras": "Las mejoras de este país todavía se están investigando con fuentes. Llegarán pronto."
   },
   "refuerzos": {
     "titulo": "Refuerzos",

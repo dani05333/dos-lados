@@ -1,6 +1,7 @@
 {
   "nota": "Batallas en el orden en que se juegan. «lugar» es [latitud, longitud] del marcador en el mapa de Europa. El resto (nombre, fecha, bando) sale del JSON de cada batalla.",
   "batallas": [
-    { "id": "bzura", "lugar": [52.15, 19.85], "rotulo": "Bzura" }
+    { "id": "bzura", "lugar": [52.15, 19.85], "rotulo": "Bzura" },
+    { "id": "suomussalmi", "lugar": [64.89, 28.89], "rotulo": "Suomussalmi", "rotulo_a_la_izquierda": true }
   ]
 }

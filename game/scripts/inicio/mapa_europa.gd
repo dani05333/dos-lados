@@ -30,11 +30,12 @@ func cargar(datos: Dictionary) -> void:
 
 
 ## Agrega un marcador de batalla en [latitud, longitud].
-func agregar_marcador(id: String, lugar: Array, rotulo: String) -> Marcador:
+func agregar_marcador(id: String, lugar: Array, rotulo: String, a_la_izquierda: bool = false) -> Marcador:
 	var marcador := Marcador.new()
 	marcador.id = id
 	marcador.lugar = Vector2(lugar[1], lugar[0])
 	marcador.rotulo = rotulo
+	marcador.rotulo_a_la_izquierda = a_la_izquierda
 	marcador.tocado.connect(_al_tocar_marcador)
 	add_child(marcador)
 	_marcadores.append(marcador)
@@ -96,3 +97,9 @@ func _draw() -> void:
 		var cerrado := puntos.duplicate()
 		cerrado.append(puntos[0])
 		draw_polyline(cerrado, COSTA, 1.5, true)
+
+
+## Pinta cada marcador según su estado en la campaña (id → «actual», «ganada» o «bloqueada»).
+func poner_estados(estados: Dictionary) -> void:
+	for m in _marcadores:
+		m.estado = estados.get(m.id, "actual")

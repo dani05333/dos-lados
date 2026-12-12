@@ -333,6 +333,10 @@ func calcular_alcance(unidad: Unidad) -> Dictionary:
 			bloqueadas[u.casilla] = true
 	var alcance := Movimiento.alcanzables(unidad.casilla, unidad.puntos_de_movimiento(),
 		mapa.costos(), bloqueadas, Movimiento.alrededor(enemigas))
+	# Se puede pasar por casillas con unidades propias, pero no terminar ahí.
+	# Por eso cada destino guarda su camino completo antes de borrar esas casillas.
+	for destino: Vector2i in alcance:
+		alcance[destino]["camino"] = Movimiento.ruta(alcance, destino)
 	for u in unidades:
 		if u != unidad:
 			alcance.erase(u.casilla)
@@ -562,9 +566,10 @@ func _terminar(victoria: bool) -> void:
 	columna.add_theme_constant_override("separation", 24)
 	tarjeta.add_child(columna)
 
+	var palabras: Dictionary = _textos_generales.get("final", {})
 	var titulo := Label.new()
 	titulo.theme_type_variation = "Titulo"
-	titulo.text = "Victoria" if victoria else "Derrota"
+	titulo.text = palabras.get("victoria" if victoria else "derrota", "")
 	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	columna.add_child(titulo)
 	var texto := Label.new()
@@ -575,19 +580,21 @@ func _terminar(victoria: bool) -> void:
 	for linea in _lineas_de_recompensa():
 		columna.add_child(linea)
 
+	# Si ganas, lo principal es seguir la campaña (en el mapa se abre la batalla siguiente).
+	if victoria:
+		var seguir := Button.new()
+		seguir.text = palabras.get("seguir", "")
+		seguir.custom_minimum_size = Vector2(0, 96)
+		seguir.pressed.connect(func() -> void: get_tree().change_scene_to_file(INICIO))
+		columna.add_child(seguir)
 	# Si pierdes, la única forma de seguir es reintentar.
 	var reintentar := Button.new()
-	reintentar.text = "Reintentar" if not victoria else "Jugar de nuevo"
+	reintentar.text = palabras.get("jugar_de_nuevo" if victoria else "reintentar", "")
+	if victoria:
+		reintentar.theme_type_variation = "BotonSecundario"
 	reintentar.custom_minimum_size = Vector2(0, 96)
 	reintentar.pressed.connect(func() -> void: get_tree().reload_current_scene())
 	columna.add_child(reintentar)
-	if victoria:
-		var volver := Button.new()
-		volver.theme_type_variation = "BotonSecundario"
-		volver.text = "Volver al inicio"
-		volver.custom_minimum_size = Vector2(0, 96)
-		volver.pressed.connect(func() -> void: get_tree().change_scene_to_file(INICIO))
-		columna.add_child(volver)
 
 	tarjeta.scale = Vector2(0.8, 0.8)
 	tarjeta.pivot_offset = Vector2(300, 150)
