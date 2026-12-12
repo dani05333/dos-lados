@@ -36,6 +36,8 @@
     { "tipo": "artilleria", "bando": "b", "casilla": [7, 4], "defiende": true }
   ],
   "textos": {
+    "inicio": "Toma la ciudad antes de que pasen 8 turnos",
+    "diario_inicio": "Mapa de prueba. Aquí no pasó nada real: sirve para aprender a mover las unidades. Hay que tomar la ciudad del centro, que el enemigo defiende con infantería y artillería.",
     "victoria": "La ciudad es tuya.",
     "derrota": "No llegaste a tiempo. Inténtalo de nuevo."
   }

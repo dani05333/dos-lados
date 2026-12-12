@@ -20,6 +20,7 @@ func _init() -> void:
 
 	_validar_batallas()
 	_validar_unidades()
+	_validar_textos_batalla()
 
 	if errores.is_empty():
 		print("Datos: todo bien")
@@ -151,3 +152,16 @@ func _validar_unidades() -> void:
 				errores.append("%s: el objetivo está fuera del mapa" % ruta)
 			if int(objetivo.get("turnos", 0)) <= 0:
 				errores.append("%s: el objetivo necesita «turnos» mayor que 0" % ruta)
+
+
+## Los textos generales de las batallas que el código usa.
+func _validar_textos_batalla() -> void:
+	var datos: Variant = _leer("res://data/textos_batalla.json")
+	if not datos is Dictionary:
+		return
+	for clave in ["turno", "turno_enemigo", "quedan_turnos", "ultimo_turno", "enemiga_destruida", "propia_destruida"]:
+		if not datos.get("avisos", {}).has(clave):
+			errores.append("textos_batalla.json: falta el aviso «%s»" % clave)
+	for clave in ["titulo", "vacio", "turno"]:
+		if not datos.get("diario", {}).has(clave):
+			errores.append("textos_batalla.json: falta «diario.%s»" % clave)

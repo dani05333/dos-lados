@@ -12,6 +12,12 @@ const CamaraMapa = preload("res://scripts/batalla/camara_mapa.gd")
 const Movimiento = preload("res://scripts/reglas/movimiento.gd")
 const Combate = preload("res://scripts/reglas/combate.gd")
 const Enemigo = preload("res://scripts/reglas/enemigo.gd")
+const Diario = preload("res://scripts/reglas/diario.gd")
+const Avisos = preload("res://scripts/batalla/avisos.gd")
+const PanelDiario = preload("res://scripts/batalla/panel_diario.gd")
+
+const COLOR_AVISO_BUENO := Color("#ffd34d")
+const COLOR_AVISO_MALO := Color("#ff6b5a")
 
 const SIN_CASILLA := Vector2i(-1, -1)
 const COLOR_FONDO := Color("#2b2f26")
@@ -29,8 +35,14 @@ var turnos_maximos: int = 0
 ## true cuando la batalla ya terminó (ganada o perdida).
 var terminada: bool = false
 var ganada: bool = false
+var diario := Diario.new()
 
 var _datos: Dictionary = {}
+## Textos de esta batalla (de su JSON) y textos generales (de textos_batalla.json).
+var _textos: Dictionary = {}
+var _textos_generales: Dictionary = {}
+var _avisos: Avisos
+var _panel_diario: PanelDiario
 var _capa_unidades: Node2D
 var _hud: CanvasLayer
 var _boton_terminar: Button
@@ -48,6 +60,8 @@ func _ready() -> void:
 	RenderingServer.set_default_clear_color(COLOR_FONDO)
 
 	_datos = Contenido.batalla(id_batalla)
+	_textos = _datos.get("textos", {})
+	_textos_generales = Contenido.textos_batalla()
 	mapa = MapaHex.new()
 	mapa.cargar(_datos, Contenido.terrenos())
 	var objetivo: Dictionary = _datos.get("objetivo", {})
@@ -66,6 +80,26 @@ func _ready() -> void:
 	camara.tocado.connect(_tocar)
 
 	_armar_hud()
+	_empezar.call_deferred()
+
+
+## Al comenzar: el aviso grande con lo que hay que hacer, y la primera página del diario.
+func _empezar() -> void:
+	await _esperar(0.4)
+	_avisos.mostrar(_textos.get("inicio", ""), COLOR_AVISO_BUENO, true)
+	_anotar(_textos.get("diario_inicio", ""))
+
+
+# --- Avisos y diario ----------------------------------------------------------
+
+## Un aviso flotante con un texto de textos_batalla.json ({n} y {nombre} se reemplazan).
+func _avisar(clave: String, datos: Dictionary = {}, color: Color = Color.WHITE, grande: bool = false) -> void:
+	_avisos.mostrar(_texto_aviso(clave, datos), color, grande)
+
+
+func _anotar(texto: String) -> void:
+	diario.anotar(turno, texto)
+	_panel_diario.actualizar()
 
 
 func _crear_unidades() -> void:
@@ -130,17 +164,23 @@ func _armar_hud() -> void:
 	_boton_terminar.offset_bottom = -20
 	_boton_terminar.pressed.connect(_terminar_turno)
 	_hud.add_child(_boton_terminar)
-	_actualizar_turno("")
+	_actualizar_turno()
+
+	_avisos = Avisos.new()
+	_hud.add_child(_avisos)
+
+	# El diario, debajo del botón de volver.
+	_panel_diario = PanelDiario.new()
+	_hud.add_child(_panel_diario)
+	_panel_diario.armar(diario, _textos_generales.get("diario", {}), Vector2(20, 128))
 
 
-## Muestra «Turno 2 / 8», o un aviso como «Turno del enemigo».
-func _actualizar_turno(aviso: String) -> void:
-	if not aviso.is_empty():
-		_etiqueta_turno.text = aviso
-	elif turnos_maximos > 0:
-		_etiqueta_turno.text = "Turno %d / %d" % [turno, turnos_maximos]
+## El contador de turnos de la esquina: «3 / 8». Lo demás se avisa flotando.
+func _actualizar_turno() -> void:
+	if turnos_maximos > 0:
+		_etiqueta_turno.text = "%d / %d" % [turno, turnos_maximos]
 	else:
-		_etiqueta_turno.text = "Turno %d" % turno
+		_etiqueta_turno.text = str(turno)
 
 
 # --- Tu turno ---------------------------------------------------------------
@@ -272,7 +312,18 @@ func _defensa_terreno(unidad: Unidad) -> int:
 
 func _quitar(unidad: Unidad) -> void:
 	unidades.erase(unidad)
+	var datos := {"nombre": unidad.tipo.get("nombre", "")}
+	if unidad.bando == jugador:
+		_avisar("propia_destruida", datos, COLOR_AVISO_MALO)
+	else:
+		_avisar("enemiga_destruida", datos, COLOR_AVISO_BUENO)
+	_anotar(_texto_aviso("propia_destruida" if unidad.bando == jugador else "enemiga_destruida", datos))
 	await unidad.morir()
+
+
+func _texto_aviso(clave: String, datos: Dictionary) -> String:
+	var plantilla: String = _textos_generales.get("avisos", {}).get(clave, "")
+	return plantilla.format(datos)
 
 
 func _esperar(segundos: float) -> void:
@@ -287,7 +338,8 @@ func _terminar_turno() -> void:
 	_soltar()
 	_ocupado = true
 	_boton_terminar.disabled = true
-	_actualizar_turno("Turno del enemigo")
+	_avisar("turno_enemigo", {}, COLOR_AVISO_MALO)
+	await _esperar(0.6)
 	await _jugar_enemigo()
 	_ocupado = false
 	if terminada:
@@ -303,7 +355,20 @@ func _terminar_turno() -> void:
 		u.movida = false
 		u.ataco = false
 	_boton_terminar.disabled = false
-	_actualizar_turno("")
+	_actualizar_turno()
+	_avisar_turno()
+
+
+## «Turno 3», y si queda poco tiempo, un aviso más grande.
+func _avisar_turno() -> void:
+	var quedan := turnos_maximos - turno + 1
+	if turnos_maximos > 0 and quedan == 1:
+		_avisar("ultimo_turno", {}, COLOR_AVISO_MALO, true)
+	elif turnos_maximos > 0 and quedan <= 3:
+		_avisar("turno", {"n": turno})
+		_avisar("quedan_turnos", {"n": quedan}, COLOR_AVISO_MALO)
+	else:
+		_avisar("turno", {"n": turno})
 
 
 ## Cada unidad enemiga, una por una: se acerca (si no está defendiendo) y ataca si puede.
@@ -371,7 +436,8 @@ func _terminar(victoria: bool) -> void:
 	ganada = victoria
 	_soltar()
 	_boton_terminar.disabled = true
-	var textos: Dictionary = _datos.get("textos", {})
+	var textos: Dictionary = _textos
+	_anotar(textos.get("victoria" if victoria else "derrota", ""))
 
 	var velo := ColorRect.new()
 	velo.color = Color(0, 0, 0, 0.0)
@@ -421,3 +487,5 @@ func _terminar(victoria: bool) -> void:
 	var tween := tarjeta.create_tween().set_parallel()
 	tween.tween_property(tarjeta, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(tarjeta, "modulate:a", 1.0, 0.25)
+	# El diario queda encima, para poder releer la batalla antes de seguir.
+	_hud.move_child(_panel_diario, -1)

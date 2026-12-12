@@ -1,0 +1,15 @@
+{
+  "avisos": {
+    "turno": "Turno {n}",
+    "turno_enemigo": "Turno del enemigo",
+    "quedan_turnos": "Quedan {n} turnos",
+    "ultimo_turno": "Último turno",
+    "enemiga_destruida": "Unidad enemiga destruida: {nombre}",
+    "propia_destruida": "Perdiste una unidad: {nombre}"
+  },
+  "diario": {
+    "titulo": "Diario",
+    "vacio": "Todavía no hay nada anotado.",
+    "turno": "Turno {n}"
+  }
+}

@@ -23,6 +23,8 @@ func _jugar() -> void:
 	await _segundos(0.5)
 	var batalla: Node = current_scene
 	_foto("a_inicio")
+	await _segundos(0.6)
+	_foto("a2_aviso_inicio")
 
 	_tocar_casilla(batalla, Vector2i(2, 10))
 	await _segundos(0.3)
@@ -48,10 +50,15 @@ func _jugar() -> void:
 	batalla.call("_terminar_turno")
 	await _segundos(0.6)
 	_foto("d_turno_enemigo")
-	await _segundos(5.0)
+	await _segundos(4.6)
 	print("turno: ", batalla.get("turno"), "  unidades: ", batalla.get("unidades").size())
 	_foto("e_tu_turno")
 
+	batalla.get("_panel_diario").call("abrir")
+	await _segundos(0.6)
+	_foto("g_diario")
+	batalla.get("_panel_diario").call("cerrar_hoja")
+	await _segundos(0.4)
 	batalla.call("_terminar", true)
 	await _segundos(0.6)
 	_foto("f_victoria")

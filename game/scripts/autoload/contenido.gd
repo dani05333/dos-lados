@@ -74,3 +74,9 @@ func tipos_de_unidad() -> Dictionary:
 		for u: Dictionary in datos.get("unidades", []):
 			por_id[u.get("id", "")] = u
 	return por_id
+
+
+## Textos generales de las batallas (avisos y diario), de data/textos_batalla.json.
+func textos_batalla() -> Dictionary:
+	var datos: Variant = leer("textos_batalla.json")
+	return datos if datos is Dictionary else {}
