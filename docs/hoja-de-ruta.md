@@ -31,7 +31,7 @@ Primero que funcione; después, que se vea bonito.
 - [ ] Más batallas terrestres de 1940–1941, cada una con el país que ganó (las aéreas o navales, como la Batalla de Inglaterra, no encajan con el mapa de hexágonos).
 - [x] Fronteras de 1939 en el mapa de Europa: cada país con su color y su nombre.
 - [x] El territorio cambia al ganar: el mapa pasa a cómo quedó Europa después de cada batalla (Polonia repartida, Finlandia, Francia ocupada), con una animación.
-- [ ] Soldados en el mapa: dónde estaba cada ejército en esa fecha (verificado por el historiador), con una ficha al tocarlo.
+- [x] Soldados en el mapa: dónde estaba cada ejército en esa fecha (verificado por el historiador), con una ficha al tocarlo.
 - [ ] Que se vea bonito: unidades dibujadas, terreno con textura, sonidos (radio, artillería, viento).
 - [ ] Exportar a Android (APK) y probar en un celular real.
 

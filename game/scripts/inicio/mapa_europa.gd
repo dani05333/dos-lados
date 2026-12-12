@@ -1,11 +1,14 @@
 extends Control
 ## El mapa de Europa de la pantalla de inicio: costas, los países con su color y su nombre
 ## (una «foto» de Europa por fecha, de data/fronteras.json), una grilla suave de meridianos y
-## paralelos, y un marcador por batalla. Al pasar de una foto a otra, la nueva aparece despacio.
+## paralelos, un marcador por batalla y los ejércitos de esa fecha (data/ejercitos.json).
+## Al pasar de una foto a otra, la nueva aparece despacio (y sus ejércitos con ella).
 ## Proyección simple: longitud y latitud como x e y, con la longitud achicada por el coseno
 ## de la latitud media (así Europa no se ve estirada).
 
 const Marcador = preload("res://scripts/inicio/marcador.gd")
+const EjercitoEnMapa = preload("res://scripts/inicio/ejercito_en_mapa.gd")
+const Ejercitos = preload("res://scripts/reglas/ejercitos.gd")
 
 const MAR := Color("#2d4651")
 const TIERRA := Color("#d8ceb2")
@@ -17,8 +20,14 @@ const TAMANO_NOMBRE := 20
 const FECHA := Color(1, 1, 1, 0.85)
 const TAMANO_FECHA := 26
 const DURACION_CAMBIO := 2.5  ## segundos que tarda en aparecer la foto nueva
+const SEPARACION := 4.0        ## espacio mínimo entre dos fichitas de ejército
+const MARGEN_EJERCITOS := 6.0  ## distancia mínima de una fichita al borde del mapa
+const PASADAS_SEPARAR := 60
+const DISTANCIA_GUIA := 8.0    ## si una fichita se movió más que esto, se dibuja la línea a su lugar
 
 signal batalla_elegida(id: String)
+## Se tocó un ejército: sus datos (de data/ejercitos.json) y su país {"nombre", "color"}.
+signal ejercito_elegido(ejercito: Dictionary, pais: Dictionary)
 
 ## [oeste, sur, este, norte] en grados.
 var limites: Array = [-12.0, 34.0, 42.0, 71.0]
@@ -38,12 +47,27 @@ var _viejas_en_pantalla: Array[Dictionary] = []
 ## 0 = solo se ve la foto vieja; 1 = solo la nueva.
 var _mezcla: float = 1.0
 var _nombre_foto: String = ""
+var _indice_foto: int = -1
+## data/ejercitos.json (vacío si todavía no existe).
+var _datos_ejercitos: Dictionary = {}
+## Cada país de fronteras.json → {"nombre", "color"}.
+var _paises: Dictionary = {}
+## Los ejércitos de la foto que se ve. Van en su propia capa, debajo de los marcadores de batalla.
+var _ejercitos: Array[EjercitoEnMapa] = []
+var _capa_ejercitos: Control
+## Zonas del mapa (en sus coordenadas) que los ejércitos no deben tapar: por ejemplo, los
+## botones redondos de la pantalla de inicio que quedan encima del mapa.
+var obstaculos_extra: Array[Rect2] = []:
+	set(valor):
+		obstaculos_extra = valor
+		_ubicar_ejercitos()
 
 
 func cargar(datos: Dictionary) -> void:
 	limites = datos.get("limites", limites)
 	_tierras = datos.get("tierras", [])
 	clip_contents = true
+	_asegurar_capa_ejercitos()
 	resized.connect(_recalcular)
 	_recalcular()
 
@@ -51,6 +75,14 @@ func cargar(datos: Dictionary) -> void:
 ## Las fotos de Europa (data/fronteras.json). No dibuja nada hasta que se llama a mostrar_foto().
 func cargar_fronteras(datos: Dictionary) -> void:
 	_fotos = datos.get("estados", [])
+	_paises = Ejercitos.paises(datos)
+
+
+## Los ejércitos de cada foto (data/ejercitos.json). Si ya se ve una foto, aparecen enseguida.
+func cargar_ejercitos(datos: Dictionary) -> void:
+	_datos_ejercitos = datos
+	if _indice_foto >= 0:
+		_poner_ejercitos(false)
 
 
 ## Las fechas de las fotos ("AAAA-MM-DD"), en orden.
@@ -65,6 +97,8 @@ func mostrar_foto(indice: int, animar: bool = false) -> void:
 	_viejas = _regiones if animar else ([] as Array[Dictionary])
 	_regiones = _armar_regiones(_fotos[indice])
 	_nombre_foto = _fotos[indice].get("nombre", "")
+	_indice_foto = indice
+	_poner_ejercitos(animar and not _viejas.is_empty())
 	_mezcla = 0.0 if animar and not _viejas.is_empty() else 1.0
 	_recalcular()
 	if _mezcla < 1.0:
@@ -115,10 +149,89 @@ func agregar_marcador(id: String, lugar: Array, rotulo: String, a_la_izquierda: 
 	return marcador
 
 
-## Muestra u oculta los marcadores (la introducción los oculta mientras se acerca el mapa).
+## Muestra u oculta los marcadores y los ejércitos (la introducción los oculta mientras se acerca el mapa).
 func mostrar_marcadores(mostrar: bool) -> void:
 	for m in _marcadores:
 		m.visible = mostrar
+	_asegurar_capa_ejercitos()
+	_capa_ejercitos.visible = mostrar
+	queue_redraw()
+
+
+## Resalta el ejército con ese id ("" = ninguno), mientras su ficha está abierta.
+func elegir_ejercito(id: String) -> void:
+	for e in _ejercitos:
+		e.elegido = e.id == id
+
+
+## Los ejércitos que se ven ahora (para las pruebas y capturas).
+func ejercitos_visibles() -> Array[EjercitoEnMapa]:
+	return _ejercitos
+
+
+## La capa de los ejércitos va primera entre los hijos: así los marcadores quedan encima
+## (se dibujan después y reciben el toque antes).
+func _asegurar_capa_ejercitos() -> void:
+	if _capa_ejercitos != null:
+		return
+	_capa_ejercitos = Control.new()
+	_capa_ejercitos.name = "Ejercitos"
+	_capa_ejercitos.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_capa_ejercitos.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(_capa_ejercitos)
+	move_child(_capa_ejercitos, 0)
+
+
+## Cambia los ejércitos por los de la foto que se ve. Con «animar», los viejos se desvanecen
+## y los nuevos aparecen al mismo ritmo que la foto.
+func _poner_ejercitos(animar: bool) -> void:
+	_asegurar_capa_ejercitos()
+	for viejo in _ejercitos:
+		viejo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		viejo.elegido = false
+		if animar:
+			var salida := viejo.create_tween()
+			salida.tween_interval(0.6)
+			salida.tween_property(viejo, "modulate:a", 0.0, DURACION_CAMBIO).set_trans(Tween.TRANS_SINE)
+			salida.tween_callback(viejo.queue_free)
+		else:
+			viejo.queue_free()
+	_ejercitos.clear()
+	if _indice_foto < 0:
+		return
+	var fecha: String = _fotos[_indice_foto].get("fecha", "")
+	for datos: Variant in Ejercitos.de_la_fecha(_datos_ejercitos, fecha):
+		if not datos is Dictionary:
+			continue
+		var lugar: Array = datos.get("lugar", [])
+		if lugar.size() != 2:
+			continue
+		var pais: Dictionary = _paises.get(str(datos.get("pais", "")), {})
+		var e := EjercitoEnMapa.new()
+		e.id = str(datos.get("id", ""))
+		e.tipo = str(datos.get("tipo", ""))
+		e.lugar = Vector2(float(lugar[1]), float(lugar[0]))
+		e.fondo = Ejercitos.color_de_ficha(pais.get("color", Color("#8c99a6")))
+		e.tocado.connect(_al_tocar_ejercito)
+		_capa_ejercitos.add_child(e)
+		_ejercitos.append(e)
+		if animar:
+			e.modulate.a = 0.0
+			var entrada := e.create_tween()
+			entrada.tween_interval(0.6)
+			entrada.tween_property(e, "modulate:a", 1.0, DURACION_CAMBIO).set_trans(Tween.TRANS_SINE)
+	_ubicar_marcadores()
+
+
+func _al_tocar_ejercito(id: String) -> void:
+	if _indice_foto < 0:
+		return
+	var fecha: String = _fotos[_indice_foto].get("fecha", "")
+	for datos: Variant in Ejercitos.de_la_fecha(_datos_ejercitos, fecha):
+		if datos is Dictionary and str(datos.get("id", "")) == id:
+			elegir_ejercito(id)
+			ejercito_elegido.emit(datos, _paises.get(str(datos.get("pais", "")), {}))
+			return
 
 
 func elegir(id: String) -> void:
@@ -184,6 +297,48 @@ func _a_pantalla(regiones: Array[Dictionary]) -> Array[Dictionary]:
 func _ubicar_marcadores() -> void:
 	for m in _marcadores:
 		m.position = proyectar(m.lugar.x, m.lugar.y) - m.size / 2.0
+	_ubicar_ejercitos()
+
+
+## Pone cada ejército en su lugar y después separa los que se pisan entre sí, con los marcadores
+## o con «obstaculos_extra». Se calcula en el tamaño normal del mapa (el zoom usa scale y no cambia esto).
+func _ubicar_ejercitos() -> void:
+	if _ejercitos.is_empty():
+		return
+	var puntos := PackedVector2Array()
+	for e in _ejercitos:
+		puntos.append(proyectar(e.lugar.x, e.lugar.y))
+	var obstaculos: Array[Rect2] = obstaculos_extra.duplicate()
+	for m in _marcadores:
+		obstaculos.append_array(m.zonas_ocupadas())
+	# La fecha de la foto, abajo a la izquierda.
+	if not _nombre_foto.is_empty():
+		var ancho := get_theme_default_font().get_string_size(_nombre_foto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAMANO_FECHA).x
+		obstaculos.append(Rect2(Vector2(12, size.y - 44), Vector2(ancho + 8, 36)))
+	var tamano := EjercitoEnMapa.CAJA + Vector2(SEPARACION, SEPARACION)
+	var limites := Rect2(Vector2.ZERO, size).grow(-MARGEN_EJERCITOS)
+	var separados := Ejercitos.separar(puntos, tamano, obstaculos, limites, PASADAS_SEPARAR)
+	var mitad := Vector2(EjercitoEnMapa.TAMANO, EjercitoEnMapa.TAMANO) / 2.0
+	for i in _ejercitos.size():
+		_ejercitos[i].position = separados[i] - mitad
+		_ejercitos[i].real = puntos[i]
+	queue_redraw()
+
+
+## Los ejércitos que se movieron de su lugar: una línea fina desde la fichita hasta un puntito
+## en el lugar real.
+func _dibujar_guias() -> void:
+	if _capa_ejercitos == null or not _capa_ejercitos.visible:
+		return
+	var mitad := Vector2(EjercitoEnMapa.TAMANO, EjercitoEnMapa.TAMANO) / 2.0
+	for e in _ejercitos:
+		var centro := e.position + mitad
+		if centro.distance_to(e.real) <= DISTANCIA_GUIA:
+			continue
+		var color := Color(e.fondo, 0.75 * e.modulate.a)
+		draw_line(centro, e.real, color, 2.0, true)
+		draw_circle(e.real, 4.0, color)
+		draw_circle(e.real, 4.0, Color(1, 1, 1, 0.6 * e.modulate.a), false, 1.0, true)
 
 
 func _al_tocar_marcador(id: String) -> void:
@@ -210,6 +365,7 @@ func _draw() -> void:
 	if _mezcla < 1.0:
 		_dibujar_nombres(_viejas_en_pantalla, 1.0 - _mezcla)
 	_dibujar_nombres(_regiones_en_pantalla, _mezcla)
+	_dibujar_guias()
 	# La fecha de la foto, abajo a la izquierda.
 	if not _nombre_foto.is_empty():
 		var fuente := get_theme_default_font()

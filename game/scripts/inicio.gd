@@ -2,6 +2,7 @@ extends Control
 ## Pantalla de inicio: el mapa de Europa con un marcador por batalla.
 ## Tocas un marcador y abajo aparece su tarjeta (fecha, nombre, con qué bando juegas).
 ## «Jugar» acerca el mapa al lugar de la batalla y la abre.
+## Sobre el mapa están los ejércitos de la fecha que se ve: al tocar uno se abre su ficha.
 ## Al costado: Laboratorio (mejorar el ejército de cada país), Fuentes y Pruebas (prototipos y versiones viejas).
 ## Siempre se juega con el bando que ganó la batalla en la realidad.
 
@@ -12,6 +13,8 @@ const Campana = preload("res://scripts/reglas/campana.gd")
 const Fronteras = preload("res://scripts/reglas/fronteras.gd")
 const Bienvenida = preload("res://scripts/inicio/bienvenida.gd")
 const Introduccion = preload("res://scripts/inicio/introduccion.gd")
+const EjercitoEnMapa = preload("res://scripts/inicio/ejercito_en_mapa.gd")
+const Ejercitos = preload("res://scripts/reglas/ejercitos.gd")
 
 const BATALLA := "res://scenes/batalla/batalla.tscn"
 const LABORATORIO := "res://scenes/laboratorio.tscn"
@@ -49,6 +52,11 @@ func _ready() -> void:
 	_armar_titulo()
 	_armar_iconos()
 	_armar_tarjeta()
+	# Los ejércitos del mapa no se ponen debajo de los botones redondos.
+	var zonas: Array[Rect2] = []
+	for icono in _iconos:
+		zonas.append(Rect2(icono.position - Vector2(_mapa.offset_left, _mapa.offset_top), icono.size))
+	_mapa.obstaculos_extra = zonas
 
 	_capa_hojas = Control.new()
 	_capa_hojas.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -115,6 +123,8 @@ func _armar_mapa() -> void:
 	_estados = Campana.estados(_ids_campana(), Juego.mejores)
 	_mapa.poner_estados(_estados)
 	_mapa.batalla_elegida.connect(_elegir_batalla)
+	_mapa.cargar_ejercitos(Contenido.ejercitos())
+	_mapa.ejercito_elegido.connect(_abrir_ficha_ejercito)
 	_mostrar_foto_de_la_guerra()
 
 
@@ -468,6 +478,96 @@ func _abrir_hoja(titulo: String, contenido: Control) -> void:
 	var entrada := create_tween().set_parallel()
 	entrada.tween_property(velo, "color:a", 0.55, 0.3)
 	entrada.tween_property(hoja, "position:y", destino, 0.35).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+
+## La ficha de un ejército tocado en el mapa: su fichita en grande, el país, el nombre y el texto.
+## Queda justo arriba de la tarjeta de la batalla. Se cierra con «Cerrar» o tocando fuera.
+func _abrir_ficha_ejercito(ejercito: Dictionary, pais: Dictionary) -> void:
+	_cerrar_hojas()
+	var capa := Control.new()
+	capa.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	capa.mouse_filter = Control.MOUSE_FILTER_STOP
+	_capa_hojas.add_child(capa)
+	var velo := ColorRect.new()
+	velo.color = Color(0, 0, 0, 0.3)
+	velo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	velo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	capa.add_child(velo)
+
+	var color_pais: Color = pais.get("color", Color("#8c99a6"))
+	var ficha := PanelContainer.new()
+	ficha.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	ficha.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	ficha.offset_left = 24
+	ficha.offset_right = -24
+	ficha.offset_top = _tarjeta.offset_top - 16
+	ficha.offset_bottom = _tarjeta.offset_top - 16
+	# El mismo fondo que las otras tarjetas, con una franja del color del país a la izquierda.
+	var caja := get_theme_stylebox("panel", "PanelContainer").duplicate() as StyleBoxFlat
+	if caja != null:
+		caja.border_width_left = 10
+		caja.border_color = color_pais
+		ficha.add_theme_stylebox_override("panel", caja)
+	capa.add_child(ficha)
+
+	var columna := VBoxContainer.new()
+	columna.add_theme_constant_override("separation", 14)
+	ficha.add_child(columna)
+	var cabeza := HBoxContainer.new()
+	cabeza.add_theme_constant_override("separation", 18)
+	columna.add_child(cabeza)
+	var dibujo := EjercitoEnMapa.new()
+	dibujo.tipo = str(ejercito.get("tipo", ""))
+	dibujo.fondo = Ejercitos.color_de_ficha(color_pais)
+	dibujo.aumento = 2.2
+	dibujo.custom_minimum_size = Vector2(100, 76)
+	dibujo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dibujo.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	cabeza.add_child(dibujo)
+	var titulos := VBoxContainer.new()
+	titulos.add_theme_constant_override("separation", 2)
+	titulos.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	titulos.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	cabeza.add_child(titulos)
+	var nombre_pais := Label.new()
+	nombre_pais.theme_type_variation = "Lugar"
+	nombre_pais.text = str(pais.get("nombre", ""))
+	titulos.add_child(nombre_pais)
+	var nombre := Label.new()
+	nombre.theme_type_variation = "Titulo"
+	nombre.add_theme_font_size_override("font_size", 40)
+	nombre.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	nombre.text = str(ejercito.get("nombre", ""))
+	titulos.add_child(nombre)
+	var texto := Label.new()
+	texto.add_theme_font_size_override("font_size", 28)
+	texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	texto.custom_minimum_size = Vector2(560, 0)
+	texto.text = str(ejercito.get("texto", ""))
+	columna.add_child(texto)
+	var cerrar := Button.new()
+	cerrar.theme_type_variation = "BotonSecundario"
+	cerrar.text = _textos.get("cerrar", "Cerrar")
+	cerrar.custom_minimum_size = Vector2(0, 88)
+	columna.add_child(cerrar)
+
+	var cerrar_ficha := func() -> void:
+		if capa.is_queued_for_deletion():
+			return
+		capa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_mapa.elegir_ejercito("")
+		var salida := capa.create_tween()
+		salida.tween_property(capa, "modulate:a", 0.0, 0.18)
+		salida.tween_callback(capa.queue_free)
+	cerrar.pressed.connect(cerrar_ficha)
+	capa.gui_input.connect(func(evento: InputEvent) -> void:
+		var boton := evento as InputEventMouseButton
+		if boton != null and boton.pressed:
+			cerrar_ficha.call())
+
+	# Aparece con un fundido.
+	capa.modulate.a = 0.0
+	capa.create_tween().tween_property(capa, "modulate:a", 1.0, 0.2)
 
 
 ## El prólogo antiguo (de cuando se elegía país), guardado en el laboratorio.

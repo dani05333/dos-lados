@@ -38,6 +38,18 @@ func _ready() -> void:
 	_fuente = Tema.fuente(Tema.FUENTE_TITULO, 800)
 
 
+## Lo que tapa el marcador (el punto y su nombre), en coordenadas de su padre.
+## El mapa lo usa para que los ejércitos no se le pongan encima.
+func zonas_ocupadas() -> Array[Rect2]:
+	var c := position + size / 2.0
+	var zonas: Array[Rect2] = [Rect2(c - Vector2(18, 18), Vector2(36, 36))]
+	if _fuente != null and not rotulo.is_empty():
+		var ancho := _fuente.get_string_size(rotulo, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x
+		var x := -24.0 - ancho if rotulo_a_la_izquierda else 24.0
+		zonas.append(Rect2(c + Vector2(x, -16), Vector2(ancho, 32)))
+	return zonas
+
+
 func _process(delta: float) -> void:
 	_tiempo += delta
 	queue_redraw()

@@ -3,6 +3,7 @@ extends SceneTree
 ## godot --headless --path game --script res://tests/validar_datos.gd
 
 const Fechas = preload("res://scripts/reglas/fechas.gd")
+const Ejercitos = preload("res://scripts/reglas/ejercitos.gd")
 const TIPOS: Array[String] = ["escena", "repartir", "tanque", "enigma", "batalla", "fin"]
 
 var errores: Array[String] = []
@@ -25,6 +26,7 @@ func _init() -> void:
 	_validar_bienvenida()
 	_validar_introduccion()
 	_validar_fronteras()
+	_validar_ejercitos()
 	_validar_tutorial()
 	_validar_lugares_y_notas()
 	_validar_campana()
@@ -374,3 +376,41 @@ func _validar_fronteras() -> void:
 					puntos.append(Vector2(plano[k], plano[k + 1]))
 				if Geometry2D.triangulate_polygon(puntos).is_empty():
 					errores.append("fronteras.json (%s): un polígono de «%s» no se puede dibujar" % [fecha, id])
+
+
+## Los ejércitos del mapa de inicio (data/ejercitos.json), si ya existe: cada fecha es una foto
+## de fronteras.json; cada ejército con id (sin repetir en su foto), país de fronteras.json, tipo
+## de unidades.json, nombre, texto, «lugar» dentro del mapa, «fuentes» y «verificado».
+func _validar_ejercitos() -> void:
+	if not FileAccess.file_exists("res://data/ejercitos.json"):
+		return
+	var datos: Variant = _leer("res://data/ejercitos.json")
+	if not datos is Dictionary:
+		return
+	errores.append_array(Ejercitos.problemas(datos, _fechas_fronteras(), _paises_fronteras(), _tipos_unidad(), _limites_mapa()))
+
+
+func _fechas_fronteras() -> Array:
+	var fronteras: Variant = _leer("res://data/fronteras.json")
+	if not fronteras is Dictionary:
+		return []
+	return (fronteras.get("estados", []) as Array).map(func(f: Dictionary) -> String: return str(f.get("fecha", "")))
+
+
+func _paises_fronteras() -> Dictionary:
+	var fronteras: Variant = _leer("res://data/fronteras.json")
+	return Ejercitos.paises(fronteras) if fronteras is Dictionary else {}
+
+
+func _tipos_unidad() -> Array:
+	var unidades: Variant = _leer("res://data/unidades.json")
+	if not unidades is Dictionary:
+		return []
+	return (unidades.get("unidades", []) as Array).map(func(u: Dictionary) -> String: return str(u.get("id", "")))
+
+
+func _limites_mapa() -> Array:
+	var mapa: Variant = _leer("res://data/mapa_europa.json")
+	if mapa is Dictionary and (mapa.get("limites", []) as Array).size() == 4:
+		return mapa.get("limites", [])
+	return [-180.0, -90.0, 180.0, 90.0]

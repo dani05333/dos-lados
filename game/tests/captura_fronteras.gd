@@ -1,8 +1,11 @@
 extends SceneTree
-## Abre la pantalla de inicio y guarda una imagen por cada foto de Europa (data/fronteras.json),
-## y otra a mitad del cambio de la primera a la segunda.
+## Abre la pantalla de inicio y guarda una imagen por cada foto de Europa (data/fronteras.json)
+## con sus ejércitos, otra a mitad del cambio de la primera a la segunda y otra con la ficha de
+## un ejército abierta. Si data/ejercitos.json todavía no existe, usa tests/datos/ejercitos_ejemplo.json.
 ## Usa un guardado de prueba: no toca tu partida. Necesita ventana (no usar --headless).
 ## godot --path game --script res://tests/captura_fronteras.gd -- <carpeta>
+
+const EJEMPLO := "res://tests/datos/ejercitos_ejemplo.json"
 
 var _carpeta: String = ""
 
@@ -25,6 +28,11 @@ func _jugar() -> void:
 	change_scene_to_file("res://scenes/inicio.tscn")
 	await _segundos(1.0)
 	var mapa: Node = current_scene.get("_mapa")
+	var ejercitos: Dictionary = root.get_node("Contenido").call("ejercitos")
+	if ejercitos.is_empty():
+		print("captura_fronteras: no hay data/ejercitos.json, uso el ejemplo de tests/datos")
+		ejercitos = JSON.parse_string(FileAccess.get_file_as_string(EJEMPLO))
+	mapa.call("cargar_ejercitos", ejercitos)
 	var fechas: Array = mapa.call("fechas_de_fotos")
 	for i in fechas.size():
 		mapa.call("mostrar_foto", i)
@@ -35,6 +43,14 @@ func _jugar() -> void:
 	mapa.call("mostrar_foto", 1, true)
 	await _segundos(1.85)
 	_foto("cambio_a_mitad")
+	# La ficha del primer ejército de la primera foto, como si lo hubieras tocado.
+	mapa.call("mostrar_foto", 0)
+	await _segundos(0.2)
+	var visibles: Array = mapa.call("ejercitos_visibles")
+	if not visibles.is_empty():
+		mapa.call("_al_tocar_ejercito", visibles[0].get("id"))
+		await _segundos(0.5)
+		_foto("ficha_ejercito")
 	juego.call("borrar_guardado")
 	quit()
 

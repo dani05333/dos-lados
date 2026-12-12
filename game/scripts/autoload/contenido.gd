@@ -123,6 +123,15 @@ func fronteras() -> Dictionary:
 	return datos if datos is Dictionary else {}
 
 
+## Dónde estaba cada ejército en la fecha de cada foto del mapa (data/ejercitos.json).
+## Si el archivo todavía no existe, devuelve {} sin avisar: el mapa no muestra ejércitos.
+func ejercitos() -> Dictionary:
+	if not FileAccess.file_exists("res://data/ejercitos.json"):
+		return {}
+	var datos: Variant = leer("ejercitos.json")
+	return datos if datos is Dictionary else {}
+
+
 func mejoras() -> Dictionary:
 	var datos: Variant = leer("mejoras.json")
 	return datos if datos is Dictionary else {}

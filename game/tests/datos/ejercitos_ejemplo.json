@@ -1,0 +1,36 @@
+{
+  "nota": "SOLO PARA PRUEBAS. No es contenido del juego ni historia verificada: sirve para ver cómo se dibujan los ejércitos mientras el historiador escribe data/ejercitos.json.",
+  "fotos": {
+    "1939-09-01": [
+      { "id": "ej-de-norte", "pais": "de", "tipo": "tanque", "nombre": "Ejército de ejemplo (tanques)", "lugar": [54.1, 16.4], "texto": "Ficha de prueba. Aquí irá dónde estaba este ejército y qué hacía en esta fecha.", "fuentes": [], "verificado": false },
+      { "id": "ej-de-sur", "pais": "de", "tipo": "infanteria", "nombre": "Ejército de ejemplo (infantería)", "lugar": [50.6, 17.6], "texto": "Ficha de prueba. Aquí irá dónde estaba este ejército y qué hacía en esta fecha.", "fuentes": [], "verificado": false },
+      { "id": "ej-pl-caballeria", "pais": "pl", "tipo": "caballeria", "nombre": "Ejército de ejemplo (caballería)", "lugar": [52.9, 18.9], "texto": "Ficha de prueba. Aquí irá dónde estaba este ejército y qué hacía en esta fecha.", "fuentes": [], "verificado": false },
+      { "id": "ej-pl-infanteria", "pais": "pl", "tipo": "infanteria", "nombre": "Ejército de ejemplo (infantería)", "lugar": [51.0, 21.4], "texto": "Ficha de prueba. Aquí irá dónde estaba este ejército y qué hacía en esta fecha.", "fuentes": [], "verificado": false },
+      { "id": "ej-fr", "pais": "fr", "tipo": "infanteria", "nombre": "Ejército de ejemplo (infantería)", "lugar": [48.8, 6.6], "texto": "Ficha de prueba. Aquí irá dónde estaba este ejército y qué hacía en esta fecha.", "fuentes": [], "verificado": false },
+      { "id": "ej-gb", "pais": "gb", "tipo": "artilleria", "nombre": "Ejército de ejemplo (artillería)", "lugar": [51.8, -1.2], "texto": "Ficha de prueba. Aquí irá dónde estaba este ejército y qué hacía en esta fecha.", "fuentes": [], "verificado": false },
+      { "id": "ej-su", "pais": "su", "tipo": "infanteria", "nombre": "Ejército de ejemplo (infantería)", "lugar": [54.0, 29.5], "texto": "Ficha de prueba. Aquí irá dónde estaba este ejército y qué hacía en esta fecha.", "fuentes": [], "verificado": false }
+    ],
+    "1939-10-31": [
+      { "id": "ej-de", "pais": "de", "tipo": "infanteria", "nombre": "Ejército de ejemplo (infantería)", "lugar": [51.6, 20.8], "texto": "Ficha de prueba. Aquí irá dónde estaba este ejército y qué hacía en esta fecha.", "fuentes": [], "verificado": false },
+      { "id": "ej-su", "pais": "su", "tipo": "tanque", "nombre": "Ejército de ejemplo (tanques)", "lugar": [52.4, 25.6], "texto": "Ficha de prueba. Aquí irá dónde estaba este ejército y qué hacía en esta fecha.", "fuentes": [], "verificado": false },
+      { "id": "ej-fr", "pais": "fr", "tipo": "infanteria", "nombre": "Ejército de ejemplo (infantería)", "lugar": [49.0, 6.2], "texto": "Ficha de prueba. Aquí irá dónde estaba este ejército y qué hacía en esta fecha.", "fuentes": [], "verificado": false },
+      { "id": "ej-gb", "pais": "gb", "tipo": "artilleria", "nombre": "Ejército de ejemplo (artillería)", "lugar": [50.6, 3.1], "texto": "Ficha de prueba. Aquí irá dónde estaba este ejército y qué hacía en esta fecha.", "fuentes": [], "verificado": false },
+      { "id": "ej-fi", "pais": "fi", "tipo": "infanteria", "nombre": "Ejército de ejemplo (infantería)", "lugar": [61.0, 28.6], "texto": "Ficha de prueba. Aquí irá dónde estaba este ejército y qué hacía en esta fecha.", "fuentes": [], "verificado": false }
+    ],
+    "1940-04-30": [
+      { "id": "ej-fi", "pais": "fi", "tipo": "infanteria", "nombre": "Ejército de ejemplo (infantería)", "lugar": [62.0, 27.5], "texto": "Ficha de prueba. Aquí irá dónde estaba este ejército y qué hacía en esta fecha.", "fuentes": [], "verificado": false },
+      { "id": "ej-su", "pais": "su", "tipo": "artilleria", "nombre": "Ejército de ejemplo (artillería)", "lugar": [61.2, 31.8], "texto": "Ficha de prueba. Aquí irá dónde estaba este ejército y qué hacía en esta fecha.", "fuentes": [], "verificado": false },
+      { "id": "ej-de-oeste", "pais": "de", "tipo": "tanque", "nombre": "Ejército de ejemplo (tanques)", "lugar": [50.3, 7.2], "texto": "Ficha de prueba. Aquí irá dónde estaba este ejército y qué hacía en esta fecha.", "fuentes": [], "verificado": false },
+      { "id": "ej-de-norte", "pais": "de", "tipo": "infanteria", "nombre": "Ejército de ejemplo (infantería)", "lugar": [63.4, 10.4], "texto": "Ficha de prueba. Aquí irá dónde estaba este ejército y qué hacía en esta fecha.", "fuentes": [], "verificado": false },
+      { "id": "ej-fr", "pais": "fr", "tipo": "infanteria", "nombre": "Ejército de ejemplo (infantería)", "lugar": [48.6, 4.0], "texto": "Ficha de prueba. Aquí irá dónde estaba este ejército y qué hacía en esta fecha.", "fuentes": [], "verificado": false },
+      { "id": "ej-gb", "pais": "gb", "tipo": "infanteria", "nombre": "Ejército de ejemplo (infantería)", "lugar": [50.7, 2.6], "texto": "Ficha de prueba. Aquí irá dónde estaba este ejército y qué hacía en esta fecha.", "fuentes": [], "verificado": false }
+    ],
+    "1940-07-01": [
+      { "id": "ej-de-tanques", "pais": "de", "tipo": "tanque", "nombre": "Ejército de ejemplo (tanques)", "lugar": [47.8, 1.0], "texto": "Ficha de prueba. Aquí irá dónde estaba este ejército y qué hacía en esta fecha.", "fuentes": [], "verificado": false },
+      { "id": "ej-de-costa", "pais": "de", "tipo": "infanteria", "nombre": "Ejército de ejemplo (infantería)", "lugar": [50.5, 2.0], "texto": "Ficha de prueba. Aquí irá dónde estaba este ejército y qué hacía en esta fecha.", "fuentes": [], "verificado": false },
+      { "id": "ej-gb", "pais": "gb", "tipo": "artilleria", "nombre": "Ejército de ejemplo (artillería)", "lugar": [51.3, 0.6], "texto": "Ficha de prueba. Aquí irá dónde estaba este ejército y qué hacía en esta fecha.", "fuentes": [], "verificado": false },
+      { "id": "ej-it", "pais": "it", "tipo": "infanteria", "nombre": "Ejército de ejemplo (infantería)", "lugar": [44.6, 7.6], "texto": "Ficha de prueba. Aquí irá dónde estaba este ejército y qué hacía en esta fecha.", "fuentes": [], "verificado": false },
+      { "id": "ej-su", "pais": "su", "tipo": "infanteria", "nombre": "Ejército de ejemplo (infantería)", "lugar": [56.9, 24.6], "texto": "Ficha de prueba. Aquí irá dónde estaba este ejército y qué hacía en esta fecha.", "fuentes": [], "verificado": false }
+    ]
+  }
+}

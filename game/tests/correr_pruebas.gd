@@ -17,13 +17,15 @@ const Recompensas = preload("res://scripts/reglas/recompensas.gd")
 const Laboratorio = preload("res://scripts/reglas/laboratorio.gd")
 const Campana = preload("res://scripts/reglas/campana.gd")
 const Fronteras = preload("res://scripts/reglas/fronteras.gd")
+const Ejercitos = preload("res://scripts/reglas/ejercitos.gd")
+const MapaEuropa = preload("res://scripts/inicio/mapa_europa.gd")
 
 var _fallos: int = 0
 
 
 func _init() -> void:
 	# Primero, que cada script compile: si uno tiene errores, algunas pruebas podrían correr igual.
-	for script: Script in [Recursos, JuegoScript, ContenidoScript, Tema, Red, Hex, Movimiento, Combate, Enemigo, Diario, Fechas, Recompensas, Laboratorio, Campana]:
+	for script: Script in [Recursos, JuegoScript, ContenidoScript, Tema, Red, Hex, Movimiento, Combate, Enemigo, Diario, Fechas, Recompensas, Laboratorio, Campana, Fronteras, Ejercitos, MapaEuropa]:
 		_igual(script.can_instantiate(), true, "compila %s" % script.resource_path.get_file())
 	var r: Dictionary = Recursos.aplicar({"peligro": 9, "dinero": 1}, {"peligro": 5, "dinero": -4})
 	_igual(r["peligro"], 10, "el peligro no pasa de 10")
@@ -45,6 +47,8 @@ func _init() -> void:
 	_probar_laboratorio()
 	_probar_campana()
 	_probar_fronteras()
+	_probar_ejercitos()
+	_probar_separar()
 
 	print("Pruebas: %s" % ("todo bien" if _fallos == 0 else "%d fallaron" % _fallos))
 	quit(0 if _fallos == 0 else 1)
@@ -360,3 +364,70 @@ func _probar_campana() -> void:
 	_igual(Campana.la_que_toca(ids, {"bzura": {}, "suomussalmi": {}, "sedan": {}}), "sedan", "si ganaste todas, la última")
 	_igual(Campana.anterior(ids, "suomussalmi"), "bzura", "para abrir una hay que ganar la anterior")
 	_igual(Campana.anterior(ids, "bzura"), "", "la primera no necesita nada")
+
+
+func _probar_ejercitos() -> void:
+	print("Ejércitos en el mapa")
+	var fronteras := {"estados": [
+		{"fecha": "1939-09-01", "regiones": [{"id": "fr", "nombre": "Francia", "color": "#93ad84"}, {"id": "de", "nombre": "Alemania", "color": "#8c99a6"}]},
+		{"fecha": "1940-07-01", "regiones": [{"id": "fr", "nombre": "Francia ocupada", "color": "#b6b9b5", "ocupado": true}]},
+	]}
+	var paises := Ejercitos.paises(fronteras)
+	_igual(paises.get("fr", {}).get("nombre", ""), "Francia", "el país se llama como cuando no estaba ocupado")
+	_igual(paises.get("de", {}).get("color", Color.BLACK), Color("#8c99a6"), "el país tiene el color de su frontera")
+	_igual(Ejercitos.color_de_ficha(Color("#8c99a6")).get_luminance() < Color("#8c99a6").get_luminance(), true, "la fichita es más oscura que el país")
+	var datos := {"fotos": {"1939-09-01": [{"id": "a"}]}}
+	_igual(Ejercitos.de_la_fecha(datos, "1939-09-01").size(), 1, "da los ejércitos de la foto")
+	_igual(Ejercitos.de_la_fecha(datos, "1940-07-01"), [], "una foto sin ejércitos da vacío")
+	_igual(Ejercitos.de_la_fecha({}, "1939-09-01"), [], "sin data/ejercitos.json no hay ejércitos")
+
+	var tipos := ["tanque", "infanteria", "caballeria", "artilleria"]
+	var limites := [-12.0, 34.0, 42.0, 71.0]
+	var bueno := {"id": "x", "pais": "de", "tipo": "tanque", "nombre": "N", "lugar": [50.0, 10.0], "texto": "T", "fuentes": [], "verificado": false}
+	_igual(Ejercitos.problemas({"fotos": {"1939-09-01": [bueno]}}, ["1939-09-01"], paises, tipos, limites).size(), 0, "un ejército bien escrito no tiene problemas")
+	var malo := bueno.duplicate()
+	malo["id"] = "y"
+	malo["pais"] = "zz"
+	malo["tipo"] = "dragon"
+	malo["lugar"] = [10.0, 10.0]
+	malo.erase("verificado")
+	_igual(Ejercitos.problemas({"fotos": {"1939-09-01": [bueno, bueno, malo]}}, ["1939-09-01"], paises, tipos, limites).size(), 5,
+		"encuentra id repetido, país, tipo, lugar fuera del mapa y falta de «verificado»")
+	_igual(Ejercitos.problemas({"fotos": {"1950-01-01": []}}, ["1939-09-01"], paises, tipos, limites).size(), 1, "una fecha sin foto es un problema")
+
+	# El ejemplo de tests/datos sigue el formato con las fotos y países reales de data/.
+	var ejemplo: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://tests/datos/ejercitos_ejemplo.json"))
+	var reales: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/fronteras.json"))
+	var fechas: Array = (reales.get("estados", []) as Array).map(func(f: Dictionary) -> String: return f.get("fecha", ""))
+	_igual(Ejercitos.problemas(ejemplo, fechas, Ejercitos.paises(reales), tipos, limites), [] as Array[String], "el ejemplo de prueba está bien escrito")
+
+
+func _probar_separar() -> void:
+	print("Separar fichitas")
+	var tamano := Vector2(44, 32)
+	var limites := Rect2(0, 0, 720, 720)
+	var nada: Array[Rect2] = []
+	var juntas := Ejercitos.separar(PackedVector2Array([Vector2(300, 300), Vector2(300, 300)]), tamano, nada, limites, 20)
+	var a := Rect2(juntas[0] - tamano / 2.0, tamano)
+	var b := Rect2(juntas[1] - tamano / 2.0, tamano)
+	_igual(a.intersects(b), false, "dos fichitas en el mismo punto terminan sin pisarse")
+	_igual(Ejercitos.separar(PackedVector2Array([Vector2(300, 300), Vector2(300, 300)]), tamano, nada, limites, 20), juntas,
+		"separar da siempre lo mismo")
+	var afuera := Ejercitos.separar(PackedVector2Array([Vector2(-50, 900)]), tamano, nada, limites, 5)
+	_igual(limites.encloses(Rect2(afuera[0] - tamano / 2.0, tamano)), true, "una fichita fuera del mapa queda adentro")
+	var sueltas := PackedVector2Array([Vector2(100, 100), Vector2(300, 300), Vector2(500, 120)])
+	_igual(Ejercitos.separar(sueltas, tamano, nada, limites, 20), sueltas, "si nadie se pisa, nada se mueve")
+	var marcador: Array[Rect2] = [Rect2(280, 280, 40, 40)]
+	var corrida := Ejercitos.separar(PackedVector2Array([Vector2(300, 300)]), tamano, marcador, limites, 20)
+	_igual(Rect2(corrida[0] - tamano / 2.0, tamano).intersects(marcador[0]), false, "una fichita se corre de encima de un marcador")
+	# Ocho fichitas en el mismo lugar (como Polonia en 1939): ninguna pisa a otra.
+	var ocho := PackedVector2Array()
+	for i in 8:
+		ocho.append(Vector2(400 + i % 2, 300 + i % 3))
+	var abiertas := Ejercitos.separar(ocho, tamano, marcador, limites, 60)
+	var pisadas := 0
+	for i in abiertas.size():
+		for j in range(i + 1, abiertas.size()):
+			if Rect2(abiertas[i] - tamano / 2.0, tamano).intersects(Rect2(abiertas[j] - tamano / 2.0, tamano)):
+				pisadas += 1
+	_igual(pisadas, 0, "ocho fichitas amontonadas terminan separadas")

@@ -72,3 +72,4 @@ Lista corta de los hechos que ya están en el juego, para no repetirlos ni contr
 - 14/05/1940: fracasa el contraataque francés hacia Chémery; la 71.ª División se retira sin órdenes (F028).
 - 15–17/05/1940: el Grossdeutschland toma las alturas de Stonne; el pueblo cambia de manos unas 17 veces; el B1 «Eure» destruye 13 tanques alemanes y recibe 140 impactos (F028, F029).
 - 21/05/1940: en Arras, el cañón de 88 mm frena a los tanques británicos (F031; usado como fecha de una mejora).
+- ✔ Ejércitos en el mapa (1/09/1939, 31/10/1939, 30/04/1940, 1/07/1940): ver game/data/ejercitos.json (F066 a F076; sin verificar: Besarabia y Alpes italianos).
