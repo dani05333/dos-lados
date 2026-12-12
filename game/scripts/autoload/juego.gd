@@ -32,6 +32,8 @@ var mejores: Dictionary = {}
 var nombre: String = ""
 ## true cuando ya vio la bienvenida (se muestra sola solo la primera vez).
 var vio_bienvenida: bool = false
+## true cuando ya hizo (o saltó) el tutorial de la primera batalla.
+var vio_tutorial: bool = false
 
 ## Dónde se guarda. Las pruebas lo cambian para no tocar tu partida real.
 var ruta_guardado: String = RUTA_GUARDADO
@@ -86,6 +88,7 @@ func a_diccionario() -> Dictionary:
 		"mejores": mejores,
 		"nombre": nombre,
 		"vio_bienvenida": vio_bienvenida,
+		"vio_tutorial": vio_tutorial,
 	}
 
 
@@ -100,6 +103,7 @@ func desde_diccionario(datos: Dictionary) -> void:
 	mejores = datos.get("mejores", {})
 	nombre = str(datos.get("nombre", ""))
 	vio_bienvenida = bool(datos.get("vio_bienvenida", false))
+	vio_tutorial = bool(datos.get("vio_tutorial", false))
 	ejercitos = {}
 	var guardados: Dictionary = datos.get("ejercitos", {})
 	for id: String in guardados:

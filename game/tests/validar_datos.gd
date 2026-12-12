@@ -23,6 +23,7 @@ func _init() -> void:
 	_validar_unidades()
 	_validar_textos_batalla()
 	_validar_bienvenida()
+	_validar_tutorial()
 	_validar_lugares_y_notas()
 	_validar_campana()
 	_validar_mejoras()
@@ -181,6 +182,30 @@ func _validar_textos_batalla() -> void:
 	for clave in ["victoria", "derrota", "reintentar", "jugar_de_nuevo", "seguir", "volver"]:
 		if not datos.get("final", {}).has(clave):
 			errores.append("textos_batalla.json: falta «final.%s»" % clave)
+
+
+## El tutorial: cada paso con texto y un «espera» y un «senala» que el código conoce.
+func _validar_tutorial() -> void:
+	var datos: Variant = _leer("res://data/tutorial.json")
+	if not datos is Dictionary:
+		errores.append("tutorial.json: falta o está dañado")
+		return
+	for clave in ["saltar", "entendido"]:
+		if str(datos.get(clave, "")) == "":
+			errores.append("tutorial.json: falta «%s»" % clave)
+	var esperas := ["boton", "elegir", "mover", "atacar", "terminar_turno", "turno_nuevo"]
+	var senales := ["nada", "tuyas", "tanque", "blanco", "objetivo", "terminar_turno", "diario"]
+	var pasos: Array = datos.get("pasos", [])
+	for i in pasos.size():
+		var paso: Dictionary = pasos[i]
+		if str(paso.get("texto", "")) == "":
+			errores.append("tutorial.json: el paso %d no tiene texto" % (i + 1))
+		if not paso.get("espera", "") in esperas:
+			errores.append("tutorial.json: el paso %d tiene «espera» desconocido: %s" % [i + 1, paso.get("espera", "")])
+		if not paso.get("senala", "nada") in senales:
+			errores.append("tutorial.json: el paso %d tiene «senala» desconocido: %s" % [i + 1, paso.get("senala", "")])
+		if not str(paso.get("solo_si", "")) in ["", "hay_blanco", "no_hay_blanco"]:
+			errores.append("tutorial.json: el paso %d tiene «solo_si» desconocido" % (i + 1))
 
 
 ## La bienvenida: textos generales y páginas con título y al menos un párrafo.

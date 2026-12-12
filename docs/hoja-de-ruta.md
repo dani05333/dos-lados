@@ -19,8 +19,8 @@ Primero que funcione; después, que se vea bonito.
 - [x] Bienvenida para quien entra por primera vez: saludo, nombre (opcional, se guarda) y cómo se juega. Se vuelve a ver desde el botón de información.
 
 ## Ahora
-- [ ] Que se entienda la batalla: dibujos de unidades (tanque, soldado, cañón, jinete) en vez de símbolos militares, nombres de lugares legibles y una tarjeta al tocar una unidad.
-- [ ] Tutorial guiado en la primera batalla: qué tocar, cómo mover, atacar y terminar el turno, y cuál es la meta.
+- [x] Que se entienda la batalla: dibujos de unidades (tanque, soldado, cañón, jinete) en vez de símbolos militares, nombres de lugares legibles y una tarjeta al tocar una unidad.
+- [x] Tutorial guiado en la primera batalla: qué tocar, cómo mover, atacar y terminar el turno, y cuál es la meta.
 - [ ] Probar la dificultad de las tres batallas y equilibrarlas.
 
 ## Después (en orden aproximado)

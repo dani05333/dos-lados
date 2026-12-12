@@ -268,6 +268,7 @@ func _abrir_pruebas() -> void:
 		"red": func() -> void: get_tree().change_scene_to_file(PROTOTIPO_BASE),
 		"prologo_de": _prologo.bind("de"),
 		"prologo_pl": _prologo.bind("pl"),
+		"tutorial": _repetir_tutorial,
 		"como_alguien_nuevo": _como_alguien_nuevo,
 	})
 	for clave: String in acciones:
@@ -309,10 +310,20 @@ func _abrir_bienvenida() -> void:
 	add_child(bienvenida)
 
 
-## Borra el nombre y marca la bienvenida como no vista (lo demás de la partida se queda).
+## Abre la primera batalla de la campaña con el tutorial otra vez (de prueba: sin recompensas).
+func _repetir_tutorial() -> void:
+	Juego.vio_tutorial = false
+	Juego.guardar()
+	var ids := _ids_campana()
+	if not ids.is_empty():
+		_abrir_batalla(ids[0], true)
+
+
+## Borra el nombre y vuelve a mostrar la bienvenida y el tutorial (lo demás de la partida se queda).
 func _como_alguien_nuevo() -> void:
 	Juego.poner_nombre("")
 	Juego.vio_bienvenida = false
+	Juego.vio_tutorial = false
 	Juego.guardar()
 	get_tree().reload_current_scene()
 

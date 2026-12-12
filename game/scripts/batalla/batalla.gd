@@ -18,6 +18,10 @@ const Recompensas = preload("res://scripts/reglas/recompensas.gd")
 const Laboratorio = preload("res://scripts/reglas/laboratorio.gd")
 const Avisos = preload("res://scripts/batalla/avisos.gd")
 const PanelDiario = preload("res://scripts/batalla/panel_diario.gd")
+const Tutorial = preload("res://scripts/batalla/tutorial.gd")
+
+## Para el tutorial: «elegir», «mover», «atacar», «terminar_turno» o «turno_nuevo».
+signal paso_tutorial(evento: String)
 
 const COLOR_AVISO_BUENO := Color("#ffd34d")
 const COLOR_AVISO_MALO := Color("#ff6b5a")
@@ -62,6 +66,7 @@ var _hud: CanvasLayer
 var _boton_terminar: Button
 var _etiqueta_turno: Label
 ## La tarjetita de abajo con los datos de la unidad tocada (tuya o enemiga).
+var _tutorial: Tutorial
 var _ficha: PanelContainer
 var _ficha_titulo: Label
 var _ficha_valores: Label
@@ -115,6 +120,16 @@ func _empezar() -> void:
 	await _traer_refuerzos()
 	_ocupado = false
 	_actualizar_listas()
+	if toca_tutorial():
+		_tutorial = Tutorial.new()
+		add_child(_tutorial)
+		_tutorial.empezar(self, _hud)
+
+
+## El tutorial sale en la primera batalla de la campaña, hasta que se hace (o se salta) una vez.
+func toca_tutorial() -> bool:
+	var campana := Contenido.campana()
+	return not Juego.vio_tutorial and not campana.is_empty() and campana[0].get("id", "") == id_batalla
 
 
 ## Marca qué unidades tuyas todavía pueden hacer algo (brillan) y cuáles ya no (grises).
@@ -415,6 +430,7 @@ func _tocar(punto_en_mapa: Vector2) -> void:
 		await _atacar(atacante, defensor)
 		_revisar_victoria()
 		_actualizar_listas()
+		paso_tutorial.emit("atacar")
 		return
 	if _elegida != null and _alcance.has(casilla) and unidad_en(casilla) == null:
 		_mover_elegida(casilla)
@@ -447,6 +463,8 @@ func _elegir(unidad: Unidad) -> void:
 	mapa.alcance = _alcance
 	mapa.blancos = _blancos
 	_mostrar_ficha(unidad)
+	if unidad.bando == jugador:
+		paso_tutorial.emit("elegir")
 
 
 func _soltar() -> void:
@@ -504,6 +522,7 @@ func _mover_elegida(destino: Vector2i) -> void:
 	# Si después de moverse tiene enemigos a su alcance, queda elegida para atacar.
 	if puede_actuar(unidad):
 		_elegir(unidad)
+	paso_tutorial.emit("mover")
 
 
 # --- Combate ----------------------------------------------------------------
@@ -568,6 +587,7 @@ func _terminar_turno() -> void:
 		return
 	_soltar()
 	_actualizar_listas(false)
+	paso_tutorial.emit("terminar_turno")
 	_ocupado = true
 	_boton_terminar.disabled = true
 	_avisar("turno_enemigo", {}, COLOR_AVISO_MALO)
@@ -593,6 +613,7 @@ func _terminar_turno() -> void:
 	_ocupado = false
 	_boton_terminar.disabled = false
 	_actualizar_listas()
+	paso_tutorial.emit("turno_nuevo")
 
 
 ## «Turno 3», y si queda poco tiempo, un aviso más grande.
@@ -689,6 +710,8 @@ func _terminar(victoria: bool) -> void:
 	ganada = victoria
 	_soltar()
 	_actualizar_listas(false)
+	if _tutorial != null:
+		_tutorial.terminar()
 	_boton_terminar.disabled = true
 	var textos: Dictionary = _textos
 	_anotar(textos.get("victoria" if victoria else "derrota", ""), _textos_generales.get("diario", {}).get("final", ""))

@@ -1,0 +1,54 @@
+{
+  "saltar": "Saltar tutorial",
+  "entendido": "Entendido",
+  "pasos": [
+    {
+      "texto": "Tu primera batalla. Mandas a las unidades de {bando}. Las que tienen el borde dorado todavía pueden actuar en este turno.",
+      "senala": "tuyas",
+      "espera": "boton"
+    },
+    {
+      "texto": "Toca la unidad que señala la flecha para elegirla.",
+      "senala": "tanque",
+      "espera": "elegir"
+    },
+    {
+      "texto": "Las casillas más claras son adonde puede ir. Toca una para moverla.",
+      "senala": "nada",
+      "espera": "mover"
+    },
+    {
+      "texto": "Hay un enemigo a su alcance, marcado en rojo. Tócalo para atacar.",
+      "senala": "blanco",
+      "espera": "atacar",
+      "solo_si": "hay_blanco"
+    },
+    {
+      "texto": "Para atacar, tu unidad tiene que llegar junto a un enemigo. El enemigo se marca en rojo y lo tocas. Atacar termina lo que hace esa unidad en el turno.",
+      "senala": "nada",
+      "espera": "boton",
+      "solo_si": "no_hay_blanco"
+    },
+    {
+      "texto": "Tu meta es la banderita dorada: {objetivo}. Llega con una unidad antes de que se acaben los turnos. Arriba a la derecha ves en qué turno vas.",
+      "senala": "objetivo",
+      "espera": "boton"
+    },
+    {
+      "texto": "Mueve las demás unidades que brillan. Cuando ninguna pueda hacer más, toca «Terminar turno».",
+      "senala": "terminar_turno",
+      "espera": "terminar_turno"
+    },
+    {
+      "texto": "Ahora juega el enemigo. Mira lo que hace.",
+      "senala": "nada",
+      "espera": "turno_nuevo"
+    },
+    {
+      "texto": "Vuelve a ser tu turno. El libro de arriba es el diario: cuenta lo que pasó de verdad esos días. Si pierdes, puedes reintentar. ¡Suerte!",
+      "senala": "diario",
+      "espera": "boton",
+      "boton": "A jugar"
+    }
+  ]
+}

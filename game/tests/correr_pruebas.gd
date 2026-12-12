@@ -63,6 +63,7 @@ func _probar_juego() -> void:
 	juego.poner_nombre("   Ana   ")
 	_igual(juego.nombre, "Ana", "el nombre se guarda sin espacios de más")
 	juego.vio_bienvenida = true
+	juego.vio_tutorial = true
 	_igual(juego.guardar(), true, "Juego guarda la partida")
 
 	var otro: Node = JuegoScript.new()
@@ -77,6 +78,7 @@ func _probar_juego() -> void:
 	_igual(otro.ejercito("pl")["mando"], 0, "otro país empieza sin nada")
 	_igual(otro.nombre_para_mostrar("Comandante"), "Ana", "se recuerda el nombre")
 	_igual(otro.vio_bienvenida, true, "se recuerda que ya vio la bienvenida")
+	_igual(otro.vio_tutorial, true, "se recuerda que ya hizo el tutorial")
 	otro.poner_nombre("Un nombre larguísimo que no entra")
 	_igual(otro.nombre.length() <= JuegoScript.LARGO_NOMBRE, true, "el nombre no pasa del largo máximo")
 
