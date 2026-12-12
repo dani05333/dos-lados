@@ -89,4 +89,5 @@ Pendiente: los textos de resultado de «repartir» y «tanque» dependen de lo e
 - Fechas: `fecha_inicio` ("AAAA-MM-DD") y `dias_por_turno` (1 si falta). Con fecha, el diario y el aviso de cada turno muestran el día («10 de septiembre») en vez de «Turno 2». Las notas ya no repiten la fecha en su texto. Los nombres de los meses están en `textos_batalla.json`.
 - Además, en la batalla: `objetivo` (`casilla` que hay que tomar y `turnos` para lograrlo), `defiende: true` en una unidad que no se mueve (solo ataca) y `textos` (`victoria`, `derrota`).
 - Recompensas: textos en `textos_batalla.json` → `recompensas`. Lo ganado se guarda en `user://partida.json`, en `ejercitos` → país → `mando`, `botin`, `experiencia` (tipo → puntos) y `mejoras` (id → nivel).
+- Laboratorio: `data/mejoras.json` (`mejoras`: `id`, `tipo`, `campo`, `suma`, `niveles`, `costo`, `nombre`, `descripcion`; `refuerzos`: `tipo`, `costo`; `refuerzos_maximos`) y `data/textos_laboratorio.json`. Los refuerzos pedidos se guardan en `ejercitos` → país → `refuerzos`.
 - `tests/validar_datos.gd` revisa todo esto.

@@ -1,0 +1,25 @@
+{
+  "titulo": "Laboratorio",
+  "mando": "Puntos de mando",
+  "botin": "Botín de guerra",
+  "experiencia": {
+    "titulo": "Experiencia",
+    "ayuda": "Sube sola cuando tus unidades pelean y sobreviven. Cada nivel da +1 de vida.",
+    "nivel": "Nivel {n}",
+    "maximo": "Nivel máximo"
+  },
+  "mejoras": {
+    "titulo": "Mejoras",
+    "ayuda": "Se pagan con puntos de mando, que se ganan venciendo.",
+    "nivel": "Nivel {n} de {max}",
+    "mejorar": "Mejorar · {costo}",
+    "completa": "Completa"
+  },
+  "refuerzos": {
+    "titulo": "Refuerzos",
+    "ayuda": "Unidades extra para tu próxima batalla con este país. Se pagan con botín de guerra (material capturado).",
+    "pedidos": "Pedidos para la próxima batalla: {n} de {max}",
+    "pedir": "Pedir · {costo}"
+  },
+  "sin_nada": "Este país todavía no ha ganado batallas. Gana una con él para empezar a mejorarlo."
+}

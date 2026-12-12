@@ -2,7 +2,7 @@ extends Control
 ## Pantalla de inicio: el mapa de Europa con un marcador por batalla.
 ## Tocas un marcador y abajo aparece su tarjeta (fecha, nombre, con qué bando juegas).
 ## «Jugar» acerca el mapa al lugar de la batalla y la abre.
-## Al costado: Laboratorio (prototipos y versiones viejas) y Fuentes.
+## Al costado: Laboratorio (mejorar el ejército de cada país), Fuentes y Pruebas (prototipos y versiones viejas).
 ## Siempre se juega con el bando que ganó la batalla en la realidad.
 
 const Tema = preload("res://scripts/tema.gd")
@@ -10,6 +10,7 @@ const Iconos = preload("res://scripts/iconos.gd")
 const MapaEuropa = preload("res://scripts/inicio/mapa_europa.gd")
 
 const BATALLA := "res://scenes/batalla/batalla.tscn"
+const LABORATORIO := "res://scenes/laboratorio.tscn"
 const ESCENA := "res://scenes/escena.tscn"
 const PROTOTIPO := "res://scenes/prototipo/escena_animada.tscn"
 const PROTOTIPO_BASE := "res://scenes/prototipo/base_red.tscn"
@@ -88,10 +89,25 @@ func _armar_mapa() -> void:
 
 ## Los iconos redondos del costado derecho, sobre el mapa.
 func _armar_iconos() -> void:
-	var laboratorio := _boton_icono(Iconos.matraz, _abrir_laboratorio)
-	laboratorio.position = Vector2(get_viewport_rect().size.x - 120, 230)
+	var x := get_viewport_rect().size.x - 120
+	var laboratorio := _boton_icono(Iconos.matraz, func() -> void: get_tree().change_scene_to_file(LABORATORIO))
+	laboratorio.position = Vector2(x, 230)
+	# Un punto dorado si algún país tiene algo para gastar.
+	if _hay_algo_para_gastar():
+		laboratorio.draw.connect(func() -> void: laboratorio.draw_circle(Vector2(76, 14), 10.0, Color(Tema.NEUTRO["acento"])))
 	var fuentes := _boton_icono(Iconos.info, _abrir_fuentes)
-	fuentes.position = Vector2(get_viewport_rect().size.x - 120, 336)
+	fuentes.position = Vector2(x, 336)
+	var pruebas := _boton_icono(Iconos.engranaje, _abrir_pruebas)
+	pruebas.position = Vector2(x, 442)
+
+
+func _hay_algo_para_gastar() -> bool:
+	Juego.cargar()
+	for id: String in Juego.ejercitos:
+		var e: Dictionary = Juego.ejercitos[id]
+		if int(e.get("mando", 0)) > 0 or int(e.get("botin", 0)) > 0:
+			return true
+	return false
 
 
 func _boton_icono(dibujo: Callable, al_tocar: Callable) -> Button:
@@ -193,8 +209,8 @@ func _abrir_batalla(id: String) -> void:
 
 # --- Hojas que suben desde abajo ------------------------------------------------
 
-func _abrir_laboratorio() -> void:
-	var lab: Dictionary = _textos.get("laboratorio", {})
+func _abrir_pruebas() -> void:
+	var lab: Dictionary = _textos.get("pruebas", {})
 	var opciones: Dictionary = lab.get("opciones", {})
 	var contenido := VBoxContainer.new()
 	contenido.add_theme_constant_override("separation", 16)

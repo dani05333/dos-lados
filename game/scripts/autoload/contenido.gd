@@ -96,3 +96,13 @@ func textos_inicio() -> Dictionary:
 func mapa_europa() -> Dictionary:
 	var datos: Variant = leer("mapa_europa.json")
 	return datos if datos is Dictionary else {}
+
+
+func mejoras() -> Dictionary:
+	var datos: Variant = leer("mejoras.json")
+	return datos if datos is Dictionary else {}
+
+
+func textos_laboratorio() -> Dictionary:
+	var datos: Variant = leer("textos_laboratorio.json")
+	return datos if datos is Dictionary else {}

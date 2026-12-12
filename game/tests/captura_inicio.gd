@@ -18,9 +18,9 @@ func _jugar() -> void:
 	await _segundos(1.0)
 	_foto("a_inicio")
 	var inicio: Node = current_scene
-	inicio.call("_abrir_laboratorio")
+	inicio.call("_abrir_pruebas")
 	await _segundos(0.8)
-	_foto("b_laboratorio")
+	_foto("b_pruebas")
 	inicio.call("_abrir_fuentes")
 	await _segundos(0.8)
 	_foto("c_fuentes")

@@ -97,6 +97,7 @@ func desde_diccionario(datos: Dictionary) -> void:
 			"botin": int(e.get("botin", 0)),
 			"experiencia": _numeros_enteros(e.get("experiencia", {})),
 			"mejoras": _numeros_enteros(e.get("mejoras", {})),
+			"refuerzos": _numeros_enteros(e.get("refuerzos", {})),
 		}
 
 
@@ -137,7 +138,7 @@ func _numeros_enteros(origen: Variant) -> Dictionary:
 
 ## El ejército guardado de un país (vacío si todavía no ganó nada).
 func ejercito(id_pais: String) -> Dictionary:
-	return ejercitos.get(id_pais, {"mando": 0, "botin": 0, "experiencia": {}, "mejoras": {}})
+	return ejercitos.get(id_pais, {"mando": 0, "botin": 0, "experiencia": {}, "mejoras": {}, "refuerzos": {}})
 
 
 func sumar_recompensa(id_pais: String, ganado: Dictionary) -> void:
@@ -152,3 +153,8 @@ func registrar_victoria(id_batalla: String, id_pais: String, resultado: Dictiona
 	mejores[id_batalla] = Recompensas.el_mejor(mejor, resultado)
 	sumar_recompensa(id_pais, ganado)
 	return ganado
+
+
+## Reemplaza el ejército de un país (después de comprar en el Laboratorio).
+func poner_ejercito(id_pais: String, nuevo: Dictionary) -> void:
+	ejercitos[id_pais] = nuevo

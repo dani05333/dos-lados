@@ -1,0 +1,23 @@
+{
+  "nota": "Mejoras de juego (no son hechos históricos). Cada país compra las suyas con puntos de mando. El costo sube con cada nivel: costo × (nivel que compras).",
+  "mejoras": [
+    { "id": "infanteria_ataque",  "tipo": "infanteria", "campo": "ataque",     "suma": 1, "niveles": 3, "costo": 4,
+      "nombre": "Instrucción de tiro",  "descripcion": "+1 de ataque a la infantería por nivel." },
+    { "id": "infanteria_defensa", "tipo": "infanteria", "campo": "defensa",    "suma": 1, "niveles": 3, "costo": 4,
+      "nombre": "Trincheras",           "descripcion": "+1 de defensa a la infantería por nivel." },
+    { "id": "tanque_ataque",      "tipo": "tanque",     "campo": "ataque",     "suma": 1, "niveles": 3, "costo": 5,
+      "nombre": "Cañones más potentes", "descripcion": "+1 de ataque a los tanques por nivel." },
+    { "id": "tanque_movimiento",  "tipo": "tanque",     "campo": "movimiento", "suma": 1, "niveles": 2, "costo": 6,
+      "nombre": "Mejores motores",      "descripcion": "+1 de movimiento a los tanques por nivel." },
+    { "id": "artilleria_ataque",  "tipo": "artilleria", "campo": "ataque",     "suma": 1, "niveles": 3, "costo": 4,
+      "nombre": "Observadores",         "descripcion": "+1 de ataque a la artillería por nivel." },
+    { "id": "caballeria_movimiento", "tipo": "caballeria", "campo": "movimiento", "suma": 1, "niveles": 2, "costo": 4,
+      "nombre": "Mejores caballos",     "descripcion": "+1 de movimiento a la caballería por nivel." }
+  ],
+  "refuerzos": [
+    { "tipo": "infanteria", "costo": 2 },
+    { "tipo": "artilleria", "costo": 3 },
+    { "tipo": "tanque",     "costo": 4 }
+  ],
+  "refuerzos_maximos": 3
+}

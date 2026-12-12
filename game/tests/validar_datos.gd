@@ -24,6 +24,7 @@ func _init() -> void:
 	_validar_textos_batalla()
 	_validar_lugares_y_notas()
 	_validar_campana()
+	_validar_mejoras()
 
 	if errores.is_empty():
 		print("Datos: todo bien")
@@ -217,3 +218,29 @@ func _validar_campana() -> void:
 		var lugar: Array = b.get("lugar", [])
 		if lugar.size() != 2 or lugar[1] < limites[0] or lugar[0] < limites[1] or lugar[1] > limites[2] or lugar[0] > limites[3]:
 			errores.append("campana.json: el marcador de «%s» está fuera del mapa" % id)
+
+
+## Mejoras y refuerzos: campos completos y tipos de unidad que existan.
+func _validar_mejoras() -> void:
+	var datos: Variant = _leer("res://data/mejoras.json")
+	var unidades: Variant = _leer("res://data/unidades.json")
+	if not datos is Dictionary or not unidades is Dictionary:
+		return
+	var tipos: Dictionary = {}
+	for u: Dictionary in unidades.get("unidades", []):
+		tipos[u.get("id", "")] = u
+	var vistas: Dictionary = {}
+	for m: Dictionary in datos.get("mejoras", []):
+		for campo in ["id", "tipo", "campo", "suma", "niveles", "costo", "nombre", "descripcion"]:
+			if not m.has(campo):
+				errores.append("mejoras.json: falta «%s» en %s" % [campo, m.get("id", "?")])
+		if vistas.has(m.get("id", "")):
+			errores.append("mejoras.json: id repetido «%s»" % m.get("id", ""))
+		vistas[m.get("id", "")] = true
+		if not tipos.has(m.get("tipo", "")):
+			errores.append("mejoras.json: tipo desconocido en «%s»" % m.get("id", ""))
+		elif not tipos[m.get("tipo", "")].has(m.get("campo", "")):
+			errores.append("mejoras.json: «%s» mejora un campo que no existe" % m.get("id", ""))
+	for r: Dictionary in datos.get("refuerzos", []):
+		if not tipos.has(r.get("tipo", "")) or int(r.get("costo", 0)) <= 0:
+			errores.append("mejoras.json: refuerzo mal escrito: %s" % r)

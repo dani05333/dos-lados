@@ -14,13 +14,14 @@ const Enemigo = preload("res://scripts/reglas/enemigo.gd")
 const Diario = preload("res://scripts/reglas/diario.gd")
 const Fechas = preload("res://scripts/reglas/fechas.gd")
 const Recompensas = preload("res://scripts/reglas/recompensas.gd")
+const Laboratorio = preload("res://scripts/reglas/laboratorio.gd")
 
 var _fallos: int = 0
 
 
 func _init() -> void:
 	# Primero, que cada script compile: si uno tiene errores, algunas pruebas podrían correr igual.
-	for script: Script in [Recursos, JuegoScript, ContenidoScript, Tema, Red, Hex, Movimiento, Combate, Enemigo, Diario, Fechas, Recompensas]:
+	for script: Script in [Recursos, JuegoScript, ContenidoScript, Tema, Red, Hex, Movimiento, Combate, Enemigo, Diario, Fechas, Recompensas, Laboratorio]:
 		_igual(script.can_instantiate(), true, "compila %s" % script.resource_path.get_file())
 	var r: Dictionary = Recursos.aplicar({"peligro": 9, "dinero": 1}, {"peligro": 5, "dinero": -4})
 	_igual(r["peligro"], 10, "el peligro no pasa de 10")
@@ -39,6 +40,7 @@ func _init() -> void:
 	_probar_diario()
 	_probar_fechas()
 	_probar_recompensas()
+	_probar_laboratorio()
 
 	print("Pruebas: %s" % ("todo bien" if _fallos == 0 else "%d fallaron" % _fallos))
 	quit(0 if _fallos == 0 else 1)
@@ -242,6 +244,30 @@ func _probar_recompensas() -> void:
 	_igual(Recompensas.esta_vacia(otra_vez), true, "ganar igual por segunda vez no suma")
 	_igual(juego.ejercito("de")["mando"], 8, "el país se queda con lo de la primera vez")
 	juego.free()
+
+
+func _probar_laboratorio() -> void:
+	var tiro := {"id": "tiro", "tipo": "infanteria", "campo": "ataque", "suma": 1, "niveles": 2, "costo": 4}
+	var ejercito := {"mando": 10, "botin": 5, "mejoras": {}, "refuerzos": {}}
+	_igual(Laboratorio.costo_mejora(tiro, 0), 4, "el nivel 1 cuesta el costo base")
+	_igual(Laboratorio.costo_mejora(tiro, 1), 8, "el nivel 2 cuesta el doble")
+	var mejorado := Laboratorio.mejorar(ejercito, tiro)
+	_igual(mejorado["mando"], 6, "mejorar gasta puntos de mando")
+	_igual(Laboratorio.nivel(mejorado, tiro), 1, "la mejora sube a nivel 1")
+	_igual(ejercito["mando"], 10, "mejorar no cambia el ejército original")
+	_igual(Laboratorio.mejorar(mejorado, tiro), {}, "sin puntos suficientes no se puede mejorar")
+	var lleno := {"mando": 99, "mejoras": {"tiro": 2}}
+	_igual(Laboratorio.puede_mejorar(lleno, tiro), false, "no se pasa del nivel máximo")
+	var tanque := {"tipo": "tanque", "costo": 4}
+	var con_refuerzo := Laboratorio.pedir(ejercito, tanque, 3)
+	_igual(con_refuerzo["botin"], 1, "pedir un refuerzo gasta botín")
+	_igual(con_refuerzo["refuerzos"], {"tanque": 1}, "el refuerzo queda pedido")
+	_igual(Laboratorio.pedir(con_refuerzo, tanque, 3), {}, "sin botín no hay refuerzo")
+	_igual(Laboratorio.puede_pedir({"botin": 99, "refuerzos": {"tanque": 3}}, tanque, 3), false,
+		"hay un máximo de refuerzos por batalla")
+	var infanteria := {"id": "infanteria", "ataque": 4, "defensa": 4, "vida": 10}
+	var mejor := Laboratorio.tipo_mejorado(infanteria, mejorado, [tiro], 2)
+	_igual([mejor["ataque"], mejor["defensa"], mejor["vida"]], [5, 4, 12], "mejoras y experiencia se suman al tipo")
 
 
 func _igual(obtenido: Variant, esperado: Variant, que: String) -> void:

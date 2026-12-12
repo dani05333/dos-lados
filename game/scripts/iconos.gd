@@ -39,3 +39,13 @@ static func info(lienzo: CanvasItem, c: Vector2, tinta: Color) -> void:
 	lienzo.draw_arc(c, 20.0, 0.0, TAU, 40, tinta, 3.0, true)
 	lienzo.draw_circle(c + Vector2(0, -9), 3.0, tinta)
 	lienzo.draw_line(c + Vector2(0, -2), c + Vector2(0, 12), tinta, 4.0)
+
+
+## Un engranaje (pruebas, herramientas).
+static func engranaje(lienzo: CanvasItem, c: Vector2, tinta: Color) -> void:
+	for i in 8:
+		var a := TAU * i / 8.0
+		var dir := Vector2(cos(a), sin(a))
+		lienzo.draw_line(c + dir * 12.0, c + dir * 21.0, tinta, 7.0)
+	lienzo.draw_circle(c, 15.0, tinta)
+	lienzo.draw_circle(c, 6.0, Color(0.08, 0.09, 0.1))

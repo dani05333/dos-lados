@@ -4,8 +4,8 @@
   "juegas_con": "Juegas con {bando}, el bando que ganó",
   "jugar": "Jugar",
   "cerrar": "Cerrar",
-  "laboratorio": {
-    "titulo": "Laboratorio",
+  "pruebas": {
+    "titulo": "Pruebas",
     "texto": "Pruebas y versiones anteriores del juego.",
     "opciones": {
       "prueba": "Mapa de prueba",
