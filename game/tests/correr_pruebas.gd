@@ -16,6 +16,7 @@ const Fechas = preload("res://scripts/reglas/fechas.gd")
 const Recompensas = preload("res://scripts/reglas/recompensas.gd")
 const Laboratorio = preload("res://scripts/reglas/laboratorio.gd")
 const Campana = preload("res://scripts/reglas/campana.gd")
+const Fronteras = preload("res://scripts/reglas/fronteras.gd")
 
 var _fallos: int = 0
 
@@ -43,6 +44,7 @@ func _init() -> void:
 	_probar_recompensas()
 	_probar_laboratorio()
 	_probar_campana()
+	_probar_fronteras()
 
 	print("Pruebas: %s" % ("todo bien" if _fallos == 0 else "%d fallaron" % _fallos))
 	quit(0 if _fallos == 0 else 1)
@@ -332,6 +334,19 @@ func _igual(obtenido: Variant, esperado: Variant, que: String) -> void:
 	else:
 		_fallos += 1
 		print("  MAL ", que, ": esperaba ", esperado, " y salió ", obtenido)
+
+
+func _probar_fronteras() -> void:
+	print("Fronteras")
+	var batallas := [{"id": "corredor", "fecha_inicio": "1939-09-01"}, {"id": "suomussalmi", "fecha_inicio": "1939-12-08"}]
+	_igual(Fronteras.fecha_de_la_guerra(batallas, {}), "1939-09-01", "al empezar, el mapa está en la primera batalla")
+	_igual(Fronteras.fecha_de_la_guerra(batallas, {"corredor": {}}), "1939-12-08", "al ganar, avanza a la siguiente")
+	_igual(Fronteras.fecha_de_la_guerra(batallas, {"corredor": {}, "suomussalmi": {}}), Fronteras.FIN, "si ganaste todas, al final")
+	var fotos := ["1939-09-01", "1939-10-31", "1940-04-30"]
+	_igual(Fronteras.foto_para(fotos, "1939-09-09"), 0, "el Bzura usa la foto de septiembre")
+	_igual(Fronteras.foto_para(fotos, "1939-12-08"), 1, "Suomussalmi usa la de octubre")
+	_igual(Fronteras.foto_para(fotos, Fronteras.FIN), 2, "al final, la última foto")
+	_igual(Fronteras.foto_para(fotos, "1939-01-01"), 0, "antes de todas, la primera")
 
 
 func _probar_campana() -> void:

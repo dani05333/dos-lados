@@ -1,15 +1,15 @@
-# Fronteras de 1939
+# Fronteras
 
-`fronteras_1939.js` arma `game/data/fronteras_1939.json`. Se corre una sola vez (o cuando cambien las reglas del recorte).
+`fronteras.js` arma `game/data/fronteras.json`: una foto de Europa por cada momento de la campaña.
 
 1. Instalar la librería (solo la primera vez): `npm install` en esta carpeta.
-2. Descargar, en una carpeta aparte:
-   - https://raw.githubusercontent.com/aourednik/historical-basemaps/master/geojson/world_1938.geojson
-   - https://raw.githubusercontent.com/aourednik/historical-basemaps/master/geojson/world_1930.geojson
-   - https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson
-   - https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_1_states_provinces.geojson (unos 40 MB)
-3. Desde la raíz del proyecto:
-   `node tools/fronteras/fronteras_1939.js <world_1938> <ne_50m_admin_0> <ne_10m_admin_1> <world_1930>`
-4. Correr `validar_datos.gd`: revisa que cada polígono se pueda dibujar.
+2. Descargar las capas en una carpeta aparte, con estos nombres (consulta `query?where=1%3D1&outFields=Name,Foreign_Po&outSR=4326&f=geojson` sobre cada capa):
+   - `1939-04.geojson`: https://services6.arcgis.com/HvbabY0grzgZwGW1/arcgis/rest/services/WWII_Borders_April_1939/FeatureServer/0
+   - `1939-10.geojson`: https://services1.arcgis.com/PbxdWcUY1TFauNzT/arcgis/rest/services/October_31_1939/FeatureServer/0
+   - `1940-04.geojson`: https://services6.arcgis.com/HvbabY0grzgZwGW1/arcgis/rest/services/WWII_Borders_April_1940/FeatureServer/0
+   - `1941-04.geojson`: https://services6.arcgis.com/HvbabY0grzgZwGW1/arcgis/rest/services/WWII_Borders_April_1941/FeatureServer/0
+   Hay capas de abril de cada año de 1938 a 1945 (`WWII_Borders_April_AAAA`), por si la campaña sigue.
+3. Desde la raíz del proyecto: `node tools/fronteras/fronteras.js <carpeta>` (tarda un minuto).
+4. Correr `validar_datos.gd` y, para mirarlas, `godot --path game --script res://tests/captura_fronteras.gd -- <carpeta>`.
 
-Los cambios de 1938-1939 y sus fuentes están en `docs/historia/fuentes.md` (F052 a F064).
+Para agregar una foto: sumar una línea a `FOTOS` en `fronteras.js`. Fuente: F065 en `docs/historia/fuentes.md`.

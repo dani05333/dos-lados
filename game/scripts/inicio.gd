@@ -9,6 +9,7 @@ const Tema = preload("res://scripts/tema.gd")
 const Iconos = preload("res://scripts/iconos.gd")
 const MapaEuropa = preload("res://scripts/inicio/mapa_europa.gd")
 const Campana = preload("res://scripts/reglas/campana.gd")
+const Fronteras = preload("res://scripts/reglas/fronteras.gd")
 const Bienvenida = preload("res://scripts/inicio/bienvenida.gd")
 const Introduccion = preload("res://scripts/inicio/introduccion.gd")
 
@@ -114,6 +115,28 @@ func _armar_mapa() -> void:
 	_estados = Campana.estados(_ids_campana(), Juego.mejores)
 	_mapa.poner_estados(_estados)
 	_mapa.batalla_elegida.connect(_elegir_batalla)
+	_mostrar_foto_de_la_guerra()
+
+
+## El mapa muestra Europa en la fecha de la próxima batalla. Si desde la última visita la
+## campaña avanzó, primero se ve la foto vieja y después aparece la nueva.
+func _mostrar_foto_de_la_guerra() -> void:
+	var fechas := _mapa.fechas_de_fotos()
+	if fechas.is_empty():
+		return
+	var batallas: Array = []
+	for id: String in _ids_campana():
+		batallas.append({"id": id, "fecha_inicio": Contenido.batalla(id).get("fecha_inicio", "")})
+	var nueva := Fronteras.foto_para(fechas, Fronteras.fecha_de_la_guerra(batallas, Juego.mejores))
+	var vista := fechas.find(Juego.fecha_mapa)
+	if vista != -1 and vista != nueva:
+		_mapa.mostrar_foto(vista)
+		_mapa.mostrar_foto(nueva, true)
+	else:
+		_mapa.mostrar_foto(nueva)
+	if Juego.fecha_mapa != fechas[nueva]:
+		Juego.fecha_mapa = fechas[nueva]
+		Juego.guardar()
 
 
 func _ids_campana() -> Array:

@@ -116,10 +116,10 @@ func mapa_europa() -> Dictionary:
 	return datos if datos is Dictionary else {}
 
 
-## Los países de Europa el 1 de septiembre de 1939 (data/fronteras_1939.json, hecho con
-## tools/fronteras/fronteras_1939.js).
+## Cómo estaba Europa en cada momento de la campaña (data/fronteras.json, hecho con
+## tools/fronteras/fronteras.js): una foto por fecha.
 func fronteras() -> Dictionary:
-	var datos: Variant = leer("fronteras_1939.json")
+	var datos: Variant = leer("fronteras.json")
 	return datos if datos is Dictionary else {}
 
 

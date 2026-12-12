@@ -346,25 +346,31 @@ func _validar_mejoras() -> void:
 			errores.append("mejoras.json: refuerzo mal escrito: %s" % r)
 
 
-## Cada región de fronteras_1939.json tiene país conocido, rótulo y polígonos que se pueden dibujar.
+## Cada foto de fronteras.json tiene fecha (en orden), nombre y regiones con color, rótulo y
+## polígonos que se pueden dibujar.
 func _validar_fronteras() -> void:
-	var datos: Variant = _leer("res://data/fronteras_1939.json")
+	var datos: Variant = _leer("res://data/fronteras.json")
 	if not datos is Dictionary:
 		return
-	var paises: Dictionary = datos.get("paises", {})
-	var regiones: Array = datos.get("regiones", [])
-	if paises.is_empty() or regiones.is_empty():
-		errores.append("fronteras_1939.json: faltan «paises» o «regiones»")
+	var fotos: Array = datos.get("estados", [])
+	if fotos.is_empty():
+		errores.append("fronteras.json: no hay «estados»")
 		return
-	for r: Dictionary in regiones:
-		var id: String = r.get("id", "")
-		if not paises.has(id) or not paises.has(r.get("manda", "")):
-			errores.append("fronteras_1939.json: la región «%s» no tiene país en «paises»" % id)
-		if r.get("rotulo", []).size() != 2:
-			errores.append("fronteras_1939.json: a «%s» le falta el «rotulo»" % id)
-		for plano: Array in r.get("poligonos", []):
-			var puntos := PackedVector2Array()
-			for i in range(0, plano.size() - 1, 2):
-				puntos.append(Vector2(plano[i], plano[i + 1]))
-			if Geometry2D.triangulate_polygon(puntos).is_empty():
-				errores.append("fronteras_1939.json: un polígono de «%s» no se puede dibujar (%d puntos)" % [id, puntos.size()])
+	var anterior := ""
+	for foto: Dictionary in fotos:
+		var fecha: String = foto.get("fecha", "")
+		if fecha.length() != 10 or fecha <= anterior:
+			errores.append("fronteras.json: la fecha «%s» falta o no va en orden" % fecha)
+		anterior = fecha
+		if str(foto.get("nombre", "")).is_empty() or foto.get("regiones", []).is_empty():
+			errores.append("fronteras.json: a la foto «%s» le falta «nombre» o «regiones»" % fecha)
+		for r: Dictionary in foto.get("regiones", []):
+			var id: String = r.get("id", "")
+			if not Color.html_is_valid(str(r.get("color", ""))) or r.get("rotulo", []).size() != 2:
+				errores.append("fronteras.json (%s): a «%s» le falta «color» o «rotulo»" % [fecha, id])
+			for plano: Array in r.get("poligonos", []):
+				var puntos := PackedVector2Array()
+				for k in range(0, plano.size() - 1, 2):
+					puntos.append(Vector2(plano[k], plano[k + 1]))
+				if Geometry2D.triangulate_polygon(puntos).is_empty():
+					errores.append("fronteras.json (%s): un polígono de «%s» no se puede dibujar" % [fecha, id])

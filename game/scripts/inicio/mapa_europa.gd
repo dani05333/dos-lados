@@ -1,6 +1,7 @@
 extends Control
-## El mapa de Europa de la pantalla de inicio: costas, los países de 1939 con su color y su
-## nombre, una grilla suave de meridianos y paralelos, y un marcador por batalla.
+## El mapa de Europa de la pantalla de inicio: costas, los países con su color y su nombre
+## (una «foto» de Europa por fecha, de data/fronteras.json), una grilla suave de meridianos y
+## paralelos, y un marcador por batalla. Al pasar de una foto a otra, la nueva aparece despacio.
 ## Proyección simple: longitud y latitud como x e y, con la longitud achicada por el coseno
 ## de la latitud media (así Europa no se ve estirada).
 
@@ -13,6 +14,9 @@ const GRILLA := Color(1, 1, 1, 0.07)
 const FRONTERA := Color(0.22, 0.19, 0.15, 0.55)
 const NOMBRE_PAIS := Color(0.16, 0.14, 0.11, 0.7)
 const TAMANO_NOMBRE := 20
+const FECHA := Color(1, 1, 1, 0.85)
+const TAMANO_FECHA := 26
+const DURACION_CAMBIO := 2.5  ## segundos que tarda en aparecer la foto nueva
 
 signal batalla_elegida(id: String)
 
@@ -22,10 +26,18 @@ var _tierras: Array = []
 ## Las tierras ya pasadas a píxeles (se recalculan si cambia el tamaño).
 var _tierras_en_pantalla: Array[PackedVector2Array] = []
 var _marcadores: Array[Marcador] = []
-## Una entrada por región de fronteras_1939.json: {nombre, color, rotulo (lon, lat), poligonos}.
+## Las fotos de data/fronteras.json, de la más vieja a la más nueva.
+var _fotos: Array = []
+## Una entrada por región de la foto que se ve: {nombre, color, rotulo (lon, lat), poligonos}.
 var _regiones: Array[Dictionary] = []
+## La foto anterior, mientras se desvanece.
+var _viejas: Array[Dictionary] = []
 ## Lo mismo ya pasado a píxeles: {color, poligonos: Array[PackedVector2Array], nombre, rotulo, ancho}.
 var _regiones_en_pantalla: Array[Dictionary] = []
+var _viejas_en_pantalla: Array[Dictionary] = []
+## 0 = solo se ve la foto vieja; 1 = solo la nueva.
+var _mezcla: float = 1.0
+var _nombre_foto: String = ""
 
 
 func cargar(datos: Dictionary) -> void:
@@ -36,13 +48,40 @@ func cargar(datos: Dictionary) -> void:
 	_recalcular()
 
 
-## Los países (data/fronteras_1939.json). Cada región se pinta con el color del país que la
-## manda (Albania, como Italia). Los polígonos que no se pueden triangular se saltan con aviso.
+## Las fotos de Europa (data/fronteras.json). No dibuja nada hasta que se llama a mostrar_foto().
 func cargar_fronteras(datos: Dictionary) -> void:
-	_regiones.clear()
-	var paises: Dictionary = datos.get("paises", {})
-	for r: Dictionary in datos.get("regiones", []):
-		var pais: Dictionary = paises.get(r.get("manda", ""), {})
+	_fotos = datos.get("estados", [])
+
+
+## Las fechas de las fotos ("AAAA-MM-DD"), en orden.
+func fechas_de_fotos() -> Array:
+	return _fotos.map(func(foto: Dictionary) -> String: return foto.get("fecha", ""))
+
+
+## Muestra la foto número «indice». Con «animar», la anterior se desvanece despacio.
+func mostrar_foto(indice: int, animar: bool = false) -> void:
+	if indice < 0 or indice >= _fotos.size():
+		return
+	_viejas = _regiones if animar else ([] as Array[Dictionary])
+	_regiones = _armar_regiones(_fotos[indice])
+	_nombre_foto = _fotos[indice].get("nombre", "")
+	_mezcla = 0.0 if animar and not _viejas.is_empty() else 1.0
+	_recalcular()
+	if _mezcla < 1.0:
+		var tween := create_tween()
+		tween.tween_interval(0.6)
+		tween.tween_method(_poner_mezcla, 0.0, 1.0, DURACION_CAMBIO).set_trans(Tween.TRANS_SINE)
+
+
+func _poner_mezcla(valor: float) -> void:
+	_mezcla = valor
+	queue_redraw()
+
+
+## Cada región con su color. Los polígonos que no se pueden triangular se saltan con aviso.
+func _armar_regiones(foto: Dictionary) -> Array[Dictionary]:
+	var resultado: Array[Dictionary] = []
+	for r: Dictionary in foto.get("regiones", []):
 		var poligonos: Array[PackedVector2Array] = []
 		for plano: Array in r.get("poligonos", []):
 			var puntos := PackedVector2Array()
@@ -53,13 +92,13 @@ func cargar_fronteras(datos: Dictionary) -> void:
 				continue
 			poligonos.append(puntos)
 		var rotulo: Array = r.get("rotulo", [0, 0])
-		_regiones.append({
+		resultado.append({
 			"nombre": r.get("nombre", ""),
-			"color": Color(pais.get("color", "#d8ceb2")),
+			"color": Color(r.get("color", "#d8ceb2")),
 			"rotulo": Vector2(rotulo[1], rotulo[0]),
 			"poligonos": poligonos,
 		})
-	_recalcular()
+	return resultado
 
 
 ## Agrega un marcador de batalla en [latitud, longitud].
@@ -109,8 +148,15 @@ func _recalcular() -> void:
 		for i in range(0, plano.size(), 2):
 			puntos.append(proyectar(plano[i], plano[i + 1]))
 		_tierras_en_pantalla.append(puntos)
-	_regiones_en_pantalla.clear()
-	for r: Dictionary in _regiones:
+	_regiones_en_pantalla = _a_pantalla(_regiones)
+	_viejas_en_pantalla = _a_pantalla(_viejas)
+	_ubicar_marcadores()
+	queue_redraw()
+
+
+func _a_pantalla(regiones: Array[Dictionary]) -> Array[Dictionary]:
+	var resultado: Array[Dictionary] = []
+	for r: Dictionary in regiones:
 		var en_pantalla: Array[PackedVector2Array] = []
 		var ancho := 0.0
 		for poligono: PackedVector2Array in r["poligonos"]:
@@ -125,15 +171,14 @@ func _recalcular() -> void:
 			en_pantalla.append(puntos)
 			ancho = maxf(ancho, derecha - izquierda)
 		var rotulo: Vector2 = r["rotulo"]
-		_regiones_en_pantalla.append({
+		resultado.append({
 			"color": r["color"],
 			"poligonos": en_pantalla,
 			"nombre": r["nombre"],
 			"rotulo": proyectar(rotulo.x, rotulo.y),
 			"ancho": ancho,
 		})
-	_ubicar_marcadores()
-	queue_redraw()
+	return resultado
 
 
 func _ubicar_marcadores() -> void:
@@ -155,33 +200,54 @@ func _draw() -> void:
 		draw_line(proyectar(limites[0], lat), proyectar(limites[2], lat), GRILLA, 1.0)
 	for puntos in _tierras_en_pantalla:
 		draw_colored_polygon(puntos, TIERRA)
-	for r: Dictionary in _regiones_en_pantalla:
-		for puntos: PackedVector2Array in r["poligonos"]:
-			draw_colored_polygon(puntos, r["color"])
-	# Las fronteras: el borde de cada región (en la costa queda tapado por la línea de costa).
-	for r: Dictionary in _regiones_en_pantalla:
-		for puntos: PackedVector2Array in r["poligonos"]:
-			var cerrado := puntos.duplicate()
-			cerrado.append(puntos[0])
-			draw_polyline(cerrado, FRONTERA, 1.0, true)
+	_dibujar_paises(_regiones_en_pantalla, 1.0)
+	if _mezcla < 1.0:
+		_dibujar_paises(_viejas_en_pantalla, 1.0 - _mezcla)
 	for puntos in _tierras_en_pantalla:
 		var cerrado := puntos.duplicate()
 		cerrado.append(puntos[0])
 		draw_polyline(cerrado, COSTA, 1.5, true)
-	_dibujar_nombres()
+	if _mezcla < 1.0:
+		_dibujar_nombres(_viejas_en_pantalla, 1.0 - _mezcla)
+	_dibujar_nombres(_regiones_en_pantalla, _mezcla)
+	# La fecha de la foto, abajo a la izquierda.
+	if not _nombre_foto.is_empty():
+		var fuente := get_theme_default_font()
+		var donde := Vector2(16, size.y - 16)
+		draw_string_outline(fuente, donde, _nombre_foto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAMANO_FECHA, 6, MAR)
+		draw_string(fuente, donde, _nombre_foto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAMANO_FECHA, FECHA)
+
+
+## Los países con su color y su borde («opacidad» 1 = del todo).
+func _dibujar_paises(regiones: Array[Dictionary], opacidad: float) -> void:
+	for r: Dictionary in regiones:
+		var color: Color = r["color"]
+		color.a *= opacidad
+		for puntos: PackedVector2Array in r["poligonos"]:
+			draw_colored_polygon(puntos, color)
+	# Las fronteras: el borde de cada región (en la costa queda tapado por la línea de costa).
+	var borde := FRONTERA
+	borde.a *= opacidad
+	for r: Dictionary in regiones:
+		for puntos: PackedVector2Array in r["poligonos"]:
+			var cerrado := puntos.duplicate()
+			cerrado.append(puntos[0])
+			draw_polyline(cerrado, borde, 1.0, true)
 
 
 ## El nombre de cada país, solo si cabe dentro de su pieza más grande.
-func _dibujar_nombres() -> void:
+func _dibujar_nombres(regiones: Array[Dictionary], opacidad: float) -> void:
 	var fuente := get_theme_default_font()
-	for r: Dictionary in _regiones_en_pantalla:
+	var color := NOMBRE_PAIS
+	color.a *= opacidad
+	for r: Dictionary in regiones:
 		var nombre: String = r["nombre"]
 		var medida := fuente.get_string_size(nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, TAMANO_NOMBRE)
-		if medida.x > float(r["ancho"]) * 0.8:
+		if medida.x > float(r["ancho"]):
 			continue
 		var centro: Vector2 = r["rotulo"]
 		var base := centro + Vector2(-medida.x / 2.0, TAMANO_NOMBRE * 0.35)
-		draw_string(fuente, base, nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, TAMANO_NOMBRE, NOMBRE_PAIS)
+		draw_string(fuente, base, nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, TAMANO_NOMBRE, color)
 
 
 ## Pinta cada marcador según su estado en la campaña (id → «actual», «ganada» o «bloqueada»).
