@@ -49,11 +49,11 @@
   "unidades": [
     { "tipo": "infanteria", "bando": "de", "casilla": [2, 11] },
     { "tipo": "infanteria", "bando": "de", "casilla": [5, 10] },
-    { "tipo": "infanteria", "bando": "de", "casilla": [7, 10] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [4, 11] },
     { "tipo": "artilleria", "bando": "de", "casilla": [6, 11] },
-    { "tipo": "tanque",     "bando": "de", "casilla": [9, 10] },
-    { "tipo": "tanque",     "bando": "de", "casilla": [11, 9] },
-    { "tipo": "infanteria", "bando": "de", "casilla": [12, 8] },
+    { "tipo": "tanque",     "bando": "de", "casilla": [1, 12] },
+    { "tipo": "tanque",     "bando": "de", "casilla": [4, 12] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [0, 11] },
 
     { "tipo": "infanteria", "bando": "pl", "casilla": [1, 9] },
     { "tipo": "infanteria", "bando": "pl", "casilla": [4, 8] },
@@ -61,7 +61,11 @@
     { "tipo": "infanteria", "bando": "pl", "casilla": [8, 8] },
     { "tipo": "caballeria", "bando": "pl", "casilla": [3, 6] },
     { "tipo": "infanteria", "bando": "pl", "casilla": [11, 6], "defiende": true },
-    { "tipo": "artilleria", "bando": "pl", "casilla": [11, 4], "defiende": true }
+    { "tipo": "infanteria", "bando": "pl", "casilla": [10, 7], "defiende": true },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [12, 7], "defiende": true },
+    { "tipo": "artilleria", "bando": "pl", "casilla": [11, 4], "defiende": true },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [11, 5], "llega": 3 },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [12, 5], "llega": 4 }
   ],
   "textos": {
     "inicio": "Toma Sochaczew en 8 turnos y cierra la salida hacia Varsovia",

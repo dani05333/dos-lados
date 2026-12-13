@@ -49,6 +49,7 @@ La historia está en el centro. **Nunca hay preguntas tipo examen.**
 - Correr el juego: `godot --path game`
 - Pruebas: `godot --headless --path game --script res://tests/correr_pruebas.gd`
 - Validar los datos: `godot --headless --path game --script res://tests/validar_datos.gd`
+- Medir la dificultad de las batallas (tarda ~1,5 min): `godot --headless --path game --script res://tests/simular_dificultad.gd` (después de `--` se pueden dar nombres de batallas)
 
 (Si `godot` no está en el PATH, la ruta está en `docs/arquitectura.md`, sección «Instalación».)
 
