@@ -1,4 +1,4 @@
-extends Node2D
+extends Node
 ## Pantalla de batalla: el mapa, las unidades y los turnos.
 ## - Tu turno: cada unidad puede moverse y después atacar (atacar termina su turno).
 ## - Turno del enemigo: lo decide reglas/enemigo.gd.
@@ -19,6 +19,9 @@ const Laboratorio = preload("res://scripts/reglas/laboratorio.gd")
 const Avisos = preload("res://scripts/batalla/avisos.gd")
 const PanelDiario = preload("res://scripts/batalla/panel_diario.gd")
 const Tutorial = preload("res://scripts/batalla/tutorial.gd")
+const FichaUnidad = preload("res://scripts/batalla/ficha_unidad.gd")
+const ContadorTurno = preload("res://scripts/batalla/contador_turno.gd")
+const TarjetaFinal = preload("res://scripts/batalla/tarjeta_final.gd")
 
 ## Para el tutorial: «elegir», «mover», «atacar», «terminar_turno» o «turno_nuevo».
 signal paso_tutorial(evento: String)
@@ -32,9 +35,13 @@ const INICIO := "res://scenes/inicio.tscn"
 
 @export var id_batalla: String = "prueba"
 
-var mapa: MapaHex
-var camara: CamaraMapa
-var unidades: Array[Unidad] = []
+## El mapa y la cámara dependen de la vista (2D aquí; 3D en batalla_3d.gd). Sin tipo fijo
+## a propósito: los dos tienen las mismas funciones (centro_de, costos, terreno, seguir...).
+var mapa
+var camara
+## Las unidades también son 2D o 3D: sin tipo fijo, con las mismas propiedades y funciones
+## (bando, casilla, vida, mover_por, embestir...). Ver unidad.gd y batalla3d/unidad_3d.gd.
+var unidades: Array = []
 ## El bando que maneja el jugador (los demás los maneja el juego).
 var jugador: String = ""
 var turno: int = 1
@@ -64,14 +71,11 @@ var _hubo_victoria_historica: bool = false
 var _capa_unidades: Node2D
 var _hud: CanvasLayer
 var _boton_terminar: Button
-var _etiqueta_turno: Label
+var _contador
 ## La tarjetita de abajo con los datos de la unidad tocada (tuya o enemiga).
 var _tutorial: Tutorial
-var _ficha: PanelContainer
-var _ficha_titulo: Label
-var _ficha_valores: Label
-var _ficha_movimiento: Label
-var _elegida: Unidad = null
+var _ficha
+var _elegida = null
 ## Casillas adonde puede ir la unidad elegida (ver reglas/movimiento.gd).
 var _alcance: Dictionary = {}
 ## Enemigos que la unidad elegida puede atacar: casilla -> Unidad.
@@ -88,26 +92,60 @@ func _ready() -> void:
 	_datos = Contenido.batalla(id_batalla)
 	_textos = _datos.get("textos", {})
 	_textos_generales = Contenido.textos_batalla()
-	mapa = MapaHex.new()
-	mapa.cargar(_datos, Contenido.terrenos())
 	var objetivo: Dictionary = _datos.get("objetivo", {})
 	var lugar: Array = objetivo.get("casilla", [-1, -1])
-	mapa.objetivo = Vector2i(int(lugar[0]), int(lugar[1]))
 	turnos_maximos = int(objetivo.get("turnos", 0))
-	add_child(mapa)
+	_armar_vista()
+	mapa.objetivo = Vector2i(int(lugar[0]), int(lugar[1]))
+	_crear_unidades()
+	camara.tocado.connect(_tocar)
+	_armar_hud()
+	_empezar.call_deferred()
 
+
+# --- Vista ----------------------------------------------------------------------
+# Lo único que cambia entre la batalla 2D y la 3D (batalla3d/batalla_3d.gd, que hereda de
+# esta y reemplaza estas funciones). Todo lo demás (turnos, enemigo, diario, final) es común.
+
+## Arma el mapa y la cámara.
+func _armar_vista() -> void:
+	mapa = MapaHex.new()
+	mapa.cargar(_datos, Contenido.terrenos())
+	add_child(mapa)
 	_capa_unidades = Node2D.new()
 	add_child(_capa_unidades)
-	_crear_unidades()
-
 	camara = CamaraMapa.new()
 	add_child(camara)
 	camara.zoom_cambiado.connect(func(valor: float) -> void: mapa.zoom_camara = valor)
 	camara.encuadrar(mapa.tamano())
-	camara.tocado.connect(_tocar)
 
-	_armar_hud()
-	_empezar.call_deferred()
+
+## Crea el dibujo de una unidad y lo pone en el mapa. «base» es el tipo sin mejoras; «tipo», con ellas.
+func _crear_modelo(base: Dictionary, tipo: Dictionary, bando: String, casilla: Vector2i) -> Variant:
+	var unidad := Unidad.new()
+	unidad.base = base
+	unidad.preparar(tipo, bando, _colores.get(bando, Color.GRAY), casilla, MapaHex.RADIO)
+	_capa_unidades.add_child(unidad)
+	return unidad
+
+
+## Qué casilla tocó el jugador. «punto» es lo que manda la cámara (en la 2D, un punto del mapa).
+func _casilla_tocada(punto: Vector2) -> Vector2i:
+	return mapa.casilla_en(punto)
+
+
+## Pinta adónde puede ir la unidad elegida y a quién puede atacar.
+## «tocada» es una casilla suelta marcada al tocar el mapa (SIN_CASILLA si ninguna).
+func _marcar(alcance: Dictionary, blancos: Dictionary, tocada: Vector2i = SIN_CASILLA) -> void:
+	mapa.elegida = tocada
+	mapa.alcance = alcance
+	mapa.blancos = blancos
+
+
+## Pone una señal del tutorial (aro y flecha) sobre el mapa.
+func poner_senal_en_mapa(senal: Node2D) -> void:
+	senal.z_index = 10
+	add_child(senal)
 
 
 ## Al comenzar: el aviso grande con lo que hay que hacer, y la primera página del diario.
@@ -140,7 +178,7 @@ func _actualizar_listas(es_tu_turno: bool = true) -> void:
 	for u in unidades:
 		if not is_instance_valid(u) or u.muerta():
 			continue
-		var tuya := u.bando == jugador and es_tu_turno and not terminada
+		var tuya: bool = u.bando == jugador and es_tu_turno and not terminada
 		u.lista = tuya and puede_actuar(u)
 		u.agotada = tuya and not u.lista
 		quedan = quedan or u.lista
@@ -215,23 +253,21 @@ func _crear_unidades() -> void:
 			_por_llegar.append(u)
 			continue
 		var lugar: Array = u.get("casilla", [0, 0])
-		var unidad := _nueva_unidad(u.get("tipo", ""), u.get("bando", ""), Vector2i(int(lugar[0]), int(lugar[1])))
+		var unidad: Variant = _nueva_unidad(u.get("tipo", ""), u.get("bando", ""), Vector2i(int(lugar[0]), int(lugar[1])))
 		unidad.defiende = u.get("defiende", false)
 
 
 ## Crea una unidad en el mapa. Si es del jugador, con las mejoras y la experiencia de su país.
-func _nueva_unidad(id_tipo: String, bando: String, casilla: Vector2i) -> Unidad:
-	var tipo: Dictionary = Contenido.tipos_de_unidad().get(id_tipo, {})
-	var unidad := Unidad.new()
-	unidad.base = tipo
+func _nueva_unidad(id_tipo: String, bando: String, casilla: Vector2i) -> Variant:
+	var base: Dictionary = Contenido.tipos_de_unidad().get(id_tipo, {})
+	var tipo := base
 	if bando == jugador and not _ejercito.is_empty():
 		var nivel := Recompensas.nivel_de_experiencia(int(_ejercito.get("experiencia", {}).get(id_tipo, 0)))
 		var fecha: String = _datos.get("fecha_inicio", "")
 		var mejoras := Laboratorio.mejoras_de(Contenido.mejoras().get("mejoras", []), jugador).filter(
 			func(m: Dictionary) -> bool: return Laboratorio.disponible(m, fecha))
 		tipo = Laboratorio.tipo_mejorado(tipo, _ejercito, mejoras, nivel)
-	unidad.preparar(tipo, bando, _colores.get(bando, Color.GRAY), casilla, MapaHex.RADIO)
-	_capa_unidades.add_child(unidad)
+	var unidad: Variant = _crear_modelo(base, tipo, bando, casilla)
 	unidades.append(unidad)
 	return unidad
 
@@ -259,7 +295,7 @@ func _traer_refuerzos() -> void:
 		Movimiento.alrededor(enemigas))
 	var tipos := Contenido.tipos_de_unidad()
 	for i in mini(lugares.size(), lista.size()):
-		var unidad := _nueva_unidad(lista[i], jugador, lugares[i])
+		var unidad: Variant = _nueva_unidad(lista[i], jugador, lugares[i])
 		unidad.aparecer()
 		_avisar("refuerzo", {"nombre": tipos.get(lista[i], {}).get("nombre", "")}, COLOR_AVISO_BUENO)
 		await _esperar(0.35)
@@ -289,7 +325,7 @@ func _llegadas() -> void:
 			if libres.is_empty():
 				continue
 			casilla = libres[0]
-		var unidad := _nueva_unidad(u.get("tipo", ""), bando, casilla)
+		var unidad: Variant = _nueva_unidad(u.get("tipo", ""), bando, casilla)
 		unidad.defiende = u.get("defiende", false)
 		camara.seguir(mapa.centro_de(casilla))
 		unidad.aparecer()
@@ -300,7 +336,7 @@ func _llegadas() -> void:
 			_avisar("refuerzo_enemigo", {"nombre": nombre}, COLOR_AVISO_MALO)
 		await _esperar(0.5)
 
-func unidad_en(casilla: Vector2i) -> Unidad:
+func unidad_en(casilla: Vector2i) -> Variant:
 	for u in unidades:
 		if u.casilla == casilla:
 			return u
@@ -323,22 +359,13 @@ func _armar_hud() -> void:
 	volver.pressed.connect(func() -> void: get_tree().change_scene_to_file(INICIO))
 	_hud.add_child(volver)
 
-	_etiqueta_turno = Label.new()
-	_etiqueta_turno.theme = tema
-	_etiqueta_turno.theme_type_variation = "Titulo"
-	_etiqueta_turno.add_theme_font_size_override("font_size", 40)
-	_etiqueta_turno.add_theme_color_override("font_outline_color", Color.BLACK)
-	_etiqueta_turno.add_theme_constant_override("outline_size", 10)
-	_etiqueta_turno.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_etiqueta_turno.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	_etiqueta_turno.offset_left = -400
-	_etiqueta_turno.offset_right = -24
-	_etiqueta_turno.offset_top = 32
-	_hud.add_child(_etiqueta_turno)
+	_contador = ContadorTurno.new()
+	_hud.add_child(_contador)
+	_contador.armar()
 
 	_boton_terminar = Button.new()
 	_boton_terminar.theme = tema
-	_boton_terminar.text = "Terminar turno"
+	_boton_terminar.text = str(_textos_generales.get("hud", {}).get("terminar_turno", "Terminar turno"))
 	_boton_terminar.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
 	_boton_terminar.offset_left = -320
 	_boton_terminar.offset_top = -116
@@ -357,59 +384,41 @@ func _armar_hud() -> void:
 	_panel_diario.armar(diario, _textos_generales.get("diario", {}), Vector2(20, 128))
 
 	# La ficha de la unidad tocada, encima del botón «Terminar turno». Empieza escondida.
-	_ficha = PanelContainer.new()
-	_ficha.theme = tema
+	_ficha = FichaUnidad.new()
+	_hud.add_child(_ficha)
+	_ficha.armar(_textos_generales.get("ficha", {}))
 	_ficha.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	_ficha.offset_left = 20
 	_ficha.offset_right = -20
 	_ficha.offset_bottom = -132
 	_ficha.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_ficha.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_ficha.visible = false
-	_hud.add_child(_ficha)
-	var columna := VBoxContainer.new()
-	columna.add_theme_constant_override("separation", 2)
-	_ficha.add_child(columna)
-	_ficha_titulo = Label.new()
-	_ficha_titulo.theme_type_variation = "Titulo"
-	_ficha_titulo.add_theme_font_size_override("font_size", 36)
-	columna.add_child(_ficha_titulo)
-	_ficha_valores = Label.new()
-	columna.add_child(_ficha_valores)
-	_ficha_movimiento = Label.new()
-	_ficha_movimiento.theme_type_variation = "TextoSuave"
-	columna.add_child(_ficha_movimiento)
 
 
 ## Muestra en la ficha qué es la unidad: «Tanques · Alemania», sus valores y cuánto se mueve.
-func _mostrar_ficha(unidad: Unidad) -> void:
+func _mostrar_ficha(unidad) -> void:
 	var textos: Dictionary = _textos_generales.get("ficha", {})
-	var nombre_bando := unidad.bando
+	var nombre_bando: String = unidad.bando
 	for b: Dictionary in _datos.get("bandos", []):
 		if b.get("id", "") == unidad.bando:
 			nombre_bando = b.get("nombre", unidad.bando)
-	_ficha_titulo.text = str(textos.get("titulo", "{tipo} · {bando}")).format({
-		"tipo": unidad.tipo.get("nombre", ""), "bando": nombre_bando})
-	_ficha_valores.text = str(textos.get("valores", "")).format({
-		"ataque": unidad.valor("ataque"), "defensa": unidad.valor("defensa"),
-		"vida": unidad.vida, "maximo": unidad.vida_maxima()})
-	var alcance := unidad.valor("alcance")
-	_ficha_movimiento.text = str(textos.get("movimiento", "")).format({"n": unidad.puntos_de_movimiento()}) \
-		+ " · " + str(textos.get("alcance_1" if alcance <= 1 else "alcance_n", "")).format({"n": alcance})
-	_ficha.visible = true
+	_ficha.mostrar(unidad, nombre_bando, unidad.bando == jugador)
 
 
 func _ocultar_ficha() -> void:
 	if _ficha != null:
-		_ficha.visible = false
+		_ficha.ocultar()
 
 
-## El contador de turnos de la esquina: «3 / 8». Lo demás se avisa flotando.
+## El contador de la esquina: la fecha del turno y «Turno 3 de 8». En rojo si quedan 3 o menos.
 func _actualizar_turno() -> void:
+	var textos: Dictionary = _textos_generales.get("hud", {})
+	var fecha := titulo_del_turno() if not fecha_del_turno().is_empty() else ""
+	var texto: String
 	if turnos_maximos > 0:
-		_etiqueta_turno.text = "%d / %d" % [turno, turnos_maximos]
+		texto = str(textos.get("contador", "Turno {n} de {total}")).format({"n": turno, "total": turnos_maximos})
 	else:
-		_etiqueta_turno.text = str(turno)
+		texto = str(textos.get("contador_sin_limite", "Turno {n}")).format({"n": turno})
+	_contador.poner(fecha, texto, turnos_maximos > 0 and turnos_maximos - turno + 1 <= 3)
 
 
 # --- Tu turno ---------------------------------------------------------------
@@ -422,10 +431,10 @@ func _actualizar_turno() -> void:
 func _tocar(punto_en_mapa: Vector2) -> void:
 	if _ocupado or terminada:
 		return
-	var casilla := mapa.casilla_en(punto_en_mapa)
+	var casilla := _casilla_tocada(punto_en_mapa)
 	if _elegida != null and _blancos.has(casilla):
-		var atacante := _elegida
-		var defensor: Unidad = _blancos[casilla]
+		var atacante = _elegida
+		var defensor = _blancos[casilla]
 		_soltar()
 		await _atacar(atacante, defensor)
 		_revisar_victoria()
@@ -435,33 +444,31 @@ func _tocar(punto_en_mapa: Vector2) -> void:
 	if _elegida != null and _alcance.has(casilla) and unidad_en(casilla) == null:
 		_mover_elegida(casilla)
 		return
-	var unidad := unidad_en(casilla)
+	var unidad = unidad_en(casilla)
 	if unidad != null and unidad != _elegida and puede_actuar(unidad):
 		_elegir(unidad)
 		return
 	_soltar()
-	mapa.elegida = casilla if mapa.dentro(casilla) else SIN_CASILLA
+	_marcar({}, {}, casilla if mapa.dentro(casilla) else SIN_CASILLA)
 	# Tocar una unidad que no se puede elegir (enemiga, o tuya que ya actuó) igual muestra qué es.
 	if unidad != null:
 		_mostrar_ficha(unidad)
 
 
 ## Una unidad tuya puede actuar si no atacó, y si todavía puede moverse o tiene a quién atacar.
-func puede_actuar(unidad: Unidad) -> bool:
+func puede_actuar(unidad) -> bool:
 	if unidad.bando != jugador or unidad.ataco:
 		return false
 	return not unidad.movida or not blancos_de(unidad).is_empty()
 
 
-func _elegir(unidad: Unidad) -> void:
+func _elegir(unidad) -> void:
 	_soltar()
 	_elegida = unidad
 	unidad.elegida = true
-	mapa.elegida = SIN_CASILLA
 	_alcance = {} if unidad.movida else calcular_alcance(unidad)
 	_blancos = blancos_de(unidad)
-	mapa.alcance = _alcance
-	mapa.blancos = _blancos
+	_marcar(_alcance, _blancos)
 	_mostrar_ficha(unidad)
 	if unidad.bando == jugador:
 		paso_tutorial.emit("elegir")
@@ -473,14 +480,13 @@ func _soltar() -> void:
 	_elegida = null
 	_alcance = {}
 	_blancos = {}
-	mapa.alcance = {}
-	mapa.blancos = {}
+	_marcar({}, {})
 	_ocultar_ficha()
 
 
 ## Casillas adonde puede ir una unidad: no puede terminar sobre otra unidad,
 ## no pasa por enemigos y se detiene al llegar junto a uno.
-func calcular_alcance(unidad: Unidad) -> Dictionary:
+func calcular_alcance(unidad) -> Dictionary:
 	var enemigas: Array[Vector2i] = []
 	var bloqueadas: Dictionary = {}
 	for u in unidades:
@@ -500,7 +506,7 @@ func calcular_alcance(unidad: Unidad) -> Dictionary:
 
 
 ## Enemigos a los que una unidad puede atacar desde donde está: casilla -> Unidad.
-func blancos_de(unidad: Unidad) -> Dictionary:
+func blancos_de(unidad) -> Dictionary:
 	var resultado: Dictionary = {}
 	for u in unidades:
 		if u.bando != unidad.bando and Combate.a_su_alcance(unidad.casilla, u.casilla, unidad.valor("alcance")):
@@ -509,7 +515,7 @@ func blancos_de(unidad: Unidad) -> Dictionary:
 
 
 func _mover_elegida(destino: Vector2i) -> void:
-	var unidad := _elegida
+	var unidad = _elegida
 	var camino := Movimiento.ruta(_alcance, destino)
 	_soltar()
 	_ocupado = true
@@ -528,7 +534,7 @@ func _mover_elegida(destino: Vector2i) -> void:
 # --- Combate ----------------------------------------------------------------
 
 ## Un ataque completo: embestida, daño, y contraataque si el defensor sobrevive y alcanza.
-func _atacar(atacante: Unidad, defensor: Unidad) -> void:
+func _atacar(atacante, defensor) -> void:
 	_ocupado = true
 	await atacante.embestir(defensor.position)
 	var dano := Combate.dano(atacante.valor("ataque"), atacante.vida, atacante.vida_maxima(),
@@ -550,12 +556,12 @@ func _atacar(atacante: Unidad, defensor: Unidad) -> void:
 	_ocupado = false
 
 
-func _defensa_terreno(unidad: Unidad) -> int:
+func _defensa_terreno(unidad) -> int:
 	return int(mapa.terreno(unidad.casilla).get("defensa", 0))
 
 
 ## Saca una unidad destruida. «por» es quien la destruyó (para la experiencia).
-func _quitar(unidad: Unidad, por: Unidad) -> void:
+func _quitar(unidad, por) -> void:
 	unidades.erase(unidad)
 	if unidad.bando == jugador:
 		_perdidas += 1
@@ -646,7 +652,7 @@ func _anotar_notas_del_turno() -> void:
 
 ## Cada unidad enemiga, una por una: se acerca (si no está defendiendo) y ataca si puede.
 func _jugar_enemigo() -> void:
-	for unidad: Unidad in unidades.duplicate():
+	for unidad in unidades.duplicate():
 		if not is_instance_valid(unidad) or unidad.muerta() or unidad.bando == jugador:
 			continue
 		var tuyas := _unidades_de(jugador)
@@ -673,8 +679,8 @@ func _jugar_enemigo() -> void:
 		await _esperar(0.25)
 
 
-func _unidades_de(bando: String) -> Array[Unidad]:
-	var lista: Array[Unidad] = []
+func _unidades_de(bando: String) -> Array:
+	var lista: Array = []
 	for u in unidades:
 		if u.bando == bando:
 			lista.append(u)
@@ -696,8 +702,8 @@ func _defensas() -> Dictionary:
 func _revisar_victoria() -> bool:
 	if terminada:
 		return true
-	var en_objetivo := unidad_en(mapa.objetivo)
-	var quedan_enemigos := unidades.any(func(u: Unidad) -> bool: return u.bando != jugador) \
+	var en_objetivo = unidad_en(mapa.objetivo)
+	var quedan_enemigos := unidades.any(func(u) -> bool: return u.bando != jugador) \
 		or _por_llegar.any(func(u: Dictionary) -> bool: return u.get("bando", "") != jugador)
 	if (en_objetivo != null and en_objetivo.bando == jugador) or not quedan_enemigos:
 		_terminar(true)
@@ -718,61 +724,45 @@ func _terminar(victoria: bool) -> void:
 	if victoria:
 		_dar_recompensa()
 
-	var velo := ColorRect.new()
-	velo.color = Color(0, 0, 0, 0.0)
-	velo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_hud.add_child(velo)
-	velo.create_tween().tween_property(velo, "color:a", 0.55, 0.4)
-
-	var centro := CenterContainer.new()
-	centro.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_hud.add_child(centro)
-	var tarjeta := PanelContainer.new()
-	tarjeta.theme = Tema.crear(Tema.NEUTRO)
-	tarjeta.custom_minimum_size = Vector2(600, 0)
-	centro.add_child(tarjeta)
-	var columna := VBoxContainer.new()
-	columna.add_theme_constant_override("separation", 24)
-	tarjeta.add_child(columna)
-
 	var palabras: Dictionary = _textos_generales.get("final", {})
-	var titulo := Label.new()
-	titulo.theme_type_variation = "Titulo"
-	titulo.text = palabras.get("victoria" if victoria else "derrota", "")
-	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	columna.add_child(titulo)
-	var texto := Label.new()
-	texto.text = textos.get("victoria" if victoria else "derrota", "")
-	texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	texto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	columna.add_child(texto)
-	for linea in _lineas_de_recompensa():
-		columna.add_child(linea)
+	var destruidas := 0
+	for tipo: String in _destruidas_por_tipo:
+		destruidas += int(_destruidas_por_tipo[tipo])
+	var cifras: Array[Dictionary] = [
+		{"nombre": palabras.get("turnos", ""), "valor": str(palabras.get("turnos_valor", "{n}/{total}")).format({"n": turno, "total": turnos_maximos}) if turnos_maximos > 0 else str(turno)},
+		{"nombre": palabras.get("bajas", ""), "valor": str(_perdidas)},
+		{"nombre": palabras.get("destruidas", ""), "valor": str(destruidas)},
+	]
 
 	# Si ganas, lo principal es seguir la campaña (en el mapa se abre la batalla siguiente).
+	# Si pierdes, la única forma de seguir es reintentar.
+	var botones: Array[Button] = []
 	if victoria:
 		var seguir := Button.new()
 		seguir.text = palabras.get("volver" if Juego.de_prueba else "seguir", "")
-		seguir.custom_minimum_size = Vector2(0, 96)
 		seguir.pressed.connect(func() -> void: get_tree().change_scene_to_file(INICIO))
-		columna.add_child(seguir)
-	# Si pierdes, la única forma de seguir es reintentar.
+		botones.append(seguir)
 	var reintentar := Button.new()
 	reintentar.text = palabras.get("jugar_de_nuevo" if victoria else "reintentar", "")
 	if victoria:
 		reintentar.theme_type_variation = "BotonSecundario"
-	reintentar.custom_minimum_size = Vector2(0, 96)
 	reintentar.pressed.connect(func() -> void: get_tree().reload_current_scene())
-	columna.add_child(reintentar)
+	botones.append(reintentar)
+	# El diario se abre desde la tarjeta, para releer la batalla antes de seguir.
+	var leer := Button.new()
+	leer.text = _textos_generales.get("diario", {}).get("titulo", "")
+	leer.theme_type_variation = "BotonSecundario"
+	leer.pressed.connect(_panel_diario.abrir)
+	botones.append(leer)
 
-	tarjeta.scale = Vector2(0.8, 0.8)
-	tarjeta.pivot_offset = Vector2(300, 150)
-	tarjeta.modulate.a = 0.0
-	var tween := tarjeta.create_tween().set_parallel()
-	tween.tween_property(tarjeta, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tween.tween_property(tarjeta, "modulate:a", 1.0, 0.25)
-	# El diario queda encima, para poder releer la batalla antes de seguir.
+	# Sin fecha arriba: el texto final ya empieza con la fecha real («19 de septiembre…»).
+	var tarjeta := TarjetaFinal.new()
+	_hud.add_child(tarjeta)
+	tarjeta.armar(victoria, palabras.get("victoria" if victoria else "derrota", ""), "",
+		textos.get("victoria" if victoria else "derrota", ""), cifras, _lineas_de_recompensa(), botones)
+	# La hoja del diario queda encima de la tarjeta; su botoncito se esconde (está en la tarjeta).
 	_hud.move_child(_panel_diario, -1)
+	_panel_diario.esconder_boton()
 
 
 # --- Recompensas ----------------------------------------------------------------
@@ -809,7 +799,7 @@ func _lineas_de_recompensa() -> Array[Label]:
 		var nada := Label.new()
 		nada.text = textos.get("de_prueba" if Juego.de_prueba else "nada_nuevo", "")
 		nada.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		nada.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		nada.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		nada.add_theme_font_size_override("font_size", 26)
 		nada.add_theme_color_override("font_color", Color(Tema.NEUTRO["suave"]))
 		lineas.append(nada)
@@ -821,14 +811,19 @@ func _lineas_de_recompensa() -> Array[Label]:
 	if int(recompensa["botin"]) > 0:
 		renglones.append(String(textos.get("botin", "")).format({"n": recompensa["botin"]}))
 	var experiencia: Dictionary = recompensa["experiencia"]
+	# Toda la experiencia en una línea: «Experiencia: Infantería +4 · Tanques +2».
+	var partes: Array[String] = []
 	for tipo: String in experiencia:
-		renglones.append(String(textos.get("experiencia", "")).format({
+		partes.append(String(textos.get("experiencia_tipo", "{tipo} +{n}")).format({
 			"tipo": tipos.get(tipo, {}).get("nombre", tipo), "n": experiencia[tipo]}))
+	if not partes.is_empty():
+		renglones.append(String(textos.get("experiencia", "{lista}")).format({"lista": " · ".join(partes)}))
 	for i in renglones.size():
 		var etiqueta := Label.new()
 		etiqueta.text = renglones[i]
-		etiqueta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		etiqueta.add_theme_font_size_override("font_size", 28)
+		etiqueta.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		etiqueta.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		etiqueta.add_theme_font_size_override("font_size", 26)
 		etiqueta.add_theme_color_override("font_color", COLOR_AVISO_BUENO if i == 0 else Color.WHITE)
 		lineas.append(etiqueta)
 	return lineas

@@ -1,10 +1,12 @@
 extends SceneTree
 ## Recorre el tutorial de la primera batalla y guarda una foto por paso.
 ## Usa un guardado de prueba: no toca tu partida. Necesita ventana (no usar --headless).
-## godot --path game --script res://tests/captura_tutorial.gd -- <carpeta>
+## godot --path game --script res://tests/captura_tutorial.gd -- <carpeta> [3d]
+## Con «3d» usa la batalla en 3D (scenes/batalla3d/batalla_3d.tscn).
 
 var _carpeta: String = ""
 var _n: int = 0
+var _prefijo: String = "tutorial"
 
 
 func _init() -> void:
@@ -22,7 +24,10 @@ func _jugar() -> void:
 	var campana: Array = root.get_node("Contenido").call("campana")
 	juego.set("batalla", campana[0].get("id", ""))
 	juego.set("de_prueba", true)
-	change_scene_to_file("res://scenes/batalla/batalla.tscn")
+	var en_3d := argumentos.size() > 1 and argumentos[1] == "3d"
+	if en_3d:
+		_prefijo = "tutorial3d"
+	change_scene_to_file("res://scenes/batalla3d/batalla_3d.tscn" if en_3d else "res://scenes/batalla/batalla.tscn")
 	await _segundos(4.0)
 	var batalla: Node = current_scene
 	var tutorial: Node = batalla.get("_tutorial")
@@ -35,7 +40,7 @@ func _jugar() -> void:
 	await _segundos(0.8)
 	await _foto("elegir")
 	# Elige la unidad señalada (la que el tutorial eligió) y la mueve hacia el objetivo.
-	var unidad: Node2D = tutorial.call("_unidad_para_senalar")
+	var unidad: Node = tutorial.call("_unidad_para_senalar")
 	batalla.call("_elegir", unidad)
 	await _segundos(0.6)
 	await _foto("mover")
@@ -45,7 +50,11 @@ func _jugar() -> void:
 	for c: Vector2i in alcance:
 		if batalla.call("unidad_en", c) == null and Vector2(c).distance_to(Vector2(objetivo)) < Vector2(destino).distance_to(Vector2(objetivo)):
 			destino = c
-	batalla.call("_tocar", batalla.get("mapa").call("centro_de", destino))
+	# En la 2D, la cámara manda puntos del mapa; en la 3D, puntos de la pantalla.
+	var punto: Variant = batalla.get("mapa").call("centro_de", destino)
+	if en_3d:
+		punto = (batalla.get("camara") as Camera3D).unproject_position(punto)
+	batalla.call("_tocar", punto)
 	await _segundos(1.6)
 	await _foto("atacar_o_explicar")
 	if (tutorial.get("_boton") as Button).visible:
@@ -81,4 +90,4 @@ func _segundos(cuanto: float) -> void:
 func _foto(nombre: String) -> void:
 	_n += 1
 	await RenderingServer.frame_post_draw
-	root.get_texture().get_image().save_png("%s/tutorial_%d_%s.png" % [_carpeta, _n, nombre])
+	root.get_texture().get_image().save_png("%s/%s_%d_%s.png" % [_carpeta, _prefijo, _n, nombre])

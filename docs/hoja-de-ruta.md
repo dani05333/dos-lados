@@ -25,6 +25,7 @@ Primero que funcione; después, que se vea bonito.
 - [x] Tutorial guiado en la primera batalla: qué tocar, cómo mover, atacar y terminar el turno, y cuál es la meta.
 - [ ] Probar la dificultad de las cuatro batallas (corredor, Bzura, Suomussalmi, Sedán) y equilibrarlas. El corredor es la del tutorial: debe ser la más fácil. Se mide con `tests/simular_dificultad.gd`. Hecho: Bzura (13-12-2026). Falta: corredor (gana casi siempre pero pierde 3 o 4 de 8; idea: un tanque más), Suomussalmi (36–60 %, quizás muy difícil), Sedán (92–96 %). Ojo: en el Bzura las fichas tapan los nombres de Sochaczew, Stryków y Ozorków.
 - [ ] Revisar a mano el mapa de inicio: fichas de ejércitos (Polonia 1939 se ve cargada) y el cambio de fotos al ganar.
+- [ ] Batalla en 3D (prueba en `scenes/batalla3d/`, idea del 13-12-2026: maqueta de formas simples vista desde arriba, mismas reglas). Hecho: 1) se ve el corredor; 2) elegir, mover y atacar, con cámara táctil; 3) batalla completa (enemigo, llegadas, tutorial, diario, final), heredando de `batalla.gd`. Falta: probarla a mano y decidir si reemplaza a la 2D (y si sí, abrirla desde el mapa de inicio).
 
 ## Después (en orden aproximado)
 - [ ] Entre batallas, un resumen didáctico: qué pasó en esa batalla y en el resto de Europa.

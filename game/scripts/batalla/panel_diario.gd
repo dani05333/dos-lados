@@ -99,6 +99,11 @@ func actualizar() -> void:
 		tween.tween_property(_boton, "scale", Vector2.ONE, 0.2)
 
 
+## Al final de la batalla el diario se abre desde la tarjeta: el botoncito sobra.
+func esconder_boton() -> void:
+	_boton.visible = false
+
+
 func esta_abierto() -> bool:
 	return _abierto
 

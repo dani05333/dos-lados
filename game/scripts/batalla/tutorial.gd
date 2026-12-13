@@ -8,7 +8,7 @@ extends Node
 const Tema = preload("res://scripts/tema.gd")
 const AMARILLO := Color("#ffd34d")
 
-var _batalla: Node2D
+var _batalla: Node
 var _hud: CanvasLayer
 var _textos: Dictionary = {}
 var _pasos: Array = []
@@ -21,7 +21,7 @@ var _terminado: bool = false
 
 
 ## Arranca el tutorial sobre la batalla (sus unidades, mapa y botones) y su capa de pantalla.
-func empezar(batalla: Node2D, hud: CanvasLayer) -> void:
+func empezar(batalla: Node, hud: CanvasLayer) -> void:
 	_batalla = batalla
 	_hud = hud
 	_textos = Contenido.tutorial()
@@ -137,24 +137,24 @@ func terminar() -> void:
 
 func _senalar(que: String) -> void:
 	_quitar_senales()
-	var camara: Camera2D = _batalla.get("camara")
+	var camara: Node = _batalla.get("camara")
 	match que:
 		"tuyas":
-			for u: Node2D in _unidades_tuyas():
+			for u: Node in _unidades_tuyas():
 				if u.get("lista"):
 					_nueva_senal(u, Vector2.ZERO, false, false)
 		"tanque":
 			var elegida := _unidad_para_senalar()
 			if elegida != null:
 				_nueva_senal(elegida, Vector2.ZERO, true, false)
-				camara.call("seguir", elegida.position)
+				camara.call("seguir", elegida.get("position"))
 		"blanco":
 			var blancos: Dictionary = _batalla.get("_blancos")
 			if not blancos.is_empty():
 				_nueva_senal(blancos.values()[0], Vector2.ZERO, true, false)
 		"objetivo":
-			var mapa: Node2D = _batalla.get("mapa")
-			var donde: Vector2 = mapa.call("centro_de", mapa.get("objetivo"))
+			var mapa: Node = _batalla.get("mapa")
+			var donde: Variant = mapa.call("centro_de", mapa.get("objetivo"))
 			_nueva_senal(null, donde, true, false)
 			camara.call("seguir", donde)
 		"terminar_turno":
@@ -165,9 +165,9 @@ func _senalar(que: String) -> void:
 
 
 ## Una unidad tuya que todavía puede actuar; mejor un tanque, porque llega lejos.
-func _unidad_para_senalar() -> Node2D:
-	var elegida: Node2D = null
-	for u: Node2D in _unidades_tuyas():
+func _unidad_para_senalar() -> Node:
+	var elegida: Node = null
+	for u: Node in _unidades_tuyas():
 		if not u.get("lista"):
 			continue
 		if elegida == null or (u.get("tipo") as Dictionary).get("id", "") == "tanque":
@@ -175,9 +175,9 @@ func _unidad_para_senalar() -> Node2D:
 	return elegida
 
 
-func _unidades_tuyas() -> Array[Node2D]:
-	var tuyas: Array[Node2D] = []
-	for u: Node2D in _batalla.get("unidades"):
+func _unidades_tuyas() -> Array[Node]:
+	var tuyas: Array[Node] = []
+	for u: Node in _batalla.get("unidades"):
 		if is_instance_valid(u) and u.get("bando") == _batalla.get("jugador"):
 			tuyas.append(u)
 	return tuyas
@@ -185,18 +185,21 @@ func _unidades_tuyas() -> Array[Node2D]:
 
 ## «sigue»: la unidad a la que acompaña (o null para un punto fijo «donde»).
 ## «en_pantalla»: va en la capa de botones (true) o sobre el mapa (false).
-func _nueva_senal(sigue: Node2D, donde: Vector2, con_flecha: bool, en_pantalla: bool, hacia_arriba: bool = false) -> void:
+## «donde» es un punto de la pantalla, o del mapa (Vector2 en la 2D, Vector3 en la 3D).
+## Sobre el mapa, la batalla decide cómo ponerla (poner_senal_en_mapa).
+func _nueva_senal(sigue: Node, donde: Variant, con_flecha: bool, en_pantalla: bool, hacia_arriba: bool = false) -> void:
 	var senal := Senal.new()
 	senal.sigue = sigue
-	senal.position = donde
+	senal.punto = donde
+	if donde is Vector2:
+		senal.position = donde
 	senal.con_flecha = con_flecha
 	senal.con_aro = not en_pantalla
 	senal.hacia_arriba = hacia_arriba
 	if en_pantalla:
 		_hud.add_child(senal)
 	else:
-		senal.z_index = 10
-		_batalla.add_child(senal)
+		_batalla.call("poner_senal_en_mapa", senal)
 	_senales.append(senal)
 
 
@@ -227,17 +230,26 @@ func _nombre_objetivo() -> String:
 
 ## Un aro dorado que late y una flecha que sube y baja apuntando al lugar.
 class Senal extends Node2D:
-	var sigue: Node2D = null
+	var sigue: Node = null
+	## El punto del mapa que señala, si no sigue a una unidad.
+	var punto: Variant = Vector2.ZERO
+	## En la 3D: pasa de un punto del mundo a la pantalla (si no, se usa el punto tal cual).
+	var proyectar: Callable
 	var con_flecha: bool = true
 	var con_aro: bool = true
 	var hacia_arriba: bool = false
 
 	func _process(_delta: float) -> void:
+		var p: Variant = punto
 		if sigue != null:
 			if not is_instance_valid(sigue):
 				queue_free()
 				return
-			position = sigue.position
+			p = sigue.get("position")
+		if proyectar.is_valid():
+			position = proyectar.call(p)
+		elif p is Vector2:
+			position = p
 		queue_redraw()
 
 	func _draw() -> void:

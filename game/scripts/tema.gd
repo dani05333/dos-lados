@@ -74,6 +74,26 @@ static func crear(colores: Dictionary) -> Theme:
 
 
 ## Una fuente con el grosor pedido (400 normal, 600 seminegrita, 800 extranegrita).
+## Igual que «fuente», pero para textos 3D (Label3D): se dibuja con «campo de distancia»
+## (MSDF), así queda nítida a cualquier tamaño en vez de verse borrosa al achicarse.
+## Es una copia aparte del archivo de fuente: no cambia cómo se ven los textos 2D.
+static func fuente_nitida(ruta: String, grosor: int) -> FontVariation:
+	if not _fuentes_nitidas.has(ruta):
+		# Copia de la fuente ya importada (sirve también en el celular, donde no está el .ttf suelto).
+		var archivo := (load(ruta) as FontFile).duplicate() as FontFile
+		archivo.multichannel_signed_distance_field = true
+		archivo.msdf_pixel_range = 16  # deja lugar para el borde oscuro de los nombres
+		_fuentes_nitidas[ruta] = archivo
+	var variacion := FontVariation.new()
+	variacion.base_font = _fuentes_nitidas[ruta]
+	var servidor := TextServerManager.get_primary_interface()
+	variacion.variation_opentype = {servidor.name_to_tag("wght"): grosor}
+	return variacion
+
+
+static var _fuentes_nitidas: Dictionary = {}
+
+
 static func fuente(ruta: String, grosor: int) -> FontVariation:
 	var variacion := FontVariation.new()
 	variacion.base_font = load(ruta) as Font
