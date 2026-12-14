@@ -13,3 +13,6 @@ desktop.ini
 
 # Herramientas de Node
 node_modules/
+
+# Exportación web local
+build/
