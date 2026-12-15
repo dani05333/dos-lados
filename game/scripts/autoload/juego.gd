@@ -37,6 +37,8 @@ var vio_introduccion: bool = false
 ## La fecha de la foto de Europa que se vio la última vez en el mapa de inicio. Si la campaña
 ## avanzó, el mapa la muestra y después pasa a la nueva con una animación.
 var fecha_mapa: String = ""
+## Hasta qué fecha ya se le contaron al jugador los hechos de la guerra (data/hechos.json).
+var fecha_noticias: String = ""
 ## true cuando ya hizo (o saltó) el tutorial de la primera batalla.
 var vio_tutorial: bool = false
 
@@ -95,6 +97,7 @@ func a_diccionario() -> Dictionary:
 		"vio_bienvenida": vio_bienvenida,
 		"vio_introduccion": vio_introduccion,
 		"fecha_mapa": fecha_mapa,
+		"fecha_noticias": fecha_noticias,
 		"vio_tutorial": vio_tutorial,
 	}
 
@@ -112,6 +115,7 @@ func desde_diccionario(datos: Dictionary) -> void:
 	vio_bienvenida = bool(datos.get("vio_bienvenida", false))
 	vio_introduccion = bool(datos.get("vio_introduccion", false))
 	fecha_mapa = str(datos.get("fecha_mapa", ""))
+	fecha_noticias = str(datos.get("fecha_noticias", ""))
 	vio_tutorial = bool(datos.get("vio_tutorial", false))
 	ejercitos = {}
 	var guardados: Dictionary = datos.get("ejercitos", {})

@@ -139,6 +139,12 @@ func ejercitos() -> Dictionary:
 	return datos if datos is Dictionary else {}
 
 
+## Los hechos de la guerra que se cuentan cuando la campaña llega a su fecha (data/hechos.json).
+func hechos() -> Array:
+	var datos: Variant = leer("hechos.json")
+	return datos.get("hechos", []) if datos is Dictionary else []
+
+
 func mejoras() -> Dictionary:
 	var datos: Variant = leer("mejoras.json")
 	return datos if datos is Dictionary else {}

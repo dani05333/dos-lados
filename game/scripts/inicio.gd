@@ -17,6 +17,8 @@ const EjercitoEnMapa = preload("res://scripts/inicio/ejercito_en_mapa.gd")
 const Ejercitos = preload("res://scripts/reglas/ejercitos.gd")
 const Marcos = preload("res://scripts/marcos.gd")
 const AjustesSonido = preload("res://scripts/ajustes_sonido.gd")
+const Hechos = preload("res://scripts/reglas/hechos.gd")
+const Noticias = preload("res://scripts/inicio/noticias.gd")
 
 const BATALLA := "res://scenes/batalla/batalla.tscn"
 const LABORATORIO := "res://scenes/laboratorio.tscn"
@@ -51,6 +53,10 @@ var _titulo: Control
 var _iconos: Array[Button] = []
 var _saludo: Label
 var _fila_saludo: HBoxContainer
+## La fecha de la campaña (la de la próxima batalla, o el final de la última si ganó todas).
+var _fecha_guerra: String = ""
+## Si al entrar el mapa pasa de la foto vieja a la nueva (las noticias esperan a que termine).
+var _mapa_cambia: bool = false
 
 
 func _ready() -> void:
@@ -89,6 +95,8 @@ func _ready() -> void:
 		_abrir_bienvenida()
 	elif not Juego.vio_introduccion:
 		_abrir_introduccion.call_deferred()
+	else:
+		_contar_noticias()
 
 
 ## La placa de metal con el saludo y el título, y la cinta oscura con el subtítulo.
@@ -202,21 +210,50 @@ func _armar_mapa() -> void:
 ## El mapa muestra Europa en la fecha de la próxima batalla. Si desde la última visita la
 ## campaña avanzó, primero se ve la foto vieja y después aparece la nueva.
 func _mostrar_foto_de_la_guerra() -> void:
+	var batallas: Array = []
+	for id: String in _ids_campana():
+		var datos: Dictionary = Contenido.batalla(id)
+		batallas.append({"id": id, "fecha_inicio": datos.get("fecha_inicio", ""), "fecha_fin": datos.get("fecha_fin", "")})
+	_fecha_guerra = Fronteras.fecha_de_la_guerra(batallas, Juego.mejores)
 	var fechas := _mapa.fechas_de_fotos()
 	if fechas.is_empty():
 		return
-	var batallas: Array = []
-	for id: String in _ids_campana():
-		batallas.append({"id": id, "fecha_inicio": Contenido.batalla(id).get("fecha_inicio", "")})
-	var nueva := Fronteras.foto_para(fechas, Fronteras.fecha_de_la_guerra(batallas, Juego.mejores))
+	var nueva := Fronteras.foto_para(fechas, _fecha_guerra)
 	var vista := fechas.find(Juego.fecha_mapa)
 	if vista != -1 and vista != nueva:
 		_mapa.mostrar_foto(vista)
 		_mapa.mostrar_foto(nueva, true)
+		_mapa_cambia = true
 	else:
 		_mapa.mostrar_foto(nueva)
 	if Juego.fecha_mapa != fechas[nueva]:
 		Juego.fecha_mapa = fechas[nueva]
+		Juego.guardar()
+
+
+## Cuenta los hechos de la guerra (capitulaciones y otros) que pasaron desde la última vez
+## que el jugador vio las noticias hasta la fecha de la campaña. Nunca adelanta nada.
+func _contar_noticias() -> void:
+	if _fecha_guerra.is_empty() or _fecha_guerra == Fronteras.FIN:
+		return
+	var nuevos := Hechos.nuevos(Contenido.hechos(), Juego.fecha_noticias, _fecha_guerra)
+	if nuevos.is_empty():
+		_marcar_noticias_vistas()
+		return
+	# Primero se deja ver el mapa (y su cambio de foto, si lo hay).
+	await get_tree().create_timer(MapaEuropa.DURACION_CAMBIO + 0.3 if _mapa_cambia else 0.6).timeout
+	var noticias := Noticias.new()
+	noticias.hechos = nuevos
+	noticias.fecha = _fecha_guerra
+	noticias.paises = Ejercitos.paises(Contenido.fronteras())
+	noticias.arriba = ALTO_TITULO
+	noticias.terminada.connect(_marcar_noticias_vistas)
+	_capa_hojas.add_child(noticias)
+
+
+func _marcar_noticias_vistas() -> void:
+	if Juego.fecha_noticias != _fecha_guerra:
+		Juego.fecha_noticias = _fecha_guerra
 		Juego.guardar()
 
 

@@ -4,6 +4,7 @@ extends SceneTree
 
 const Fechas = preload("res://scripts/reglas/fechas.gd")
 const Ejercitos = preload("res://scripts/reglas/ejercitos.gd")
+const Hechos = preload("res://scripts/reglas/hechos.gd")
 const TIPOS: Array[String] = ["escena", "repartir", "tanque", "enigma", "batalla", "fin"]
 
 var errores: Array[String] = []
@@ -27,6 +28,7 @@ func _init() -> void:
 	_validar_introduccion()
 	_validar_fronteras()
 	_validar_ejercitos()
+	_validar_hechos()
 	_validar_tutorial()
 	_validar_lugares_y_notas()
 	_validar_campana()
@@ -291,6 +293,11 @@ func _validar_lugares_y_notas() -> void:
 		var fecha: String = batalla.get("fecha_inicio", "")
 		if not fecha.is_empty() and Fechas.sumar_dias(fecha, 0) != fecha:
 			errores.append("%s: «fecha_inicio» debe ser una fecha AAAA-MM-DD válida" % ruta)
+		var fecha_fin: String = batalla.get("fecha_fin", "")
+		if not fecha_fin.is_empty() and (Fechas.sumar_dias(fecha_fin, 0) != fecha_fin or fecha_fin < fecha):
+			errores.append("%s: «fecha_fin» debe ser una fecha AAAA-MM-DD válida, no antes de «fecha_inicio»" % ruta)
+		if batalla.get("historica", false) and fecha_fin.is_empty():
+			errores.append("%s: una batalla histórica necesita «fecha_fin» (hasta ahí avanza el mapa)" % ruta)
 
 
 ## Cada batalla de la campaña existe y su marcador está dentro del mapa de Europa.
@@ -412,6 +419,26 @@ func _validar_ejercitos() -> void:
 	if not datos is Dictionary:
 		return
 	errores.append_array(Ejercitos.problemas(datos, _fechas_fronteras(), _paises_fronteras(), _tipos_unidad(), _limites_mapa()))
+
+
+## Los hechos que se cuentan en el mapa (data/hechos.json): id, fecha en orden, país de
+## fronteras.json, tipo, texto, «verificado» y fuentes que estén en docs/historia/fuentes.md.
+func _validar_hechos() -> void:
+	var datos: Variant = _leer("res://data/hechos.json")
+	if not datos is Dictionary:
+		return
+	var fecha_valida := func(f: String) -> bool: return f.length() == 10 and Fechas.sumar_dias(f, 0) == f
+	errores.append_array(Hechos.problemas(datos, _paises_fronteras(), fecha_valida))
+	var ruta := ProjectSettings.globalize_path("res://").path_join("../docs/historia/fuentes.md")
+	if not FileAccess.file_exists(ruta):
+		return
+	var fuentes := FileAccess.get_file_as_string(ruta)
+	for h: Variant in datos.get("hechos", []):
+		if not h is Dictionary:
+			continue
+		for codigo: Variant in (h as Dictionary).get("fuentes", []):
+			if not fuentes.contains("- %s " % codigo):
+				errores.append("hechos.json: la fuente %s de «%s» no está en docs/historia/fuentes.md" % [codigo, h.get("id", "")])
 
 
 func _fechas_fronteras() -> Array:

@@ -17,6 +17,7 @@ const Recompensas = preload("res://scripts/reglas/recompensas.gd")
 const Laboratorio = preload("res://scripts/reglas/laboratorio.gd")
 const Campana = preload("res://scripts/reglas/campana.gd")
 const Fronteras = preload("res://scripts/reglas/fronteras.gd")
+const Hechos = preload("res://scripts/reglas/hechos.gd")
 const Ejercitos = preload("res://scripts/reglas/ejercitos.gd")
 const MapaEuropa = preload("res://scripts/inicio/mapa_europa.gd")
 
@@ -361,12 +362,27 @@ func _probar_fronteras() -> void:
 	var batallas := [{"id": "corredor", "fecha_inicio": "1939-09-01"}, {"id": "suomussalmi", "fecha_inicio": "1939-12-08"}]
 	_igual(Fronteras.fecha_de_la_guerra(batallas, {}), "1939-09-01", "al empezar, el mapa está en la primera batalla")
 	_igual(Fronteras.fecha_de_la_guerra(batallas, {"corredor": {}}), "1939-12-08", "al ganar, avanza a la siguiente")
-	_igual(Fronteras.fecha_de_la_guerra(batallas, {"corredor": {}, "suomussalmi": {}}), Fronteras.FIN, "si ganaste todas, al final")
+	_igual(Fronteras.fecha_de_la_guerra(batallas, {"corredor": {}, "suomussalmi": {}}), Fronteras.FIN, "si ganaste todas y la última no dice cuándo terminó, al final")
+	batallas[1]["fecha_fin"] = "1940-01-07"
+	_igual(Fronteras.fecha_de_la_guerra(batallas, {"corredor": {}, "suomussalmi": {}}), "1940-01-07",
+			"si ganaste todas, el día en que terminó la última (no más allá)")
 	var fotos := ["1939-09-01", "1939-10-31", "1940-04-30"]
 	_igual(Fronteras.foto_para(fotos, "1939-09-09"), 0, "el Bzura usa la foto de septiembre")
 	_igual(Fronteras.foto_para(fotos, "1939-12-08"), 1, "Suomussalmi usa la de octubre")
 	_igual(Fronteras.foto_para(fotos, Fronteras.FIN), 2, "al final, la última foto")
 	_igual(Fronteras.foto_para(fotos, "1939-01-01"), 0, "antes de todas, la primera")
+	print("Hechos")
+	var hechos := [
+		{"id": "c", "fecha": "1940-04-09"},
+		{"id": "a", "fecha": "1939-09-03"},
+		{"id": "b", "fecha": "1939-09-27"},
+	]
+	var ids := func(lista: Array) -> Array: return lista.map(func(h: Dictionary) -> String: return h["id"])
+	_igual(ids.call(Hechos.nuevos(hechos, "", "1939-09-01")), [], "al empezar la campaña no se cuenta nada")
+	_igual(ids.call(Hechos.nuevos(hechos, "", "1939-09-09")), ["a"], "antes del Bzura, solo lo que ya pasó")
+	_igual(ids.call(Hechos.nuevos(hechos, "1939-09-09", "1940-05-17")), ["b", "c"], "lo nuevo desde la última vez, en orden")
+	_igual(ids.call(Hechos.nuevos(hechos, "1940-05-17", "1940-05-17")), [], "lo ya contado no se repite")
+	_igual(ids.call(Hechos.nuevos(hechos, "", "1939-09-03")), ["a"], "el día mismo del hecho ya se cuenta")
 
 
 func _probar_campana() -> void:

@@ -1,0 +1,20 @@
+{
+  "nota": "Hechos de la guerra que se le cuentan al jugador cuando la campaña llega a su fecha, nunca antes (no son spoiler). La fecha de la campaña es la de la próxima batalla sin ganar o, si ganó todas, la «fecha_fin» de la última. «tipo»: «capitulacion» (un país o su ejército se rinde) o «hecho». «pais»: el país del que habla, de data/fronteras.json. Ordenados por fecha. Ver fuentes en docs/historia/fuentes.md.",
+  "hechos": [
+    { "id": "1939-guerra-occidente", "fecha": "1939-09-03", "pais": "gb", "tipo": "hecho", "texto": "El Reino Unido y Francia declaran la guerra a Alemania, para cumplir su garantía a Polonia.", "fuentes": ["F045"], "verificado": true },
+    { "id": "1939-urss-polonia", "fecha": "1939-09-17", "pais": "su", "tipo": "hecho", "texto": "La Unión Soviética invade Polonia por el este, según su pacto con Alemania.", "fuentes": ["F068", "F077"], "verificado": true },
+    { "id": "1939-varsovia", "fecha": "1939-09-28", "pais": "pl", "tipo": "capitulacion", "texto": "Varsovia firma la capitulación, después de días de bombardeos de artillería y aviación; las armas habían callado el día antes. La defendían unos 120.000 soldados.", "fuentes": ["F077"], "verificado": true },
+    { "id": "1939-kock", "fecha": "1939-10-06", "pais": "pl", "tipo": "capitulacion", "texto": "Las últimas tropas polacas que seguían peleando se rinden cerca de Kock y Lublin. Termina la campaña de Polonia.", "fuentes": ["F077"], "verificado": true },
+    { "id": "1939-invierno", "fecha": "1939-11-30", "pais": "fi", "tipo": "hecho", "texto": "La Unión Soviética ataca a Finlandia. Empieza la Guerra de Invierno.", "fuentes": ["F066"], "verificado": true },
+    { "id": "1940-paz-moscu", "fecha": "1940-03-13", "pais": "fi", "tipo": "hecho", "texto": "Termina la Guerra de Invierno con la paz de Moscú. Finlandia no capitula, pero cede cerca del 12 % de su territorio.", "fuentes": ["F075"], "verificado": true },
+    { "id": "1940-dinamarca", "fecha": "1940-04-09", "pais": "dk", "tipo": "capitulacion", "texto": "Alemania ocupa Dinamarca casi sin combates, y el ejército danés se rinde enseguida. El mismo día empieza la invasión de Noruega.", "fuentes": ["F078", "F069"], "verificado": true },
+    { "id": "1940-ataque-oeste", "fecha": "1940-05-10", "pais": "de", "tipo": "hecho", "texto": "Alemania ataca en el oeste: los Países Bajos, Bélgica, Luxemburgo y Francia. Se termina la «guerra de broma».", "fuentes": ["F070"], "verificado": true },
+    { "id": "1940-paises-bajos", "fecha": "1940-05-15", "pais": "nl", "tipo": "capitulacion", "texto": "Los Países Bajos capitulan, cinco días después del ataque alemán.", "fuentes": ["F070"], "verificado": true },
+    { "id": "1940-belgica", "fecha": "1940-05-28", "pais": "be", "tipo": "capitulacion", "texto": "Bélgica capitula.", "fuentes": ["F070"], "verificado": true },
+    { "id": "1940-dunkerque", "fecha": "1940-06-04", "pais": "gb", "tipo": "hecho", "texto": "Termina la evacuación de Dunkerque: desde el 26 de mayo, casi 370.000 soldados aliados cruzaron a Inglaterra, sin su material pesado.", "fuentes": ["F071"], "verificado": true },
+    { "id": "1940-noruega", "fecha": "1940-06-10", "pais": "no", "tipo": "capitulacion", "texto": "Noruega capitula, cuando las tropas aliadas ya se retiraban.", "fuentes": ["F069"], "verificado": true },
+    { "id": "1940-italia", "fecha": "1940-06-10", "pais": "it", "tipo": "hecho", "texto": "Italia declara la guerra a Francia y al Reino Unido.", "fuentes": ["F076"], "verificado": false },
+    { "id": "1940-balticos", "fecha": "1940-06-17", "pais": "lt", "tipo": "hecho", "texto": "Tras un ultimátum soviético, el Ejército Rojo ocupa Lituania el 15 de junio, y Letonia y Estonia el 17.", "fuentes": ["F074"], "verificado": false },
+    { "id": "1940-francia", "fecha": "1940-06-22", "pais": "fr", "tipo": "capitulacion", "texto": "Francia firma el armisticio con Alemania en Compiègne. Alemania ocupa la mitad norte del país y la costa atlántica.", "fuentes": ["F070", "F072"], "verificado": true }
+  ]
+}
