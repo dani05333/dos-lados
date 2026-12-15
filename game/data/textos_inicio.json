@@ -35,7 +35,6 @@
       "Cada hecho del diario de una batalla sale de fuentes revisadas, como Wikidata, museos y archivos. La lista completa está en el proyecto, en docs/historia/fuentes.md."
     ]
   },
-  "saludo_adorno": "★  {saludo}  ★",
   "bando": "Bando:",
   "objetivo": "Objetivo: tomar {lugar} en {turnos} turnos",
   "dificultad": "Dificultad:"

@@ -6,7 +6,8 @@
     "titulo": "Experiencia",
     "ayuda": "Sube sola cuando tus unidades pelean y sobreviven. Cada nivel da +1 de vida.",
     "nivel": "Nivel {n}",
-    "maximo": "Nivel máximo"
+    "maximo": "Nivel máximo",
+    "puntos": "{p} / {max} XP"
   },
   "mejoras": {
     "titulo": "Mejoras",
@@ -16,7 +17,14 @@
     "completa": "Completa",
     "llega": "Todavía no existe · llega el {dia} de {mes} de {anio}",
     "bloqueada": "Más adelante",
-    "sin_mejoras": "Las mejoras de este país todavía se están investigando con fuentes. Llegarán pronto."
+    "sin_mejoras": "Las mejoras de este país todavía se están investigando con fuentes. Llegarán pronto.",
+    "de_tipo": "Mejora de {tipo}",
+    "efecto": "+{suma} de {campo} por nivel",
+    "campos": {
+      "ataque": "ataque",
+      "defensa": "defensa",
+      "movimiento": "movimiento"
+    }
   },
   "refuerzos": {
     "titulo": "Refuerzos",
@@ -24,5 +32,6 @@
     "pedidos": "Pedidos para la próxima batalla: {n} de {max}",
     "pedir": "Pedir · {costo}"
   },
-  "sin_nada": "Este país todavía no ha ganado batallas. Gana una con él para empezar a mejorarlo."
+  "sin_nada": "Este país todavía no ha ganado batallas. Gana una con él para empezar a mejorarlo.",
+  "subtitulo": "Tecnología y mejoras de tus ejércitos"
 }
