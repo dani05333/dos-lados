@@ -317,6 +317,36 @@ func _validar_lugares_y_notas() -> void:
 			errores.append("%s: «fecha_fin» debe ser una fecha AAAA-MM-DD válida, no antes de «fecha_inicio»" % ruta)
 		if batalla.get("historica", false) and fecha_fin.is_empty():
 			errores.append("%s: una batalla histórica necesita «fecha_fin» (hasta ahí avanza el mapa)" % ruta)
+		_validar_apoyo_aereo(ruta, batalla, turnos)
+
+
+## El apoyo aéreo (si la batalla lo trae): usos, turnos dentro de la batalla, nombre, texto
+## del diario y fuentes que estén en la batalla y en docs/historia/fuentes.md.
+func _validar_apoyo_aereo(ruta: String, batalla: Dictionary, turnos: int) -> void:
+	if not batalla.has("apoyo_aereo"):
+		return
+	var apoyo: Variant = batalla["apoyo_aereo"]
+	if not apoyo is Dictionary:
+		errores.append("%s: «apoyo_aereo» debe ser un objeto" % ruta)
+		return
+	var desde := int(apoyo.get("desde_turno", 1))
+	var hasta := int(apoyo.get("hasta_turno", 0))
+	if int(apoyo.get("usos", 0)) < 1:
+		errores.append("%s: «apoyo_aereo» necesita «usos» de 1 o más" % ruta)
+	if desde < 1 or (turnos > 0 and desde > turnos) or (hasta > 0 and (hasta < desde or (turnos > 0 and hasta > turnos))):
+		errores.append("%s: «apoyo_aereo» con turnos fuera de la batalla" % ruta)
+	for campo in ["nombre", "diario"]:
+		if str(apoyo.get(campo, "")).is_empty():
+			errores.append("%s: a «apoyo_aereo» le falta «%s»" % [ruta, campo])
+	var de_la_batalla: Array = batalla.get("fuentes", [])
+	var todas := FileAccess.get_file_as_string(ProjectSettings.globalize_path("res://").path_join("../docs/historia/fuentes.md"))
+	if apoyo.get("fuentes", []).is_empty():
+		errores.append("%s: «apoyo_aereo» necesita «fuentes»" % ruta)
+	for codigo: Variant in apoyo.get("fuentes", []):
+		if not de_la_batalla.has(codigo):
+			errores.append("%s: la fuente %s del apoyo aéreo no está en las «fuentes» de la batalla" % [ruta, codigo])
+		if not todas.contains("- %s " % codigo):
+			errores.append("%s: la fuente %s del apoyo aéreo no está en docs/historia/fuentes.md" % [ruta, codigo])
 
 
 ## Cada batalla de la campaña existe y su marcador está dentro del mapa de Europa.

@@ -65,6 +65,7 @@
     { "tipo": "infanteria", "bando": "be", "casilla": [3, 10], "llega": 2 },
     { "tipo": "infanteria", "bando": "be", "casilla": [0, 9], "llega": 3 }
   ],
+  "apoyo_aereo": {"usos": 2, "desde_turno": 1, "hasta_turno": 2, "nombre": "Stukas", "diario": "A las 5:40, Wenzel avisa a Koch y pide Stukas. Los cañones del fuerte disparan rápido, y una escuadrilla de bombarderos en picada ataca una de sus cúpulas.", "fuentes": ["F114", "F124"]},
   "textos": {
     "inicio": "Toma la entrada del fuerte en 5 turnos",
     "diario_inicio": "10 de mayo de 1940. Alemania ataca Bélgica, los Países Bajos, Luxemburgo y Francia. Al amanecer, once planeadores bajan en silencio sobre el techo del fuerte Eben-Emael, que vigila el canal Alberto cerca de Maastricht. Son unos 85 hombres del grupo Granito, con cargas explosivas para inutilizar los cañones. Adentro hay unos 750 soldados belgas del mayor Jean Jottrand. El planeador del jefe del grupo, el teniente Rudolf Witzig, bajó en Alemania: por ahora manda el sargento Helmut Wenzel.",

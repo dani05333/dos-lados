@@ -8,7 +8,16 @@
     "enemiga_destruida": "Unidad enemiga destruida: {nombre}",
     "propia_destruida": "Perdiste una unidad: {nombre}",
     "refuerzo": "Llegan refuerzos: {nombre}",
-    "refuerzo_enemigo": "Llegan refuerzos enemigos: {nombre}"
+    "refuerzo_enemigo": "Llegan refuerzos enemigos: {nombre}",
+    "aviones_listos": "Hay {nombre}: toca el avión de abajo",
+    "aviones_apuntar": "Toca dónde atacan los {nombre}",
+    "aviones_atacan": "Los {nombre} dañan a {n} enemigos",
+    "aviones_atacan_una": "Los {nombre} dañan a un enemigo",
+    "aviones_sin_blanco": "Los {nombre} no encontraron enemigos",
+    "aviones_despues": "Los aviones llegan el turno {n}",
+    "aviones_se_fueron": "Los aviones ya no vuelven en esta batalla",
+    "aviones_ya": "Ya llamaste a los aviones este turno",
+    "aviones_no_quedan": "No quedan aviones"
   },
   "objetivo": {
     "titulo": "Objetivo principal",

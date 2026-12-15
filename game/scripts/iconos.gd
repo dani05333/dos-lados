@@ -56,3 +56,39 @@ static func volver(lienzo: CanvasItem, c: Vector2, tinta: Color, s: float = 1.0)
 	var p := PackedVector2Array([c + Vector2(8, -18) * s, c + Vector2(-10, 0) * s, c + Vector2(8, 18) * s])
 	lienzo.draw_polyline(p, Color("#16130e"), 13.0 * s, true)
 	lienzo.draw_polyline(p, tinta, 8.0 * s, true)
+
+
+## Puntos de un avión visto desde arriba, con la nariz hacia arriba (y < 0), centrado en 0.
+## Medida «s» = 1: unos 48 px de punta a punta de las alas. Lo usan el botón y los aviones.
+static func silueta_avion(s: float = 1.0) -> Array[PackedVector2Array]:
+	var fuselaje := PackedVector2Array([
+		Vector2(0, -24), Vector2(4, -19), Vector2(4.5, -4), Vector2(3, 14), Vector2(1.5, 20),
+		Vector2(-1.5, 20), Vector2(-3, 14), Vector2(-4.5, -4), Vector2(-4, -19),
+	])
+	var alas := PackedVector2Array([
+		Vector2(-4, -9), Vector2(-24, -3), Vector2(-24, 2), Vector2(-4, 1),
+		Vector2(4, 1), Vector2(24, 2), Vector2(24, -3), Vector2(4, -9),
+	])
+	var cola := PackedVector2Array([
+		Vector2(-2, 12), Vector2(-10, 16), Vector2(-10, 19), Vector2(-1.5, 18),
+		Vector2(1.5, 18), Vector2(10, 19), Vector2(10, 16), Vector2(2, 12),
+	])
+	var partes: Array[PackedVector2Array] = []
+	for p in [alas, cola, fuselaje]:
+		var escalado := PackedVector2Array()
+		for v: Vector2 in p:
+			escalado.append(v * s)
+		partes.append(escalado)
+	return partes
+
+
+## Un avión (apoyo aéreo): la silueta inclinada, con contorno oscuro.
+static func avion(lienzo: CanvasItem, c: Vector2, tinta: Color, s: float = 1.0, angulo: float = PI / 4.0) -> void:
+	for parte in silueta_avion(s):
+		var girada := PackedVector2Array()
+		for v: Vector2 in parte:
+			girada.append(c + v.rotated(angulo))
+		var cerrada := girada.duplicate()
+		cerrada.append(girada[0])
+		lienzo.draw_polyline(cerrada, Color("#16130e"), 5.0 * s, true)
+		lienzo.draw_colored_polygon(girada, tinta)
