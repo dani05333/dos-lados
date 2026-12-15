@@ -5,7 +5,7 @@ de nadie más. Son de uso libre (CC0): se pueden usar, cambiar y compartir sin p
 
 | Carpeta | Qué hay | Cómo se hizo |
 |---|---|---|
-| `efectos/` | Disparos, cañón, obús, explosiones, pasos, orugas, galope, sable, clic | `tools/sonido/generar_efectos.py` |
+| `efectos/` | Disparos, cañón, obús, explosiones, pasos, orugas, galope, sable, clic, aviones | `tools/sonido/generar_efectos.py` |
 | `musica/` | Marcha del inicio, marcha de batalla, pieza tranquila del laboratorio, victoria y derrota | `tools/sonido/componer_musica.py` |
 | `musica/batalla_de.ogg`, `batalla_fi.ogg`, `batalla_pl.ogg` | Marcha de batalla de cada país | `tools/sonido/componer_marchas.py` |
 

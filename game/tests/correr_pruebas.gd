@@ -21,13 +21,14 @@ const Hechos = preload("res://scripts/reglas/hechos.gd")
 const Libro = preload("res://scripts/reglas/libro.gd")
 const Ejercitos = preload("res://scripts/reglas/ejercitos.gd")
 const MapaEuropa = preload("res://scripts/inicio/mapa_europa.gd")
+const ApoyoAereo = preload("res://scripts/reglas/apoyo_aereo.gd")
 
 var _fallos: int = 0
 
 
 func _init() -> void:
 	# Primero, que cada script compile: si uno tiene errores, algunas pruebas podrían correr igual.
-	for script: Script in [Recursos, JuegoScript, ContenidoScript, Tema, Red, Hex, Movimiento, Combate, Enemigo, Diario, Fechas, Recompensas, Laboratorio, Campana, Fronteras, Ejercitos, MapaEuropa]:
+	for script: Script in [Recursos, JuegoScript, ContenidoScript, Tema, Red, Hex, Movimiento, Combate, Enemigo, Diario, Fechas, Recompensas, Laboratorio, Campana, Fronteras, Ejercitos, MapaEuropa, ApoyoAereo]:
 		_igual(script.can_instantiate(), true, "compila %s" % script.resource_path.get_file())
 	var r: Dictionary = Recursos.aplicar({"peligro": 9, "dinero": 1}, {"peligro": 5, "dinero": -4})
 	_igual(r["peligro"], 10, "el peligro no pasa de 10")
@@ -43,6 +44,7 @@ func _init() -> void:
 	_probar_hex()
 	_probar_movimiento()
 	_probar_combate()
+	_probar_apoyo_aereo()
 	_probar_enemigo()
 	_probar_diario()
 	_probar_fechas()
@@ -219,6 +221,22 @@ func _probar_combate() -> void:
 	_igual(Combate.a_su_alcance(Vector2i(0, 0), Vector2i(2, 0), 1), false, "la infantería solo alcanza a 1")
 
 
+func _probar_apoyo_aereo() -> void:
+	var apoyo := {"usos": 2, "desde_turno": 3, "hasta_turno": 5}
+	_igual(ApoyoAereo.de_batalla({}), {}, "una batalla sin aviones no tiene apoyo")
+	_igual(ApoyoAereo.se_puede_usar(apoyo, 2, 0, false), false, "antes de su turno no hay aviones")
+	_igual(ApoyoAereo.se_puede_usar(apoyo, 3, 0, false), true, "en su turno se pueden llamar")
+	_igual(ApoyoAereo.se_puede_usar(apoyo, 3, 0, true), false, "una sola vez por turno")
+	_igual(ApoyoAereo.se_puede_usar(apoyo, 4, 2, false), false, "sin usos no hay más aviones")
+	_igual(ApoyoAereo.se_puede_usar(apoyo, 6, 0, false), false, "después de «hasta_turno» ya no vuelven")
+	_igual(ApoyoAereo.se_puede_usar({"usos": 1, "desde_turno": 2}, 9, 0, false), true, "sin «hasta_turno» sirven hasta el final")
+	_igual(ApoyoAereo.casillas(Vector2i(3, 3), 10, 10).size(), 7, "atacan la casilla y las seis de alrededor")
+	_igual(ApoyoAereo.casillas(Vector2i(0, 0), 10, 10).size() < 7, true, "en el borde, solo las que están en el mapa")
+	_igual(ApoyoAereo.dano(true, 0) > ApoyoAereo.dano(false, 0), true, "el centro recibe más daño")
+	_igual(ApoyoAereo.dano(true, 3) < ApoyoAereo.dano(true, 0), true, "una ciudad protege de las bombas")
+	_igual(ApoyoAereo.dano(false, 9), 1, "las bombas siempre quitan al menos 1")
+
+
 func _probar_enemigo() -> void:
 	var candidatos := [
 		{"casilla": Vector2i(1, 0), "vida": 8},
@@ -248,7 +266,7 @@ func _probar_enemigo() -> void:
 ## Cada sonido que pide el código tiene su archivo.
 func _probar_sonido() -> void:
 	var efectos := ["clic", "canon", "explosion", "obus", "silbido", "explosion_grande", "fusil", "galope",
-		"sable", "impacto", "destruida", "pasos", "orugas"]
+		"sable", "impacto", "destruida", "pasos", "orugas", "aviones"]
 	for nombre: String in efectos:
 		_igual(ResourceLoader.exists("res://assets/sonido/efectos/%s.wav" % nombre), true, "existe el efecto %s" % nombre)
 	for nombre: String in ["inicio", "batalla", "laboratorio", "victoria", "derrota", "batalla_de", "batalla_fi", "batalla_pl"]:
