@@ -2,7 +2,7 @@ extends Node
 ## Música de fondo y efectos de sonido. Siempre está cargado (autoload «Sonido»).
 ##
 ## Uso:  Sonido.efecto("canon")        un efecto de assets/sonido/efectos/
-##       Sonido.musica("batalla")      la música de assets/sonido/musica/ (cambia con un fundido)
+##       Sonido.musica("batalla")      la música de assets/sonido/musica/ (la anterior se calla antes)
 ##       Sonido.musica("batalla_fi", "batalla")   la de Finlandia, o la general si no hay
 ##       Sonido.fanfarria("victoria")  una pieza corta que suena una vez
 ##       Sonido.poner_volumen_musica(0.5) / Sonido.poner_volumen_efectos(0.0)
@@ -20,7 +20,9 @@ const BUS_MUSICA := "Musica"
 const BUS_EFECTOS := "Efectos"
 ## Cuántos efectos pueden sonar a la vez.
 const VOCES := 12
-const FUNDIDO := 1.2
+## Segundos que tarda en callarse la música que sonaba y en subir la nueva.
+const SALIDA := 0.4
+const ENTRADA := 0.8
 ## Volumen de la música a fondo: más baja que los efectos.
 const TECHO_MUSICA_DB := -8.0
 
@@ -34,6 +36,7 @@ var _musica_saliente: AudioStreamPlayer
 var _fanfarria: AudioStreamPlayer
 var _pieza: String = ""
 var _guardados: Dictionary = {}
+var _fundidos: Array[Tween] = []
 ## Para que un mismo efecto no suene diez veces en el mismo instante (p. ej. seis fusiles).
 var _ultima_vez: Dictionary = {}
 
@@ -90,9 +93,10 @@ func _voz_libre() -> AudioStreamPlayer:
 
 # --- Música ---------------------------------------------------------------------------
 
-## Cambia la música de fondo a «nombre» con un fundido. Si ya suena, no hace nada. Si no hay
-## archivo para ese nombre, prueba con «de_reserva» (p. ej. "batalla_fi" y si no "batalla");
-## si tampoco hay, la música que suena se apaga despacio.
+## Cambia la música de fondo a «nombre». Nunca suenan dos piezas juntas: la que sonaba se
+## apaga rápido y recién después empieza la nueva. Si ya suena, no hace nada. Si no hay archivo
+## para ese nombre, prueba con «de_reserva» (p. ej. "batalla_fi" y si no "batalla"); si tampoco
+## hay, la música que suena se apaga.
 func musica(nombre: String, de_reserva: String = "") -> void:
 	if not nombre.is_empty() and not ResourceLoader.exists(MUSICA % nombre):
 		nombre = de_reserva
@@ -100,24 +104,44 @@ func musica(nombre: String, de_reserva: String = "") -> void:
 		return
 	_pieza = nombre
 	_fanfarria.stop()
+	# Un cambio anterior a medio hacer se corta: así no quedan dos piezas sonando.
+	for fundido: Tween in _fundidos:
+		if fundido.is_valid():
+			fundido.kill()
+	_fundidos.clear()
+	_musica_saliente.stop()
 	var pieza := _cargar(MUSICA % nombre) if not nombre.is_empty() else null
-	# El que sonaba pasa a «saliente» y se apaga; el nuevo sube.
+	# El que sonaba pasa a «saliente» y se apaga; el nuevo empieza cuando el otro ya calló.
 	var saliente := _musica
 	_musica = _musica_saliente
 	_musica_saliente = saliente
+	var espera := 0.0
 	if saliente.playing:
+		espera = SALIDA
 		var bajar := create_tween()
-		bajar.tween_property(saliente, "volume_db", -60.0, FUNDIDO)
+		bajar.tween_property(saliente, "volume_db", -40.0, SALIDA)
 		bajar.tween_callback(saliente.stop)
+		_fundidos.append(bajar)
 	if pieza == null:
-		_musica.stop()
 		return
 	if pieza is AudioStreamOggVorbis:
 		(pieza as AudioStreamOggVorbis).loop = true
 	_musica.stream = pieza
-	_musica.volume_db = -60.0
-	_musica.play()
-	create_tween().tween_property(_musica, "volume_db", 0.0, FUNDIDO)
+	_musica.volume_db = -30.0
+	var subir := create_tween()
+	if espera > 0.0:
+		subir.tween_interval(espera)
+	subir.tween_callback(_empezar.bind(_musica))
+	subir.tween_property(_musica, "volume_db", 0.0, ENTRADA)
+	_fundidos.append(subir)
+
+
+func _empezar(reproductor: AudioStreamPlayer) -> void:
+	# Por las dudas: antes de empezar, cualquier otra música se calla del todo.
+	for otro: AudioStreamPlayer in [_musica, _musica_saliente, _fanfarria]:
+		if otro != reproductor:
+			otro.stop()
+	reproductor.play()
 
 
 ## Una pieza corta (victoria o derrota): apaga la música de fondo y suena una vez.
