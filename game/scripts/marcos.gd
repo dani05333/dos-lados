@@ -156,25 +156,14 @@ static func figura(id_pais: String, id_tipo: String) -> Texture2D:
 	return recorte
 
 
-## Un cofre de botín dibujado en código (no hay ícono en la hoja de Gemini). Mide 70×66
-## y se achica con «escala».
+## El cofre de botín de la hoja del laboratorio. Mide 70×66 y se achica con «escala».
 static func cofre(escala: float = 1.0) -> Control:
-	var dibujo := Control.new()
+	var dibujo := TextureRect.new()
+	dibujo.texture = textura("cofre")
+	dibujo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	dibujo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	dibujo.custom_minimum_size = Vector2(70, 66) * escala
 	dibujo.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	dibujo.draw.connect(func() -> void:
-		dibujo.draw_set_transform(Vector2.ZERO, 0.0, Vector2(escala, escala))
-		var madera := Color("#6b5a3a")
-		var oscuro := Color("#2e271b")
-		var metal := Color("#9a8a6a")
-		var tapa := PackedVector2Array([Vector2(6, 26), Vector2(10, 12), Vector2(60, 12), Vector2(64, 26)])
-		dibujo.draw_colored_polygon(tapa, madera.lightened(0.1))
-		dibujo.draw_rect(Rect2(6, 26, 58, 34), madera)
-		dibujo.draw_polyline(PackedVector2Array([Vector2(6, 26), Vector2(10, 12), Vector2(60, 12), Vector2(64, 26), Vector2(64, 60), Vector2(6, 60), Vector2(6, 26), Vector2(64, 26)]), oscuro, 3.0, true)
-		for x in [16.0, 54.0]:
-			dibujo.draw_line(Vector2(x, 12), Vector2(x, 60), metal, 5.0)
-		dibujo.draw_rect(Rect2(29, 22, 12, 14), metal)
-		dibujo.draw_rect(Rect2(29, 22, 12, 14), oscuro, false, 2.0))
 	return dibujo
 
 

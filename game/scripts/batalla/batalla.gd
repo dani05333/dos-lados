@@ -820,6 +820,9 @@ func _terminar(victoria: bool) -> void:
 	_actualizar_listas(false)
 	if _tutorial != null:
 		_tutorial.terminar()
+	# El objetivo ya no sirve, y su plaquita (que va por encima) se vería sobre la tarjeta final.
+	if _objetivo != null:
+		_objetivo.visible = false
 	_boton_terminar.disabled = true
 	var textos: Dictionary = _textos
 	_anotar(textos.get("victoria" if victoria else "derrota", ""), _textos_generales.get("diario", {}).get("final", ""), Diario.FINAL)
