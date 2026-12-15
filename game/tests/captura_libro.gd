@@ -5,7 +5,8 @@ extends SceneTree
 ## «Libro: todo bien» si todo cuadra. Necesita ventana (no --headless).
 ## godot --path game --script res://tests/captura_libro.gd -- <carpeta>
 
-const TODAS := ["corredor", "bzura", "suomussalmi", "sedan"]
+const POLONIA := ["corredor", "mlawa", "westerplatte", "varsovia", "bzura", "kock"]
+const TODAS := ["corredor", "mlawa", "westerplatte", "varsovia", "bzura", "kock", "suomussalmi", "sedan"]
 
 var _carpeta: String = ""
 var _fallos: int = 0
@@ -33,8 +34,8 @@ func _jugar() -> void:
 	_igual(_fichas(), 0, "sin batallas ganadas no hay fichas")
 	_foto("0_vacio")
 
-	# Corredor y Bzura ganados: solo sus ciudades y personas.
-	_preparar(juego, ["corredor", "bzura"], "1939-12-11")
+	# Polonia 1939 ganada entera: solo sus ciudades y personas.
+	_preparar(juego, POLONIA, "1939-12-11")
 	change_scene_to_file("res://scenes/inicio.tscn")
 	await _segundos(1.0)
 	current_scene.call("_cerrar_hojas")
@@ -44,17 +45,18 @@ func _jugar() -> void:
 		var nombres := _nombres()
 		match seccion:
 			"batallas":
-				_igual(_fichas(), 2, "dos batallas ganadas, dos fichas")
+				_igual(_fichas(), POLONIA.size(), "las seis batallas de Polonia, seis fichas")
 			"ciudades":
-				_igual(nombres.has("Chojnice") and nombres.has("Sochaczew"), true, "Chojnice y Sochaczew")
+				_igual(nombres.has("Chojnice") and nombres.has("Sochaczew") and nombres.has("Varsovia"), true, "Chojnice, Sochaczew y Varsovia")
 				_igual(nombres.has("Sedán") or nombres.has("Suomussalmi"), false, "nada de batallas sin ganar")
 				_igual(_abiertas(), 0, "las ciudades empiezan cerradas, solo con el nombre")
 				_foto("1_dos_ciudades_cerradas")
 				_tocar(0)
 				await _segundos(0.3)
-				_igual(_abiertas(), 1, "al tocar Chojnice se abre su ficha")
+				_igual(_abiertas(), 1, "al tocar la primera ciudad se abre su ficha")
 			"personas":
 				_igual(nombres.has("Tadeusz Kutrzeba"), true, "Kutrzeba está")
+				_igual(nombres.has("Henryk Sucharski"), true, "Sucharski está")
 				_igual(nombres.has("Hjalmar Siilasvuo"), false, "Siilasvuo todavía no")
 				_igual(nombres.has("1 de septiembre de 1939"), true, "cada persona dice la fecha")
 				_igual(_abiertas(), 0, "las personas empiezan cerradas")

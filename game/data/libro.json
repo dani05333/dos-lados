@@ -32,6 +32,38 @@
       "idioma": "Francés.",
       "oficios": "Fábricas de paño de lana, con una larga tradición: la Manufactura real de paños del Dijonval es de 1755.",
       "fuentes": ["F086"], "verificado": true
+    },
+    {
+      "id": "mlawa", "batalla": "mlawa", "nombre": "Mława", "pais": "pl",
+      "historia": "Ciudad del norte de Mazovia, cerca de la frontera con Prusia Oriental. Aparece en documentos desde 1426 y es ciudad desde 1429. Está en el ferrocarril de Varsovia a Dánzig. Volvió a Polonia en 1918, después de más de un siglo bajo Rusia.",
+      "poblacion": "17.003 habitantes en 1921, de ellos 5.923 judíos. Antes de la guerra, cerca de un 30 % de la ciudad era judía: unas 6.500 personas.",
+      "idioma": "Polaco y yidis.",
+      "oficios": "Comercio y oficios de una ciudad de mercado y de ferrocarril, rodeada de campo.",
+      "fuentes": ["F100", "F101", "F103"], "verificado": false
+    },
+    {
+      "id": "danzig", "batalla": "westerplatte", "nombre": "Dánzig (Gdańsk)", "pais": "pl",
+      "historia": "Gran puerto del Báltico en la desembocadura del Vístula. Desde el 15 de noviembre de 1920 era la Ciudad Libre de Dánzig, bajo la protección de la Sociedad de Naciones: ni alemana ni polaca. Polonia tenía derechos sobre el puerto, y desde 1925 podía tener en la península de Westerplatte un depósito militar con 88 guardias.",
+      "poblacion": "366.730 habitantes en el censo de 1923, y unos 408.000 en 1929. Cerca del 95 % hablaba alemán.",
+      "idioma": "Alemán, el oficial. El polaco tenía derechos garantizados.",
+      "oficios": "El puerto y el comercio por mar, que unían a Polonia con el Báltico.",
+      "fuentes": ["F099", "F089"], "verificado": false
+    },
+    {
+      "id": "varsovia", "batalla": "varsovia", "nombre": "Varsovia", "pais": "pl",
+      "historia": "Capital de Polonia, a orillas del Vístula. Desde 1918 es la capital de la Polonia independiente. En septiembre de 1939, su alcalde Stefan Starzyński organizó a los vecinos para defenderla.",
+      "poblacion": "Cerca de 1,3 millones de habitantes. Más de 350.000 eran judíos, alrededor del 30 %.",
+      "idioma": "Polaco y yidis.",
+      "oficios": "Gobierno, industria, comercio, universidades: era la ciudad más grande del país.",
+      "fuentes": ["F098", "F095"], "verificado": true
+    },
+    {
+      "id": "kock", "batalla": "kock", "nombre": "Kock", "pais": "pl",
+      "historia": "Pequeña ciudad junto al río Wieprz, en la región de Lublin. Desde 1829 fue un centro jasídico famoso, gracias al rabino Menahem Mendel de Kotsk, que atraía a seguidores de toda Polonia. Tiene un palacio de la familia Jabłonowski.",
+      "poblacion": "Unos pocos miles de habitantes. En 1921 vivían 2.092 judíos, más de la mitad del pueblo; en 1927 eran 2.529.",
+      "idioma": "Polaco y yidis.",
+      "oficios": "Sastres, sombrereros, zapateros y curtidores.",
+      "fuentes": ["F102", "F097"], "verificado": true
     }
   ],
   "personas": [
@@ -89,6 +121,42 @@
       "cargo": "Tanque B1 «Eure», 41.º Batallón",
       "texto": "El 16 de mayo entró en Stonne y destruyó 13 tanques alemanes y dos cañones. Su tanque recibió 140 impactos y ninguno atravesó el blindaje.",
       "fuentes": ["F029"], "verificado": true
+    },
+    {
+      "id": "liszka-lawicz", "fecha": "1939-09-01", "batalla": "mlawa", "nombre": "Wilhelm Liszka-Lawicz", "pais": "pl", "rol": "militar",
+      "cargo": "Coronel, 20.ª División de Infantería",
+      "texto": "Su división defendió la línea de búnkeres al norte de Mława y la sostuvo tres días contra un cuerpo de ejército alemán con tanques.",
+      "fuentes": ["F090"], "verificado": true
+    },
+    {
+      "id": "sucharski", "fecha": "1939-09-01", "batalla": "westerplatte", "nombre": "Henryk Sucharski", "pais": "pl", "rol": "militar",
+      "cargo": "Mayor, jefe de Westerplatte",
+      "texto": "Mandó a los unos 180 defensores de Westerplatte. Aguantaron siete días bajo el fuego del acorazado, la artillería y los bombarderos. El general alemán que aceptó la rendición le dejó conservar su sable.",
+      "fuentes": ["F088", "F089"], "verificado": true
+    },
+    {
+      "id": "dabrowski", "fecha": "1939-09-02", "batalla": "westerplatte", "nombre": "Franciszek Dąbrowski", "pais": "pl", "rol": "militar",
+      "cargo": "Capitán, segundo jefe de Westerplatte",
+      "texto": "Cuando Sucharski quiso rendirse después del bombardeo del 2 de septiembre, se opuso con firmeza en un consejo de oficiales. La defensa siguió cinco días más.",
+      "fuentes": ["F089"], "verificado": true
+    },
+    {
+      "id": "starzynski", "fecha": "1939-09-08", "batalla": "varsovia", "nombre": "Stefan Starzyński", "pais": "pl", "rol": "civil",
+      "cargo": "Alcalde de Varsovia",
+      "texto": "El 8 de septiembre lo nombraron comisario civil de la defensa. Se quedó en la ciudad y habló por radio a los varsovianos para darles ánimo.",
+      "fuentes": ["F095"], "verificado": true
+    },
+    {
+      "id": "pacak-kuzmirski", "fecha": "1939-09-09", "batalla": "varsovia", "nombre": "Zdzisław Pacak-Kuźmirski", "pais": "pl", "rol": "militar",
+      "cargo": "Teniente, calle Wolska",
+      "texto": "El 9 de septiembre, en la calle Wolska, hizo encender barriles de trementina frente a los tanques alemanes. El ataque fue rechazado.",
+      "fuentes": ["F092", "F093"], "verificado": true
+    },
+    {
+      "id": "kleeberg", "fecha": "1939-10-02", "batalla": "kock", "nombre": "Franciszek Kleeberg", "pais": "pl", "rol": "militar",
+      "cargo": "General, Grupo Operativo Polesie",
+      "texto": "Siguió peleando con unos 16.000 hombres cuando Varsovia ya había caído. En Kock hizo retroceder a las divisiones motorizadas alemanas, hasta quedarse sin municiones ni comida.",
+      "fuentes": ["F096", "F097"], "verificado": true
     }
   ]
 }

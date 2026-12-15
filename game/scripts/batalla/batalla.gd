@@ -4,6 +4,9 @@ extends Node
 ## - Turno del enemigo: lo decide reglas/enemigo.gd.
 ## - Ganas si una unidad tuya entra a la casilla objetivo (o no quedan enemigos).
 ##   Pierdes si se acaban los turnos o tus unidades. Si pierdes, reintentas.
+## - En las batallas de «resistir» (objetivo con "tipo": "resistir") es al revés: el enemigo
+##   ataca la casilla objetivo. Ganas si llegas al final del último turno sin que la tome (o si no
+##   quedan enemigos). Pierdes si una unidad enemiga entra a ella o si te quedas sin unidades.
 
 const Tema = preload("res://scripts/tema.gd")
 const MapaHex = preload("res://scripts/batalla/mapa_hex.gd")
@@ -50,6 +53,8 @@ var unidades: Array = []
 var jugador: String = ""
 var turno: int = 1
 var turnos_maximos: int = 0
+## true si hay que defender la casilla objetivo (ver arriba).
+var resistir: bool = false
 ## true cuando la batalla ya terminó (ganada o perdida).
 var terminada: bool = false
 var ganada: bool = false
@@ -106,6 +111,7 @@ func _ready() -> void:
 	var objetivo: Dictionary = _datos.get("objetivo", {})
 	var lugar: Array = objetivo.get("casilla", [-1, -1])
 	turnos_maximos = int(objetivo.get("turnos", 0))
+	resistir = objetivo.get("tipo", "") == "resistir"
 	_armar_vista()
 	mapa.objetivo = Vector2i(int(lugar[0]), int(lugar[1]))
 	_poner_objetos()
@@ -707,6 +713,10 @@ func _terminar_turno() -> void:
 	if _unidades_de(jugador).is_empty():
 		_terminar(false)
 		return
+	# Resististe hasta el final del último turno.
+	if resistir and turnos_maximos > 0 and turno >= turnos_maximos:
+		_terminar(true)
+		return
 	turno += 1
 	if turnos_maximos > 0 and turno > turnos_maximos:
 		_terminar(false)
@@ -765,11 +775,20 @@ func _jugar_enemigo() -> void:
 			casillas_tuyas.append(u.casilla)
 		if not unidad.defiende:
 			var alcance := calcular_alcance(unidad)
-			var destino := Enemigo.mejor_destino(unidad.casilla, alcance.keys(), casillas_tuyas,
-				unidad.valor("alcance"), _defensas())
+			var destino: Vector2i
+			if resistir:
+				destino = Enemigo.destino_para_tomar(unidad.casilla, alcance.keys(), mapa.objetivo,
+					casillas_tuyas, unidad.valor("alcance"), _defensas())
+			else:
+				destino = Enemigo.mejor_destino(unidad.casilla, alcance.keys(), casillas_tuyas,
+					unidad.valor("alcance"), _defensas())
 			if destino != unidad.casilla:
 				camara.seguir(mapa.centro_de(destino))
 				await unidad.mover_por(Movimiento.ruta(alcance, destino), MapaHex.RADIO)
+			# Tomó la casilla que defendías: perdiste.
+			if resistir and unidad.casilla == mapa.objetivo:
+				_terminar(false)
+				return
 		var candidatos: Array = []
 		for u in tuyas:
 			candidatos.append({"casilla": u.casilla, "vida": u.vida})
@@ -801,13 +820,15 @@ func _defensas() -> Dictionary:
 # --- Fin de la batalla ------------------------------------------------------
 
 ## Ganas si una unidad tuya está en el objetivo o no quedan enemigos. Devuelve true si ganaste.
+## (Al resistir, estar en el objetivo no alcanza: se gana aguantando hasta el final del último turno.)
 func _revisar_victoria() -> bool:
 	if terminada:
 		return true
 	var en_objetivo = unidad_en(mapa.objetivo)
 	var quedan_enemigos := unidades.any(func(u) -> bool: return u.bando != jugador) \
 		or _por_llegar.any(func(u: Dictionary) -> bool: return u.get("bando", "") != jugador)
-	if (en_objetivo != null and en_objetivo.bando == jugador) or not quedan_enemigos:
+	var tomaste: bool = not resistir and en_objetivo != null and en_objetivo.bando == jugador
+	if tomaste or not quedan_enemigos:
 		_terminar(true)
 		return true
 	return false

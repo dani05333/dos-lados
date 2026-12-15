@@ -2,6 +2,7 @@
   "titulo": "Dos lados del frente",
   "subtitulo": "La Segunda Guerra Mundial, batalla por batalla",
   "juegas_con": "Juegas con {bando}, el bando que ganó",
+  "juegas_con_resistir": "Juegas con {bando}, el bando que resistió",
   "jugar": "Jugar",
   "jugar_otra_vez": "Jugar otra vez",
   "boton_bloqueada": "Bloqueada",
@@ -37,6 +38,7 @@
   },
   "bando": "Bando:",
   "objetivo": "Objetivo: tomar {lugar} en {turnos} turnos",
+  "objetivo_resistir": "Objetivo: resistir en {lugar} {turnos} turnos",
   "dificultad": "Dificultad:",
   "noticias": {
     "titulo": "Noticias del frente",

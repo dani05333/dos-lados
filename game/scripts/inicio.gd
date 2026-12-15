@@ -4,7 +4,8 @@ extends Control
 ## «Jugar» acerca el mapa al lugar de la batalla y la abre.
 ## Sobre el mapa están los ejércitos de la fecha que se ve: al tocar uno se abre su ficha.
 ## Al costado: Laboratorio (mejorar el ejército de cada país), Fuentes y Pruebas (prototipos y versiones viejas).
-## Siempre se juega con el bando que ganó la batalla en la realidad.
+## Se juega con el bando que ganó la batalla en la realidad, o, en las de «resistir», con el
+## que la perdió pero aguantó más de lo que nadie esperaba (Westerplatte, Varsovia...).
 
 const Tema = preload("res://scripts/tema.gd")
 const Iconos = preload("res://scripts/iconos.gd")
@@ -475,7 +476,8 @@ func _elegir_batalla(id: String) -> void:
 	_nombre.text = str(datos.get("nombre", "")).to_upper()
 	_bando.text = nombre_bando
 	_poner_bandera(str(datos.get("jugador", "")), color_bando)
-	var plantilla: String = _textos.get("juegas_con", "")
+	var resistir: bool = datos.get("objetivo", {}).get("tipo", "") == "resistir"
+	var plantilla: String = _textos.get("juegas_con_resistir" if resistir else "juegas_con", "")
 	_juegas_con.text = plantilla.format({"bando": nombre_bando})
 	_objetivo.text = _texto_objetivo(datos)
 	var dificultad := 0
@@ -518,7 +520,8 @@ func _texto_objetivo(datos: Dictionary) -> String:
 	var casilla: Array = objetivo.get("casilla", [])
 	for lugar: Dictionary in datos.get("lugares", []):
 		if lugar.get("casilla", []) == casilla:
-			var plantilla: String = _textos.get("objetivo", "")
+			var clave := "objetivo_resistir" if objetivo.get("tipo", "") == "resistir" else "objetivo"
+			var plantilla: String = _textos.get(clave, "")
 			return plantilla.format({"lugar": lugar.get("nombre", ""), "turnos": int(objetivo.get("turnos", 0))})
 	return ""
 
