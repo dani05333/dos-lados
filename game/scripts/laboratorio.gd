@@ -24,7 +24,7 @@ const PAPEL := Color("#d8c59a")
 var _textos: Dictionary = {}
 var _datos_mejoras: Dictionary = {}
 var _pais: String = ""
-var _pestanas: HBoxContainer
+var _pestanas: GridContainer
 var _chip_mando: Label
 var _chip_botin: Label
 var _aviso: Control
@@ -65,8 +65,11 @@ func _ready() -> void:
 	columna.add_theme_constant_override("separation", 16)
 	margen.add_child(columna)
 
-	_pestanas = HBoxContainer.new()
-	_pestanas.add_theme_constant_override("separation", 14)
+	# Las pestañas de los países, de a tres por fila (ya son seis y no caben en una).
+	_pestanas = GridContainer.new()
+	_pestanas.columns = 3
+	_pestanas.add_theme_constant_override("h_separation", 12)
+	_pestanas.add_theme_constant_override("v_separation", 12)
 	columna.add_child(_pestanas)
 
 	var chips := HBoxContainer.new()
@@ -148,7 +151,7 @@ func _elegir_pais(id: String) -> void:
 	for p: Dictionary in Contenido.paises_jugables():
 		var id_pais: String = p.get("id", "")
 		var pestana := Button.new()
-		pestana.custom_minimum_size = Vector2(0, 92)
+		pestana.custom_minimum_size = Vector2(0, 80)
 		pestana.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		pestana.focus_mode = Control.FOCUS_NONE
 		var elegida := id_pais == id
@@ -167,9 +170,9 @@ func _elegir_pais(id: String) -> void:
 		pestana.add_child(dentro)
 		var ruta := "res://assets/interfaz/bandera_%s.png" % id_pais
 		if ResourceLoader.exists(ruta):
-			dentro.add_child(_icono_imagen(load(ruta), 50))
+			dentro.add_child(_icono_imagen(load(ruta), 44))
 		var color := Marcos.TINTA_DORADO if elegida else Marcos.TEXTO_CLARO
-		dentro.add_child(_etiqueta(str(p.get("nombre", "")).to_upper(), Tema.FUENTE_TITULO, 800, 40, color))
+		dentro.add_child(_etiqueta(str(p.get("nombre", "")).to_upper(), Tema.FUENTE_TITULO, 800, 30, color))
 	_llenar()
 
 
@@ -234,81 +237,175 @@ func _llenar_mejoras(ejercito: Dictionary) -> void:
 	var textos: Dictionary = _textos.get("mejoras", {})
 	_seccion(textos)
 	var fecha := Reglas.fecha_del_pais(_pais, Contenido.batallas_con_fecha(), Juego.mejores)
-	var meses: Array = Contenido.textos_batalla().get("meses", [])
 	var lista := Reglas.mejoras_de(_datos_mejoras.get("mejoras", []), _pais)
 	if lista.is_empty():
 		_contenido.add_child(_caja_aviso(textos.get("sin_mejoras", "")))
+		return
+	_contenido.add_child(_resumen_mejoras(ejercito, lista, fecha))
+	# Una rama por tipo de unidad, en el orden de unidades.json. Dentro de cada rama, primero
+	# lo que ya existe y después lo que va llegando, por fecha.
 	var tipos := Contenido.tipos_de_unidad()
-	var campos: Dictionary = textos.get("campos", {})
-	for mejora: Dictionary in lista:
-		var existe := Reglas.disponible(mejora, fecha)
-		var nivel := Reglas.nivel(ejercito, mejora)
-		var maximo := int(mejora.get("niveles", 1))
-		var tarjeta := PanelContainer.new()
-		tarjeta.add_theme_stylebox_override("panel", Marcos.caja("panel"))
-		_contenido.add_child(tarjeta)
-		var columna := VBoxContainer.new()
-		columna.add_theme_constant_override("separation", 12)
-		tarjeta.add_child(columna)
-		var arriba := HBoxContainer.new()
-		arriba.add_theme_constant_override("separation", 18)
-		columna.add_child(arriba)
-		arriba.add_child(_lamina(mejora))
-		var textos_mejora := VBoxContainer.new()
-		textos_mejora.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		textos_mejora.add_theme_constant_override("separation", 2)
-		arriba.add_child(textos_mejora)
-		var nombre := _etiqueta(mejora.get("nombre", ""), Tema.FUENTE_TITULO, 800, 36, CLARO)
-		nombre.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		textos_mejora.add_child(nombre)
-		var de_tipo: String = textos.get("de_tipo", "")
-		var tipo: String = tipos.get(mejora.get("tipo", ""), {}).get("nombre", "")
-		textos_mejora.add_child(_etiqueta(de_tipo.format({"tipo": tipo}), Tema.FUENTE_TEXTO, 600, 22, Marcos.TEXTO_SUAVE))
-		var efecto: String = textos.get("efecto", "")
-		textos_mejora.add_child(_etiqueta(efecto.format({"suma": int(mejora.get("suma", 1)),
-				"campo": campos.get(mejora.get("campo", ""), mejora.get("campo", ""))}), Tema.FUENTE_TEXTO, 700, 22, Marcos.DORADO))
-		var descripcion := _etiqueta(mejora.get("descripcion", ""), Tema.FUENTE_TEXTO, 400, 22, Marcos.TEXTO_CLARO)
-		descripcion.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		textos_mejora.add_child(descripcion)
+	for id_tipo: String in tipos:
+		var rama := lista.filter(func(m: Dictionary) -> bool: return m.get("tipo", "") == id_tipo)
+		if rama.is_empty():
+			continue
+		var ordenada := rama.duplicate()
+		ordenada.sort_custom(func(x: Dictionary, y: Dictionary) -> bool:
+			var ex := Reglas.disponible(x, fecha)
+			var ey := Reglas.disponible(y, fecha)
+			if ex != ey:
+				return ex
+			if ex:
+				return rama.find(x) < rama.find(y)
+			return str(x.get("desde", "")) < str(y.get("desde", "")))
+		_cabeza_rama(id_tipo, tipos.get(id_tipo, {}).get("nombre", ""), ejercito, rama, fecha)
+		for mejora: Dictionary in ordenada:
+			_tarjeta_mejora(mejora, ejercito, fecha, lista)
 
-		# Abajo, separado por una raya: en qué nivel va (o cuándo llega) y el botón.
-		var raya := ColorRect.new()
-		raya.color = Color(BRONCE, 0.45)
-		raya.custom_minimum_size = Vector2(0, 2)
-		columna.add_child(raya)
-		var abajo := HBoxContainer.new()
-		abajo.add_theme_constant_override("separation", 12)
-		columna.add_child(abajo)
-		var estado := ""
-		if existe:
-			var nivel_texto: String = textos.get("nivel", "")
-			estado = nivel_texto.format({"n": nivel, "max": maximo})
+
+## Arriba de las mejoras: cuánto se investigó de lo que ya existe y qué es lo próximo que llega.
+func _resumen_mejoras(ejercito: Dictionary, lista: Array, fecha: String) -> Control:
+	var textos: Dictionary = _textos.get("mejoras", {})
+	var avance := Reglas.progreso(ejercito, lista, fecha)
+	var caja := PanelContainer.new()
+	caja.add_theme_stylebox_override("panel", Marcos.caja("panel"))
+	var columna := VBoxContainer.new()
+	columna.add_theme_constant_override("separation", 8)
+	caja.add_child(columna)
+	var plantilla: String = textos.get("investigado", "")
+	columna.add_child(_etiqueta(plantilla.format({"n": avance["comprados"], "max": avance["posibles"]}).to_upper(),
+			Tema.FUENTE_TITULO, 800, 30, CLARO))
+	var posibles := maxi(1, int(avance["posibles"]))
+	columna.add_child(_barra(float(avance["comprados"]) / posibles,
+			"%d %%" % roundi(100.0 * float(avance["comprados"]) / posibles)))
+	var proxima: Dictionary = avance["proxima"]
+	if not proxima.is_empty():
+		var linea: String = textos.get("proxima", "")
+		var texto := linea.format({"nombre": proxima.get("nombre", ""), "cuando": _cuando_llega(proxima),
+			"n": avance["por_llegar"]})
+		var etiqueta := _etiqueta(texto, Tema.FUENTE_TEXTO, 600, 22, Marcos.DORADO)
+		etiqueta.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		columna.add_child(etiqueta)
+	return caja
+
+
+## El título de una rama (un tipo de unidad): su figura, su nombre y cuántas mejoras tiene ya.
+func _cabeza_rama(id_tipo: String, nombre: String, ejercito: Dictionary, rama: Array, fecha: String) -> void:
+	var textos: Dictionary = _textos.get("mejoras", {})
+	var espacio := Control.new()
+	espacio.custom_minimum_size = Vector2(0, 6)
+	_contenido.add_child(espacio)
+	var fila := _fila_metal(id_tipo, nombre.to_upper())
+	var hueco := Control.new()
+	hueco.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fila.add_child(hueco)
+	var tiene := rama.filter(func(m: Dictionary) -> bool: return Reglas.nivel(ejercito, m) > 0).size()
+	var existen := rama.filter(func(m: Dictionary) -> bool: return Reglas.disponible(m, fecha)).size()
+	var plantilla: String = textos.get("rama", "")
+	fila.add_child(_insignia(plantilla.format({"n": tiene, "max": existen, "total": rama.size()}).to_upper()))
+
+
+## Cuándo llega una mejora, en palabras: «llega_texto» si la fuente no da el día, o la fecha.
+func _cuando_llega(mejora: Dictionary) -> String:
+	if mejora.has("llega_texto"):
+		return str(mejora["llega_texto"])
+	var meses: Array = Contenido.textos_batalla().get("meses", [])
+	return Fechas.en_palabras(mejora.get("desde", ""), "el {dia} de {mes} de {anio}", meses)
+
+
+## Lo que hace la mejora por nivel: «+1 de ataque» o «+2 de defensa, −1 de movimiento».
+func _texto_efectos(mejora: Dictionary) -> String:
+	var textos: Dictionary = _textos.get("mejoras", {})
+	var campos: Dictionary = textos.get("campos", {})
+	var partes: Array[String] = []
+	for e: Dictionary in Reglas.efectos(mejora):
+		var suma := int(e.get("suma", 0))
+		var campo: String = campos.get(e.get("campo", ""), e.get("campo", ""))
+		partes.append(("+%d de %s" if suma > 0 else "−%d de %s") % [absi(suma), campo])
+	var plantilla: String = textos.get("efecto", "{efectos}")
+	return plantilla.format({"efectos": ", ".join(partes)})
+
+
+func _tarjeta_mejora(mejora: Dictionary, ejercito: Dictionary, fecha: String, lista: Array) -> void:
+	var textos: Dictionary = _textos.get("mejoras", {})
+	var existe := Reglas.disponible(mejora, fecha)
+	var faltan := Reglas.requisitos_que_faltan(ejercito, mejora)
+	var nivel := Reglas.nivel(ejercito, mejora)
+	var maximo := int(mejora.get("niveles", 1))
+	var tarjeta := PanelContainer.new()
+	tarjeta.add_theme_stylebox_override("panel", Marcos.caja("panel"))
+	_contenido.add_child(tarjeta)
+	var columna := VBoxContainer.new()
+	columna.add_theme_constant_override("separation", 12)
+	tarjeta.add_child(columna)
+	var arriba := HBoxContainer.new()
+	arriba.add_theme_constant_override("separation", 18)
+	columna.add_child(arriba)
+	arriba.add_child(_lamina(mejora))
+	var textos_mejora := VBoxContainer.new()
+	textos_mejora.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	textos_mejora.add_theme_constant_override("separation", 2)
+	arriba.add_child(textos_mejora)
+	var nombre := _etiqueta(mejora.get("nombre", ""), Tema.FUENTE_TITULO, 800, 36, CLARO)
+	nombre.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	textos_mejora.add_child(nombre)
+	var efecto := _etiqueta(_texto_efectos(mejora), Tema.FUENTE_TEXTO, 700, 22, Marcos.DORADO)
+	efecto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	textos_mejora.add_child(efecto)
+	var descripcion := _etiqueta(mejora.get("descripcion", ""), Tema.FUENTE_TEXTO, 400, 22, Marcos.TEXTO_CLARO)
+	descripcion.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	textos_mejora.add_child(descripcion)
+
+	# Abajo, separado por una raya: en qué nivel va (o cuándo llega, o qué le falta) y el botón.
+	var raya := ColorRect.new()
+	raya.color = Color(BRONCE, 0.45)
+	raya.custom_minimum_size = Vector2(0, 2)
+	columna.add_child(raya)
+	var abajo := HBoxContainer.new()
+	abajo.add_theme_constant_override("separation", 12)
+	columna.add_child(abajo)
+	var estado := ""
+	if not existe:
+		var llega: String = textos.get("llega", "")
+		estado = llega.format({"cuando": _cuando_llega(mejora)})
+	elif not faltan.is_empty():
+		var nombres: Array[String] = []
+		for id: String in faltan:
+			for m: Dictionary in lista:
+				if m.get("id", "") == id:
+					nombres.append(str(m.get("nombre", id)))
+		var requiere: String = textos.get("requiere", "")
+		estado = requiere.format({"nombres": ", ".join(nombres)})
+	else:
+		var nivel_texto: String = textos.get("nivel", "")
+		estado = nivel_texto.format({"n": nivel, "max": maximo})
+	var etiqueta_estado := _etiqueta(estado, Tema.FUENTE_TEXTO, 600, 22, Marcos.DORADO)
+	etiqueta_estado.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	etiqueta_estado.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	etiqueta_estado.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	abajo.add_child(etiqueta_estado)
+	var boton := Button.new()
+	boton.custom_minimum_size = Vector2(250, 76)
+	boton.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	boton.focus_mode = Control.FOCUS_NONE
+	if not existe:
+		_boton_bloqueado(boton, textos.get("bloqueada", ""))
+		tarjeta.modulate = Color(1, 1, 1, 0.7)
+	elif nivel >= maximo:
+		_boton_bloqueado(boton, textos.get("completa", ""), false)
+	elif not faltan.is_empty():
+		_boton_bloqueado(boton, textos.get("falta_requisito", ""))
+		tarjeta.modulate = Color(1, 1, 1, 0.85)
+	else:
+		var plantilla: String = textos.get("mejorar", "")
+		var texto := plantilla.format({"costo": Reglas.costo_mejora(mejora, nivel)})
+		if Reglas.puede_mejorar(ejercito, mejora, fecha):
+			Marcos.boton_dorado(boton, 30)
+			boton.text = texto.to_upper()
 		else:
-			estado = Fechas.en_palabras(mejora.get("desde", ""), textos.get("llega", ""), meses)
-		var etiqueta_estado := _etiqueta(estado, Tema.FUENTE_TEXTO, 600, 22, Marcos.DORADO)
-		etiqueta_estado.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		etiqueta_estado.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		etiqueta_estado.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		abajo.add_child(etiqueta_estado)
-		var boton := Button.new()
-		boton.custom_minimum_size = Vector2(250, 76)
-		boton.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		boton.focus_mode = Control.FOCUS_NONE
-		if not existe:
-			_boton_bloqueado(boton, textos.get("bloqueada", ""))
-			tarjeta.modulate = Color(1, 1, 1, 0.7)
-		elif nivel >= maximo:
-			_boton_bloqueado(boton, textos.get("completa", ""), false)
-		else:
-			var plantilla: String = textos.get("mejorar", "")
-			var texto := plantilla.format({"costo": Reglas.costo_mejora(mejora, nivel)})
-			if Reglas.puede_mejorar(ejercito, mejora):
-				Marcos.boton_dorado(boton, 30)
-				boton.text = texto.to_upper()
-			else:
-				_boton_bloqueado(boton, texto)
-		boton.pressed.connect(_mejorar.bind(mejora))
-		abajo.add_child(boton)
+			_boton_bloqueado(boton, texto)
+	boton.pressed.connect(_mejorar.bind(mejora, fecha))
+	abajo.add_child(boton)
 
 
 func _llenar_refuerzos(ejercito: Dictionary) -> void:
@@ -340,8 +437,8 @@ func _llenar_refuerzos(ejercito: Dictionary) -> void:
 		fila.add_child(boton)
 
 
-func _mejorar(mejora: Dictionary) -> void:
-	var nuevo := Reglas.mejorar(Juego.ejercito(_pais), mejora)
+func _mejorar(mejora: Dictionary, fecha: String) -> void:
+	var nuevo := Reglas.mejorar(Juego.ejercito(_pais), mejora, fecha)
 	if nuevo.is_empty():
 		return
 	_guardar(nuevo, _chip_mando)

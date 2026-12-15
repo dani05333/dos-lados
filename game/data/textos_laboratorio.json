@@ -11,19 +11,24 @@
   },
   "mejoras": {
     "titulo": "Mejoras",
-    "ayuda": "Se pagan con puntos de mando, que se ganan venciendo.",
+    "ayuda": "Se pagan con puntos de mando, que se ganan venciendo. Las armas nuevas llegan en la fecha en que existieron de verdad, y algunas necesitan otra antes.",
     "nivel": "Nivel {n} de {max}",
     "mejorar": "Mejorar · {costo}",
     "completa": "Completa",
-    "llega": "Todavía no existe · llega el {dia} de {mes} de {anio}",
+    "llega": "Todavía no existe · llega {cuando}",
+    "requiere": "Primero necesitas: {nombres}",
+    "falta_requisito": "Falta otra",
+    "investigado": "Investigado: {n} de {max} niveles",
+    "proxima": "Próxima arma: {nombre}, {cuando}. Van llegando {n} más con la guerra.",
+    "rama": "{n} de {max}",
     "bloqueada": "Más adelante",
     "sin_mejoras": "Las mejoras de este país todavía se están investigando con fuentes. Llegarán pronto.",
-    "de_tipo": "Mejora de {tipo}",
-    "efecto": "+{suma} de {campo} por nivel",
+    "efecto": "{efectos} por nivel",
     "campos": {
       "ataque": "ataque",
       "defensa": "defensa",
-      "movimiento": "movimiento"
+      "movimiento": "movimiento",
+      "vida": "vida"
     }
   },
   "refuerzos": {

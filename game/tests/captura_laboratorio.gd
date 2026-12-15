@@ -26,7 +26,7 @@ func _jugar() -> void:
 	_foto("b_laboratorio")
 	var lab: Node = current_scene
 	var mejoras: Array = Contenido_mejoras()
-	lab.call("_mejorar", mejoras[2])
+	lab.call("_mejorar", mejoras[2], "")
 	lab.call("_pedir", {"tipo": "tanque", "costo": 4})
 	lab.call("_pedir", {"tipo": "infanteria", "costo": 2})
 	await _segundos(0.5)
