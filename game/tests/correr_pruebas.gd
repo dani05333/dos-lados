@@ -235,6 +235,12 @@ func _probar_enemigo() -> void:
 	var con_bosque: Array = [Vector2i(0, 2), Vector2i(1, 2)]
 	_igual(Enemigo.mejor_destino(Vector2i(0, 0), con_bosque, [Vector2i(0, 5)], 3, {Vector2i(1, 2): 2}),
 		Vector2i(1, 2), "a igual distancia, prefiere el bosque")
+	# Al resistir, el enemigo va a tomar la casilla que defiendes, aunque esté lejos.
+	var meta := Vector2i(0, 9)
+	_igual(Enemigo.destino_para_tomar(Vector2i(0, 0), [Vector2i(0, 1), Vector2i(0, 2)], meta, [Vector2i(5, 5)], 1, {}),
+		Vector2i(0, 2), "al resistir, el enemigo se acerca a la casilla que defiendes aunque esté lejos")
+	_igual(Enemigo.destino_para_tomar(Vector2i(0, 7), [Vector2i(0, 8), meta], meta, [Vector2i(1, 8)], 1, {}),
+		meta, "si puede entrar a la casilla que defiendes, entra")
 
 
 ## Cada sonido que pide el código tiene su archivo.

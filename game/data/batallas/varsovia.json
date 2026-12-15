@@ -1,0 +1,75 @@
+{
+  "id": "varsovia",
+  "nombre": "Defensa de Varsovia",
+  "fecha": "8 y 9 de septiembre de 1939",
+  "fecha_inicio": "1939-09-08",
+  "fecha_fin": "1939-09-09",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 2,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F092", "F093", "F094"],
+  "nota": "Mapa esquemático de la parte oeste de Varsovia: los barrios de Wola y Ochota, el centro (Śródmieście), el Vístula y, al otro lado, Praga. Cada hexágono mide unos 700 m. Es solo el primer ataque de tanques, el 8 y el 9 de septiembre: el sitio de la ciudad siguió después. Dos turnos por día, desde el 8 de septiembre. La posición de las unidades es de juego, no un orden de batalla exacto.",
+  "ancho": 14,
+  "alto": 13,
+  "filas": [
+    "..CCCCCCCCCRCC",
+    "..CCCCCCCCCRCC",
+    "...CCCCCCCCRCC",
+    "....CCCCCCCR.C",
+    "...CCCCCCCCR.C",
+    "....CCCCCCCR..",
+    "...B.CCCCCCR..",
+    ".....CCCC.CR..",
+    "....CCC..B.R..",
+    "...C.CC....R..",
+    "..C.C......R..",
+    "...........R..",
+    "..C..BB....R.."
+  ],
+  "lugares": [
+    { "nombre": "Praga",        "casilla": [12, 2] },
+    { "nombre": "Śródmieście",  "casilla": [9, 4] },
+    { "nombre": "Wola",         "casilla": [4, 3] },
+    { "nombre": "Vístula",      "casilla": [11, 6] },
+    { "nombre": "Ochota",       "casilla": [5, 8] },
+    { "nombre": "Rakowiec",     "casilla": [4, 10] },
+    { "nombre": "Okęcie",       "casilla": [6, 11] },
+    { "nombre": "Raszyn",       "casilla": [2, 12] }
+  ],
+  "jugador": "pl",
+  "bandos": [
+    { "id": "pl", "nombre": "Polonia",  "color": "#9b2437" },
+    { "id": "de", "nombre": "Alemania", "color": "#5b6b7c" }
+  ],
+  "objetivo": { "tipo": "resistir", "casilla": [9, 4], "turnos": 4 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "pl", "casilla": [4, 3] },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [5, 5] },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [6, 7] },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [8, 8] },
+    { "tipo": "artilleria", "bando": "pl", "casilla": [8, 5] },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [9, 4] },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [10, 1], "llega": 2 },
+
+    { "tipo": "tanque",     "bando": "de", "casilla": [3, 11] },
+    { "tipo": "tanque",     "bando": "de", "casilla": [7, 12] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [0, 6] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [1, 10] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [4, 12] },
+    { "tipo": "tanque",     "bando": "de", "casilla": [0, 3], "llega": 2 },
+    { "tipo": "infanteria", "bando": "de", "casilla": [5, 12], "llega": 3 },
+    { "tipo": "infanteria", "bando": "de", "casilla": [0, 8], "llega": 3 }
+  ],
+  "textos": {
+    "inicio": "Defiende el centro de Varsovia 4 turnos: que los tanques no lleguen a Śródmieście",
+    "diario_inicio": "8 de septiembre de 1939. La 4.ª División Panzer del general Georg-Hans Reinhardt llega desde el suroeste, por Okęcie. El general Walerian Czuma manda la defensa de la ciudad. En las calles se levantan barricadas. El alcalde, Stefan Starzyński, habla por radio para darles ánimo.",
+    "victoria": "Aguantaste, como Varsovia. El 9 de septiembre, los tanques de Reinhardt atacaron por las calles Grójecka y Wolska y chocaron con las barricadas. Su 35.º Regimiento Panzer empezó con unos 120 vehículos y le quedaron 57 en condiciones de pelear. Reinhardt retiró sus tanques. La ciudad no cayó con un golpe rápido.",
+    "derrota": "En la historia real, las barricadas de Ochota y Wola frenaron a los tanques alemanes. Esta vez llegaron al centro. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "Hacia las 17:00, los primeros tanques llegan a Ochota y Rakowiec. Los paran al anochecer." },
+    { "turno": 3, "texto": "Entre las 7:00 y las 7:30 empieza el ataque principal, por las calles Grójecka y Wolska. En la Grójecka, el cañón del teniente Józef Suchocki dispara a los tanques desde la barricada." },
+    { "turno": 4, "texto": "En la calle Wolska, el teniente Zdzisław Pacak-Kuźmirski hace encender barriles de trementina frente a los tanques. Pelea allí el 40.º Regimiento de Infantería, los «Niños de Leópolis»." }
+  ]
+}

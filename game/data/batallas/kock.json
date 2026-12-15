@@ -1,0 +1,74 @@
+{
+  "id": "kock",
+  "nombre": "Batalla de Kock",
+  "fecha": "2 al 5 de octubre de 1939",
+  "fecha_inicio": "1939-10-02",
+  "fecha_fin": "1939-10-05",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 2,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F096", "F097"],
+  "nota": "Mapa aproximado: Kock, Serokomla, Wola Gułowska, Adamów y Talczyn van por coordenadas aproximadas; el río Wieprz y los bosques, trazados a mano. Cada hexágono mide unos 2,5 km. Dos turnos por día, desde el 2 de octubre. La posición de las unidades es de juego, no un orden de batalla exacto: en la realidad el frente iba y venía y los dos bandos tomaron y perdieron los mismos pueblos.",
+  "ancho": 16,
+  "alto": 13,
+  "filas": [
+    "..BB........B...",
+    ".BBB..B.....BB..",
+    ".....C........B.",
+    "...B...C........",
+    "....C....BB.....",
+    "..B.....BBB.....",
+    "...........C....",
+    "...........R....",
+    "RRRRRRRRRRR.R.C.",
+    "B.B.....B...RR..",
+    "..BB....BB...RR.",
+    "...BB.......B.RR",
+    "....B..........R"
+  ],
+  "lugares": [
+    { "nombre": "Adamów",        "casilla": [5, 2] },
+    { "nombre": "Serokomla",     "casilla": [7, 3] },
+    { "nombre": "Wola Gułowska", "casilla": [4, 4] },
+    { "nombre": "Kock",          "casilla": [11, 6] },
+    { "nombre": "Wieprz",        "casilla": [6, 8] },
+    { "nombre": "Talczyn",       "casilla": [14, 8] }
+  ],
+  "jugador": "pl",
+  "bandos": [
+    { "id": "pl", "nombre": "Polonia",  "color": "#9b2437" },
+    { "id": "de", "nombre": "Alemania", "color": "#5b6b7c" }
+  ],
+  "objetivo": { "casilla": [4, 4], "turnos": 8 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "pl", "casilla": [11, 6] },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [9, 4] },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [12, 4] },
+    { "tipo": "caballeria", "bando": "pl", "casilla": [8, 2] },
+    { "tipo": "caballeria", "bando": "pl", "casilla": [13, 6] },
+    { "tipo": "artilleria", "bando": "pl", "casilla": [12, 5] },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [15, 3], "llega": 3 },
+
+    { "tipo": "infanteria", "bando": "de", "casilla": [4, 4], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [6, 3] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [5, 2] },
+    { "tipo": "tanque",     "bando": "de", "casilla": [6, 6] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [3, 3], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [0, 2], "llega": 4 },
+    { "tipo": "tanque",     "bando": "de", "casilla": [0, 5], "llega": 5 }
+  ],
+  "textos": {
+    "inicio": "Toma Wola Gułowska en 8 turnos y abre paso al Grupo Polesie",
+    "diario_inicio": "2 de octubre de 1939. Varsovia ya se rindió y los soviéticos ocupan el este del país, pero el Grupo Operativo Polesie del general Franciszek Kleeberg, unos 16.000 hombres, sigue peleando. Cerca de Kock le cierra el paso la 13.ª División Motorizada alemana. Por la mañana, los alemanes atacan Kock y Serokomla y son rechazados.",
+    "victoria": "El 4 de octubre por la tarde, los polacos contraatacaron a la bayoneta y los alemanes empezaron a retirarse: en el campo de batalla, Kock fue una victoria polaca. Pero el Grupo Polesie estaba rodeado, casi sin municiones ni comida. El 5 de octubre a las 16:30, Kleeberg dio su última orden a sus soldados.",
+    "derrota": "En la historia real, los polacos de Kleeberg resistieron y contraatacaron hasta que se quedaron sin municiones. Esta vez no lograron abrirse paso. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "En Serokomla, los ulanos de la brigada «Pils», con apoyo de la artillería, empujan a una compañía alemana al sur del pueblo. Los alemanes pierden varios cientos de hombres." },
+    { "turno": 3, "texto": "La 50.ª División polaca ataca. Avanza al principio, pero la frenan. Los alemanes toman Wola Gułowska y tienen que soltarla otra vez. Llega en su ayuda la 29.ª División Motorizada." },
+    { "turno": 5, "texto": "Los alemanes toman Adamów. En la iglesia y el cementerio de Wola Gułowska la lucha va y viene, y al final los polacos del 184.º Regimiento mantienen sus posiciones." },
+    { "turno": 6, "texto": "Por la tarde, un batallón polaco carga a la bayoneta y la caballería captura una batería alemana. Los alemanes empiezan a retroceder." },
+    { "turno": 7, "texto": "A los polacos ya casi no les quedan balas ni comida, y los soviéticos se acercan desde el este." }
+  ]
+}
