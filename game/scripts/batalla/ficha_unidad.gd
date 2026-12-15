@@ -144,7 +144,16 @@ func armar(textos: Dictionary) -> void:
 	_descripcion = _etiqueta(Tema.fuente(Tema.FUENTE_TEXTO, 400), 25, Marcos.TEXTO_SUAVE)
 	_descripcion.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	linea.add_child(_descripcion)
+	# La ficha solo se mira: los toques pasan de largo al mapa que está debajo.
+	_no_atajar_toques(self)
 	visible = false
+
+
+func _no_atajar_toques(nodo: Node) -> void:
+	if nodo is Control:
+		(nodo as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for hijo in nodo.get_children():
+		_no_atajar_toques(hijo)
 
 
 ## «tuya»: si es del jugador (plaquita dorada) o enemiga (plaquita roja).
