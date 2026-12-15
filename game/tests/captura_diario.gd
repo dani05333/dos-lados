@@ -3,12 +3,14 @@ extends SceneTree
 ## corredor): fechas, unidades destruidas y perdidas, notas históricas y la conclusión.
 ## También prueba que la lista se deslice con el dedo empezando sobre una placa.
 ## Necesita ventana (no usar --headless). Correr con:
-## godot --path game --script res://tests/captura_diario.gd -- <carpeta> [id de batalla]
+## godot --path game --script res://tests/captura_diario.gd -- <carpeta> [id de batalla] [ganar|perder] [ancho]
 
 const Diario = preload("res://scripts/reglas/diario.gd")
 
 var _carpeta: String = ""
 var _id: String = "corredor"
+var _ganar: bool = true
+var _ancho: int = 720
 
 
 func _init() -> void:
@@ -20,7 +22,11 @@ func _jugar() -> void:
 	_carpeta = argumentos[0] if argumentos.size() > 0 else OS.get_user_data_dir()
 	if argumentos.size() > 1:
 		_id = argumentos[1]
-	root.size = Vector2i(720, 1280)
+	if argumentos.size() > 2:
+		_ganar = argumentos[2] != "perder"
+	if argumentos.size() > 3:
+		_ancho = int(argumentos[3])
+	root.size = Vector2i(_ancho, 1280)
 	var juego: Node = root.get_node("Juego")
 	juego.set("ruta_guardado", "user://captura_partida.json")
 	juego.call("borrar_guardado")
@@ -46,11 +52,14 @@ func _jugar() -> void:
 		batalla.call("_anotar_notas_del_turno")
 		for h: Array in hechos.get(t, []):
 			batalla.call("_anotar", str(h[0]).format({"nombre": h[1]}), "", h[2])
-	batalla.call("_terminar", true)
+	batalla.call("_terminar", _ganar)
 	await _segundos(1.0)
 	var panel: Node = batalla.get("_panel_diario")
 	panel.call("abrir")
 	await _segundos(0.8)
+	var tarjeta: Control = panel.get("_tarjeta")
+	print("Diario: ancho ", tarjeta.size.x, " × escala ", tarjeta.scale.x, ", de ", tarjeta.position.x, " a ",
+		tarjeta.position.x + tarjeta.size.x * tarjeta.scale.x, " en una pantalla de ", panel.get("size").x)
 	_foto("arriba")
 
 	# Un dedo que empieza sobre una placa y arrastra hacia arriba: la lista tiene que bajar.
@@ -98,4 +107,4 @@ func _segundos(cuanto: float) -> void:
 
 
 func _foto(nombre: String) -> void:
-	root.get_texture().get_image().save_png("%s/diario_%s.png" % [_carpeta, nombre])
+	root.get_texture().get_image().save_png("%s/diario_%s_%s_%d_%s.png" % [_carpeta, _id, "gana" if _ganar else "pierde", _ancho, nombre])
