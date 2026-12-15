@@ -1,20 +1,61 @@
 extends Node2D
-## Una unidad en el mapa: una tarjeta con ataque (izquierda), defensa (derecha),
-## el dibujo de su tipo (tanque, soldado, cañón, jinete; ver siluetas.gd) y una barra de vida.
+## Una unidad en el mapa: una ficha redonda con su dibujo (tanque, soldados, cañón, jinetes),
+## del arte de assets/batalla/, y una barra de vida abajo.
+## Las fichas alemanas tienen base gris y las polacas, verde oliva. Los demás países usan una
+## de las dos con la base teñida del color de su bando (ver _armar_dibujo).
+## Al atacar, cada arma se anima distinto (ver embestir).
 
-const Tema = preload("res://scripts/tema.gd")
 const Hex = preload("res://scripts/reglas/hex.gd")
-const Siluetas = preload("res://scripts/batalla/siluetas.gd")
+const MapaHex = preload("res://scripts/batalla/mapa_hex.gd")
+const Tema = preload("res://scripts/tema.gd")
+const Efectos = preload("res://scripts/batalla/efectos_2d.gd")
 
-const TAMANO := Vector2(90, 84)
-const SEGUNDOS_POR_CASILLA := 0.14
+const SEGUNDOS_POR_CASILLA := 0.16
 const AMARILLO := Color("#ffd34d")
+## Escala de las imágenes de fichas (miden 238 px de ancho; en el mapa, unos 104).
+const ESCALA := 0.44
+## Punto de la imagen que va en el centro de la casilla: el centro de la base.
+const ANCLA := Vector2(118.8, 169.2)
+## Medio ancho y medio alto de la base en el mapa (para el aro que brilla).
+const BASE := Vector2(52, 31)
+
+## Juego de fichas de cada bando: «de» (gris) o «pl» (oliva). Los que no están usan «pl».
+const JUEGO_DE_FICHAS := {"de": "de", "a": "de", "fi": "de", "pl": "pl", "b": "pl", "su": "pl", "fr": "pl"}
+## Bandos cuya base se tiñe con el color del bando (los que no tienen fichas propias).
+const TENIDOS := ["fi", "su", "fr"]
+## Qué imagen usa cada tipo en cada juego de fichas.
+const IMAGEN := {
+	"de": {"tanque": "de_tanque", "infanteria": "de_infanteria", "artilleria": "de_artilleria", "caballeria": "de_blindado"},
+	"pl": {"tanque": "pl_tanqueta", "infanteria": "pl_infanteria", "artilleria": "pl_artilleria", "caballeria": "pl_caballeria"},
+}
+## Imágenes que en el arte miran a la izquierda (las demás miran a la derecha).
+const MIRAN_A_LA_IZQUIERDA := ["de_blindado", "pl_tanqueta", "pl_infanteria", "pl_artilleria", "pl_caballeria"]
+
+const SHADER := """
+shader_type canvas_item;
+uniform sampler2D mascara : filter_linear;
+uniform vec4 tinte : source_color = vec4(1.0);
+uniform float cuanto_tinte = 0.0;
+uniform float destello = 0.0;
+uniform float gris = 0.0;
+void fragment() {
+	vec4 c = texture(TEXTURE, UV);
+	float m = texture(mascara, UV).r * cuanto_tinte;
+	float luz = dot(c.rgb, vec3(0.3, 0.59, 0.11));
+	c.rgb = mix(c.rgb, tinte.rgb * (0.35 + 1.1 * luz), m);
+	float luz2 = dot(c.rgb, vec3(0.3, 0.59, 0.11));
+	c.rgb = mix(c.rgb, vec3(luz2) * 0.7, gris);
+	c.rgb = mix(c.rgb, vec3(1.0), destello);
+	COLOR = c;
+}
+"""
 
 static var _fuente: Font
+static var _shader: Shader
 
 ## Datos del tipo (de data/unidades.json): nombre, ataque, defensa, vida, movimiento, alcance.
 var tipo: Dictionary = {}
-## Los valores sin mejoras (para dibujar en dorado los números que subieron).
+## Los valores sin mejoras (para la ficha con los números que subieron).
 var base: Dictionary = {}
 var bando: String = ""
 var color: Color = Color.GRAY
@@ -22,24 +63,19 @@ var casilla := Vector2i.ZERO
 var vida: int = 10:
 	set(valor):
 		vida = valor
-		queue_redraw()
+		if _barra != null:
+			_barra.queue_redraw()
 ## true cuando ya se movió en este turno.
-var movida: bool = false:
-	set(valor):
-		movida = valor
-		queue_redraw()
+var movida: bool = false
 ## true cuando ya atacó en este turno (atacar termina su turno).
-var ataco: bool = false:
-	set(valor):
-		ataco = valor
-		queue_redraw()
+var ataco: bool = false
 ## true si en la batalla debe quedarse quieta defendiendo (solo ataca).
 var defiende: bool = false
 var elegida: bool = false:
 	set(valor):
 		elegida = valor
 		queue_redraw()
-## true si es tuya y en este turno todavía puede moverse o atacar: brilla con un borde dorado.
+## true si es tuya y en este turno todavía puede moverse o atacar: brilla con un aro dorado.
 var lista: bool = false:
 	set(valor):
 		lista = valor
@@ -49,10 +85,17 @@ var lista: bool = false:
 var agotada: bool = false:
 	set(valor):
 		agotada = valor
-		queue_redraw()
+		if _material != null:
+			_material.set_shader_parameter("gris", 0.75 if agotada else 0.0)
+
+## El dibujo de la ficha (se mueve solo él al saltar o retroceder; la unidad queda en su casilla).
+var _dibujo: Sprite2D
+var _material: ShaderMaterial
+var _barra: Node2D
+var _imagen: String = ""
 
 
-func preparar(datos_tipo: Dictionary, id_bando: String, color_bando: Color, donde: Vector2i, radio: float) -> void:
+func preparar(datos_tipo: Dictionary, id_bando: String, color_bando: Color, donde: Vector2i, _radio: float = 0.0) -> void:
 	tipo = datos_tipo
 	if base.is_empty():
 		base = datos_tipo
@@ -60,24 +103,72 @@ func preparar(datos_tipo: Dictionary, id_bando: String, color_bando: Color, dond
 	color = color_bando
 	casilla = donde
 	vida = int(tipo.get("vida", 10))
-	position = Hex.centro(donde, radio)
+	position = MapaHex.centro_vista(donde)
+	z_index = MapaHex.Z_UNIDADES
 	if _fuente == null:
 		_fuente = Tema.fuente(Tema.FUENTE_TITULO, 800)
+	_armar_dibujo()
+
+
+func _armar_dibujo() -> void:
+	var juego: String = JUEGO_DE_FICHAS.get(bando, "pl")
+	_imagen = IMAGEN[juego].get(str(tipo.get("id", "")), IMAGEN[juego]["infanteria"])
+	if _shader == null:
+		_shader = Shader.new()
+		_shader.code = SHADER
+	_material = ShaderMaterial.new()
+	_material.shader = _shader
+	_material.set_shader_parameter("mascara", load("res://assets/batalla/ficha_%s_base.png" % _imagen))
+	_material.set_shader_parameter("tinte", color)
+	_material.set_shader_parameter("cuanto_tinte", 1.0 if bando in TENIDOS else 0.0)
+	_dibujo = Sprite2D.new()
+	_dibujo.texture = load("res://assets/batalla/ficha_%s.png" % _imagen)
+	_dibujo.centered = false
+	_dibujo.scale = Vector2(ESCALA, ESCALA)
+	_dibujo.material = _material
+	add_child(_dibujo)
+	_mirar(true)
+	_barra = Node2D.new()
+	_barra.draw.connect(_dibujar_barra)
+	add_child(_barra)
+
+
+## Da vuelta el dibujo para que mire a la derecha (true) o a la izquierda (false).
+func _mirar(a_la_derecha: bool) -> void:
+	var izquierda_de_fabrica := _imagen in MIRAN_A_LA_IZQUIERDA
+	_dibujo.flip_h = a_la_derecha == izquierda_de_fabrica
+	var ancla := ANCLA
+	if _dibujo.flip_h:
+		ancla.x = _dibujo.texture.get_width() - ancla.x
+	_dibujo.offset = -ancla
+
+
+## Mira hacia un punto del mapa (si no está justo arriba o abajo).
+func mirar_hacia(punto: Vector2) -> void:
+	if absf(punto.x - position.x) > 4.0:
+		_mirar(punto.x > position.x)
 
 
 func puntos_de_movimiento() -> int:
 	return int(tipo.get("movimiento", 0))
 
 
-## Camina casilla por casilla. Se puede esperar con «await unidad.mover_por(...)».
-func mover_por(camino: Array[Vector2i], radio: float) -> void:
+## Avanza casilla por casilla, con un saltito en cada una. Se puede esperar con await.
+func mover_por(camino: Array[Vector2i], _radio: float = 0.0) -> void:
 	if camino.is_empty():
 		return
 	var tween := create_tween()
 	for c in camino:
-		tween.tween_property(self, "position", Hex.centro(c, radio), SEGUNDOS_POR_CASILLA)
+		var destino := MapaHex.centro_vista(c)
+		tween.tween_callback(mirar_hacia.bind(destino))
+		tween.tween_property(self, "position", destino, SEGUNDOS_POR_CASILLA)
+		tween.parallel().tween_method(_saltito, 0.0, 1.0, SEGUNDOS_POR_CASILLA)
 	casilla = camino[-1]
 	await tween.finished
+
+
+func _saltito(p: float) -> void:
+	_dibujo.position.y = -10.0 * sin(p * PI) * (0.6 if tipo.get("id", "") in ["tanque", "artilleria"] else 1.0)
 
 
 func vida_maxima() -> int:
@@ -88,40 +179,122 @@ func valor(nombre: String) -> int:
 	return int(tipo.get(nombre, 0))
 
 
-## Se lanza un poco hacia «hacia» y vuelve. Se puede esperar con await.
+# --- Ataques --------------------------------------------------------------------------
+
+## Ataca hacia «hacia» (el centro del enemigo): cada arma se anima distinto.
+## Se puede esperar con await: termina cuando el golpe llega (ahí se muestra el daño).
 func embestir(hacia: Vector2) -> void:
-	var inicio := position
+	mirar_hacia(hacia)
+	var frente := (hacia - position).normalized()
+	var blanco := hacia + Vector2(0, -12)
+	match tipo.get("id", ""):
+		"tanque":
+			await _disparo_tanque(frente, blanco)
+		"artilleria":
+			await _disparo_artilleria(frente, blanco)
+		"caballeria":
+			if _imagen == "de_blindado":
+				await _disparo_tanque(frente, blanco)
+			else:
+				await _carga(hacia)
+		_:
+			await _fuego_infanteria(frente, blanco)
+
+
+## Cañonazo: retroceso, fogonazo, proyectil recto y explosión.
+func _disparo_tanque(frente: Vector2, blanco: Vector2) -> void:
+	var boca := position + frente * 40.0 + Vector2(0, -16)
+	_retroceso(frente, 7.0)
+	Efectos.fogonazo(get_parent(), boca, 1.1)
+	Efectos.humo(get_parent(), boca, 1, 0.6)
+	await Efectos.proyectil(get_parent(), boca, blanco, 0.16)
+	Efectos.explosion(get_parent(), blanco, false)
+
+
+## Obús: retroceso fuerte, fogonazo con humo, tiro en curva alta y explosión grande.
+func _disparo_artilleria(frente: Vector2, blanco: Vector2) -> void:
+	var boca := position + frente * 42.0 + Vector2(0, -22)
+	_retroceso(frente, 11.0)
+	Efectos.fogonazo(get_parent(), boca, 1.5)
+	Efectos.humo(get_parent(), boca, 3, 0.8)
+	var distancia := boca.distance_to(blanco)
+	await Efectos.proyectil(get_parent(), boca, blanco, 0.45, clampf(distancia * 0.45, 50.0, 160.0))
+	Efectos.explosion(get_parent(), blanco, true)
+
+
+## Fusiles: varios tiros seguidos, con trazadoras, y polvo donde pegan.
+func _fuego_infanteria(frente: Vector2, blanco: Vector2) -> void:
+	var costado := Vector2(-frente.y, frente.x)
+	var bocas: Array[Vector2] = [frente * 26.0 + costado * 10.0, frente * 22.0 - costado * 14.0, frente * 30.0]
+	for tanda in 2:
+		for b in bocas:
+			var boca := position + b + Vector2(0, -22)
+			var desvio := Vector2(randf_range(-12, 12), randf_range(-6, 6))
+			Efectos.fogonazo(get_parent(), boca, 0.6)
+			Efectos.trazadora(get_parent(), boca, blanco + desvio)
+			await get_tree().create_timer(0.07).timeout
+		await get_tree().create_timer(0.06).timeout
+	Efectos.fogonazo(get_parent(), blanco, 0.6)
+	Efectos.polvo(get_parent(), blanco + Vector2(0, 8), 3)
+
+
+## Carga a caballo: galopa casi hasta el enemigo, brillo de las lanzas, polvo, y vuelve.
+func _carga(hacia: Vector2) -> void:
+	var inicio := _dibujo.position
+	var golpe := (hacia - position) * 0.7
+	Efectos.polvo(get_parent(), position, 2)
+	var ida := create_tween()
+	ida.tween_property(_dibujo, "position", inicio + golpe, 0.2).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	await ida.finished
+	Efectos.destello(get_parent(), position + golpe + Vector2(0, -40))
+	Efectos.polvo(get_parent(), hacia, 3)
+	# La vuelta no se espera: el daño se ve mientras regresa.
+	var vuelta := create_tween()
+	vuelta.tween_property(_dibujo, "position", inicio, 0.3).set_ease(Tween.EASE_OUT)
+
+
+## El arma retrocede con el disparo y vuelve a su lugar.
+func _retroceso(frente: Vector2, cuanto: float) -> void:
 	var tween := create_tween()
-	tween.tween_property(self, "position", inicio.lerp(hacia, 0.35), 0.12).set_ease(Tween.EASE_OUT)
-	tween.tween_property(self, "position", inicio, 0.18).set_ease(Tween.EASE_IN)
-	await tween.finished
+	tween.tween_property(_dibujo, "position", -frente * cuanto, 0.05).set_ease(Tween.EASE_OUT)
+	tween.tween_property(_dibujo, "position", Vector2.ZERO, 0.25).set_ease(Tween.EASE_IN_OUT)
 
 
-## Recibe daño: tiembla y muestra el número flotando.
+## Recibe daño: destello blanco, tiembla y muestra el número flotando.
 func recibir(dano: int) -> void:
 	vida = maxi(0, vida - dano)
-	var inicio := position
 	var tween := create_tween()
+	tween.tween_method(_destello, 0.85, 0.0, 0.3)
+	var temblor := create_tween()
 	for i in 4:
-		tween.tween_property(self, "position", inicio + Vector2(8 if i % 2 == 0 else -8, 0), 0.04)
-	tween.tween_property(self, "position", inicio, 0.04)
-	_numero_flotante("-%d" % dano, Color("#ff6b5a"))
+		temblor.tween_property(_dibujo, "position", Vector2(7 if i % 2 == 0 else -7, 0), 0.04)
+	temblor.tween_property(_dibujo, "position", Vector2.ZERO, 0.04)
+	if dano > 0:
+		_numero_flotante("-%d" % dano, Color("#ff6b5a"))
+
+
+func _destello(valor_destello: float) -> void:
+	_material.set_shader_parameter("destello", valor_destello)
 
 
 func muerta() -> bool:
 	return vida <= 0
 
 
-## Se desvanece y se borra del mapa.
+## Humo y fuego, se hunde y se desvanece. Después se borra del mapa.
 func morir() -> void:
-	var tween := create_tween()
-	tween.tween_property(self, "modulate:a", 0.0, 0.45)
-	tween.parallel().tween_property(self, "scale", Vector2(0.6, 0.6), 0.45)
+	Efectos.explosion(get_parent(), position + Vector2(0, -10), false)
+	Efectos.humo(get_parent(), position + Vector2(0, -10), 4, 1.2)
+	_material.set_shader_parameter("gris", 0.9)
+	var tween := create_tween().set_parallel()
+	tween.tween_property(self, "modulate:a", 0.0, 0.5).set_delay(0.15)
+	tween.tween_property(_dibujo, "position:y", 14.0, 0.5).set_delay(0.15)
+	tween.tween_property(self, "scale", Vector2(0.8, 0.8), 0.5).set_delay(0.15)
 	await tween.finished
 	queue_free()
 
 
-## Un número que sube y se desvanece (lo pone en el padre para que no se mueva con la tarjeta).
+## Un número que sube y se desvanece (lo pone en el padre para que no se mueva con la ficha).
 func _numero_flotante(texto: String, tinta: Color) -> void:
 	var etiqueta := Label.new()
 	etiqueta.text = texto
@@ -130,7 +303,8 @@ func _numero_flotante(texto: String, tinta: Color) -> void:
 	etiqueta.add_theme_color_override("font_color", tinta)
 	etiqueta.add_theme_color_override("font_outline_color", Color.BLACK)
 	etiqueta.add_theme_constant_override("outline_size", 8)
-	etiqueta.position = position + Vector2(-20, -TAMANO.y)
+	etiqueta.position = position + Vector2(-20, -100)
+	etiqueta.z_index = Efectos.Z_EFECTOS + 1
 	get_parent().add_child(etiqueta)
 	var tween := etiqueta.create_tween()
 	tween.tween_property(etiqueta, "position:y", etiqueta.position.y - 60, 0.9)
@@ -142,46 +316,36 @@ func _ready() -> void:
 	set_process(lista)
 
 
-## Mientras está «lista», se redibuja para que el borde dorado brille despacio.
+## Mientras está «lista», se redibuja para que el aro dorado brille despacio.
 func _process(_delta: float) -> void:
 	queue_redraw()
 
 
+## El aro debajo de la ficha: dorado fijo si está elegida, dorado que late si está lista.
 func _draw() -> void:
-	var caja := Rect2(-TAMANO / 2.0, TAMANO)
-	# Gris si ya no puede hacer nada en este turno.
-	var fondo := color.lerp(Color("#55585c"), 0.7).darkened(0.25) if agotada else color
-	draw_rect(Rect2(caja.position + Vector2(3, 4), caja.size), Color(0, 0, 0, 0.3))  # sombra
-	draw_rect(caja, fondo)
-	if lista and not elegida:
-		# Un halo dorado que late (más fuerte y más débil, una vez por segundo y medio).
+	if elegida:
+		_elipse(BASE + Vector2(6, 5), Color(AMARILLO, 0.95), 7.0)
+	elif lista:
 		var latido := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 1000.0 * TAU / 1.5)
-		draw_rect(caja.grow(5.0), Color(AMARILLO, 0.4 + 0.6 * latido), false, 7.0)
-	draw_rect(caja, AMARILLO if elegida else fondo.darkened(0.4), false, 5.0 if elegida else 2.0)
+		_elipse(BASE + Vector2(5, 4) + Vector2(3, 2) * latido, Color(AMARILLO, 0.35 + 0.55 * latido), 6.0)
 
-	# Números arriba: ataque a la izquierda, defensa a la derecha.
-	var blanco := Color(1, 1, 1, 0.5 if agotada else 1.0)
-	var arriba := caja.position.y + 28
-	draw_string(_fuente, Vector2(caja.position.x + 8, arriba), str(int(tipo.get("ataque", 0))),
-		HORIZONTAL_ALIGNMENT_LEFT, -1, 26, _tinta("ataque", blanco))
-	draw_string(_fuente, Vector2(caja.position.x, arriba), str(int(tipo.get("defensa", 0))),
-		HORIZONTAL_ALIGNMENT_RIGHT, TAMANO.x - 8, 26, _tinta("defensa", blanco))
 
-	Siluetas.dibujar(self, str(tipo.get("id", "")), Vector2(0, 9), 1.05, blanco, fondo)
+func _elipse(radios: Vector2, tinta: Color, grosor: float) -> void:
+	var puntos := PackedVector2Array()
+	for i in 41:
+		var a := TAU * i / 40.0
+		puntos.append(Vector2(cos(a) * radios.x, sin(a) * radios.y + 6.0))
+	draw_polyline(puntos, Color(0, 0, 0, tinta.a * 0.4), grosor + 3.0, true)
+	draw_polyline(puntos, tinta, grosor, true)
 
-	# Barra de vida abajo.
+
+## Barra de vida abajo de la ficha.
+func _dibujar_barra() -> void:
 	var maximo := float(tipo.get("vida", 10))
-	var barra := Rect2(caja.position.x + 8, caja.end.y - 11, TAMANO.x - 16, 6)
-	draw_rect(barra, Color(0, 0, 0, 0.45))
+	var barra := Rect2(-30, BASE.y + 12, 60, 7)
+	_barra.draw_rect(barra.grow(2.0), Color(0.08, 0.09, 0.1, 0.8))
 	var verde := Color("#7bd36b") if vida / maximo > 0.5 else Color("#e5b83d")
-	draw_rect(Rect2(barra.position, Vector2(barra.size.x * vida / maximo, barra.size.y)), verde)
-
-
-## Dorado si ese valor subió con una mejora; si no, el color normal.
-func _tinta(campo: String, normal: Color) -> Color:
-	if int(tipo.get(campo, 0)) > int(base.get(campo, 0)):
-		return Color(AMARILLO, normal.a)
-	return normal
+	_barra.draw_rect(Rect2(barra.position, Vector2(barra.size.x * vida / maximo, barra.size.y)), verde)
 
 
 ## Aparece cayendo desde arriba con un rebote (para los refuerzos).
