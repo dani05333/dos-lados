@@ -49,6 +49,7 @@ var _capa_hojas: Control
 var _titulo: Control
 var _iconos: Array[Button] = []
 var _saludo: Label
+var _fila_saludo: HBoxContainer
 
 
 func _ready() -> void:
@@ -111,12 +112,20 @@ func _armar_titulo() -> void:
 	columna.add_theme_constant_override("separation", -6)
 	columna.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	placa.add_child(columna)
+	# Las estrellas son imágenes: el carácter ★ no está en las fuentes del juego y en la web
+	# salía como un cuadrito.
+	_fila_saludo = HBoxContainer.new()
+	_fila_saludo.alignment = BoxContainer.ALIGNMENT_CENTER
+	_fila_saludo.add_theme_constant_override("separation", 12)
+	_fila_saludo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	columna.add_child(_fila_saludo)
+	_fila_saludo.add_child(_estrella_saludo())
 	_saludo = Label.new()
-	_saludo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_saludo.add_theme_font_override("font", Tema.fuente(Tema.FUENTE_TEXTO, 700))
 	_saludo.add_theme_font_size_override("font_size", 28)
 	_saludo.add_theme_color_override("font_color", DORADO_SALUDO)
-	columna.add_child(_saludo)
+	_fila_saludo.add_child(_saludo)
+	_fila_saludo.add_child(_estrella_saludo())
 	_poner_saludo()
 	var titulo := Label.new()
 	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -152,10 +161,20 @@ func _armar_titulo() -> void:
 func _poner_saludo() -> void:
 	var textos := Contenido.textos_bienvenida()
 	var plantilla: String = textos.get("saludo_inicio", "")
-	var saludo := plantilla.format({"nombre": Juego.nombre_para_mostrar(textos.get("nombre_de_reserva", ""))})
-	_saludo.text = str(_textos.get("saludo_adorno", "{saludo}")).format({"saludo": saludo})
+	_saludo.text = plantilla.format({"nombre": Juego.nombre_para_mostrar(textos.get("nombre_de_reserva", ""))})
 	# Sin bienvenida todavía no hay saludo, pero el lugar queda para que el título no salte.
-	_saludo.modulate.a = 1.0 if Juego.vio_bienvenida else 0.0
+	_fila_saludo.modulate.a = 1.0 if Juego.vio_bienvenida else 0.0
+
+
+func _estrella_saludo() -> TextureRect:
+	var estrella := TextureRect.new()
+	estrella.texture = Marcos.textura("estrella_llena")
+	estrella.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	estrella.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	estrella.custom_minimum_size = Vector2(26, 26)
+	estrella.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	estrella.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	return estrella
 
 
 func _armar_mapa() -> void:
