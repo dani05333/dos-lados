@@ -10,6 +10,13 @@
     "refuerzo": "Llegan refuerzos: {nombre}",
     "refuerzo_enemigo": "Llegan refuerzos enemigos: {nombre}"
   },
+  "objetivo": {
+    "titulo": "Objetivo principal",
+    "titulo_corto": "Objetivo",
+    "turnos": "{n} turnos",
+    "turno_1": "1 turno",
+    "minimizar": "Toca para minimizar"
+  },
   "diario": {
     "titulo": "Diario",
     "vacio": "Todavía no hay nada anotado.",
