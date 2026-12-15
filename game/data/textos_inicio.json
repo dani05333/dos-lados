@@ -44,6 +44,21 @@
     "capitulacion": "Capitulación",
     "seguir": "Seguir"
   },
+  "libro": {
+    "titulo": "Libro de la guerra",
+    "secciones": {"batallas": "Batallas", "ciudades": "Ciudades", "personas": "Personas", "cronica": "Crónica"},
+    "vacio": "Todavía no hay nada aquí. Se va llenando a medida que ganas batallas.",
+    "faltan": "Faltan {n} por descubrir en las próximas batallas.",
+    "jugada": "La ganaste",
+    "lugar": "Lugar",
+    "poblacion": "Población",
+    "idioma": "Idioma",
+    "oficios": "De qué vivían",
+    "batalla": "Batalla de {batalla}",
+    "civil": "Civil",
+    "militar": "Militar",
+    "cerrar": "Cerrar"
+  },
   "sonido": {
     "titulo": "Sonido",
     "musica": "Música",

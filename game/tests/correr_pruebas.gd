@@ -18,6 +18,7 @@ const Laboratorio = preload("res://scripts/reglas/laboratorio.gd")
 const Campana = preload("res://scripts/reglas/campana.gd")
 const Fronteras = preload("res://scripts/reglas/fronteras.gd")
 const Hechos = preload("res://scripts/reglas/hechos.gd")
+const Libro = preload("res://scripts/reglas/libro.gd")
 const Ejercitos = preload("res://scripts/reglas/ejercitos.gd")
 const MapaEuropa = preload("res://scripts/inicio/mapa_europa.gd")
 
@@ -383,6 +384,18 @@ func _probar_fronteras() -> void:
 	_igual(ids.call(Hechos.nuevos(hechos, "1939-09-09", "1940-05-17")), ["b", "c"], "lo nuevo desde la última vez, en orden")
 	_igual(ids.call(Hechos.nuevos(hechos, "1940-05-17", "1940-05-17")), [], "lo ya contado no se repite")
 	_igual(ids.call(Hechos.nuevos(hechos, "", "1939-09-03")), ["a"], "el día mismo del hecho ya se cuenta")
+	print("Libro")
+	var orden := ["corredor", "bzura", "suomussalmi"]
+	var entradas := [
+		{"id": "x", "batalla": "bzura"},
+		{"id": "y", "batalla": "corredor"},
+		{"id": "z", "batalla": "suomussalmi"},
+		{"id": "w", "batalla": "corredor"},
+	]
+	_igual(ids.call(Libro.desbloqueadas(entradas, orden, {})), [], "sin batallas ganadas, el libro está vacío")
+	_igual(ids.call(Libro.desbloqueadas(entradas, orden, {"corredor": {}})), ["y", "w"], "con el corredor, solo lo del corredor")
+	_igual(ids.call(Libro.desbloqueadas(entradas, orden, {"bzura": {}, "corredor": {}})), ["y", "w", "x"], "en el orden de la campaña")
+	_igual(Libro.faltan(entradas, orden, {"corredor": {}}), 2, "cuenta lo que falta sin mostrarlo")
 
 
 func _probar_campana() -> void:

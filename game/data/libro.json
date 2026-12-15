@@ -1,0 +1,93 @@
+{
+  "nota": "El libro de la guerra (ícono del libro en el mapa de inicio). Cada ciudad y cada persona se suma cuando ganas la batalla de «batalla», nunca antes. «pais»: de data/fronteras.json. «rol»: militar o civil. Fuentes en docs/historia/fuentes.md; «verificado»: false si alguna parte solo tiene fuentes de orientación.",
+  "ciudades": [
+    {
+      "id": "chojnice", "batalla": "corredor", "nombre": "Chojnice", "pais": "pl",
+      "historia": "Ciudad de Pomerania que vivió siglos del paño. Fue prusiana hasta 1920, cuando volvió a Polonia, y quedó a pocos kilómetros de la frontera alemana. Las tropas alemanas la ocuparon a las 4:45 del 1 de septiembre de 1939.",
+      "poblacion": "Sin cifra verificada todavía. Creció mucho en los años 20 con gente llegada de aldeas casubias y de los bosques de Tuchola.",
+      "idioma": "Polaco, y alemán en una minoría que mantuvo sus clubes hasta 1939.",
+      "oficios": "Pañeros desde la Edad Media (en 1570, un tercio de los artesanos) y un nudo de ferrocarriles.",
+      "fuentes": ["F080", "F081"], "verificado": false
+    },
+    {
+      "id": "sochaczew", "batalla": "bzura", "nombre": "Sochaczew", "pais": "pl",
+      "historia": "Ciudad de Mazovia junto al río Bzura, al oeste de Varsovia. Tuvo un monasterio benedictino en el siglo XII y es ciudad desde el XIV. Del 9 al 17 de septiembre de 1939 fue centro de combates, y las bombas destruyeron su sinagoga.",
+      "poblacion": "Unos 10.000 habitantes a comienzos de los años 30. Entre un 30 y un 40 % eran judíos: unos 4.000 al empezar la guerra.",
+      "idioma": "Polaco y yidis.",
+      "oficios": "Comercio y oficios: sastres, zapateros, una curtiembre, una destilería y el comercio de lo que se cosechaba en el campo.",
+      "fuentes": ["F082", "F083"], "verificado": true
+    },
+    {
+      "id": "suomussalmi", "batalla": "suomussalmi", "nombre": "Suomussalmi", "pais": "fi",
+      "historia": "Municipio de bosques y lagos del norte de Finlandia, junto a la frontera soviética. Los primeros colonos llegaron hacia 1600, y su escudo recuerda las cuatro primeras casas, de 1604. El 6 de diciembre de 1939, Día de la Independencia, los finlandeses quemaron el pueblo para no dejar refugio a los soviéticos; quedó en pie un solo edificio.",
+      "poblacion": "Sin cifra verificada para 1939.",
+      "idioma": "Finés. Al otro lado de la frontera, las aldeas de Carelia hablaban carelio, el pariente más cercano del finés.",
+      "oficios": "Cultivo de roza y quema, alquitrán para barcos de madera (bajaba por el río hasta Oulu) y, cada vez más, la madera de sus bosques.",
+      "fuentes": ["F084", "F085", "F017"], "verificado": true
+    },
+    {
+      "id": "sedan", "batalla": "sedan", "nombre": "Sedán", "pais": "fr",
+      "historia": "Ciudad de las Ardenas a orillas del Mosa. Su castillo, empezado hacia 1424, es uno de los más grandes de Europa, y fue capital de los príncipes de Sedán. El 1 de septiembre de 1870, el ejército de Napoleón III perdió aquí contra el prusiano.",
+      "poblacion": "18.559 habitantes en el censo de 1936.",
+      "idioma": "Francés.",
+      "oficios": "Fábricas de paño de lana, con una larga tradición: la Manufactura real de paños del Dijonval es de 1755.",
+      "fuentes": ["F086"], "verificado": true
+    }
+  ],
+  "personas": [
+    {
+      "id": "mastalerz", "batalla": "corredor", "nombre": "Kazimierz Mastalerz", "pais": "pl", "rol": "militar",
+      "cargo": "Coronel, 18.º Regimiento de Ulanos",
+      "texto": "La tarde del 1 de septiembre, en Krojanty, cargó a caballo con sable y dispersó a la infantería alemana. Murió con unos 20 de sus jinetes cuando llegaron autos blindados. La carga no fue contra tanques: ese mito nació después.",
+      "fuentes": ["F050"], "verificado": true
+    },
+    {
+      "id": "guderian-corredor", "batalla": "corredor", "nombre": "Heinz Guderian", "pais": "de", "rol": "militar",
+      "cargo": "General, XIX Cuerpo de Ejército",
+      "texto": "Mandaba las tropas con tanques que entraron en el corredor el 1 de septiembre y lo cortaron en tres días.",
+      "fuentes": ["F048", "F050"], "verificado": true
+    },
+    {
+      "id": "kutrzeba", "batalla": "bzura", "nombre": "Tadeusz Kutrzeba", "pais": "pl", "rol": "militar",
+      "cargo": "General, ejércitos Poznań y Pomorze",
+      "texto": "Dirigió el contraataque polaco del Bzura, que empezó el 9 de septiembre contra el flanco del 8.º Ejército alemán.",
+      "fuentes": ["F003"], "verificado": true
+    },
+    {
+      "id": "boltuc", "batalla": "bzura", "nombre": "Mikołaj Bołtuć", "pais": "pl", "rol": "militar",
+      "cargo": "General, Grupo Operativo Este",
+      "texto": "Sus tropas tomaron Łowicz. Ya cercado, el 22 de septiembre intentó abrirse paso hacia Varsovia y murió encabezando una carga a la bayoneta.",
+      "fuentes": ["F003"], "verificado": true
+    },
+    {
+      "id": "siilasvuo", "batalla": "suomussalmi", "nombre": "Hjalmar Siilasvuo", "pais": "fi", "rol": "militar",
+      "cargo": "Coronel, 9.ª División",
+      "texto": "Sus tropas cortaron la carretera de Raate y partieron a las divisiones soviéticas en bolsas, los «motti».",
+      "fuentes": ["F017", "F018"], "verificado": true
+    },
+    {
+      "id": "kari", "batalla": "suomussalmi", "nombre": "Kaarle Kari", "pais": "fi", "rol": "militar",
+      "cargo": "Mayor, Grupo Kari",
+      "texto": "Su ataque a Hulkonniemi, desde el oeste, hizo que la 163.ª División soviética se retirara de Suomussalmi el 29 de diciembre.",
+      "fuentes": ["F017"], "verificado": true
+    },
+    {
+      "id": "lempi", "batalla": "suomussalmi", "nombre": "Lempi", "pais": "fi", "rol": "civil",
+      "cargo": "Vecina de la frontera",
+      "texto": "Cuando empezó la guerra huyó con sus tres hijos pequeños a Juntusranta y avisó a los vecinos de que los soviéticos atacaban. Un monumento la recuerda; no se conoce su apellido.",
+      "fuentes": ["F087"], "verificado": true
+    },
+    {
+      "id": "rubarth", "batalla": "sedan", "nombre": "Sargento Rubarth", "pais": "de", "rol": "militar",
+      "cargo": "Jefe de un grupo de zapadores",
+      "texto": "El 13 de mayo cruzó el Mosa, destruyó siete búnkeres con su grupo y llegó a las alturas sobre Wadelincourt. Recibió la Cruz de Caballero.",
+      "fuentes": ["F027"], "verificado": true
+    },
+    {
+      "id": "billotte", "batalla": "sedan", "nombre": "Capitán Billotte", "pais": "fr", "rol": "militar",
+      "cargo": "Tanque B1 «Eure», 41.º Batallón",
+      "texto": "El 16 de mayo entró en Stonne y destruyó 13 tanques alemanes y dos cañones. Su tanque recibió 140 impactos y ninguno atravesó el blindaje.",
+      "fuentes": ["F029"], "verificado": true
+    }
+  ]
+}

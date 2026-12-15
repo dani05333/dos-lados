@@ -5,6 +5,7 @@ extends SceneTree
 const Fechas = preload("res://scripts/reglas/fechas.gd")
 const Ejercitos = preload("res://scripts/reglas/ejercitos.gd")
 const Hechos = preload("res://scripts/reglas/hechos.gd")
+const Libro = preload("res://scripts/reglas/libro.gd")
 const TIPOS: Array[String] = ["escena", "repartir", "tanque", "enigma", "batalla", "fin"]
 
 var errores: Array[String] = []
@@ -29,6 +30,7 @@ func _init() -> void:
 	_validar_fronteras()
 	_validar_ejercitos()
 	_validar_hechos()
+	_validar_libro()
 	_validar_tutorial()
 	_validar_lugares_y_notas()
 	_validar_campana()
@@ -439,6 +441,30 @@ func _validar_hechos() -> void:
 		for codigo: Variant in (h as Dictionary).get("fuentes", []):
 			if not fuentes.contains("- %s " % codigo):
 				errores.append("hechos.json: la fuente %s de «%s» no está en docs/historia/fuentes.md" % [codigo, h.get("id", "")])
+
+
+## El libro de la guerra (data/libro.json): campos, batallas de la campaña, países y fuentes
+## que estén en docs/historia/fuentes.md.
+func _validar_libro() -> void:
+	var datos: Variant = _leer("res://data/libro.json")
+	if not datos is Dictionary:
+		return
+	var campana: Variant = _leer("res://data/campana.json")
+	var batallas: Array = []
+	if campana is Dictionary:
+		batallas = (campana.get("batallas", []) as Array).map(func(b: Dictionary) -> String: return str(b.get("id", "")))
+	errores.append_array(Libro.problemas(datos, batallas, _paises_fronteras()))
+	var ruta := ProjectSettings.globalize_path("res://").path_join("../docs/historia/fuentes.md")
+	if not FileAccess.file_exists(ruta):
+		return
+	var fuentes := FileAccess.get_file_as_string(ruta)
+	for seccion: String in ["ciudades", "personas"]:
+		for e: Variant in datos.get(seccion, []):
+			if not e is Dictionary:
+				continue
+			for codigo: Variant in (e as Dictionary).get("fuentes", []):
+				if not fuentes.contains("- %s " % codigo):
+					errores.append("libro.json: la fuente %s de «%s» no está en docs/historia/fuentes.md" % [codigo, e.get("id", "")])
 
 
 func _fechas_fronteras() -> Array:
