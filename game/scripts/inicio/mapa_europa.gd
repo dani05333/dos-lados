@@ -1,24 +1,41 @@
 extends Control
-## El mapa de Europa de la pantalla de inicio: costas, los países con su color y su nombre
-## (una «foto» de Europa por fecha, de data/fronteras.json), una grilla suave de meridianos y
-## paralelos, un marcador por batalla y los ejércitos de esa fecha (data/ejercitos.json).
+## El mapa de Europa de la pantalla de inicio. Abajo va el mapa pintado (papel, relieve y costas,
+## sin fronteras: assets/mapa/fondo.jpg). Encima, desde datos, los países con su color, sus
+## fronteras y su nombre (una «foto» de Europa por fecha, de data/fronteras.json), una grilla de
+## meridianos y paralelos, un marcador por batalla y los ejércitos de esa fecha (data/ejercitos.json).
 ## Al pasar de una foto a otra, la nueva aparece despacio (y sus ejércitos con ella).
-## Proyección simple: longitud y latitud como x e y, con la longitud achicada por el coseno
-## de la latitud media (así Europa no se ve estirada).
+##
+## Las fronteras son reales (longitud y latitud) y el mapa es un dibujo: data/mapa_fondo.json
+## guarda una grilla que lleva cada (longitud, latitud) a su pixel del dibujo (proyectar()).
+## Como las costas reales y las pintadas no calzan del todo, el color de los países se recorta con
+## la tierra pintada (assets/mapa/tierra.png) y se estira un poco hacia la costa para no dejar
+## huecos; las fronteras se recortan con la tierra un poco achicada (tierra_adentro.png).
 
 const Marcador = preload("res://scripts/inicio/marcador.gd")
 const EjercitoEnMapa = preload("res://scripts/inicio/ejercito_en_mapa.gd")
 const Ejercitos = preload("res://scripts/reglas/ejercitos.gd")
 
-const MAR := Color("#2d4651")
-const TIERRA := Color("#d8ceb2")
-const COSTA := Color("#6f6450")
-const GRILLA := Color(1, 1, 1, 0.07)
-const FRONTERA := Color(0.22, 0.19, 0.15, 0.55)
-const NOMBRE_PAIS := Color(0.16, 0.14, 0.11, 0.7)
-const TAMANO_NOMBRE := 20
-const FECHA := Color(1, 1, 1, 0.85)
-const TAMANO_FECHA := 26
+const Tema = preload("res://scripts/tema.gd")
+
+const MAR := Color("#aab6b1")
+const GRILLA := Color(0.24, 0.2, 0.13, 0.16)
+const NUMERO_GRILLA := Color(0.24, 0.2, 0.13, 0.55)
+const FRONTERA := Color(0.2, 0.15, 0.09, 0.75)
+const NOMBRE_PAIS := Color(0.16, 0.12, 0.07, 0.82)
+const ORILLA_NOMBRE := Color(0.93, 0.88, 0.76, 0.55)
+const MARCO := Color(0.25, 0.19, 0.1, 0.7)
+const TAMANO_NOMBRE := 21
+const COLOR_PAISES := 0.62    ## cuánto se nota el color de cada país sobre el papel
+## Los colores de data/fronteras.json son para un fondo liso. Sobre el papel se «tiñen»: cada
+## color se divide por el de un país neutral típico y se multiplica por el del papel, así los
+## neutrales quedan casi del color del papel y los demás se ven como tinta sobre él.
+const NEUTRAL_DATOS := Color("#dccfab")
+const PAPEL := Color("#d4bd8b")
+const ESTIRON := 22.0          ## grosor (px) con que el color de un país se estira hacia la costa pintada
+## La parte del dibujo (en sus píxeles) que tiene que verse: el mapa la «cubre» y la centra.
+const VISTA := Rect2(40, 400, 1375, 1460)
+## Lugar que deja libre la cinta con la fecha (abajo a la izquierda), para los ejércitos.
+const ZONA_FECHA := Vector2(360, 72)
 const DURACION_CAMBIO := 2.5  ## segundos que tarda en aparecer la foto nueva
 const SEPARACION := 4.0        ## espacio mínimo entre dos fichitas de ejército
 const MARGEN_EJERCITOS := 6.0  ## distancia mínima de una fichita al borde del mapa
@@ -26,11 +43,27 @@ const PASADAS_SEPARAR := 60
 const DISTANCIA_GUIA := 8.0    ## si una fichita se movió más que esto, se dibuja la línea a su lugar
 
 signal batalla_elegida(id: String)
+## Cambió la foto que se ve: su nombre («1 de septiembre de 1939»).
+signal foto_mostrada(nombre: String)
 ## Se tocó un ejército: sus datos (de data/ejercitos.json) y su país {"nombre", "color"}.
 signal ejercito_elegido(ejercito: Dictionary, pais: Dictionary)
 
 ## [oeste, sur, este, norte] en grados.
 var limites: Array = [-12.0, 34.0, 42.0, 71.0]
+## El mapa pintado y su grilla de data/mapa_fondo.json (vacía si no hay: se usa la proyección simple).
+var _textura_fondo: Texture2D
+var _tamano_fondo := Vector2.ZERO
+var _nudos := PackedFloat32Array()
+var _grilla := {}
+## Del pixel del dibujo a este Control: punto = _origen + pixel * _escala.
+var _origen := Vector2.ZERO
+var _escala := 1.0
+## Las capas que se dibujan encima del fondo (ver _armar_capas).
+var _mascara_viejas: TextureRect
+var _mascara_paises: TextureRect
+var _mascara_fronteras: TextureRect
+var _encima: Control
+var _fuente_nombres: Font
 var _tierras: Array = []
 ## Las tierras ya pasadas a píxeles (se recalculan si cambia el tamaño).
 var _tierras_en_pantalla: Array[PackedVector2Array] = []
@@ -67,9 +100,68 @@ func cargar(datos: Dictionary) -> void:
 	limites = datos.get("limites", limites)
 	_tierras = datos.get("tierras", [])
 	clip_contents = true
+	_armar_capas()
 	_asegurar_capa_ejercitos()
 	resized.connect(_recalcular)
 	_recalcular()
+
+
+## El mapa pintado de fondo (data/mapa_fondo.json). Sin esto, el mapa se dibuja con
+## las costas de mapa_europa.json sobre un fondo liso.
+func cargar_fondo(datos: Dictionary) -> void:
+	var ruta: String = datos.get("imagen", "")
+	if ruta.is_empty() or not ResourceLoader.exists(ruta):
+		return
+	_textura_fondo = load(ruta)
+	var tamano: Array = datos.get("tamano", [0, 0])
+	_tamano_fondo = Vector2(tamano[0], tamano[1])
+	_grilla = datos.get("grilla", {})
+	_nudos = PackedFloat32Array(datos.get("nudos", []))
+	_armar_capas()
+	_mascara_paises.texture = load(datos.get("tierra", ""))
+	_mascara_viejas.texture = _mascara_paises.texture
+	_mascara_fronteras.texture = load(datos.get("tierra_adentro", ""))
+	_recalcular()
+
+
+## Encima del fondo, en este orden: el color de los países (recortado con la tierra pintada),
+## las fronteras (recortadas con la tierra achicada) y lo de arriba (grilla, nombres, guías).
+## Cada máscara es un TextureRect con clip_children: no se ve, solo recorta a sus hijos.
+## Los colores se pintan opacos y la transparencia la pone la máscara (su self_modulate):
+## así donde un país pisa a otro no se suman dos transparencias. Una máscara por foto
+## (la vieja se desvanece mientras aparece la nueva).
+func _armar_capas() -> void:
+	if _encima != null:
+		return
+	_fuente_nombres = Tema.fuente(Tema.FUENTE_TEXTO, 600)
+	_mascara_viejas = _mascara()
+	var pintor_viejo := Node2D.new()
+	pintor_viejo.draw.connect(func() -> void: _pintar_colores(pintor_viejo, _viejas_en_pantalla))
+	_mascara_viejas.add_child(pintor_viejo)
+	_mascara_paises = _mascara()
+	var pintor_nuevo := Node2D.new()
+	pintor_nuevo.draw.connect(func() -> void: _pintar_colores(pintor_nuevo, _regiones_en_pantalla))
+	_mascara_paises.add_child(pintor_nuevo)
+	_mascara_fronteras = _mascara()
+	var pintor_fronteras := Node2D.new()
+	pintor_fronteras.draw.connect(func() -> void: _pintar_fronteras(pintor_fronteras))
+	_mascara_fronteras.add_child(pintor_fronteras)
+	_encima = Control.new()
+	_encima.name = "Encima"
+	_encima.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_encima.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_encima.draw.connect(_dibujar_encima)
+	add_child(_encima)
+
+
+func _mascara() -> TextureRect:
+	var mascara := TextureRect.new()
+	mascara.clip_children = CanvasItem.CLIP_CHILDREN_ONLY
+	mascara.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	mascara.stretch_mode = TextureRect.STRETCH_SCALE
+	mascara.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(mascara)
+	return mascara
 
 
 ## Las fotos de Europa (data/fronteras.json). No dibuja nada hasta que se llama a mostrar_foto().
@@ -86,6 +178,11 @@ func cargar_ejercitos(datos: Dictionary) -> void:
 
 
 ## Las fechas de las fotos ("AAAA-MM-DD"), en orden.
+## El nombre de la foto que se ve («1 de septiembre de 1939»).
+func nombre_de_la_foto() -> String:
+	return _nombre_foto
+
+
 func fechas_de_fotos() -> Array:
 	return _fotos.map(func(foto: Dictionary) -> String: return foto.get("fecha", ""))
 
@@ -98,6 +195,7 @@ func mostrar_foto(indice: int, animar: bool = false) -> void:
 	_regiones = _armar_regiones(_fotos[indice])
 	_nombre_foto = _fotos[indice].get("nombre", "")
 	_indice_foto = indice
+	foto_mostrada.emit(_nombre_foto)
 	_poner_ejercitos(animar and not _viejas.is_empty())
 	_mezcla = 0.0 if animar and not _viejas.is_empty() else 1.0
 	_recalcular()
@@ -105,11 +203,6 @@ func mostrar_foto(indice: int, animar: bool = false) -> void:
 		var tween := create_tween()
 		tween.tween_interval(0.6)
 		tween.tween_method(_poner_mezcla, 0.0, 1.0, DURACION_CAMBIO).set_trans(Tween.TRANS_SINE)
-
-
-func _poner_mezcla(valor: float) -> void:
-	_mezcla = valor
-	queue_redraw()
 
 
 ## Cada región con su color. Los polígonos que no se pueden triangular se saltan con aviso.
@@ -128,11 +221,20 @@ func _armar_regiones(foto: Dictionary) -> Array[Dictionary]:
 		var rotulo: Array = r.get("rotulo", [0, 0])
 		resultado.append({
 			"nombre": r.get("nombre", ""),
-			"color": Color(r.get("color", "#d8ceb2")),
+			"color": _sobre_papel(Color(r.get("color", "#d8ceb2"))),
 			"rotulo": Vector2(rotulo[1], rotulo[0]),
 			"poligonos": poligonos,
 		})
 	return resultado
+
+
+func _sobre_papel(color: Color) -> Color:
+	if _textura_fondo == null:
+		return color
+	return Color(
+		clampf(PAPEL.r * color.r / NEUTRAL_DATOS.r, 0.0, 1.0),
+		clampf(PAPEL.g * color.g / NEUTRAL_DATOS.g, 0.0, 1.0),
+		clampf(PAPEL.b * color.b / NEUTRAL_DATOS.b, 0.0, 1.0))
 
 
 ## Agrega un marcador de batalla en [latitud, longitud].
@@ -155,7 +257,7 @@ func mostrar_marcadores(mostrar: bool) -> void:
 		m.visible = mostrar
 	_asegurar_capa_ejercitos()
 	_capa_ejercitos.visible = mostrar
-	queue_redraw()
+	_redibujar()
 
 
 ## Resalta el ejército con ese id ("" = ninguno), mientras su ficha está abierta.
@@ -169,8 +271,8 @@ func ejercitos_visibles() -> Array[EjercitoEnMapa]:
 	return _ejercitos
 
 
-## La capa de los ejércitos va primera entre los hijos: así los marcadores quedan encima
-## (se dibujan después y reciben el toque antes).
+## La capa de los ejércitos va justo después de las capas del mapa: así los marcadores quedan
+## encima (se dibujan después y reciben el toque antes).
 func _asegurar_capa_ejercitos() -> void:
 	if _capa_ejercitos != null:
 		return
@@ -179,7 +281,7 @@ func _asegurar_capa_ejercitos() -> void:
 	_capa_ejercitos.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_capa_ejercitos.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_capa_ejercitos)
-	move_child(_capa_ejercitos, 0)
+	move_child(_capa_ejercitos, _encima.get_index() + 1 if _encima != null else 0)
 
 
 ## Cambia los ejércitos por los de la foto que se ve. Con «animar», los viejos se desvanecen
@@ -241,6 +343,36 @@ func elegir(id: String) -> void:
 
 ## De longitud y latitud a un punto de este Control.
 func proyectar(lon: float, lat: float) -> Vector2:
+	if _nudos.is_empty():
+		return _proyectar_simple(lon, lat)
+	return _origen + en_el_dibujo(lon, lat) * _escala
+
+
+## De longitud y latitud a un pixel del mapa pintado: interpola entre los cuatro nudos de la
+## grilla de data/mapa_fondo.json que rodean el punto.
+func en_el_dibujo(lon: float, lat: float) -> Vector2:
+	var columnas: int = int(_grilla.get("columnas", 1))
+	var filas: int = int(_grilla.get("filas", 1))
+	var paso: float = float(_grilla.get("paso", 1.0))
+	var fx := clampf((lon - float(_grilla.get("oeste", 0.0))) / paso, 0.0, columnas - 1.001)
+	var fy := clampf((lat - float(_grilla.get("sur", 0.0))) / paso, 0.0, filas - 1.001)
+	var i := int(fx)
+	var j := int(fy)
+	var tx := fx - i
+	var ty := fy - j
+	var a := _nudo(i, j).lerp(_nudo(i + 1, j), tx)
+	var b := _nudo(i, j + 1).lerp(_nudo(i + 1, j + 1), tx)
+	return a.lerp(b, ty)
+
+
+func _nudo(i: int, j: int) -> Vector2:
+	var k := (j * int(_grilla.get("columnas", 1)) + i) * 2
+	return Vector2(_nudos[k], _nudos[k + 1])
+
+
+## Sin mapa pintado: longitud y latitud como x e y, con la longitud achicada por el coseno de
+## la latitud media, y el mapa «cubre» todo el espacio aunque se corte un poco en los bordes.
+func _proyectar_simple(lon: float, lat: float) -> Vector2:
 	var oeste: float = limites[0]
 	var sur: float = limites[1]
 	var este: float = limites[2]
@@ -248,13 +380,22 @@ func proyectar(lon: float, lat: float) -> Vector2:
 	var achique := cos(deg_to_rad((sur + norte) / 2.0))
 	var ancho := (este - oeste) * achique
 	var alto := norte - sur
-	# «Cubrir»: el mapa llena todo el espacio aunque se corte un poco en los bordes.
 	var escala := maxf(size.x / ancho, size.y / alto)
 	var margen := (size - Vector2(ancho, alto) * escala) / 2.0
 	return margen + Vector2((lon - oeste) * achique, norte - lat) * escala
 
 
 func _recalcular() -> void:
+	# El dibujo «cubre» el Control mostrando VISTA, centrada.
+	if _textura_fondo != null and size.x > 0.0 and size.y > 0.0:
+		_escala = maxf(size.x / VISTA.size.x, size.y / VISTA.size.y)
+		_origen = size / 2.0 - VISTA.get_center() * _escala
+		for mascara in [_mascara_viejas, _mascara_paises, _mascara_fronteras]:
+			mascara.position = _origen
+			mascara.size = _tamano_fondo * _escala
+			# Los pintores dibujan en coordenadas de este Control.
+			for hijo in mascara.get_children():
+				(hijo as Node2D).position = -_origen
 	_tierras_en_pantalla.clear()
 	for plano: Array in _tierras:
 		var puntos := PackedVector2Array()
@@ -264,7 +405,7 @@ func _recalcular() -> void:
 	_regiones_en_pantalla = _a_pantalla(_regiones)
 	_viejas_en_pantalla = _a_pantalla(_viejas)
 	_ubicar_marcadores()
-	queue_redraw()
+	_redibujar()
 
 
 func _a_pantalla(regiones: Array[Dictionary]) -> Array[Dictionary]:
@@ -311,10 +452,9 @@ func _ubicar_ejercitos() -> void:
 	var obstaculos: Array[Rect2] = obstaculos_extra.duplicate()
 	for m in _marcadores:
 		obstaculos.append_array(m.zonas_ocupadas())
-	# La fecha de la foto, abajo a la izquierda.
+	# La cinta con la fecha de la foto, abajo a la izquierda.
 	if not _nombre_foto.is_empty():
-		var ancho := get_theme_default_font().get_string_size(_nombre_foto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAMANO_FECHA).x
-		obstaculos.append(Rect2(Vector2(12, size.y - 44), Vector2(ancho + 8, 36)))
+		obstaculos.append(Rect2(Vector2(0, size.y - ZONA_FECHA.y), ZONA_FECHA))
 	var tamano := EjercitoEnMapa.CAJA + Vector2(SEPARACION, SEPARACION)
 	var limites := Rect2(Vector2.ZERO, size).grow(-MARGEN_EJERCITOS)
 	var separados := Ejercitos.separar(puntos, tamano, obstaculos, limites, PASADAS_SEPARAR)
@@ -322,12 +462,12 @@ func _ubicar_ejercitos() -> void:
 	for i in _ejercitos.size():
 		_ejercitos[i].position = separados[i] - mitad
 		_ejercitos[i].real = puntos[i]
-	queue_redraw()
+	_redibujar()
 
 
 ## Los ejércitos que se movieron de su lugar: una línea fina desde la fichita hasta un puntito
 ## en el lugar real.
-func _dibujar_guias() -> void:
+func _dibujar_guias(lienzo: CanvasItem) -> void:
 	if _capa_ejercitos == null or not _capa_ejercitos.visible:
 		return
 	var mitad := Vector2(EjercitoEnMapa.TAMANO, EjercitoEnMapa.TAMANO) / 2.0
@@ -336,9 +476,9 @@ func _dibujar_guias() -> void:
 		if centro.distance_to(e.real) <= DISTANCIA_GUIA:
 			continue
 		var color := Color(e.fondo, 0.75 * e.modulate.a)
-		draw_line(centro, e.real, color, 2.0, true)
-		draw_circle(e.real, 4.0, color)
-		draw_circle(e.real, 4.0, Color(1, 1, 1, 0.6 * e.modulate.a), false, 1.0, true)
+		lienzo.draw_line(centro, e.real, color, 2.0, true)
+		lienzo.draw_circle(e.real, 4.0, color)
+		lienzo.draw_circle(e.real, 4.0, Color(1, 1, 1, 0.6 * e.modulate.a), false, 1.0, true)
 
 
 func _al_tocar_marcador(id: String) -> void:
@@ -346,56 +486,130 @@ func _al_tocar_marcador(id: String) -> void:
 	batalla_elegida.emit(id)
 
 
+func _redibujar() -> void:
+	queue_redraw()
+	if _encima == null:
+		return
+	_encima.queue_redraw()
+	_mascara_fronteras.get_child(0).queue_redraw()
+	_mascara_paises.get_child(0).queue_redraw()
+	_mascara_viejas.get_child(0).queue_redraw()
+	_mascara_paises.self_modulate.a = COLOR_PAISES * _mezcla
+	_mascara_viejas.self_modulate.a = COLOR_PAISES * (1.0 - _mezcla)
+	_mascara_viejas.visible = _mezcla < 1.0
+
+
+func _poner_mezcla(valor: float) -> void:
+	_mezcla = valor
+	_redibujar()
+
+
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), MAR)
-	# Meridianos y paralelos cada 10 grados.
-	for lon in range(-10, 50, 10):
-		draw_line(proyectar(lon, limites[1]), proyectar(lon, limites[3]), GRILLA, 1.0)
-	for lat in range(40, 80, 10):
-		draw_line(proyectar(limites[0], lat), proyectar(limites[2], lat), GRILLA, 1.0)
+	if _textura_fondo != null:
+		draw_texture_rect(_textura_fondo, Rect2(_origen, _tamano_fondo * _escala), false)
+		return
+	# Sin mapa pintado: las costas de mapa_europa.json sobre el mar liso.
 	for puntos in _tierras_en_pantalla:
-		draw_colored_polygon(puntos, TIERRA)
-	_dibujar_paises(_regiones_en_pantalla, 1.0)
-	if _mezcla < 1.0:
-		_dibujar_paises(_viejas_en_pantalla, 1.0 - _mezcla)
-	for puntos in _tierras_en_pantalla:
+		draw_colored_polygon(puntos, Color("#d8ceb2"))
 		var cerrado := puntos.duplicate()
 		cerrado.append(puntos[0])
-		draw_polyline(cerrado, COSTA, 1.5, true)
-	if _mezcla < 1.0:
-		_dibujar_nombres(_viejas_en_pantalla, 1.0 - _mezcla)
-	_dibujar_nombres(_regiones_en_pantalla, _mezcla)
-	_dibujar_guias()
-	# La fecha de la foto, abajo a la izquierda.
-	if not _nombre_foto.is_empty():
-		var fuente := get_theme_default_font()
-		var donde := Vector2(16, size.y - 16)
-		draw_string_outline(fuente, donde, _nombre_foto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAMANO_FECHA, 6, MAR)
-		draw_string(fuente, donde, _nombre_foto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAMANO_FECHA, FECHA)
+		draw_polyline(cerrado, Color("#6f6450"), 1.5, true)
 
 
-## Los países con su color y su borde («opacidad» 1 = del todo).
-func _dibujar_paises(regiones: Array[Dictionary], opacidad: float) -> void:
+## El color de cada país, opaco (la máscara le pone la transparencia a todo junto).
+## Primero cada país se estira hacia afuera con un borde grueso de su color, así cubre la tierra
+## pintada que la costa real deja afuera; después van los rellenos exactos, que tapan lo estirado
+## donde un país toca a otro.
+func _pintar_colores(lienzo: CanvasItem, regiones: Array[Dictionary]) -> void:
 	for r: Dictionary in regiones:
 		var color: Color = r["color"]
-		color.a *= opacidad
-		for puntos: PackedVector2Array in r["poligonos"]:
-			draw_colored_polygon(puntos, color)
-	# Las fronteras: el borde de cada región (en la costa queda tapado por la línea de costa).
-	var borde := FRONTERA
-	borde.a *= opacidad
-	for r: Dictionary in regiones:
+		color.a = 1.0
 		for puntos: PackedVector2Array in r["poligonos"]:
 			var cerrado := puntos.duplicate()
 			cerrado.append(puntos[0])
-			draw_polyline(cerrado, borde, 1.0, true)
+			lienzo.draw_polyline(cerrado, color, ESTIRON, false)
+	for r: Dictionary in regiones:
+		var color: Color = r["color"]
+		color.a = 1.0
+		for puntos: PackedVector2Array in r["poligonos"]:
+			lienzo.draw_colored_polygon(puntos, color)
+
+
+## Las fronteras: el borde de cada región. Donde da contra el mar lo tapa la máscara.
+func _pintar_fronteras(lienzo: CanvasItem) -> void:
+	for par in [[_regiones_en_pantalla, _mezcla], [_viejas_en_pantalla, 1.0 - _mezcla]]:
+		var opacidad: float = par[1]
+		if opacidad <= 0.0:
+			continue
+		var borde := FRONTERA
+		borde.a *= opacidad
+		for r: Dictionary in par[0]:
+			for puntos: PackedVector2Array in r["poligonos"]:
+				var cerrado := puntos.duplicate()
+				cerrado.append(puntos[0])
+				lienzo.draw_polyline(cerrado, borde, 1.6, true)
+
+
+## Lo de arriba de todo: grilla, nombres de países y guías de los ejércitos corridos.
+func _dibujar_encima() -> void:
+	_dibujar_grilla(_encima)
+	if _mezcla < 1.0:
+		_dibujar_nombres(_encima, _viejas_en_pantalla, 1.0 - _mezcla)
+	_dibujar_nombres(_encima, _regiones_en_pantalla, _mezcla)
+	_dibujar_guias(_encima)
+	# Un filete oscuro alrededor, como el borde de una lámina.
+	_encima.draw_rect(Rect2(Vector2(3, 3), size - Vector2(6, 6)), MARCO, false, 2.0)
+
+
+## Meridianos y paralelos cada 5 grados, con sus números en el borde de arriba y de la izquierda.
+func _dibujar_grilla(lienzo: CanvasItem) -> void:
+	var fuente := _fuente_nombres
+	for lon in range(-10, 45, 5):
+		var linea := PackedVector2Array()
+		for k in range(0, 81):
+			linea.append(proyectar(lon, 30.0 + k * 0.5))
+		lienzo.draw_polyline(linea, GRILLA, 1.0, true)
+		var arriba := _corte_horizontal(linea, 4.0)
+		if arriba.x > 20.0 and arriba.x < size.x - 20.0:
+			lienzo.draw_string(fuente, arriba + Vector2(-10, 16), "%d°" % lon, HORIZONTAL_ALIGNMENT_CENTER, 20, 13, NUMERO_GRILLA)
+	for lat in range(35, 75, 5):
+		var linea := PackedVector2Array()
+		for k in range(0, 121):
+			linea.append(proyectar(-14.0 + k * 0.5, lat))
+		lienzo.draw_polyline(linea, GRILLA, 1.0, true)
+		var izquierda := _corte_vertical(linea, 4.0)
+		if izquierda.y > 30.0 and izquierda.y < size.y - 20.0:
+			lienzo.draw_string(fuente, izquierda + Vector2(4, -3), "%d°" % lat, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, NUMERO_GRILLA)
+
+
+## Dónde cruza una línea la altura «y» (o Vector2(-1, -1) si no la cruza).
+func _corte_horizontal(linea: PackedVector2Array, y: float) -> Vector2:
+	for k in range(linea.size() - 1):
+		var a := linea[k]
+		var b := linea[k + 1]
+		if (a.y - y) * (b.y - y) <= 0.0 and a.y != b.y:
+			return a.lerp(b, (y - a.y) / (b.y - a.y))
+	return Vector2(-1, -1)
+
+
+## Dónde cruza una línea el ancho «x» (o Vector2(-1, -1) si no lo cruza).
+func _corte_vertical(linea: PackedVector2Array, x: float) -> Vector2:
+	for k in range(linea.size() - 1):
+		var a := linea[k]
+		var b := linea[k + 1]
+		if (a.x - x) * (b.x - x) <= 0.0 and a.x != b.x:
+			return a.lerp(b, (x - a.x) / (b.x - a.x))
+	return Vector2(-1, -1)
 
 
 ## El nombre de cada país, solo si cabe dentro de su pieza más grande.
-func _dibujar_nombres(regiones: Array[Dictionary], opacidad: float) -> void:
-	var fuente := get_theme_default_font()
+func _dibujar_nombres(lienzo: CanvasItem, regiones: Array[Dictionary], opacidad: float) -> void:
+	var fuente := _fuente_nombres
 	var color := NOMBRE_PAIS
 	color.a *= opacidad
+	var orilla := ORILLA_NOMBRE
+	orilla.a *= opacidad
 	for r: Dictionary in regiones:
 		var nombre: String = r["nombre"]
 		var medida := fuente.get_string_size(nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, TAMANO_NOMBRE)
@@ -403,7 +617,8 @@ func _dibujar_nombres(regiones: Array[Dictionary], opacidad: float) -> void:
 			continue
 		var centro: Vector2 = r["rotulo"]
 		var base := centro + Vector2(-medida.x / 2.0, TAMANO_NOMBRE * 0.35)
-		draw_string(fuente, base, nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, TAMANO_NOMBRE, color)
+		lienzo.draw_string_outline(fuente, base, nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, TAMANO_NOMBRE, 4, orilla)
+		lienzo.draw_string(fuente, base, nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, TAMANO_NOMBRE, color)
 
 
 ## Pinta cada marcador según su estado en la campaña (id → «actual», «ganada» o «bloqueada»).

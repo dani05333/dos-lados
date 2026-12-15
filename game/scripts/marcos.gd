@@ -19,6 +19,9 @@ const MARGENES := {
 	"boton_dorado_apretado": [34, 30, 34, 30],
 	"cartel": [34, 16, 34, 16],
 	"cartel_oscuro": [34, 16, 34, 16],
+	"placa_titulo": [74, 46, 74, 46],
+	"cinta_oscura": [100, 16, 100, 34],
+	"cinta_clara": [100, 18, 100, 34],
 }
 ## Espacio entre el marco y lo de adentro: [izquierda, arriba, derecha, abajo].
 const RELLENOS := {
@@ -30,6 +33,9 @@ const RELLENOS := {
 	"boton_dorado_apretado": [30, 23, 34, 21],
 	"cartel": [30, 6, 30, 8],
 	"cartel_oscuro": [34, 8, 26, 10],
+	"placa_titulo": [60, 18, 60, 30],
+	"cinta_oscura": [92, 8, 92, 24],
+	"cinta_clara": [92, 10, 92, 26],
 }
 
 const TINTA_DORADO := Color("#2a1a05")
@@ -80,6 +86,22 @@ static func boton_dorado(b: Button, tamano_letra: int = 40) -> void:
 	b.add_theme_color_override("font_disabled_color", Color("#4a3f2c"))
 	b.add_theme_color_override("icon_normal_color", TINTA_DORADO)
 	b.add_theme_constant_override("h_separation", 14)
+
+
+## Botón redondo de metal (laboratorio, información, pruebas): el ícono va adentro.
+static func boton_redondo(b: Button, icono_nombre: String, lado: float = 96.0) -> void:
+	var vacio := StyleBoxEmpty.new()
+	for estado in ["normal", "hover", "pressed", "hover_pressed", "disabled", "focus"]:
+		b.add_theme_stylebox_override(estado, vacio)
+	b.custom_minimum_size = Vector2(lado, lado)
+	b.size = Vector2(lado, lado)
+	var fondo := textura("boton_redondo")
+	var dibujo := textura("icono_" + icono_nombre)
+	b.draw.connect(func() -> void:
+		var hundido := 2.0 if b.is_pressed() else 0.0
+		b.draw_texture_rect(fondo, Rect2(Vector2(0, hundido), Vector2(lado, lado)), false)
+		var l := lado * 0.5
+		b.draw_texture_rect(dibujo, Rect2(Vector2((lado - l) / 2.0, (lado - l) / 2.0 + hundido), Vector2(l, l)), false))
 
 
 ## Botón cuadrado de metal (volver, diario): el ícono va adentro.

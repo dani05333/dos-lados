@@ -30,6 +30,7 @@ func _init() -> void:
 	_validar_tutorial()
 	_validar_lugares_y_notas()
 	_validar_campana()
+	_validar_mapa_fondo()
 	_validar_mejoras()
 
 	if errores.is_empty():
@@ -309,6 +310,29 @@ func _validar_campana() -> void:
 		var lugar: Array = b.get("lugar", [])
 		if lugar.size() != 2 or lugar[1] < limites[0] or lugar[0] < limites[1] or lugar[1] > limites[2] or lugar[0] > limites[3]:
 			errores.append("campana.json: el marcador de «%s» está fuera del mapa" % id)
+		var dificultad := int(b.get("dificultad", 0))
+		if dificultad < 1 or dificultad > 3:
+			errores.append("campana.json: la dificultad de «%s» tiene que ser de 1 a 3" % id)
+		var batalla: Variant = _leer("res://data/batallas/%s.json" % id)
+		if batalla is Dictionary:
+			var casilla: Array = batalla.get("objetivo", {}).get("casilla", [])
+			if not batalla.get("lugares", []).any(func(l: Dictionary) -> bool: return l.get("casilla", []) == casilla):
+				errores.append("%s.json: la casilla objetivo no tiene nombre en «lugares» (la tarjeta del inicio lo muestra)" % id)
+
+
+## El mapa pintado del inicio: las imágenes existen y la grilla de puntos está completa.
+## Se genera con tools/mapa/alinear_mapa.py.
+func _validar_mapa_fondo() -> void:
+	var datos: Variant = _leer("res://data/mapa_fondo.json")
+	if not datos is Dictionary:
+		return
+	for clave in ["imagen", "tierra", "tierra_adentro"]:
+		if not ResourceLoader.exists(str(datos.get(clave, ""))):
+			errores.append("mapa_fondo.json: no existe la imagen de «%s»" % clave)
+	var grilla: Dictionary = datos.get("grilla", {})
+	var esperados := int(grilla.get("columnas", 0)) * int(grilla.get("filas", 0)) * 2
+	if esperados == 0 or datos.get("nudos", []).size() != esperados:
+		errores.append("mapa_fondo.json: la grilla tiene %d números y debería tener %d" % [datos.get("nudos", []).size(), esperados])
 
 
 ## Mejoras y refuerzos: campos completos y tipos de unidad que existan.

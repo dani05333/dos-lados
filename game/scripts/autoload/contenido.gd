@@ -116,6 +116,13 @@ func mapa_europa() -> Dictionary:
 	return datos if datos is Dictionary else {}
 
 
+## El mapa pintado del fondo y cómo calzan en él la longitud y la latitud
+## (data/mapa_fondo.json, hecho con tools/mapa/alinear_mapa.py).
+func mapa_fondo() -> Dictionary:
+	var datos: Variant = leer("mapa_fondo.json")
+	return datos if datos is Dictionary else {}
+
+
 ## Cómo estaba Europa en cada momento de la campaña (data/fronteras.json, hecho con
 ## tools/fronteras/fronteras.js): una foto por fecha.
 func fronteras() -> Dictionary:
