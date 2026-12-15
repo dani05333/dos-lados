@@ -16,7 +16,7 @@ const COLOR_VIDA := Color("#5cc24f")
 const COLOR_VIDA_BAJA := Color("#e5533d")
 const COLOR_HUECO := Color("#1d2023")
 ## Banderas que hay en assets/interfaz/ (bandera_<bando>.png).
-const BANDERAS := ["de", "pl", "fi", "no"]
+const BANDERAS := ["de", "pl", "fi", "no", "gb"]
 
 var _textos: Dictionary = {}
 var _plaquita: PanelContainer

@@ -88,6 +88,30 @@
       "idioma": "Noruego; en la región también se habla sami.",
       "oficios": "Puerto y ferrocarril del mineral de hierro.",
       "fuentes": ["F113", "F110"], "verificado": true
+    },
+    {
+      "id": "eben-emael", "batalla": "eben-emael", "nombre": "Eben-Emael", "pais": "be",
+      "historia": "Pueblo belga junto al río Jeker, cerca de Maastricht y de la frontera con los Países Bajos. Nació en tiempos franceses, al unirse los pueblos de Eben y Emael. En 1940 era parte de la provincia de Limburgo. En una colina al este, sobre el canal Alberto, está el fuerte Eben-Emael, terminado en 1935 y tenido por inexpugnable. Hoy forma parte del municipio de Bassenge.",
+      "poblacion": "No encontramos la cifra de 1940.",
+      "idioma": "Francés; al lado, en Kanne, se habla neerlandés.",
+      "oficios": "Canteras alrededor del pueblo.",
+      "fuentes": ["F116", "F115"], "verificado": true
+    },
+    {
+      "id": "arras", "batalla": "arras", "nombre": "Arras", "pais": "fr",
+      "historia": "Capital del departamento del Paso de Calais, a orillas del Scarpe. Desde el siglo XI fue un gran centro del comercio de lana y paño, y sus tapices eran tan famosos que en inglés «arras» quiere decir tapiz. Aquí nació Robespierre en 1758. En la Primera Guerra Mundial quedó destruida en tres cuartas partes, y la reconstruyeron con sus plazas de casas de ladrillo.",
+      "poblacion": "31.488 habitantes en el censo de 1936.",
+      "idioma": "Francés.",
+      "oficios": "Por tradición, la lana, el paño y los tapices; en la Edad Media también fue un centro de bancos.",
+      "fuentes": ["F118", "F119"], "verificado": true
+    },
+    {
+      "id": "dunkerque", "batalla": "dunkerque", "nombre": "Dunkerque", "pais": "fr",
+      "historia": "Puerto del norte de Francia, cerca de Bélgica. Su nombre viene del flamenco y quiere decir «iglesia de las dunas». Pasó por manos flamencas, borgoñonas, españolas e inglesas, hasta que Carlos II de Inglaterra la vendió a Francia en 1662. El corsario Jean Bart la hizo famosa en tiempos de Luis XIV.",
+      "poblacion": "31.017 habitantes en el censo de 1936.",
+      "idioma": "Francés; hasta mediados del siglo XX también se hablaba mucho el flamenco francés.",
+      "oficios": "El puerto y la pesca.",
+      "fuentes": ["F121", "F122"], "verificado": true
     }
   ],
   "personas": [
@@ -210,6 +234,54 @@
       "cargo": "General, 6.ª División noruega",
       "texto": "Coordinó a noruegos, franceses, polacos y británicos para recuperar Narvik. Fue el primer jefe aliado en ganar una gran batalla en tierra en la guerra.",
       "fuentes": ["F111", "F110"], "verificado": true
+    },
+    {
+      "id": "wenzel", "fecha": "1940-05-10", "batalla": "eben-emael", "nombre": "Helmut Wenzel", "pais": "de", "rol": "militar",
+      "cargo": "Sargento primero, grupo Granito",
+      "texto": "Mandó al grupo Granito mientras su jefe no llegaba. A las 5:40 avisó por radio que habían alcanzado el objetivo y pidió a los bombarderos Stuka que atacaran la artillería belga.",
+      "fuentes": ["F124"], "verificado": true
+    },
+    {
+      "id": "witzig", "fecha": "1940-05-10", "batalla": "eben-emael", "nombre": "Rudolf Witzig", "pais": "de", "rol": "militar",
+      "cargo": "Teniente, jefe del grupo Granito",
+      "texto": "La cuerda que remolcaba su planeador se cortó y bajó en un campo de Alemania. Consiguió un auto, pidió otro avión que lo remolcara y llegó al fuerte unas dos horas después del ataque.",
+      "fuentes": ["F124", "F123"], "verificado": true
+    },
+    {
+      "id": "jottrand", "fecha": "1940-05-11", "batalla": "eben-emael", "nombre": "Jean Jottrand", "pais": "be", "rol": "militar",
+      "cargo": "Mayor, jefe del fuerte Eben-Emael",
+      "texto": "Al empezar el ataque pidió a la artillería cercana que disparara sobre el techo de su propio fuerte, donde estaban los alemanes. El 11 de mayo, cerca del mediodía, negoció la rendición.",
+      "fuentes": ["F124", "F115"], "verificado": true
+    },
+    {
+      "id": "franklyn", "fecha": "1940-05-21", "batalla": "arras", "nombre": "Harold Franklyn", "pais": "gb", "rol": "militar",
+      "cargo": "General, jefe de la Frankforce",
+      "texto": "Dirigió el contraataque británico al sur de Arras, con dos columnas de tanques Matilda y batallones de la Infantería Ligera de Durham, apoyado por tanques franceses.",
+      "fuentes": ["F117"], "verificado": true
+    },
+    {
+      "id": "rommel", "fecha": "1940-05-21", "batalla": "arras", "nombre": "Erwin Rommel", "pais": "de", "rol": "militar",
+      "cargo": "General, 7.ª División Panzer",
+      "texto": "Los tanques Matilda II casi no se podían perforar con el cañón antitanque alemán. Rommel armó una línea con cañones antiaéreos de 88 mm y artillería, que frenó el ataque británico.",
+      "fuentes": ["F117", "F031"], "verificado": true
+    },
+    {
+      "id": "ramsay", "fecha": "1940-05-26", "batalla": "dunkerque", "nombre": "Bertram Ramsay", "pais": "gb", "rol": "militar",
+      "cargo": "Vicealmirante, jefe de la base de Dover",
+      "texto": "Estaba retirado y volvió a la marina en 1939. Desde los túneles del castillo de Dover dirigió la operación Dynamo, que sacó de Dunkerque a 338.226 soldados.",
+      "fuentes": ["F125"], "verificado": true
+    },
+    {
+      "id": "tennant", "batalla": "dunkerque", "nombre": "William Tennant", "pais": "gb", "rol": "militar",
+      "cargo": "Capitán de navío, en el puerto de Dunkerque",
+      "texto": "Organizó el embarque en el puerto. Usó el espigón del este, que seguía en pie, para cargar los barcos más rápido: el 31 de mayo salieron más de 68.000 hombres.",
+      "fuentes": ["F120"], "verificado": true
+    },
+    {
+      "id": "lightoller", "batalla": "dunkerque", "nombre": "Charles Lightoller", "pais": "gb", "rol": "civil",
+      "cargo": "Marino retirado, dueño del yate Sundowner",
+      "texto": "Tenía 66 años y había sobrevivido al hundimiento del Titanic, donde era segundo oficial. Llevó su propio yate a Dunkerque, con su hijo Roger y un joven scout, y volvió con unos 127 soldados.",
+      "fuentes": ["F126"], "verificado": true
     }
   ]
 }
