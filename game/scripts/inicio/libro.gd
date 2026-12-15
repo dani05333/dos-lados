@@ -175,34 +175,126 @@ func _armar_entradas(entradas: Array, armar_ficha: Callable) -> void:
 	_poner_faltan(Libro.faltan(entradas, _orden, _ganadas))
 
 
+## Ciudad: solo el nombre; al tocarlo se abre la ficha entera.
 func _ficha_ciudad(ciudad: Dictionary) -> Control:
 	var ficha := _ficha()
-	var columna: VBoxContainer = ficha.get_child(0)
-	columna.add_child(_etiqueta(str(ciudad.get("nombre", "")), Tema.FUENTE_TITULO, 800, 36, Marcos.TEXTO_CLARO))
-	columna.add_child(_linea_pais_y_batalla(ciudad))
-	columna.add_child(_parrafo(str(ciudad.get("historia", ""))))
+	var cabeza := _cabeza_plegable(ficha)
+	var nombre := _etiqueta(str(ciudad.get("nombre", "")), Tema.FUENTE_TITULO, 800, 36, Marcos.TEXTO_CLARO)
+	nombre.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cabeza.add_child(nombre)
+	cabeza.add_child(_flecha(ficha))
+	var cuerpo := _cuerpo(ficha)
+	cuerpo.add_child(_linea_pais_y_batalla(ciudad))
+	cuerpo.add_child(_parrafo(str(ciudad.get("historia", ""))))
 	for campo: String in ["poblacion", "idioma", "oficios"]:
-		columna.add_child(_dato(str(_textos.get(campo, campo)), str(ciudad.get(campo, ""))))
+		cuerpo.add_child(_dato(str(_textos.get(campo, campo)), str(ciudad.get(campo, ""))))
 	return ficha
 
 
+## Persona: retrato, nombre y fecha; al tocarlo se abre lo que hizo.
 func _ficha_persona(persona: Dictionary) -> Control:
 	var ficha := _ficha()
+	var cabeza := _cabeza_plegable(ficha)
+	var civil := str(persona.get("rol", "")) == "civil"
+	var retrato := Retrato.new()
+	retrato.custom_minimum_size = Vector2(78, 78)
+	retrato.color = paises.get(str(persona.get("pais", "")), {}).get("color", Color("#8c99a6"))
+	retrato.militar = not civil
+	retrato.foto = _foto_de(persona)
+	retrato.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	cabeza.add_child(retrato)
+	var textos := VBoxContainer.new()
+	textos.add_theme_constant_override("separation", 0)
+	textos.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	textos.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	textos.mouse_filter = Control.MOUSE_FILTER_PASS
+	cabeza.add_child(textos)
+	var nombre := _etiqueta(str(persona.get("nombre", "")), Tema.FUENTE_TITULO, 800, 34, Marcos.TEXTO_CLARO)
+	nombre.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	textos.add_child(nombre)
+	textos.add_child(_etiqueta(_fecha_de(persona), Tema.FUENTE_TEXTO, 700, 22, Marcos.DORADO))
+	cabeza.add_child(_flecha(ficha))
+	var cuerpo := _cuerpo(ficha)
+	var linea := HBoxContainer.new()
+	linea.add_theme_constant_override("separation", 12)
+	linea.mouse_filter = Control.MOUSE_FILTER_PASS
+	cuerpo.add_child(linea)
+	var cargo := _etiqueta(str(persona.get("cargo", "")), Tema.FUENTE_TEXTO, 600, 24, Marcos.TEXTO_SUAVE)
+	cargo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cargo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	linea.add_child(cargo)
+	linea.add_child(_sello(str(_textos.get("civil" if civil else "militar", "")), VERDE_CIVIL if civil else Color("#4a4f57")))
+	cuerpo.add_child(_linea_pais_y_batalla(persona))
+	cuerpo.add_child(_parrafo(str(persona.get("texto", ""))))
+	return ficha
+
+
+## La fecha de lo que hizo la persona o, si no hay una, las fechas de su batalla.
+func _fecha_de(persona: Dictionary) -> String:
+	var fecha := str(persona.get("fecha", ""))
+	if not fecha.is_empty():
+		return _en_palabras(fecha)
+	return str(Contenido.batalla(str(persona.get("batalla", ""))).get("fecha", ""))
+
+
+func _foto_de(persona: Dictionary) -> Texture2D:
+	var retrato: Variant = persona.get("retrato")
+	if retrato is Dictionary:
+		var ruta := "res://assets/retratos/%s" % str(retrato.get("archivo", ""))
+		if ResourceLoader.exists(ruta):
+			return load(ruta)
+	return null
+
+
+## La fila de arriba de una ficha plegable: tocarla abre o cierra el resto.
+## Se toma como toque solo si el dedo casi no se movió, así arrastrar la lista no abre fichas.
+func _cabeza_plegable(ficha: PanelContainer) -> HBoxContainer:
 	var columna: VBoxContainer = ficha.get_child(0)
 	var cabeza := HBoxContainer.new()
-	cabeza.add_theme_constant_override("separation", 12)
+	cabeza.add_theme_constant_override("separation", 14)
 	cabeza.mouse_filter = Control.MOUSE_FILTER_PASS
+	cabeza.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	columna.add_child(cabeza)
-	var nombre := _etiqueta(str(persona.get("nombre", "")), Tema.FUENTE_TITULO, 800, 34, Marcos.TEXTO_CLARO)
-	nombre.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	nombre.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	cabeza.add_child(nombre)
-	var civil := str(persona.get("rol", "")) == "civil"
-	cabeza.add_child(_sello(str(_textos.get("civil" if civil else "militar", "")), VERDE_CIVIL if civil else Color("#4a4f57")))
-	columna.add_child(_etiqueta(str(persona.get("cargo", "")), Tema.FUENTE_TEXTO, 600, 24, Marcos.TEXTO_SUAVE))
-	columna.add_child(_linea_pais_y_batalla(persona))
-	columna.add_child(_parrafo(str(persona.get("texto", ""))))
-	return ficha
+	cabeza.gui_input.connect(func(evento: InputEvent) -> void:
+		if evento is InputEventMouseButton and (evento as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+			var boton := evento as InputEventMouseButton
+			if boton.pressed:
+				ficha.set_meta("toque", boton.global_position)
+			elif ficha.has_meta("toque") and boton.global_position.distance_to(ficha.get_meta("toque")) < 18.0:
+				ficha.remove_meta("toque")
+				alternar(ficha))
+	return cabeza
+
+
+func _cuerpo(ficha: PanelContainer) -> VBoxContainer:
+	var columna: VBoxContainer = ficha.get_child(0)
+	var cuerpo := VBoxContainer.new()
+	cuerpo.add_theme_constant_override("separation", 8)
+	cuerpo.mouse_filter = Control.MOUSE_FILTER_PASS
+	cuerpo.visible = false
+	columna.add_child(cuerpo)
+	ficha.set_meta("cuerpo", cuerpo)
+	return cuerpo
+
+
+func _flecha(ficha: PanelContainer) -> Control:
+	var flecha := Flecha.new()
+	flecha.custom_minimum_size = Vector2(30, 30)
+	flecha.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	flecha.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ficha.set_meta("flecha", flecha)
+	return flecha
+
+
+## Abre o cierra una ficha plegable.
+func alternar(ficha: Control) -> void:
+	if not ficha.has_meta("cuerpo"):
+		return
+	var cuerpo: Control = ficha.get_meta("cuerpo")
+	cuerpo.visible = not cuerpo.visible
+	var flecha: Flecha = ficha.get_meta("flecha")
+	flecha.abierta = cuerpo.visible
+	flecha.queue_redraw()
 
 
 ## La crónica: los hechos que ya contaron las «Noticias del frente», en orden.
@@ -355,3 +447,66 @@ func _cerrar() -> void:
 	salida.tween_property(self, "modulate:a", 0.0, 0.18)
 	await salida.finished
 	queue_free()
+
+
+## Triangulito dorado: apunta a la derecha si la ficha está cerrada y abajo si está abierta.
+class Flecha extends Control:
+	var abierta: bool = false
+
+	func _draw() -> void:
+		var c := size / 2.0
+		var r := minf(size.x, size.y) * 0.32
+		var puntos: PackedVector2Array
+		if abierta:
+			puntos = [c + Vector2(-r, -r * 0.6), c + Vector2(r, -r * 0.6), c + Vector2(0, r * 0.8)]
+		else:
+			puntos = [c + Vector2(-r * 0.6, -r), c + Vector2(-r * 0.6, r), c + Vector2(r * 0.8, 0)]
+		draw_colored_polygon(puntos, Color("#e8c25a"))
+
+
+## Retrato redondo con borde dorado. Si hay foto, la recorta en círculo (centrada, un poco
+## hacia arriba para que entre la cara); si no, dibuja una silueta sobre el color del país,
+## con gorra si es militar.
+class Retrato extends Control:
+	var color: Color = Color("#8c99a6")
+	var militar: bool = true
+	var foto: Texture2D
+
+	func _draw() -> void:
+		var c := size / 2.0
+		var r := minf(size.x, size.y) / 2.0 - 3.0
+		var circulo := _circulo(c, r, 48)
+		if foto != null:
+			var t := foto.get_size()
+			var lado := minf(t.x, t.y)
+			var origen := Vector2((t.x - lado) / 2.0, maxf(0.0, (t.y - lado) * 0.15))
+			var uvs := PackedVector2Array()
+			for p: Vector2 in circulo:
+				var rel := (p - c) / (2.0 * r) + Vector2(0.5, 0.5)
+				uvs.append((origen + rel * lado) / t)
+			draw_colored_polygon(circulo, Color.WHITE, uvs, foto)
+		else:
+			draw_colored_polygon(circulo, color.darkened(0.35))
+			var sombra := Color(0.06, 0.07, 0.08, 0.92)
+			var hombros := _elipse(c + Vector2(0, r * 0.95), r * 0.78, r * 0.62, 32)
+			for parte: PackedVector2Array in Geometry2D.intersect_polygons(hombros, circulo):
+				draw_colored_polygon(parte, sombra)
+			draw_circle(c + Vector2(0, -r * 0.12), r * 0.32, sombra)
+			if militar:
+				var gorra := PackedVector2Array([
+					c + Vector2(-r * 0.36, -r * 0.25), c + Vector2(-r * 0.32, -r * 0.58),
+					c + Vector2(r * 0.32, -r * 0.58), c + Vector2(r * 0.36, -r * 0.33),
+					c + Vector2(r * 0.54, -r * 0.28), c + Vector2(r * 0.36, -r * 0.23)])
+				draw_colored_polygon(gorra, sombra)
+				draw_line(c + Vector2(-r * 0.34, -r * 0.36), c + Vector2(r * 0.34, -r * 0.36), color.darkened(0.1), 2.0, true)
+		draw_arc(c, r, 0, TAU, 48, Color("#e8c25a"), 3.0, true)
+
+	func _circulo(c: Vector2, r: float, lados: int) -> PackedVector2Array:
+		return _elipse(c, r, r, lados)
+
+	func _elipse(c: Vector2, rx: float, ry: float, lados: int) -> PackedVector2Array:
+		var puntos := PackedVector2Array()
+		for i in lados:
+			var a := TAU * i / lados
+			puntos.append(c + Vector2(cos(a) * rx, sin(a) * ry))
+		return puntos

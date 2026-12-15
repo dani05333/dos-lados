@@ -36,25 +36,25 @@
   ],
   "personas": [
     {
-      "id": "mastalerz", "batalla": "corredor", "nombre": "Kazimierz Mastalerz", "pais": "pl", "rol": "militar",
+      "id": "mastalerz", "fecha": "1939-09-01", "batalla": "corredor", "nombre": "Kazimierz Mastalerz", "pais": "pl", "rol": "militar",
       "cargo": "Coronel, 18.º Regimiento de Ulanos",
       "texto": "La tarde del 1 de septiembre, en Krojanty, cargó a caballo con sable y dispersó a la infantería alemana. Murió con unos 20 de sus jinetes cuando llegaron autos blindados. La carga no fue contra tanques: ese mito nació después.",
       "fuentes": ["F050"], "verificado": true
     },
     {
-      "id": "guderian-corredor", "batalla": "corredor", "nombre": "Heinz Guderian", "pais": "de", "rol": "militar",
+      "id": "guderian-corredor", "fecha": "1939-09-01", "batalla": "corredor", "nombre": "Heinz Guderian", "pais": "de", "rol": "militar",
       "cargo": "General, XIX Cuerpo de Ejército",
       "texto": "Mandaba las tropas con tanques que entraron en el corredor el 1 de septiembre y lo cortaron en tres días.",
       "fuentes": ["F048", "F050"], "verificado": true
     },
     {
-      "id": "kutrzeba", "batalla": "bzura", "nombre": "Tadeusz Kutrzeba", "pais": "pl", "rol": "militar",
+      "id": "kutrzeba", "fecha": "1939-09-09", "batalla": "bzura", "nombre": "Tadeusz Kutrzeba", "pais": "pl", "rol": "militar",
       "cargo": "General, ejércitos Poznań y Pomorze",
       "texto": "Dirigió el contraataque polaco del Bzura, que empezó el 9 de septiembre contra el flanco del 8.º Ejército alemán.",
       "fuentes": ["F003"], "verificado": true
     },
     {
-      "id": "boltuc", "batalla": "bzura", "nombre": "Mikołaj Bołtuć", "pais": "pl", "rol": "militar",
+      "id": "boltuc", "fecha": "1939-09-22", "batalla": "bzura", "nombre": "Mikołaj Bołtuć", "pais": "pl", "rol": "militar",
       "cargo": "General, Grupo Operativo Este",
       "texto": "Sus tropas tomaron Łowicz. Ya cercado, el 22 de septiembre intentó abrirse paso hacia Varsovia y murió encabezando una carga a la bayoneta.",
       "fuentes": ["F003"], "verificado": true
@@ -66,25 +66,25 @@
       "fuentes": ["F017", "F018"], "verificado": true
     },
     {
-      "id": "kari", "batalla": "suomussalmi", "nombre": "Kaarle Kari", "pais": "fi", "rol": "militar",
+      "id": "kari", "fecha": "1939-12-29", "batalla": "suomussalmi", "nombre": "Kaarle Kari", "pais": "fi", "rol": "militar",
       "cargo": "Mayor, Grupo Kari",
       "texto": "Su ataque a Hulkonniemi, desde el oeste, hizo que la 163.ª División soviética se retirara de Suomussalmi el 29 de diciembre.",
       "fuentes": ["F017"], "verificado": true
     },
     {
-      "id": "lempi", "batalla": "suomussalmi", "nombre": "Lempi", "pais": "fi", "rol": "civil",
+      "id": "lempi", "fecha": "1939-11-30", "batalla": "suomussalmi", "nombre": "Lempi", "pais": "fi", "rol": "civil",
       "cargo": "Vecina de la frontera",
       "texto": "Cuando empezó la guerra huyó con sus tres hijos pequeños a Juntusranta y avisó a los vecinos de que los soviéticos atacaban. Un monumento la recuerda; no se conoce su apellido.",
       "fuentes": ["F087"], "verificado": true
     },
     {
-      "id": "rubarth", "batalla": "sedan", "nombre": "Sargento Rubarth", "pais": "de", "rol": "militar",
+      "id": "rubarth", "fecha": "1940-05-13", "batalla": "sedan", "nombre": "Sargento Rubarth", "pais": "de", "rol": "militar",
       "cargo": "Jefe de un grupo de zapadores",
       "texto": "El 13 de mayo cruzó el Mosa, destruyó siete búnkeres con su grupo y llegó a las alturas sobre Wadelincourt. Recibió la Cruz de Caballero.",
       "fuentes": ["F027"], "verificado": true
     },
     {
-      "id": "billotte", "batalla": "sedan", "nombre": "Capitán Billotte", "pais": "fr", "rol": "militar",
+      "id": "billotte", "fecha": "1940-05-16", "batalla": "sedan", "nombre": "Capitán Billotte", "pais": "fr", "rol": "militar",
       "cargo": "Tanque B1 «Eure», 41.º Batallón",
       "texto": "El 16 de mayo entró en Stonne y destruyó 13 tanques alemanes y dos cañones. Su tanque recibió 140 impactos y ninguno atravesó el blindaje.",
       "fuentes": ["F029"], "verificado": true

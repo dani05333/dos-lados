@@ -63,6 +63,20 @@ static func problemas(datos: Dictionary, batallas: Array, paises_conocidos: Dict
 				lista.append("libro.json: «rol» de %s debe ser %s" % [nombre, " o ".join(ROLES)])
 			if not e.get("fuentes") is Array or (e.get("fuentes") as Array).is_empty():
 				lista.append("libro.json: a %s le falta «fuentes»" % nombre)
+			if e.has("fecha") and not _es_fecha(str(e.get("fecha", ""))):
+				lista.append("libro.json: «fecha» de %s debe ser AAAA-MM-DD: %s" % [nombre, e.get("fecha", "")])
+			if e.has("retrato"):
+				var retrato: Variant = e.get("retrato")
+				if not retrato is Dictionary or str(retrato.get("archivo", "")).is_empty() or str(retrato.get("fuente", "")).is_empty() or str(retrato.get("licencia", "")).is_empty():
+					lista.append("libro.json: el «retrato» de %s necesita archivo, fuente y licencia" % nombre)
+				elif not ResourceLoader.exists("res://assets/retratos/%s" % retrato.get("archivo", "")):
+					lista.append("libro.json: no existe el retrato de %s: %s" % [nombre, retrato.get("archivo", "")])
 			if not e.has("verificado"):
 				lista.append("libro.json: a %s le falta «verificado»" % nombre)
 	return lista
+
+
+static func _es_fecha(texto: String) -> bool:
+	var partes := texto.split("-")
+	return partes.size() == 3 and partes[0].length() == 4 and partes[1].length() == 2 and partes[2].length() == 2 \
+		and partes[0].is_valid_int() and partes[1].is_valid_int() and partes[2].is_valid_int()

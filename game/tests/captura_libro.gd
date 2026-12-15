@@ -48,9 +48,16 @@ func _jugar() -> void:
 			"ciudades":
 				_igual(nombres.has("Chojnice") and nombres.has("Sochaczew"), true, "Chojnice y Sochaczew")
 				_igual(nombres.has("Sedán") or nombres.has("Suomussalmi"), false, "nada de batallas sin ganar")
+				_igual(_abiertas(), 0, "las ciudades empiezan cerradas, solo con el nombre")
+				_foto("1_dos_ciudades_cerradas")
+				_tocar(0)
+				await _segundos(0.3)
+				_igual(_abiertas(), 1, "al tocar Chojnice se abre su ficha")
 			"personas":
 				_igual(nombres.has("Tadeusz Kutrzeba"), true, "Kutrzeba está")
 				_igual(nombres.has("Hjalmar Siilasvuo"), false, "Siilasvuo todavía no")
+				_igual(nombres.has("1 de septiembre de 1939"), true, "cada persona dice la fecha")
+				_igual(_abiertas(), 0, "las personas empiezan cerradas")
 			"cronica":
 				_igual(_fichas(), 5, "la crónica trae los cinco hechos ya contados hasta el 11 de diciembre")
 		_foto("1_dos_%s" % seccion)
@@ -65,14 +72,20 @@ func _jugar() -> void:
 	current_scene.call("_abrir_libro", "personas")
 	await _segundos(0.6)
 	_igual(_nombres().has("Lempi"), true, "Lempi, la civil de Suomussalmi, aparece al final")
+	_foto("2_todas_personas")
+	_tocar(6)
+	await _segundos(0.3)
+	_igual(_abiertas(), 1, "al tocar a Lempi se abre su ficha")
 	var libro: Node = current_scene.get("_capa_hojas").get_child(-1)
 	var desplazable: ScrollContainer = libro.get("_desplazable")
-	desplazable.scroll_vertical = 1500
+	desplazable.scroll_vertical = 500
 	await _segundos(0.3)
-	_foto("2_todas_personas")
+	_foto("2_todas_personas_lempi")
 	current_scene.call("_cerrar_hojas")
 	current_scene.call("_abrir_libro", "ciudades")
 	await _segundos(0.6)
+	_tocar(3)
+	await _segundos(0.3)
 	(current_scene.get("_capa_hojas").get_child(-1).get("_desplazable") as ScrollContainer).scroll_vertical = 1900
 	await _segundos(0.3)
 	_foto("3_todas_ciudades")
@@ -105,6 +118,32 @@ func _lista() -> Node:
 		if hijo.get("_lista") != null and not hijo.is_queued_for_deletion():
 			return hijo.get("_lista")
 	return null
+
+
+func _fichas_en_lista() -> Array:
+	var lista := _lista()
+	if lista == null:
+		return []
+	return lista.get_children().filter(func(n: Node) -> bool: return n is PanelContainer and not n.is_queued_for_deletion())
+
+
+func _abiertas() -> int:
+	return _fichas_en_lista().filter(func(n: Node) -> bool: return n.has_meta("cuerpo") and (n.get_meta("cuerpo") as Control).visible).size()
+
+
+## Toca la fila de arriba de la ficha n como lo haría un dedo: aprieta y suelta en el mismo punto.
+func _tocar(n: int) -> void:
+	var ficha: Control = _fichas_en_lista()[n]
+	var cabeza: Control = ficha.get_child(0).get_child(0)
+	var punto := cabeza.get_global_rect().get_center()
+	for apretado: bool in [true, false]:
+		var toque := InputEventMouseButton.new()
+		toque.button_index = MOUSE_BUTTON_LEFT
+		toque.pressed = apretado
+		toque.position = punto
+		toque.global_position = punto
+		root.push_input(toque)
+		await process_frame
 
 
 func _fichas() -> int:
