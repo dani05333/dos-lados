@@ -42,6 +42,10 @@ const TINTA_DORADO := Color("#2a1a05")
 const TEXTO_CLARO := Color("#f1e7cf")
 const TEXTO_SUAVE := Color("#c9bfa6")
 const DORADO := Color("#ffcf4a")
+const EMBLEMA_CLARO := Color("#ffe39a")
+const EMBLEMA_MEDIO := Color("#f2c14e")
+const EMBLEMA_OSCURO := Color("#8a5a14")
+const EMBLEMA_TINTA := Color("#2b1a06")
 const FIGURAS := "res://assets/batalla/figura_%s_%s.png"
 ## Si un país no tiene figura de ese tipo, se usa la de otro (por ahora solo hay alemanas y polacas).
 const FIGURA_DE_RESERVA := {"infanteria": "de", "tanque": "de", "artilleria": "de", "caballeria": "pl"}
@@ -171,4 +175,42 @@ static func cofre(escala: float = 1.0) -> Control:
 			dibujo.draw_line(Vector2(x, 12), Vector2(x, 60), metal, 5.0)
 		dibujo.draw_rect(Rect2(29, 22, 12, 14), metal)
 		dibujo.draw_rect(Rect2(29, 22, 12, 14), oscuro, false, 2.0))
+	return dibujo
+
+
+## El emblema de arriba de los paneles grandes: una estrella en un círculo, con alas a los
+## lados. Dorado, o gris si «dorado» es falso (la tarjeta de derrota).
+static func emblema(ancho: float, dorado: bool = true) -> Control:
+	var dibujo := Control.new()
+	dibujo.custom_minimum_size = Vector2(ancho, 120)
+	dibujo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var estrella := textura("estrella_llena")
+	dibujo.draw.connect(func() -> void:
+		var c := Vector2(dibujo.size.x / 2.0, 62)
+		var claro := EMBLEMA_CLARO if dorado else Color("#c9c9c9")
+		var medio := EMBLEMA_MEDIO if dorado else Color("#8d9096")
+		var oscuro := EMBLEMA_OSCURO if dorado else Color("#3e4146")
+		# Alas: plumas largas que salen del círculo hacia los lados, de arriba a abajo.
+		for lado: float in [-1.0, 1.0]:
+			for i in 5:
+				var largo := 150.0 - i * 22.0
+				var alto := 30.0 - i * 2.0
+				var y0 := c.y - 30.0 + i * 13.0
+				var base: float = c.x + lado * 30.0
+				var punta: Vector2 = Vector2(base + lado * largo, y0 - 14.0 + i * 4.0)
+				var pluma := PackedVector2Array([
+					Vector2(base, y0), punta, Vector2(base + lado * (largo - 26.0), y0 + alto * 0.55),
+					Vector2(base, y0 + alto)])
+				var tono := claro.lerp(oscuro, i / 5.0)
+				dibujo.draw_colored_polygon(pluma, tono)
+				pluma.append(pluma[0])
+				dibujo.draw_polyline(pluma, EMBLEMA_TINTA, 2.0, true)
+		# Círculo con borde y la estrella.
+		dibujo.draw_circle(c, 52.0, EMBLEMA_TINTA)
+		dibujo.draw_circle(c, 48.0, medio)
+		dibujo.draw_circle(c, 40.0, oscuro.darkened(0.35))
+		dibujo.draw_arc(c, 44.0, 0.0, TAU, 48, claro, 2.0, true)
+		var lado_estrella := 62.0
+		dibujo.draw_texture_rect(estrella, Rect2(c - Vector2(lado_estrella, lado_estrella) / 2.0 - Vector2(0, 2),
+			Vector2(lado_estrella, lado_estrella)), false, Color.WHITE if dorado else Color(0.75, 0.75, 0.78)))
 	return dibujo

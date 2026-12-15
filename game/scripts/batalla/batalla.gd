@@ -266,8 +266,8 @@ func titulo_del_turno() -> String:
 
 
 ## Anota en el diario bajo la fecha (o el turno) de hoy, o bajo «titulo» si se da uno.
-func _anotar(texto: String, titulo: String = "") -> void:
-	diario.anotar(titulo if not titulo.is_empty() else titulo_del_turno(), texto)
+func _anotar(texto: String, titulo: String = "", tipo: String = Diario.RELATO) -> void:
+	diario.anotar(titulo if not titulo.is_empty() else titulo_del_turno(), texto, tipo)
 	_panel_diario.actualizar()
 
 
@@ -414,7 +414,7 @@ func _armar_hud() -> void:
 	# El diario, debajo del botón de volver.
 	_panel_diario = PanelDiario.new()
 	_hud.add_child(_panel_diario)
-	_panel_diario.armar(diario, _textos_generales.get("diario", {}), Vector2(20, 128))
+	_panel_diario.armar(diario, _textos_generales.get("diario", {}), Vector2(20, 128), _datos.get("nombre", ""))
 
 	# La ficha de la unidad tocada, encima del botón «Terminar turno». Empieza escondida.
 	_ficha = FichaUnidad.new()
@@ -606,7 +606,10 @@ func _quitar(unidad, por) -> void:
 		_avisar("propia_destruida", datos, COLOR_AVISO_MALO)
 	else:
 		_avisar("enemiga_destruida", datos, COLOR_AVISO_BUENO)
-	_anotar(_texto_aviso("propia_destruida" if unidad.bando == jugador else "enemiga_destruida", datos))
+	if unidad.bando == jugador:
+		_anotar(_texto_aviso("propia_destruida", datos), "", Diario.PERDIDA)
+	else:
+		_anotar(_texto_aviso("enemiga_destruida", datos), "", Diario.DESTRUIDA)
 	await unidad.morir()
 
 
@@ -753,7 +756,7 @@ func _terminar(victoria: bool) -> void:
 		_tutorial.terminar()
 	_boton_terminar.disabled = true
 	var textos: Dictionary = _textos
-	_anotar(textos.get("victoria" if victoria else "derrota", ""), _textos_generales.get("diario", {}).get("final", ""))
+	_anotar(textos.get("victoria" if victoria else "derrota", ""), _textos_generales.get("diario", {}).get("final", ""), Diario.FINAL)
 	if victoria:
 		_dar_recompensa()
 
