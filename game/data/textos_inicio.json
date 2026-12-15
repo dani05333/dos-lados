@@ -59,6 +59,7 @@
     "batalla": "Batalla de {batalla}",
     "civil": "Civil",
     "militar": "Militar",
+    "foto": "Foto: {autor} · {licencia}",
     "cerrar": "Cerrar"
   },
   "sonido": {

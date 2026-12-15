@@ -60,6 +60,13 @@ func _jugar() -> void:
 				_igual(nombres.has("Hjalmar Siilasvuo"), false, "Siilasvuo todavía no")
 				_igual(nombres.has("1 de septiembre de 1939"), true, "cada persona dice la fecha")
 				_igual(_abiertas(), 0, "las personas empiezan cerradas")
+				_igual(_retratos_con_foto(), _personas_con_retrato(["corredor", "bzura"]), "quien tiene retrato en los datos se ve con su foto")
+				_tocar(1)
+				await _segundos(0.3)
+				_igual(_nombres().any(func(t: String) -> bool: return t.begins_with("Foto: ")), true, "la ficha abierta dice de quién es la foto y su licencia")
+				_foto("1_dos_personas_abierta")
+				_tocar(1)
+				await _segundos(0.3)
 			"cronica":
 				_igual(_fichas(), 5, "la crónica trae los cinco hechos ya contados hasta el 11 de diciembre")
 		_foto("1_dos_%s" % seccion)
@@ -146,6 +153,22 @@ func _tocar(n: int) -> void:
 		toque.global_position = punto
 		root.push_input(toque)
 		await process_frame
+
+
+## Cuántas personas de esas batallas tienen «retrato» en libro.json.
+func _personas_con_retrato(batallas: Array) -> int:
+	var datos: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/libro.json"))
+	return (datos.get("personas", []) as Array).filter(func(p: Dictionary) -> bool: return batallas.has(p.get("batalla", "")) and p.has("retrato")).size()
+
+
+## Cuántos retratos de la lista muestran una foto (no la silueta).
+func _retratos_con_foto() -> int:
+	var cuantos := 0
+	for ficha: Node in _fichas_en_lista():
+		for nodo: Node in ficha.find_children("*", "Control", true, false):
+			if nodo.get("foto") != null:
+				cuantos += 1
+	return cuantos
 
 
 func _fichas() -> int:
