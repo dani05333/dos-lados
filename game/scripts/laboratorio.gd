@@ -20,9 +20,6 @@ const FONDO := Color("#1b1d21")
 const CLARO := Color("#eadfc4")
 const BRONCE := Color("#a8783a")
 const PAPEL := Color("#d8c59a")
-## Las figuras de las fichas de batalla, por tipo de unidad (si el país no tiene la suya).
-const FIGURAS := "res://assets/batalla/figura_%s_%s.png"
-const FIGURA_DE_RESERVA := {"infanteria": "de", "tanque": "de", "artilleria": "de", "caballeria": "pl"}
 
 var _textos: Dictionary = {}
 var _datos_mejoras: Dictionary = {}
@@ -32,7 +29,7 @@ var _chip_mando: Label
 var _chip_botin: Label
 var _aviso: Control
 var _contenido: VBoxContainer
-var _recortes: Dictionary = {}
+var _desplazable_hojas: Control
 
 
 func _ready() -> void:
@@ -58,6 +55,10 @@ func _ready() -> void:
 	margen.add_theme_constant_override("margin_top", 22)
 	margen.add_theme_constant_override("margin_bottom", 40)
 	desplazable.add_child(margen)
+	# Para que el dedo pueda subir y bajar partiendo encima de cualquier panel o botón
+	# (en el celular, un panel que se queda con el toque deja la lista pegada).
+	_desplazable_hojas = margen
+	get_tree().node_added.connect(_dejar_pasar_toque)
 	var columna := VBoxContainer.new()
 	columna.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	columna.add_theme_constant_override("separation", 16)
@@ -398,21 +399,7 @@ func _icono_imagen(textura: Texture2D, lado: float) -> TextureRect:
 
 ## La figura de la ficha de batalla de ese tipo, recortada a lo que tiene dibujo.
 func _figura(id_tipo: String) -> Texture2D:
-	var clave := _pais + "/" + id_tipo
-	if _recortes.has(clave):
-		return _recortes[clave]
-	var ruta := FIGURAS % [_pais, id_tipo]
-	if not ResourceLoader.exists(ruta):
-		ruta = FIGURAS % [FIGURA_DE_RESERVA.get(id_tipo, "de"), id_tipo]
-	if not ResourceLoader.exists(ruta):
-		_recortes[clave] = null
-		return null
-	var textura: Texture2D = load(ruta)
-	var recorte := AtlasTexture.new()
-	recorte.atlas = textura
-	recorte.region = Rect2(textura.get_image().get_used_rect())
-	_recortes[clave] = recorte
-	return recorte
+	return Marcos.figura(_pais, id_tipo)
 
 
 ## Una fila de metal con la figura del tipo de unidad y su nombre. Lo demás se agrega a la fila.
@@ -548,24 +535,8 @@ func _candado() -> Texture2D:
 	return _textura_candado
 
 
-## Un cofre de botín dibujado en código (no hay ícono en la hoja de Gemini).
 func _icono_cofre() -> Control:
-	var cofre := Control.new()
-	cofre.custom_minimum_size = Vector2(70, 66)
-	cofre.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cofre.draw.connect(func() -> void:
-		var madera := Color("#6b5a3a")
-		var oscuro := Color("#2e271b")
-		var metal := Color("#9a8a6a")
-		var tapa := PackedVector2Array([Vector2(6, 26), Vector2(10, 12), Vector2(60, 12), Vector2(64, 26)])
-		cofre.draw_colored_polygon(tapa, madera.lightened(0.1))
-		cofre.draw_rect(Rect2(6, 26, 58, 34), madera)
-		cofre.draw_polyline(PackedVector2Array([Vector2(6, 26), Vector2(10, 12), Vector2(60, 12), Vector2(64, 26), Vector2(64, 60), Vector2(6, 60), Vector2(6, 26), Vector2(64, 26)]), oscuro, 3.0, true)
-		for x in [16.0, 54.0]:
-			cofre.draw_line(Vector2(x, 12), Vector2(x, 60), metal, 5.0)
-		cofre.draw_rect(Rect2(29, 22, 12, 14), metal)
-		cofre.draw_rect(Rect2(29, 22, 12, 14), oscuro, false, 2.0))
-	return cofre
+	return Marcos.cofre()
 
 
 ## Recuadro de aviso: ícono de información y un texto.
@@ -587,3 +558,10 @@ func _caja_aviso(texto: String) -> Control:
 	etiqueta.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	fila.add_child(etiqueta)
 	return caja
+
+
+func _dejar_pasar_toque(nodo: Node) -> void:
+	if nodo is Control and _desplazable_hojas != null and _desplazable_hojas.is_ancestor_of(nodo):
+		var control := nodo as Control
+		if control.mouse_filter == Control.MOUSE_FILTER_STOP:
+			control.mouse_filter = Control.MOUSE_FILTER_PASS

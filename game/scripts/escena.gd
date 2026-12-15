@@ -154,6 +154,7 @@ func _texto(contenido: String, variacion: String) -> Label:
 ## Tarjeta de papel (noticia o «En la historia real»), levemente girada.
 func _tarjeta(titulo: String, texto: String, papel: Color, giro: float) -> PanelContainer:
 	var tarjeta := PanelContainer.new()
+	tarjeta.mouse_filter = Control.MOUSE_FILTER_PASS   # que el dedo pueda deslizar el texto partiendo encima
 	var caja := StyleBoxFlat.new()
 	caja.bg_color = papel
 	caja.set_corner_radius_all(2)
