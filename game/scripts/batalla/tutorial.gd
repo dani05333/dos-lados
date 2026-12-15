@@ -20,6 +20,9 @@ var _boton: Button
 var _senales: Array[Node2D] = []
 var _terminado: bool = false
 
+## Al cerrarse (terminado o saltado).
+signal cerrado
+
 
 ## Arranca el tutorial sobre la batalla (sus unidades, mapa y botones) y su capa de pantalla.
 func empezar(batalla: Node, hud: CanvasLayer) -> void:
@@ -127,6 +130,7 @@ func terminar() -> void:
 	_quitar_senales()
 	Juego.vio_tutorial = true
 	Juego.guardar()
+	cerrado.emit()
 	if _globo != null:
 		var salida := _globo.create_tween()
 		salida.tween_property(_globo, "modulate:a", 0.0, 0.25)

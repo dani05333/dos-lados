@@ -17,6 +17,7 @@ const Fechas = preload("res://scripts/reglas/fechas.gd")
 const Recompensas = preload("res://scripts/reglas/recompensas.gd")
 const Laboratorio = preload("res://scripts/reglas/laboratorio.gd")
 const Avisos = preload("res://scripts/batalla/avisos.gd")
+const TarjetaObjetivo = preload("res://scripts/batalla/tarjeta_objetivo.gd")
 const PanelDiario = preload("res://scripts/batalla/panel_diario.gd")
 const Tutorial = preload("res://scripts/batalla/tutorial.gd")
 const FichaUnidad = preload("res://scripts/batalla/ficha_unidad.gd")
@@ -59,6 +60,7 @@ var _datos: Dictionary = {}
 var _textos: Dictionary = {}
 var _textos_generales: Dictionary = {}
 var _avisos: Avisos
+var _objetivo: TarjetaObjetivo
 var _panel_diario: PanelDiario
 ## Para las recompensas: unidades tuyas perdidas y enemigas destruidas por cada tipo tuyo.
 ## El ejército guardado del país del jugador (vacío en el mapa de prueba).
@@ -190,7 +192,9 @@ func poner_senal_en_mapa(senal: Node2D) -> void:
 ## Al comenzar: el aviso grande con lo que hay que hacer, y la primera página del diario.
 func _empezar() -> void:
 	await _esperar(0.4)
-	_avisos.mostrar(_textos.get("inicio", ""), COLOR_AVISO_BUENO, true)
+	# Con tutorial, el objetivo lo explica el tutorial: la tarjeta aparece achicada al terminarlo.
+	if not str(_textos.get("inicio", "")).is_empty() and not toca_tutorial():
+		_objetivo.abrir()
 	_anotar(_textos.get("diario_inicio", ""))
 	await _esperar(1.2)
 	_ocupado = true
@@ -200,6 +204,7 @@ func _empezar() -> void:
 	if toca_tutorial():
 		_tutorial = Tutorial.new()
 		add_child(_tutorial)
+		_tutorial.cerrado.connect(_objetivo.mostrar_achicada)
 		_tutorial.empezar(self, _hud)
 
 
@@ -243,8 +248,19 @@ func _latir_boton_terminar(encendido: bool) -> void:
 # --- Avisos y diario ----------------------------------------------------------
 
 ## Un aviso flotante con un texto de textos_batalla.json ({n} y {nombre} se reemplazan).
+## Los nombres y números del aviso van en color: dorado si es bueno o neutro, rojo si es malo.
 func _avisar(clave: String, datos: Dictionary = {}, color: Color = Color.WHITE, grande: bool = false) -> void:
-	_avisos.mostrar(_texto_aviso(clave, datos), color, grande)
+	var tinta := (Avisos.ORO if color == Color.WHITE else color).to_html(false)
+	var marcados := {}
+	for k in datos:
+		marcados[k] = "[color=#%s]%s[/color]" % [tinta, str(datos[k]).replace("[", "[lb]")]
+	var plantilla: String = _textos_generales.get("avisos", {}).get(clave, "")
+	_avisos.mostrar(plantilla.replace("[", "[lb]").format(marcados), color if datos.is_empty() else Color.WHITE, grande)
+
+
+## Cuántos turnos le quedan al jugador contando el actual (0 si la batalla no tiene límite).
+func _turnos_que_quedan() -> int:
+	return maxi(0, turnos_maximos - turno + 1) if turnos_maximos > 0 else 0
 
 
 ## La fecha del turno actual ("1939-09-10"), o "" si la batalla no trae «fecha_inicio».
@@ -415,8 +431,17 @@ func _armar_hud() -> void:
 	_hud.add_child(_boton_terminar)
 	_actualizar_turno()
 
+	# La tarjeta del objetivo (arriba, se achica sola) y debajo de ella los avisos.
+	_objetivo = TarjetaObjetivo.new()
+	_hud.add_child(_objetivo)
+	var lugares: Array = []
+	for l: Dictionary in _datos.get("lugares", []):
+		lugares.append(l.get("nombre", ""))
+	_objetivo.armar(_textos_generales.get("objetivo", {}), _textos.get("inicio", ""), lugares, _turnos_que_quedan())
 	_avisos = Avisos.new()
 	_hud.add_child(_avisos)
+	_avisos.borde_de_arriba = _objetivo.borde_abajo
+	_objetivo.cambio_tamano.connect(_avisos.reacomodar)
 
 	# El sonido, al lado del diario: abre la ventanita de volumen. (Debajo está el objetivo.)
 	var sonido := Button.new()
@@ -483,6 +508,8 @@ func _ocultar_ficha() -> void:
 
 ## El contador de la esquina: la fecha del turno y «Turno 3 de 8». En rojo si quedan 3 o menos.
 func _actualizar_turno() -> void:
+	if _objetivo != null:
+		_objetivo.poner_turnos(_turnos_que_quedan())
 	var textos: Dictionary = _textos_generales.get("hud", {})
 	var fecha := titulo_del_turno() if not fecha_del_turno().is_empty() else ""
 	var texto: String
