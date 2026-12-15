@@ -1,0 +1,68 @@
+{
+  "id": "pont-saint-louis",
+  "nombre": "Defensa de Pont Saint-Louis",
+  "fecha": "20 al 25 de junio de 1940",
+  "fecha_inicio": "1940-06-20",
+  "fecha_fin": "1940-06-25",
+  "dias_por_turno": 1,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F135", "F136", "F137", "F138"],
+  "nota": "Mapa esquemático, no un plano exacto: la costa entre Cap Martin y la frontera italiana, con Menton, el barrio de Garavan, el barranco de Saint-Louis y Grimaldi, del lado italiano (F135, F139). Los fuertes de Cap Martin y Mont Agel disparaban desde varios kilómetros; en el mapa están más cerca, como cañones fijos. El puesto de Pont Saint-Louis también es fijo: no se mueve. Un turno = un día, desde el 20 de junio. La posición de las unidades es de juego, no un orden de batalla exacto.",
+  "ancho": 14,
+  "alto": 9,
+  "filas": [
+    "B.BB.B.BBRB.BB",
+    ".B..B.B..R.B..",
+    "B..B..B.BR..B.",
+    ".B.B.B...R.B..",
+    "..B...B..R.C.B",
+    ".B....BC.R....",
+    ".CC..C...R....",
+    "LLLL.LLLLLL...",
+    "LLLLLLLLLLLLLL"
+  ],
+  "lugares": [
+    { "nombre": "Pont Saint-Louis",   "casilla": [7, 5] },
+    { "nombre": "Mont Agel",          "casilla": [5, 2] },
+    { "nombre": "Menton",             "casilla": [1, 6] },
+    { "nombre": "Cap Martin",         "casilla": [4, 7] },
+    { "nombre": "Frontera",           "casilla": [9, 2] },
+    { "nombre": "Grimaldi",           "casilla": [11, 4] },
+    { "nombre": "Mar Mediterráneo",   "casilla": [11, 8] }
+  ],
+  "jugador": "fr",
+  "bandos": [
+    { "id": "fr", "nombre": "Francia", "color": "#2f4f9a" },
+    { "id": "it", "nombre": "Italia", "color": "#3d7a4f" }
+  ],
+  "objetivo": { "tipo": "resistir", "casilla": [7, 5], "turnos": 5 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "fr", "casilla": [7, 5], "fija": true },
+    { "tipo": "infanteria", "bando": "fr", "casilla": [8, 5] },
+    { "tipo": "infanteria", "bando": "fr", "casilla": [7, 3] },
+    { "tipo": "infanteria", "bando": "fr", "casilla": [6, 6] },
+    { "tipo": "infanteria", "bando": "fr", "casilla": [3, 5] },
+    { "tipo": "artilleria", "bando": "fr", "casilla": [5, 2], "fija": true },
+    { "tipo": "artilleria", "bando": "fr", "casilla": [4, 7], "fija": true },
+
+    { "tipo": "infanteria", "bando": "it", "casilla": [12, 2] },
+    { "tipo": "infanteria", "bando": "it", "casilla": [12, 5] },
+    { "tipo": "artilleria", "bando": "it", "casilla": [13, 4] },
+    { "tipo": "infanteria", "bando": "it", "casilla": [13, 5], "llega": 2 },
+    { "tipo": "tanque",     "bando": "it", "casilla": [13, 7], "llega": 3 },
+    { "tipo": "infanteria", "bando": "it", "casilla": [12, 0], "llega": 4 }
+  ],
+  "textos": {
+    "inicio": "Resiste en el puesto de Pont Saint-Louis 5 turnos: que no pasen",
+    "diario_inicio": "20 de junio de 1940. Italia le declaró la guerra a Francia el 10 de junio. En la frontera, junto al mar, el puesto de Pont Saint-Louis cierra la carretera de la costa con un cañón antitanque de 37 mm y ametralladoras. Lo manda desde el 17 de junio el subteniente Charles Gros, con nueve hombres. Desde las montañas los apoyan los cañones de los fuertes de Cap Martin y Mont Agel. Hoy ataca la división italiana Cosseria.",
+    "victoria": "25 de junio de 1940. A las 0:35 entra en vigor el armisticio con Italia. Hacia las 8:45 aparece una bandera blanca, pero el subteniente Gros sigue en guardia hasta que oficiales franceses le confirman el armisticio. Los italianos nunca tomaron el puesto: a las 18:00, la guarnición sale con sus armas. Aun así, Italia se queda con lo que ocupó, entre ello Menton.",
+    "derrota": "En la historia real, el puesto de Pont Saint-Louis nunca fue tomado: aguantó hasta el armisticio. Esta vez los italianos pasaron. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "La artillería italiana bombardea el fuerte de Cap Martin con obuses de 149 y 210 mm." },
+    { "turno": 3, "texto": "El ataque más fuerte: tanques y motociclistas, con unos 200 hombres detrás. Desde Mont Agel le aciertan a un tren blindado italiano que entra por la vía de la costa." },
+    { "turno": 4, "texto": "Como el puesto les cierra la carretera, los italianos buscan pasar por un túnel del tren." },
+    { "turno": 5, "texto": "Dos trenes blindados italianos, con cañones de 120 y 152 mm, disparan sobre Cap Martin mientras la infantería avanza por Menton, que estaba evacuada. Esta noche, en Roma, Francia firma el armisticio con Italia." }
+  ]
+}

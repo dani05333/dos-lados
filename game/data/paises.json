@@ -34,6 +34,13 @@
       "lema": "Salvar al ejército para seguir luchando",
       "indicadores": ["Ejército"],
       "colores": {"fondo": "#1b2a48", "fondo2": "#2a3d63", "acento": "#c8102e", "sobre_acento": "#ffffff", "suave": "#e2e5ee"}
+    },
+    {
+      "id": "fr",
+      "nombre": "Francia",
+      "lema": "Defender cada puente y cada paso",
+      "indicadores": ["Ejército"],
+      "colores": {"fondo": "#1a2850", "fondo2": "#283b72", "acento": "#3b6fd4", "sobre_acento": "#ffffff", "suave": "#e1e7f4"}
     }
 
   ]

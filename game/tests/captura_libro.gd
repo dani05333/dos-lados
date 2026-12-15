@@ -6,7 +6,7 @@ extends SceneTree
 ## godot --path game --script res://tests/captura_libro.gd -- <carpeta>
 
 const POLONIA := ["corredor", "mlawa", "westerplatte", "varsovia", "bzura", "kock"]
-const TODAS := ["corredor", "mlawa", "westerplatte", "varsovia", "bzura", "kock", "suomussalmi", "tolvajarvi", "drobak", "eben-emael", "sedan", "arras", "dunkerque", "narvik"]
+const TODAS := ["corredor", "mlawa", "westerplatte", "varsovia", "bzura", "kock", "suomussalmi", "tolvajarvi", "drobak", "eben-emael", "sedan", "arras", "dunkerque", "narvik", "saint-valery", "saumur", "pont-saint-louis"]
 
 var _carpeta: String = ""
 var _fallos: int = 0
@@ -67,7 +67,7 @@ func _jugar() -> void:
 		await _segundos(0.2)
 
 	# Todo ganado: las personas de Suomussalmi, con la civil.
-	_preparar(juego, TODAS, "1940-05-29")
+	_preparar(juego, TODAS, "1940-06-25")
 	change_scene_to_file("res://scenes/inicio.tscn")
 	await _segundos(1.0)
 	current_scene.call("_cerrar_hojas")
@@ -76,6 +76,7 @@ func _jugar() -> void:
 	_igual(_nombres().has("Birger Eriksen") and _nombres().has("Carl Gustav Fleischer"), true, "Eriksen y Fleischer, de Noruega, están")
 	_igual(_nombres().has("Lempi"), true, "Lempi, la civil de Suomussalmi, aparece")
 	_igual(_nombres().has("Jean Jottrand") and _nombres().has("Charles Lightoller"), true, "Jottrand y Lightoller, de Eben-Emael y Dunkerque, están")
+	_igual(_nombres().has("Jehan Alain") and _nombres().has("Charles Gros"), true, "Jehan Alain y Charles Gros, de Saumur y Pont Saint-Louis, están")
 	_foto("2_todas_personas")
 	_tocar(6)
 	await _segundos(0.3)
