@@ -1,14 +1,19 @@
 extends Control
-## Un marcador de batalla en el mapa de Europa: un punto rojo con un anillo que late
-## y su nombre al lado. El elegido late más fuerte. Se toca con el dedo (zona de 96 px).
-## Rojo: la batalla que toca. Dorado con visto: ganada. Gris: bloqueada.
+## Un marcador de batalla en el mapa de Europa, como en la imagen de Gemini: la elegida lleva
+## una mira dorada que brilla; las otras, un punto de bronce (la que toca jugar con un anillo
+## que late). Dorado con visto: ganada. Bronce oscuro: bloqueada. Se toca con el dedo (zona de 96 px).
 
 const Tema = preload("res://scripts/tema.gd")
 
-const ROJO := Color("#c9564a")
-const DORADO := Color("#d4a72c")
-const GRIS := Color("#7d8088")
+const MIRA := preload("res://assets/interfaz/icono_mira.png")
+const BRONCE := Color("#a8783a")
+const DORADO := Color("#e0b23a")
+const BORDE := Color("#3a2a14")
+const BRILLO := Color("#ffd35a")
+const TEXTO := Color("#f6ecd2")
+const TEXTO_BLOQUEADA := Color(0.96, 0.93, 0.82, 0.78)
 const TAMANO := 96.0
+const TAMANO_LETRA := 32
 
 signal tocado(id: String)
 
@@ -30,6 +35,7 @@ var elegido: bool = false:
 
 var _tiempo: float = 0.0
 var _fuente: Font
+var _mira: Texture2D = MIRA
 
 
 func _ready() -> void:
@@ -42,10 +48,10 @@ func _ready() -> void:
 ## El mapa lo usa para que los ejércitos no se le pongan encima.
 func zonas_ocupadas() -> Array[Rect2]:
 	var c := position + size / 2.0
-	var zonas: Array[Rect2] = [Rect2(c - Vector2(18, 18), Vector2(36, 36))]
+	var zonas: Array[Rect2] = [Rect2(c - Vector2(24, 24), Vector2(48, 48))]
 	if _fuente != null and not rotulo.is_empty():
-		var ancho := _fuente.get_string_size(rotulo, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x
-		var x := -24.0 - ancho if rotulo_a_la_izquierda else 24.0
+		var ancho := _fuente.get_string_size(rotulo, HORIZONTAL_ALIGNMENT_LEFT, -1, TAMANO_LETRA).x
+		var x := -30.0 - ancho if rotulo_a_la_izquierda else 30.0
 		zonas.append(Rect2(c + Vector2(x, -16), Vector2(ancho, 32)))
 	return zonas
 
@@ -64,31 +70,37 @@ func _gui_input(evento: InputEvent) -> void:
 
 func _draw() -> void:
 	var c := size / 2.0
-	var color := ROJO
-	var texto := Color.WHITE
-	if estado == "ganada":
-		color = DORADO
-	elif estado == "bloqueada":
-		color = GRIS
-		texto = Color(1, 1, 1, 0.55)
-	# El anillo crece y se desvanece, una vez por segundo y medio.
-	# Late la que toca jugar y la que está elegida.
-	if estado == "actual" or elegido:
+	var bloqueada := estado == "bloqueada"
+	var texto := TEXTO_BLOQUEADA if bloqueada else TEXTO
+	# La elegida lleva la mira dorada; las otras, un punto de bronce (dorado con visto si se ganó).
+	if elegido:
+		# Un brillo dorado que late detrás de la mira.
 		var fase := fmod(_tiempo, 1.5) / 1.5
-		var radio_maximo := 40.0 if elegido else 26.0
-		draw_arc(c, 10.0 + fase * radio_maximo, 0.0, TAU, 40, Color(color, 1.0 - fase), 4.0, true)
-	draw_circle(c, 14.0 if elegido else 11.0, color)
-	if estado == "ganada":
-		# Un visto blanco.
-		draw_polyline(PackedVector2Array([c + Vector2(-6, 0), c + Vector2(-2, 5), c + Vector2(7, -5)]), Color.WHITE, 3.0, true)
-	elif estado == "bloqueada":
-		draw_circle(c, 5.0, Color(0, 0, 0, 0.5))
+		draw_circle(c, 24.0 + fase * 14.0, Color(BRILLO, 0.45 * (1.0 - fase)))
+		draw_circle(c, 22.0, Color(BRILLO, 0.25))
+		draw_circle(c, 9.0, BRILLO)
+		var lado := 56.0
+		draw_texture_rect(_mira, Rect2(c - Vector2(lado, lado) / 2.0, Vector2(lado, lado)), false,
+				Color(1, 1, 1, 0.6) if bloqueada else Color.WHITE)
 	else:
-		draw_circle(c, 5.0, Color.WHITE)
-	# El nombre al lado, con borde oscuro para que se lea sobre la tierra.
-	var base := c + Vector2(24, 10)
+		if estado == "actual":
+			var fase := fmod(_tiempo, 1.5) / 1.5
+			draw_arc(c, 10.0 + fase * 18.0, 0.0, TAU, 40, Color(BRILLO, 1.0 - fase), 3.0, true)
+		var relleno := BRONCE
+		if estado == "ganada":
+			relleno = DORADO
+		elif bloqueada:
+			relleno = BRONCE.darkened(0.3)
+		draw_circle(c, 12.0, BORDE)
+		draw_circle(c, 9.5, relleno)
+		draw_circle(c + Vector2(-3, -3), 3.5, Color(1, 1, 1, 0.35))
+		if estado == "ganada":
+			draw_polyline(PackedVector2Array([c + Vector2(-5, 0), c + Vector2(-1.5, 4), c + Vector2(5.5, -4)]), BORDE, 3.0, true)
+	# El nombre al lado, claro con borde oscuro para que se lea sobre el papel.
+	var separacion := 30.0 if elegido else 22.0
+	var base := c + Vector2(separacion, 10)
 	if rotulo_a_la_izquierda:
-		var ancho := _fuente.get_string_size(rotulo, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x
-		base = c + Vector2(-24.0 - ancho, 10)
-	draw_string_outline(_fuente, base, rotulo, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, 8, Color(0, 0, 0, 0.75))
-	draw_string(_fuente, base, rotulo, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, texto)
+		var ancho := _fuente.get_string_size(rotulo, HORIZONTAL_ALIGNMENT_LEFT, -1, TAMANO_LETRA).x
+		base = c + Vector2(-separacion - ancho, 10)
+	draw_string_outline(_fuente, base, rotulo, HORIZONTAL_ALIGNMENT_LEFT, -1, TAMANO_LETRA, 9, Color(0.12, 0.09, 0.05, 0.85))
+	draw_string(_fuente, base, rotulo, HORIZONTAL_ALIGNMENT_LEFT, -1, TAMANO_LETRA, texto)

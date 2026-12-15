@@ -15,6 +15,7 @@ const Bienvenida = preload("res://scripts/inicio/bienvenida.gd")
 const Introduccion = preload("res://scripts/inicio/introduccion.gd")
 const EjercitoEnMapa = preload("res://scripts/inicio/ejercito_en_mapa.gd")
 const Ejercitos = preload("res://scripts/reglas/ejercitos.gd")
+const Marcos = preload("res://scripts/marcos.gd")
 
 const BATALLA := "res://scenes/batalla/batalla.tscn"
 const LABORATORIO := "res://scenes/laboratorio.tscn"
@@ -22,6 +23,11 @@ const ESCENA := "res://scenes/escena.tscn"
 const PROTOTIPO := "res://scenes/prototipo/escena_animada.tscn"
 const PROTOTIPO_BASE := "res://scenes/prototipo/base_red.tscn"
 const FONDO := Color("#15161a")
+## Lo alto de la placa del título y del panel de abajo: el mapa queda entre los dos.
+const ALTO_TITULO := 214.0
+const ALTO_PANEL := 392.0
+const DORADO_SALUDO := Color("#e8c25a")
+const SEPARADOR := Color(0.79, 0.62, 0.35, 0.55)
 
 var _textos: Dictionary = {}
 var _mapa: MapaEuropa
@@ -29,6 +35,13 @@ var _tarjeta: PanelContainer
 var _fecha: Label
 var _nombre: Label
 var _bando: Label
+var _juegas_con: Label
+var _bandera: TextureRect
+var _bandera_color: ColorRect
+var _objetivo: Label
+var _estrellas: Array[TextureRect] = []
+var _cinta_fecha: PanelContainer
+var _texto_cinta: Label
 var _boton_jugar: Button
 var _estados: Dictionary = {}
 var _elegida: String = ""
@@ -75,30 +88,63 @@ func _ready() -> void:
 		_abrir_introduccion.call_deferred()
 
 
+## La placa de metal con el saludo y el título, y la cinta oscura con el subtítulo.
 func _armar_titulo() -> void:
+	var titulo_entero := Control.new()
+	titulo_entero.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	titulo_entero.offset_bottom = ALTO_TITULO
+	titulo_entero.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_titulo = titulo_entero
+	add_child(titulo_entero)
+
+	var placa := PanelContainer.new()
+	placa.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	placa.offset_left = 6
+	placa.offset_right = -6
+	placa.offset_top = 6
+	placa.offset_bottom = 172
+	placa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	placa.add_theme_stylebox_override("panel", Marcos.caja("placa_titulo"))
+	titulo_entero.add_child(placa)
 	var columna := VBoxContainer.new()
-	columna.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	columna.offset_left = 40
-	columna.offset_right = -40
-	columna.offset_top = 28
-	_titulo = columna
-	columna.add_theme_constant_override("separation", 4)
+	columna.alignment = BoxContainer.ALIGNMENT_CENTER
+	columna.add_theme_constant_override("separation", -6)
 	columna.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(columna)
+	placa.add_child(columna)
 	_saludo = Label.new()
-	_saludo.theme_type_variation = "Lugar"
+	_saludo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_saludo.add_theme_font_override("font", Tema.fuente(Tema.FUENTE_TEXTO, 700))
+	_saludo.add_theme_font_size_override("font_size", 28)
+	_saludo.add_theme_color_override("font_color", DORADO_SALUDO)
 	columna.add_child(_saludo)
 	_poner_saludo()
 	var titulo := Label.new()
-	titulo.theme_type_variation = "Titulo"
-	titulo.text = _textos.get("titulo", "")
+	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	titulo.add_theme_font_override("font", Tema.fuente(Tema.FUENTE_TITULO, 800))
+	titulo.add_theme_font_size_override("font_size", 70)
+	titulo.add_theme_color_override("font_color", Color("#eadfc4"))
+	titulo.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.6))
+	titulo.add_theme_constant_override("shadow_offset_y", 3)
+	titulo.text = str(_textos.get("titulo", "")).to_upper()
 	columna.add_child(titulo)
+
+	var cinta := PanelContainer.new()
+	cinta.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	cinta.offset_left = -330
+	cinta.offset_right = 330
+	cinta.offset_top = 148
+	cinta.offset_bottom = ALTO_TITULO
+	cinta.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cinta.add_theme_stylebox_override("panel", Marcos.caja("cinta_oscura"))
+	titulo_entero.add_child(cinta)
 	var subtitulo := Label.new()
-	subtitulo.theme_type_variation = "TextoSuave"
-	subtitulo.add_theme_font_size_override("font_size", 26)
+	subtitulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	subtitulo.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	subtitulo.add_theme_font_override("font", Tema.fuente(Tema.FUENTE_TEXTO, 600))
+	subtitulo.add_theme_font_size_override("font_size", 23)
+	subtitulo.add_theme_color_override("font_color", Marcos.TEXTO_CLARO)
 	subtitulo.text = _textos.get("subtitulo", "")
-	subtitulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	columna.add_child(subtitulo)
+	cinta.add_child(subtitulo)
 
 
 ## «Hola, Ana» arriba del título (o «Hola, Comandante» si no puso nombre).
@@ -106,23 +152,27 @@ func _armar_titulo() -> void:
 func _poner_saludo() -> void:
 	var textos := Contenido.textos_bienvenida()
 	var plantilla: String = textos.get("saludo_inicio", "")
-	_saludo.text = plantilla.format({"nombre": Juego.nombre_para_mostrar(textos.get("nombre_de_reserva", ""))})
-	_saludo.visible = Juego.vio_bienvenida
+	var saludo := plantilla.format({"nombre": Juego.nombre_para_mostrar(textos.get("nombre_de_reserva", ""))})
+	_saludo.text = str(_textos.get("saludo_adorno", "{saludo}")).format({"saludo": saludo})
+	# Sin bienvenida todavía no hay saludo, pero el lugar queda para que el título no salte.
+	_saludo.modulate.a = 1.0 if Juego.vio_bienvenida else 0.0
 
 
 func _armar_mapa() -> void:
 	_mapa = MapaEuropa.new()
 	_mapa.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_mapa.offset_top = 200
-	_mapa.offset_bottom = -356
+	_mapa.offset_top = ALTO_TITULO - 30
+	_mapa.offset_bottom = -ALTO_PANEL + 26
 	add_child(_mapa)
 	_mapa.cargar(Contenido.mapa_europa())
+	_mapa.cargar_fondo(Contenido.mapa_fondo())
 	_mapa.cargar_fronteras(Contenido.fronteras())
 	for b: Dictionary in Contenido.campana():
 		_mapa.agregar_marcador(b.get("id", ""), b.get("lugar", [0, 0]), b.get("rotulo", ""), b.get("rotulo_a_la_izquierda", false))
 	_estados = Campana.estados(_ids_campana(), Juego.mejores)
 	_mapa.poner_estados(_estados)
 	_mapa.batalla_elegida.connect(_elegir_batalla)
+	_mapa.foto_mostrada.connect(_poner_fecha_del_mapa)
 	_mapa.cargar_ejercitos(Contenido.ejercitos())
 	_mapa.ejercito_elegido.connect(_abrir_ficha_ejercito)
 	_mostrar_foto_de_la_guerra()
@@ -153,18 +203,21 @@ func _ids_campana() -> Array:
 	return Contenido.campana().map(func(b: Dictionary) -> String: return b.get("id", ""))
 
 
-## Los iconos redondos del costado derecho, sobre el mapa.
+## Los botones redondos de metal del costado derecho, sobre el mapa.
 func _armar_iconos() -> void:
-	var x := get_viewport_rect().size.x - 120
-	var laboratorio := _boton_icono(Iconos.matraz, func() -> void: get_tree().change_scene_to_file(LABORATORIO))
-	laboratorio.position = Vector2(x, 230)
+	var x := get_viewport_rect().size.x - 114
+	var y := ALTO_TITULO + 12
+	var laboratorio := _boton_icono("matraz", func() -> void: get_tree().change_scene_to_file(LABORATORIO))
+	laboratorio.position = Vector2(x, y)
 	# Un punto dorado si algún país tiene algo para gastar.
 	if _hay_algo_para_gastar():
-		laboratorio.draw.connect(func() -> void: laboratorio.draw_circle(Vector2(76, 14), 10.0, Color(Tema.NEUTRO["acento"])))
-	var fuentes := _boton_icono(Iconos.info, _abrir_info)
-	fuentes.position = Vector2(x, 336)
-	var pruebas := _boton_icono(Iconos.engranaje, _abrir_pruebas)
-	pruebas.position = Vector2(x, 442)
+		laboratorio.draw.connect(func() -> void:
+			laboratorio.draw_circle(Vector2(82, 16), 12.0, Color("#3a2a14"))
+			laboratorio.draw_circle(Vector2(82, 16), 9.0, Color(Tema.NEUTRO["acento"])))
+	var fuentes := _boton_icono("info", _abrir_info)
+	fuentes.position = Vector2(x, y + 108)
+	var pruebas := _boton_icono("engranaje", _abrir_pruebas)
+	pruebas.position = Vector2(x, y + 216)
 
 
 func _hay_algo_para_gastar() -> bool:
@@ -176,54 +229,163 @@ func _hay_algo_para_gastar() -> bool:
 	return false
 
 
-func _boton_icono(dibujo: Callable, al_tocar: Callable) -> Button:
+func _boton_icono(icono: String, al_tocar: Callable) -> Button:
 	var boton := Button.new()
-	boton.flat = true
-	boton.custom_minimum_size = Vector2(88, 88)
-	boton.size = Vector2(88, 88)
+	Marcos.boton_redondo(boton, icono, 96.0)
 	boton.focus_mode = Control.FOCUS_NONE
 	boton.pressed.connect(al_tocar)
 	_iconos.append(boton)
-	boton.draw.connect(func() -> void:
-		var c := boton.size / 2.0
-		boton.draw_circle(c, 42.0, Color(FONDO, 0.85))
-		boton.draw_arc(c, 42.0, 0.0, TAU, 48, Color(1, 1, 1, 0.25), 2.0, true)
-		dibujo.call(boton, c, Color.WHITE))
 	add_child(boton)
 	return boton
 
 
+## El panel de metal de abajo: fecha en un banderín, nombre, bando, objetivo, dificultad y JUGAR.
+## Arriba, sobre el mapa, la cinta de papel con la fecha del mapa.
 func _armar_tarjeta() -> void:
+	_cinta_fecha = PanelContainer.new()
+	_cinta_fecha.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	_cinta_fecha.offset_left = -8
+	_cinta_fecha.offset_right = 380
+	_cinta_fecha.offset_top = -ALTO_PANEL - 50
+	_cinta_fecha.offset_bottom = -ALTO_PANEL + 22
+	_cinta_fecha.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cinta_fecha.add_theme_stylebox_override("panel", Marcos.caja("cinta_clara"))
+	add_child(_cinta_fecha)
+	_texto_cinta = Label.new()
+	_texto_cinta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_texto_cinta.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_texto_cinta.add_theme_font_override("font", Tema.fuente(Tema.FUENTE_TEXTO, 700))
+	_texto_cinta.add_theme_font_size_override("font_size", 25)
+	_texto_cinta.add_theme_color_override("font_color", Color("#3a2a14"))
+	_cinta_fecha.add_child(_texto_cinta)
+	_poner_fecha_del_mapa(_mapa.nombre_de_la_foto())
+
 	_tarjeta = PanelContainer.new()
 	_tarjeta.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	_tarjeta.offset_left = 24
-	_tarjeta.offset_right = -24
-	_tarjeta.offset_top = -344
-	_tarjeta.offset_bottom = -24
+	_tarjeta.offset_left = 6
+	_tarjeta.offset_right = -6
+	_tarjeta.offset_top = -ALTO_PANEL + 8
+	_tarjeta.offset_bottom = -6
+	_tarjeta.add_theme_stylebox_override("panel", Marcos.caja("panel"))
 	add_child(_tarjeta)
 	var columna := VBoxContainer.new()
 	columna.add_theme_constant_override("separation", 6)
 	_tarjeta.add_child(columna)
-	_fecha = Label.new()
-	_fecha.theme_type_variation = "Lugar"
-	columna.add_child(_fecha)
-	_nombre = Label.new()
-	_nombre.theme_type_variation = "Titulo"
-	_nombre.add_theme_font_size_override("font_size", 48)
-	columna.add_child(_nombre)
-	_bando = Label.new()
-	_bando.theme_type_variation = "TextoSuave"
-	_bando.add_theme_font_size_override("font_size", 26)
-	_bando.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	columna.add_child(_bando)
+
+	# La fecha de la batalla en el banderín, con el calendario.
+	var banderin := PanelContainer.new()
+	banderin.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	var caja_banderin := Marcos.caja("banderin")
+	caja_banderin.content_margin_left = 64
+	caja_banderin.content_margin_right = 70
+	banderin.add_theme_stylebox_override("panel", caja_banderin)
+	columna.add_child(banderin)
+	var fila_fecha := HBoxContainer.new()
+	fila_fecha.add_theme_constant_override("separation", 12)
+	banderin.add_child(fila_fecha)
+	fila_fecha.add_child(Marcos.icono("calendario", 32))
+	_fecha = _etiqueta(Tema.fuente(Tema.FUENTE_TEXTO, 700), 24, Marcos.DORADO)
+	fila_fecha.add_child(_fecha)
+
+	# El nombre en grande y, al lado, el bando con su bandera.
+	var fila_nombre := HBoxContainer.new()
+	fila_nombre.add_theme_constant_override("separation", 16)
+	columna.add_child(fila_nombre)
+	_nombre = _etiqueta(Tema.fuente(Tema.FUENTE_TITULO, 800), 50, Color("#eadfc4"))
+	_nombre.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_nombre.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_nombre.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	fila_nombre.add_child(_nombre)
+	var raya := ColorRect.new()
+	raya.color = SEPARADOR
+	raya.custom_minimum_size = Vector2(2, 56)
+	raya.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	fila_nombre.add_child(raya)
+	var marco_bandera := Control.new()
+	marco_bandera.custom_minimum_size = Vector2(52, 52)
+	marco_bandera.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	fila_nombre.add_child(marco_bandera)
+	_bandera_color = ColorRect.new()
+	_bandera_color.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	_bandera_color.offset_left = -20
+	_bandera_color.offset_right = 20
+	_bandera_color.offset_top = -16
+	_bandera_color.offset_bottom = 16
+	marco_bandera.add_child(_bandera_color)
+	_bandera = TextureRect.new()
+	_bandera.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_bandera.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_bandera.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	marco_bandera.add_child(_bandera)
+	var columna_bando := VBoxContainer.new()
+	columna_bando.add_theme_constant_override("separation", -4)
+	columna_bando.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	fila_nombre.add_child(columna_bando)
+	columna_bando.add_child(_etiqueta(Tema.fuente(Tema.FUENTE_TITULO, 700), 22, Marcos.TEXTO_SUAVE,
+			str(_textos.get("bando", "")).to_upper()))
+	_bando = _etiqueta(Tema.fuente(Tema.FUENTE_TEXTO, 600), 26, Marcos.TEXTO_CLARO)
+	columna_bando.add_child(_bando)
+
+	_juegas_con = _etiqueta(Tema.fuente(Tema.FUENTE_TEXTO, 400), 25, Marcos.TEXTO_SUAVE)
+	_juegas_con.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	columna.add_child(_juegas_con)
+
+	# El objetivo con la mira y, a la derecha, la dificultad en estrellas.
+	var fila_objetivo := HBoxContainer.new()
+	fila_objetivo.add_theme_constant_override("separation", 8)
+	columna.add_child(fila_objetivo)
+	fila_objetivo.add_child(Marcos.icono("mira", 30))
+	_objetivo = _etiqueta(Tema.fuente(Tema.FUENTE_TEXTO, 400), 22, Marcos.TEXTO_CLARO)
+	_objetivo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_objetivo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	fila_objetivo.add_child(_objetivo)
+	fila_objetivo.add_child(_etiqueta(Tema.fuente(Tema.FUENTE_TEXTO, 400), 22, Marcos.TEXTO_CLARO, _textos.get("dificultad", "")))
+	for i in 3:
+		var estrella := TextureRect.new()
+		estrella.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		estrella.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		estrella.custom_minimum_size = Vector2(26, 26)
+		estrella.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		fila_objetivo.add_child(estrella)
+		_estrellas.append(estrella)
+
 	var espacio := Control.new()
-	espacio.custom_minimum_size = Vector2(0, 10)
+	espacio.custom_minimum_size = Vector2(0, 4)
 	columna.add_child(espacio)
 	_boton_jugar = Button.new()
-	_boton_jugar.text = _textos.get("jugar", "Jugar")
-	_boton_jugar.custom_minimum_size = Vector2(0, 96)
+	Marcos.boton_dorado(_boton_jugar, 42)
+	_boton_jugar.custom_minimum_size = Vector2(0, 92)
 	_boton_jugar.pressed.connect(_jugar)
+	# Las flechas van pegadas a la palabra, como en la imagen (el ícono de Button se iría al borde).
+	var flechas := Marcos.textura("icono_avanzar")
+	_boton_jugar.draw.connect(func() -> void:
+		var fuente := _boton_jugar.get_theme_font("font")
+		var tamano := _boton_jugar.get_theme_font_size("font_size")
+		var ancho := fuente.get_string_size(_boton_jugar.text, HORIZONTAL_ALIGNMENT_LEFT, -1, tamano).x
+		var hundido := 3.0 if _boton_jugar.is_pressed() else 0.0
+		var lado := Vector2(44, 36)
+		var punto := Vector2(_boton_jugar.size.x / 2.0 - ancho / 2.0 - lado.x - 10.0, (_boton_jugar.size.y - lado.y) / 2.0 - 2.0 + hundido)
+		var tinte := Color(1, 1, 1, 0.45) if _boton_jugar.disabled else Color.WHITE
+		_boton_jugar.draw_texture_rect(flechas, Rect2(punto, lado), false, tinte))
 	columna.add_child(_boton_jugar)
+
+
+func _etiqueta(fuente: Font, tamano: int, color: Color, texto: String = "") -> Label:
+	var etiqueta := Label.new()
+	etiqueta.add_theme_font_override("font", fuente)
+	etiqueta.add_theme_font_size_override("font_size", tamano)
+	etiqueta.add_theme_color_override("font_color", color)
+	etiqueta.text = texto
+	etiqueta.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return etiqueta
+
+
+## La cinta de papel muestra la fecha de la foto del mapa que se está viendo.
+func _poner_fecha_del_mapa(nombre: String) -> void:
+	if _texto_cinta == null:
+		return
+	_texto_cinta.text = nombre
+	_cinta_fecha.visible = not nombre.is_empty()
 
 
 ## Llena la tarjeta con los datos de la batalla (de su propio JSON).
@@ -232,29 +394,61 @@ func _elegir_batalla(id: String) -> void:
 	_mapa.elegir(id)
 	var datos := Contenido.batalla(id)
 	var nombre_bando := ""
+	var color_bando := Color("#8c99a6")
 	for b: Dictionary in datos.get("bandos", []):
 		if b.get("id", "") == datos.get("jugador", ""):
 			nombre_bando = b.get("nombre", "")
+			color_bando = Color(str(b.get("color", "#8c99a6")))
 	_fecha.text = datos.get("fecha", "")
-	_nombre.text = datos.get("nombre", "")
+	_nombre.text = str(datos.get("nombre", "")).to_upper()
+	_bando.text = nombre_bando
+	_poner_bandera(str(datos.get("jugador", "")), color_bando)
 	var plantilla: String = _textos.get("juegas_con", "")
-	_bando.text = plantilla.format({"bando": nombre_bando})
+	_juegas_con.text = plantilla.format({"bando": nombre_bando})
+	_objetivo.text = _texto_objetivo(datos)
+	var dificultad := 0
+	for b: Dictionary in Contenido.campana():
+		if b.get("id", "") == id:
+			dificultad = int(b.get("dificultad", 0))
+	for i in _estrellas.size():
+		_estrellas[i].texture = Marcos.textura("estrella_llena" if i < dificultad else "estrella_vacia")
+		_estrellas[i].visible = dificultad > 0
 	_boton_jugar.disabled = false
-	_boton_jugar.text = _textos.get("jugar", "Jugar")
+	_boton_jugar.text = str(_textos.get("jugar", "Jugar")).to_upper()
 	match _estados.get(id, ""):
 		Campana.GANADA:
-			_boton_jugar.text = _textos.get("jugar_otra_vez", "")
+			_boton_jugar.text = str(_textos.get("jugar_otra_vez", "")).to_upper()
 		Campana.BLOQUEADA:
 			var anterior := Contenido.batalla(Campana.anterior(_ids_campana(), id))
 			var aviso: String = _textos.get("bloqueada", "")
-			_bando.text = aviso.format({"anterior": anterior.get("nombre", "")})
-			_boton_jugar.text = _textos.get("boton_bloqueada", "")
+			_juegas_con.text = aviso.format({"anterior": anterior.get("nombre", "")})
+			_boton_jugar.text = str(_textos.get("boton_bloqueada", "")).to_upper()
 			_boton_jugar.disabled = true
 	# Un pequeño salto para que se note el cambio.
 	_tarjeta.pivot_offset = _tarjeta.size / 2.0
 	var tween := _tarjeta.create_tween()
 	tween.tween_property(_tarjeta, "scale", Vector2(1.03, 1.03), 0.1)
 	tween.tween_property(_tarjeta, "scale", Vector2.ONE, 0.15)
+
+
+## La bandera del bando si hay dibujo (assets/interfaz/bandera_<id>.png); si no, un recuadro de su color.
+func _poner_bandera(id_bando: String, color: Color) -> void:
+	var ruta := "res://assets/interfaz/bandera_%s.png" % id_bando
+	var hay := ResourceLoader.exists(ruta)
+	_bandera.texture = load(ruta) if hay else null
+	_bandera_color.visible = not hay
+	_bandera_color.color = color
+
+
+## «Objetivo: tomar Świecie en 8 turnos», con el lugar de la casilla objetivo de la batalla.
+func _texto_objetivo(datos: Dictionary) -> String:
+	var objetivo: Dictionary = datos.get("objetivo", {})
+	var casilla: Array = objetivo.get("casilla", [])
+	for lugar: Dictionary in datos.get("lugares", []):
+		if lugar.get("casilla", []) == casilla:
+			var plantilla: String = _textos.get("objetivo", "")
+			return plantilla.format({"lugar": lugar.get("nombre", ""), "turnos": int(objetivo.get("turnos", 0))})
+	return ""
 
 
 ## Acerca el mapa al marcador, oscurece la pantalla y abre la batalla.
@@ -273,7 +467,9 @@ func _jugar() -> void:
 	var tween := create_tween().set_parallel()
 	tween.tween_property(_mapa, "scale", Vector2(5, 5), 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 	tween.tween_property(negro, "color:a", 1.0, 0.7).set_ease(Tween.EASE_IN)
-	for otro: Control in [_tarjeta, _titulo, _iconos[0], _iconos[1]]:
+	var a_esconder: Array[Control] = [_tarjeta, _titulo, _cinta_fecha]
+	a_esconder.append_array(_iconos)
+	for otro: Control in a_esconder:
 		tween.tween_property(otro, "modulate:a", 0.0, 0.25)
 	await tween.finished
 	_abrir_batalla(_elegida)
@@ -382,6 +578,8 @@ func _mostrar_interfaz(mostrar: bool) -> void:
 	var tween := create_tween().set_parallel()
 	var controles: Array[Control] = [_tarjeta, _titulo]
 	controles.append_array(_iconos)
+	if not _texto_cinta.text.is_empty():
+		controles.append(_cinta_fecha)
 	for control in controles:
 		control.visible = true
 		tween.tween_property(control, "modulate:a", 1.0 if mostrar else 0.0, 0.3)
@@ -502,12 +700,8 @@ func _abrir_ficha_ejercito(ejercito: Dictionary, pais: Dictionary) -> void:
 	ficha.offset_right = -24
 	ficha.offset_top = _tarjeta.offset_top - 16
 	ficha.offset_bottom = _tarjeta.offset_top - 16
-	# El mismo fondo que las otras tarjetas, con una franja del color del país a la izquierda.
-	var caja := get_theme_stylebox("panel", "PanelContainer").duplicate() as StyleBoxFlat
-	if caja != null:
-		caja.border_width_left = 10
-		caja.border_color = color_pais
-		ficha.add_theme_stylebox_override("panel", caja)
+	# El mismo marco de metal que el panel de la batalla; el color del país va en la fichita.
+	ficha.add_theme_stylebox_override("panel", Marcos.caja("panel"))
 	capa.add_child(ficha)
 
 	var columna := VBoxContainer.new()
@@ -531,22 +725,27 @@ func _abrir_ficha_ejercito(ejercito: Dictionary, pais: Dictionary) -> void:
 	cabeza.add_child(titulos)
 	var nombre_pais := Label.new()
 	nombre_pais.theme_type_variation = "Lugar"
+	nombre_pais.add_theme_color_override("font_color", Marcos.DORADO)
 	nombre_pais.text = str(pais.get("nombre", ""))
 	titulos.add_child(nombre_pais)
 	var nombre := Label.new()
 	nombre.theme_type_variation = "Titulo"
 	nombre.add_theme_font_size_override("font_size", 40)
+	nombre.add_theme_color_override("font_color", Color("#eadfc4"))
 	nombre.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	nombre.text = str(ejercito.get("nombre", ""))
 	titulos.add_child(nombre)
 	var texto := Label.new()
 	texto.add_theme_font_size_override("font_size", 28)
+	texto.add_theme_color_override("font_color", Marcos.TEXTO_CLARO)
 	texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	texto.custom_minimum_size = Vector2(560, 0)
 	texto.text = str(ejercito.get("texto", ""))
 	columna.add_child(texto)
 	var cerrar := Button.new()
-	cerrar.theme_type_variation = "BotonSecundario"
+	Marcos.boton_metal(cerrar)
+	for estado in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
+		cerrar.add_theme_color_override(estado, Marcos.TEXTO_CLARO)
 	cerrar.text = _textos.get("cerrar", "Cerrar")
 	cerrar.custom_minimum_size = Vector2(0, 88)
 	columna.add_child(cerrar)
