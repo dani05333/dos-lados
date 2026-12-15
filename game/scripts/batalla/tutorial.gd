@@ -230,6 +230,8 @@ func _nombre_objetivo() -> String:
 
 ## Un aro dorado que late y una flecha que sube y baja apuntando al lugar.
 class Senal extends Node2D:
+	## Lo que se aplasta el mapa 2D en vertical (igual que mapa_hex.gd).
+	const APLASTADO_2D := 0.59
 	var sigue: Node = null
 	## El punto del mapa que señala, si no sigue a una unidad.
 	var punto: Variant = Vector2.ZERO
@@ -256,7 +258,17 @@ class Senal extends Node2D:
 		var t := Time.get_ticks_msec() / 1000.0
 		var latido := 0.5 + 0.5 * sin(t * TAU / 1.2)
 		if con_aro:
-			draw_arc(Vector2.ZERO, 64.0 + 8.0 * latido, 0.0, TAU, 48, Color(AMARILLO, 0.55 + 0.45 * latido), 7.0, true)
+			var radio := 64.0 + 8.0 * latido
+			var tinta := Color(AMARILLO, 0.55 + 0.45 * latido)
+			if proyectar.is_valid():
+				draw_arc(Vector2.ZERO, radio, 0.0, TAU, 48, tinta, 7.0, true)
+			else:
+				# En el mapa 2D, un hexágono aplastado como las casillas.
+				var puntos := PackedVector2Array()
+				for i in 7:
+					var a := deg_to_rad(60.0 * i)
+					puntos.append(Vector2(cos(a), sin(a) * APLASTADO_2D) * radio)
+				draw_polyline(puntos, tinta, 7.0, true)
 		if con_flecha:
 			# La flecha queda arriba del punto y apunta hacia abajo (o al revés).
 			var lado := 1.0 if hacia_arriba else -1.0

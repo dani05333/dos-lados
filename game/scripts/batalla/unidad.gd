@@ -1,8 +1,8 @@
 extends Node2D
-## Una unidad en el mapa: una ficha redonda con su dibujo (tanque, soldados, cañón, jinetes),
-## del arte de assets/batalla/, y una barra de vida abajo.
-## Las fichas alemanas tienen base gris y las polacas, verde oliva. Los demás países usan una
-## de las dos con la base teñida del color de su bando (ver _armar_dibujo).
+## Una unidad en el mapa: una base hexagonal (como las casillas) con su figura encima
+## (tanque, soldados, cañón, jinetes), del arte de assets/batalla/, y una barra de vida abajo.
+## Las bases alemanas son grises y las polacas, verde oliva. Los demás países usan las figuras
+## de uno de los dos, con la base del color de su bando (ver _armar_dibujo).
 ## Al atacar, cada arma se anima distinto (ver embestir).
 
 const Hex = preload("res://scripts/reglas/hex.gd")
@@ -12,12 +12,18 @@ const Efectos = preload("res://scripts/batalla/efectos_2d.gd")
 
 const SEGUNDOS_POR_CASILLA := 0.16
 const AMARILLO := Color("#ffd34d")
-## Escala de las imágenes de fichas (miden 238 px de ancho; en el mapa, unos 104).
+## Escala de las imágenes de figuras (miden 238 px de ancho; en el mapa, unos 104).
 const ESCALA := 0.44
-## Punto de la imagen que va en el centro de la casilla: el centro de la base.
+## Punto de la imagen que va en el centro de la casilla: donde estaba el centro de la ficha redonda.
 const ANCLA := Vector2(118.8, 169.2)
-## Medio ancho y medio alto de la base en el mapa (para el aro que brilla).
-const BASE := Vector2(52, 31)
+## Radio de la base hexagonal (hasta el borde de afuera) y alto de su costado.
+const RADIO_BASE := 50.0
+const ALTO_BASE := 7.0
+## Colores de la base de cada juego de fichas (los mismos de las fichas de Gemini).
+const COLOR_BASE := {"de": Color("#626f79"), "pl": Color("#959454")}
+const COLOR_ARO := Color("#b8433a")
+const COLOR_ARO_CLARO := Color("#f3eee2")
+const COLOR_CONTORNO := Color("#2b2620")
 
 ## Juego de fichas de cada bando: «de» (gris) o «pl» (oliva). Los que no están usan «pl».
 const JUEGO_DE_FICHAS := {"de": "de", "a": "de", "fi": "de", "pl": "pl", "b": "pl", "su": "pl", "fr": "pl"}
@@ -87,9 +93,14 @@ var agotada: bool = false:
 		agotada = valor
 		if _material != null:
 			_material.set_shader_parameter("gris", 0.75 if agotada else 0.0)
+			_matizar_peana()
 
 ## El dibujo de la ficha (se mueve solo él al saltar o retroceder; la unidad queda en su casilla).
 var _dibujo: Sprite2D
+## La base hexagonal y la figura juntas: esto es lo que salta, retrocede o carga.
+var _ficha: Node2D
+var _peana: Node2D
+var _color_cara := Color.GRAY
 var _material: ShaderMaterial
 var _barra: Node2D
 var _imagen: String = ""
@@ -118,15 +129,26 @@ func _armar_dibujo() -> void:
 		_shader.code = SHADER
 	_material = ShaderMaterial.new()
 	_material.shader = _shader
-	_material.set_shader_parameter("mascara", load("res://assets/batalla/ficha_%s_base.png" % _imagen))
+	_material.set_shader_parameter("mascara", load("res://assets/batalla/figura_%s_base.png" % _imagen))
 	_material.set_shader_parameter("tinte", color)
 	_material.set_shader_parameter("cuanto_tinte", 1.0 if bando in TENIDOS else 0.0)
+	# La cara de la base: el color del juego de fichas o, si se tiñe, el del bando (con la
+	# misma cuenta que hace el shader con lo que queda de base en la figura).
+	_color_cara = COLOR_BASE[juego]
+	if bando in TENIDOS:
+		var luz := _color_cara.get_luminance()
+		_color_cara = Color(color * (0.35 + 1.1 * luz), 1.0)
+	_ficha = Node2D.new()
+	add_child(_ficha)
+	_peana = Node2D.new()
+	_peana.draw.connect(_dibujar_peana)
+	_ficha.add_child(_peana)
 	_dibujo = Sprite2D.new()
-	_dibujo.texture = load("res://assets/batalla/ficha_%s.png" % _imagen)
+	_dibujo.texture = load("res://assets/batalla/figura_%s.png" % _imagen)
 	_dibujo.centered = false
 	_dibujo.scale = Vector2(ESCALA, ESCALA)
 	_dibujo.material = _material
-	add_child(_dibujo)
+	_ficha.add_child(_dibujo)
 	_mirar(true)
 	_barra = Node2D.new()
 	_barra.draw.connect(_dibujar_barra)
@@ -168,7 +190,7 @@ func mover_por(camino: Array[Vector2i], _radio: float = 0.0) -> void:
 
 
 func _saltito(p: float) -> void:
-	_dibujo.position.y = -10.0 * sin(p * PI) * (0.6 if tipo.get("id", "") in ["tanque", "artilleria"] else 1.0)
+	_ficha.position.y = -10.0 * sin(p * PI) * (0.6 if tipo.get("id", "") in ["tanque", "artilleria"] else 1.0)
 
 
 func vida_maxima() -> int:
@@ -240,24 +262,24 @@ func _fuego_infanteria(frente: Vector2, blanco: Vector2) -> void:
 
 ## Carga a caballo: galopa casi hasta el enemigo, brillo de las lanzas, polvo, y vuelve.
 func _carga(hacia: Vector2) -> void:
-	var inicio := _dibujo.position
+	var inicio := _ficha.position
 	var golpe := (hacia - position) * 0.7
 	Efectos.polvo(get_parent(), position, 2)
 	var ida := create_tween()
-	ida.tween_property(_dibujo, "position", inicio + golpe, 0.2).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	ida.tween_property(_ficha, "position", inicio + golpe, 0.2).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	await ida.finished
 	Efectos.destello(get_parent(), position + golpe + Vector2(0, -40))
 	Efectos.polvo(get_parent(), hacia, 3)
 	# La vuelta no se espera: el daño se ve mientras regresa.
 	var vuelta := create_tween()
-	vuelta.tween_property(_dibujo, "position", inicio, 0.3).set_ease(Tween.EASE_OUT)
+	vuelta.tween_property(_ficha, "position", inicio, 0.3).set_ease(Tween.EASE_OUT)
 
 
 ## El arma retrocede con el disparo y vuelve a su lugar.
 func _retroceso(frente: Vector2, cuanto: float) -> void:
 	var tween := create_tween()
-	tween.tween_property(_dibujo, "position", -frente * cuanto, 0.05).set_ease(Tween.EASE_OUT)
-	tween.tween_property(_dibujo, "position", Vector2.ZERO, 0.25).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(_ficha, "position", -frente * cuanto, 0.05).set_ease(Tween.EASE_OUT)
+	tween.tween_property(_ficha, "position", Vector2.ZERO, 0.25).set_ease(Tween.EASE_IN_OUT)
 
 
 ## Recibe daño: destello blanco, tiembla y muestra el número flotando.
@@ -267,14 +289,25 @@ func recibir(dano: int) -> void:
 	tween.tween_method(_destello, 0.85, 0.0, 0.3)
 	var temblor := create_tween()
 	for i in 4:
-		temblor.tween_property(_dibujo, "position", Vector2(7 if i % 2 == 0 else -7, 0), 0.04)
-	temblor.tween_property(_dibujo, "position", Vector2.ZERO, 0.04)
+		temblor.tween_property(_ficha, "position", Vector2(7 if i % 2 == 0 else -7, 0), 0.04)
+	temblor.tween_property(_ficha, "position", Vector2.ZERO, 0.04)
 	if dano > 0:
 		_numero_flotante("-%d" % dano, Color("#ff6b5a"))
 
 
 func _destello(valor_destello: float) -> void:
 	_material.set_shader_parameter("destello", valor_destello)
+	_matizar_peana(valor_destello)
+
+
+## La base acompaña a la figura: más clara en el destello y gris si está agotada o muere.
+func _matizar_peana(valor_destello: float = 0.0, gris: float = -1.0) -> void:
+	if _peana == null:
+		return
+	if gris < 0.0:
+		gris = 0.75 if agotada else 0.0
+	var tono := Color.WHITE.lerp(Color(0.62, 0.62, 0.62), gris)
+	_peana.modulate = tono.lerp(Color(2.2, 2.2, 2.2), valor_destello)
 
 
 func muerta() -> bool:
@@ -286,9 +319,10 @@ func morir() -> void:
 	Efectos.explosion(get_parent(), position + Vector2(0, -10), false)
 	Efectos.humo(get_parent(), position + Vector2(0, -10), 4, 1.2)
 	_material.set_shader_parameter("gris", 0.9)
+	_matizar_peana(0.0, 0.9)
 	var tween := create_tween().set_parallel()
 	tween.tween_property(self, "modulate:a", 0.0, 0.5).set_delay(0.15)
-	tween.tween_property(_dibujo, "position:y", 14.0, 0.5).set_delay(0.15)
+	tween.tween_property(_ficha, "position:y", 14.0, 0.5).set_delay(0.15)
 	tween.tween_property(self, "scale", Vector2(0.8, 0.8), 0.5).set_delay(0.15)
 	await tween.finished
 	queue_free()
@@ -321,28 +355,61 @@ func _process(_delta: float) -> void:
 	queue_redraw()
 
 
-## El aro debajo de la ficha: dorado fijo si está elegida, dorado que late si está lista.
+## El borde que brilla alrededor de la base: dorado fijo si está elegida, dorado que late si está lista.
 func _draw() -> void:
 	if elegida:
-		_elipse(BASE + Vector2(6, 5), Color(AMARILLO, 0.95), 7.0)
+		_borde_hex(RADIO_BASE + 7.0, Color(AMARILLO, 0.95), 6.0)
 	elif lista:
 		var latido := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 1000.0 * TAU / 1.5)
-		_elipse(BASE + Vector2(5, 4) + Vector2(3, 2) * latido, Color(AMARILLO, 0.35 + 0.55 * latido), 6.0)
+		_borde_hex(RADIO_BASE + 5.0 + 3.0 * latido, Color(AMARILLO, 0.35 + 0.55 * latido), 5.0)
 
 
-func _elipse(radios: Vector2, tinta: Color, grosor: float) -> void:
+## Las 6 esquinas de un hexágono aplastado como las casillas, centrado en la unidad.
+static func _hexagono(radio: float, abajo: float = 0.0) -> PackedVector2Array:
 	var puntos := PackedVector2Array()
-	for i in 41:
-		var a := TAU * i / 40.0
-		puntos.append(Vector2(cos(a) * radios.x, sin(a) * radios.y + 6.0))
+	for i in 6:
+		var a := deg_to_rad(60.0 * i)
+		puntos.append(Vector2(cos(a) * radio, sin(a) * radio * MapaHex.APLASTADO + abajo))
+	return puntos
+
+
+func _borde_hex(radio: float, tinta: Color, grosor: float) -> void:
+	var puntos := _hexagono(radio, ALTO_BASE * 0.5)
+	puntos.append(puntos[0])
 	draw_polyline(puntos, Color(0, 0, 0, tinta.a * 0.4), grosor + 3.0, true)
 	draw_polyline(puntos, tinta, grosor, true)
+
+
+## La base: un hexágono con costado, aro rojo y blanco, y la cara del color del bando
+## (dibujada como las fichas de Gemini).
+func _dibujar_peana() -> void:
+	var afuera := _hexagono(RADIO_BASE)
+	# Sombra en el suelo.
+	_peana.draw_colored_polygon(_hexagono(RADIO_BASE + 2.0, ALTO_BASE + 3.0), Color(0, 0, 0, 0.28))
+	# Costado: los tres lados de adelante, bajados.
+	var costado := PackedVector2Array([afuera[0], afuera[1], afuera[2], afuera[3]])
+	for i in [3, 2, 1, 0]:
+		costado.append(afuera[i] + Vector2(0, ALTO_BASE))
+	_peana.draw_colored_polygon(costado, _color_cara.darkened(0.45))
+	_peana.draw_colored_polygon(PackedVector2Array([afuera[0], afuera[1], afuera[1] + Vector2(0, ALTO_BASE), afuera[0] + Vector2(0, ALTO_BASE)]), _color_cara.darkened(0.6))
+	costado.append(costado[0])
+	_peana.draw_polyline(costado, COLOR_CONTORNO, 2.0, true)
+	# Cara de arriba: aro rojo, aro claro y la cara.
+	_peana.draw_colored_polygon(afuera, COLOR_ARO)
+	_peana.draw_colored_polygon(_hexagono(RADIO_BASE - 4.0), COLOR_ARO_CLARO)
+	_peana.draw_colored_polygon(_hexagono(RADIO_BASE - 6.5), _color_cara)
+	var borde := afuera.duplicate()
+	borde.append(borde[0])
+	_peana.draw_polyline(borde, COLOR_CONTORNO, 2.5, true)
+	var cara := _hexagono(RADIO_BASE - 6.5)
+	cara.append(cara[0])
+	_peana.draw_polyline(cara, Color(COLOR_CONTORNO, 0.5), 1.2, true)
 
 
 ## Barra de vida abajo de la ficha.
 func _dibujar_barra() -> void:
 	var maximo := float(tipo.get("vida", 10))
-	var barra := Rect2(-30, BASE.y + 12, 60, 7)
+	var barra := Rect2(-30, RADIO_BASE * 0.87 * MapaHex.APLASTADO + ALTO_BASE + 6.0, 60, 7)
 	_barra.draw_rect(barra.grow(2.0), Color(0.08, 0.09, 0.1, 0.8))
 	var verde := Color("#7bd36b") if vida / maximo > 0.5 else Color("#e5b83d")
 	_barra.draw_rect(Rect2(barra.position, Vector2(barra.size.x * vida / maximo, barra.size.y)), verde)
