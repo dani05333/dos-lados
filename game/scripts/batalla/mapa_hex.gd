@@ -11,8 +11,11 @@ const Hex = preload("res://scripts/reglas/hex.gd")
 const Tema = preload("res://scripts/tema.gd")
 
 const RADIO := 56.0
-## Las unidades van encima de los nombres de lugares, que van encima de árboles y casas.
+## Los nombres de lugares van encima de árboles y casas, y debajo de las unidades.
 const Z_UNIDADES := 2
+const Z_ROTULOS := 1
+## Si hay una unidad en un lugar con nombre, el nombre baja hasta debajo de su barra de vida.
+const ROTULO_BAJO_UNIDAD := 54.0
 ## Cuánto se aplasta el mapa en vertical. Es el mismo ángulo de las casillas del arte.
 const APLASTADO := 0.59
 ## Alto del borde de tierra que se ve en el frente del mapa.
@@ -54,6 +57,9 @@ var terrenos: Dictionary = {}
 var lugares: Array = []
 var _fuente: Font
 var _rotulos: Node2D
+## La capa de unidades y objetos (ver poner_objetos) y las casillas con una unidad encima.
+var _capa: Node2D
+var _ocupadas: Dictionary = {}
 ## El acercamiento de la cámara. Los nombres se dibujan más grandes cuando el mapa se aleja,
 ## para verse siempre de TAMANO_ROTULO píxeles en la pantalla.
 var zoom_camara: float = 1.0:
@@ -96,13 +102,12 @@ func cargar(batalla: Dictionary, tipos_de_terreno: Dictionary) -> void:
 	terrenos = tipos_de_terreno
 	lugares = batalla.get("lugares", [])
 	_fuente = Tema.fuente(Tema.FUENTE_TEXTO, 700)
-	# Los nombres van en una capa propia, encima del terreno y de los objetos pero debajo de
-	# las unidades: las unidades siempre se ven enteras (los nombres podrían taparlas).
+	# Los nombres van en una capa propia, debajo de las unidades. Para que una unidad parada
+	# en el lugar no tape su nombre, el nombre baja hasta debajo de ella (ver _process).
 	if _rotulos == null:
 		_rotulos = Node2D.new()
 		_rotulos.draw.connect(_dibujar_lugares)
-		# Encima de los árboles y casas (z 0), debajo de las unidades (Z_UNIDADES).
-		_rotulos.z_index = 1
+		_rotulos.z_index = Z_ROTULOS
 		add_child(_rotulos)
 	_rotulos.queue_redraw()
 	queue_redraw()
@@ -187,7 +192,9 @@ func _draw() -> void:
 	for c: Vector2i in alcance:
 		draw_colored_polygon(esquinas_vista(c, RADIO - 4), COLOR_ALCANCE)
 	if dentro(objetivo):
-		_dibujar_aro(centro_vista(objetivo), RADIO - 12, COLOR_OBJETIVO, 4.0)
+		var aro := esquinas_vista(objetivo, RADIO - 8)
+		aro.append(aro[0])
+		draw_polyline(aro, COLOR_OBJETIVO, 4.0, true)
 	for c: Vector2i in blancos:
 		var aro := esquinas_vista(c, RADIO - 4)
 		draw_colored_polygon(aro, Color(COLOR_BLANCO, 0.3))
@@ -283,52 +290,137 @@ func _dibujar_pantano(c: Vector2) -> void:
 		draw_line(c + d, c + d + Vector2(4, -10), Color("#4d6a2c"), 2.0, true)
 
 
-## Los ríos son una cinta que une los centros de las casillas de río vecinas.
+## Los ríos: en cada casilla de río, el agua entra por el medio de un lado y sale por el
+## medio de otro, con una curva que pasa por el centro. Así el río corre seguido de casilla
+## en casilla. Si tres casillas de río se tocan entre sí, se une solo una vez cada una (para
+## que no se armen triángulos). Un río que llega al borde del mapa sigue hasta el borde (y
+## cae por el borde de tierra si es el de abajo); uno que llega a un lago entra en él.
 func _dibujar_rios() -> void:
-	var tramos: Array = []
-	var sueltos: Array[Vector2] = []
+	var curvas := _curvas_de_rios()
+	var puntas: Array[Vector2] = []
+	for curva: PackedVector2Array in curvas:
+		puntas.append(curva[0])
+		puntas.append(curva[curva.size() - 1])
+	# Donde el río cae por el borde de tierra de abajo, el agua llega justo hasta el final.
+	var cascadas: Array[PackedVector2Array] = []
+	for p in puntas:
+		if _casilla_debajo_fuera(p):
+			cascadas.append(PackedVector2Array([p, p + Vector2(0, ALTO_MURO)]))
+	for paso: Array in [[30.0, COLOR_AGUA_BORDE], [22.0, COLOR_AGUA]]:
+		var grosor: float = paso[0]
+		var tinta: Color = paso[1]
+		for curva: PackedVector2Array in curvas:
+			draw_polyline(curva, tinta, grosor, true)
+		for p in puntas:
+			draw_circle(p, grosor / 2.0, tinta, true, -1.0, true)
+		for cascada in cascadas:
+			draw_polyline(cascada, tinta, grosor, true)
+	# Reflejos: rayitas claras a lo largo del agua.
+	for curva: PackedVector2Array in curvas:
+		for i in range(2, curva.size() - 2, 5):
+			var dir := (curva[i + 1] - curva[i - 1]).normalized()
+			var lado := Vector2(-dir.y, dir.x) * 4.0
+			draw_line(curva[i] - dir * 5.0 + lado, curva[i] + dir * 5.0 + lado, COLOR_AGUA_CLARA, 2.0, true)
+
+
+## Las curvas de agua de todos los ríos, ya aplastadas para la vista.
+func _curvas_de_rios() -> Array[PackedVector2Array]:
+	var rios: Array[Vector2i] = []
 	for y in alto:
 		for x in ancho:
-			var c := Vector2i(x, y)
-			if _id_terreno(c) != "rio":
-				continue
-			var tiene := false
-			for v in Hex.vecinos(c):
-				var otro := _id_terreno(v)
-				if otro != "rio" and otro != "lago":
-					continue
-				tiene = true
-				if otro == "lago":
-					tramos.append([centro_vista(c), centro_vista(c).lerp(centro_vista(v), 0.6)])
-				elif v.y * ancho + v.x > y * ancho + x:
-					# Cada tramo entre dos ríos, una sola vez.
-					tramos.append([centro_vista(c), centro_vista(v)])
-			if not tiene:
-				sueltos.append(centro_vista(c))
-	for paso: Array in [[30.0, COLOR_AGUA_BORDE], [24.0, COLOR_AGUA]]:
-		var grosor: float = paso[0]
-		var color: Color = paso[1]
-		for t: Array in tramos:
-			draw_line(t[0], t[1], color, grosor, true)
-			draw_circle(t[0], grosor / 2.0, color, true, -1.0, true)
-			draw_circle(t[1], grosor / 2.0, color, true, -1.0, true)
-		for s in sueltos:
-			draw_circle(s, grosor * 0.8, color, true, -1.0, true)
-	# Reflejos.
+			if _id_terreno(Vector2i(x, y)) == "rio":
+				rios.append(Vector2i(x, y))
+	# Tramos entre ríos vecinos, sin cerrar vueltas (como un árbol): primero los de las
+	# casillas con menos vecinos de río, que son los que siguen el curso del río.
+	var vecinos_rio: Dictionary = {}
+	for c in rios:
+		var lista: Array[Vector2i] = []
+		for v in Hex.vecinos(c):
+			if _id_terreno(v) == "rio":
+				lista.append(v)
+		vecinos_rio[c] = lista
+	var tramos: Array = []
+	for c in rios:
+		for v: Vector2i in vecinos_rio[c]:
+			if v.y * ancho + v.x > c.y * ancho + c.x:
+				tramos.append([c, v])
+	tramos.sort_custom(func(t1: Array, t2: Array) -> bool:
+		var a1: int = vecinos_rio[t1[0]].size() + vecinos_rio[t1[1]].size()
+		var a2: int = vecinos_rio[t2[0]].size() + vecinos_rio[t2[1]].size()
+		return a1 < a2)
+	var grupo: Dictionary = {}
+	for c in rios:
+		grupo[c] = c
+	var puertas: Dictionary = {}
+	for c in rios:
+		puertas[c] = []
 	for t: Array in tramos:
-		var a: Vector2 = t[0]
-		var b: Vector2 = t[1]
-		var m := a.lerp(b, 0.5)
-		var dir := (b - a).normalized() * 6.0
-		draw_line(m - dir + Vector2(0, -3), m + dir + Vector2(0, -3), COLOR_AGUA_CLARA, 2.0, true)
+		var g1: Vector2i = _raiz(grupo, t[0])
+		var g2: Vector2i = _raiz(grupo, t[1])
+		if g1 == g2:
+			continue
+		grupo[g1] = g2
+		var medio := (Hex.centro(t[0], RADIO) + Hex.centro(t[1], RADIO)) * 0.5
+		puertas[t[0]].append(medio)
+		puertas[t[1]].append(medio)
+	# Lagos y bordes del mapa.
+	for c in rios:
+		var centro := Hex.centro(c, RADIO)
+		for v in Hex.vecinos(c):
+			if _id_terreno(v) == "lago":
+				puertas[c].append(centro.lerp(Hex.centro(v, RADIO), 0.65))
+		if puertas[c].size() >= 2:
+			continue
+		# Un extremo del río: si está en el borde del mapa, sigue hasta el borde, del lado
+		# más opuesto a por donde llega el agua.
+		var llega: Vector2 = (puertas[c][0] - centro).normalized() if puertas[c].size() == 1 else Vector2.ZERO
+		var mejor := Vector2i(-99, -99)
+		var mejor_valor := 2.0
+		for v in Hex.vecinos(c):
+			if dentro(v):
+				continue
+			var valor := (Hex.centro(v, RADIO) - centro).normalized().dot(llega)
+			if valor < mejor_valor:
+				mejor_valor = valor
+				mejor = v
+		if mejor != Vector2i(-99, -99) and mejor_valor < 0.6:
+			puertas[c].append((centro + Hex.centro(mejor, RADIO)) * 0.5)
+	var curvas: Array[PackedVector2Array] = []
+	for c in rios:
+		var centro := Hex.centro(c, RADIO)
+		var lista: Array = puertas[c]
+		if lista.size() == 2:
+			curvas.append(_curva(lista[0], centro, lista[1]))
+		else:
+			# Nacimiento, cruce de ríos o casilla de río suelta: cada puerta va al centro.
+			for p: Vector2 in lista:
+				curvas.append(_curva(p, centro.lerp(p, 0.3), centro))
+			if lista.is_empty():
+				curvas.append(_curva(centro + Vector2(-RADIO * 0.4, 0), centro, centro + Vector2(RADIO * 0.4, 0)))
+	return curvas
 
 
-func _dibujar_aro(c: Vector2, radio: float, color: Color, grosor: float) -> void:
-	var aro := PackedVector2Array()
-	for i in 33:
-		var a := TAU * i / 32.0
-		aro.append(c + Vector2(cos(a), sin(a) * APLASTADO) * radio)
-	draw_polyline(aro, color, grosor, true)
+## Si un punto (ya aplastado) está en un lado de abajo del mapa, donde se ve el borde de tierra.
+func _casilla_debajo_fuera(p: Vector2) -> bool:
+	var arriba := casilla_en(p + Vector2(0, -4))
+	var abajo := casilla_en(p + Vector2(0, 4))
+	return dentro(arriba) and not dentro(abajo)
+
+
+static func _raiz(grupo: Dictionary, c: Vector2i) -> Vector2i:
+	while grupo[c] != c:
+		c = grupo[c]
+	return c
+
+
+## Curva suave de «desde» a «hasta» que pasa cerca de «por», aplastada para la vista.
+static func _curva(desde: Vector2, por: Vector2, hasta: Vector2) -> PackedVector2Array:
+	var puntos := PackedVector2Array()
+	for i in 13:
+		var t := i / 12.0
+		var p := desde * (1.0 - t) * (1.0 - t) + por * 2.0 * t * (1.0 - t) + hasta * t * t
+		puntos.append(Vector2(p.x, p.y * APLASTADO))
+	return puntos
 
 
 # --- Objetos que sobresalen (árboles, casas, bandera) ---------------------------------
@@ -337,6 +429,7 @@ func _dibujar_aro(c: Vector2, radio: float, color: Color, grosor: float) -> void
 ## con las unidades. Cada objeto queda un pelito más atrás que el centro de su casilla:
 ## así una unidad parada ahí se dibuja encima.
 func poner_objetos(capa: Node2D) -> void:
+	_capa = capa
 	var con_nombre: Dictionary = {}
 	for lugar: Dictionary in lugares:
 		var c: Array = lugar.get("casilla", [0, 0])
@@ -380,6 +473,20 @@ func _objeto(capa: Node2D, casilla: Vector2i, textura: Texture2D, desplazado: Ve
 
 # --- Nombres de lugares ------------------------------------------------------------
 
+## Si cambiaron las casillas con unidades, vuelve a acomodar los nombres.
+func _process(_delta: float) -> void:
+	if _capa == null:
+		return
+	var ahora: Dictionary = {}
+	for hijo in _capa.get_children():
+		var c: Variant = hijo.get("casilla")
+		if c is Vector2i and not hijo.is_queued_for_deletion():
+			ahora[c] = true
+	if ahora != _ocupadas:
+		_ocupadas = ahora
+		_rotulos.queue_redraw()
+
+
 ## El nombre de cada lugar, sobre el borde de abajo de su casilla, en una etiqueta oscura.
 ## Se ve siempre del mismo tamaño en la pantalla, aunque se aleje o acerque el mapa.
 func _dibujar_lugares() -> void:
@@ -390,10 +497,13 @@ func _dibujar_lugares() -> void:
 	var puestas: Array[Rect2] = []
 	for lugar: Dictionary in lugares:
 		var c: Array = lugar.get("casilla", [0, 0])
-		var centro := centro_vista(Vector2i(int(c[0]), int(c[1])))
+		var casilla := Vector2i(int(c[0]), int(c[1]))
+		var centro := centro_vista(casilla)
 		var nombre: String = lugar.get("nombre", "")
 		var medida := _fuente.get_string_size(nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, tamano_letra)
 		var caja := Rect2(centro + Vector2(-medida.x / 2.0, RADIO * 0.87 * APLASTADO - medida.y / 2.0) - margen, medida + margen * 2.0)
+		if _ocupadas.has(casilla):
+			caja.position.y = centro.y + ROTULO_BAJO_UNIDAD
 		# Que no se salga por los costados del mapa (por ejemplo, un lugar en la última columna).
 		caja.position.x = clampf(caja.position.x, 0.0, maxf(0.0, tamano().x - caja.size.x))
 		# Si choca con un nombre ya puesto, baja hasta quedar libre.
