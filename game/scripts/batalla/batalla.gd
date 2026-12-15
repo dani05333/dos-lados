@@ -22,6 +22,7 @@ const Tutorial = preload("res://scripts/batalla/tutorial.gd")
 const FichaUnidad = preload("res://scripts/batalla/ficha_unidad.gd")
 const ContadorTurno = preload("res://scripts/batalla/contador_turno.gd")
 const TarjetaFinal = preload("res://scripts/batalla/tarjeta_final.gd")
+const AjustesSonido = preload("res://scripts/ajustes_sonido.gd")
 const Marcos = preload("res://scripts/marcos.gd")
 const Iconos = preload("res://scripts/iconos.gd")
 
@@ -93,6 +94,8 @@ func _ready() -> void:
 		id_batalla = Juego.batalla
 	_datos = Contenido.batalla(id_batalla)
 	_textos = _datos.get("textos", {})
+	# Cada país puede tener su música (assets/sonido/musica/batalla_de.ogg...); si no, la general.
+	Sonido.musica("batalla_" + str(_datos.get("jugador", "")), "batalla")
 	_textos_generales = Contenido.textos_batalla()
 	var objetivo: Dictionary = _datos.get("objetivo", {})
 	var lugar: Array = objetivo.get("casilla", [-1, -1])
@@ -410,6 +413,21 @@ func _armar_hud() -> void:
 
 	_avisos = Avisos.new()
 	_hud.add_child(_avisos)
+
+	# El sonido, al lado del diario: abre la ventanita de volumen. (Debajo está el objetivo.)
+	var sonido := Button.new()
+	Marcos.boton_metal(sonido)
+	sonido.custom_minimum_size = Vector2(88, 88)
+	sonido.position = Vector2(128, 128)
+	var con_sonido := Marcos.textura("icono_sonido")
+	var sin_sonido := Marcos.textura("icono_sin_sonido")
+	sonido.draw.connect(func() -> void:
+		var dibujo := sin_sonido if Sonido.en_silencio() else con_sonido
+		var hundido := 2.0 if sonido.is_pressed() else 0.0
+		sonido.draw_texture_rect(dibujo, Rect2(Vector2(16, 16 + hundido), Vector2(56, 56)), false))
+	Sonido.volumen_cambio.connect(sonido.queue_redraw)
+	sonido.pressed.connect(func() -> void: add_child(AjustesSonido.new()))
+	_hud.add_child(sonido)
 
 	# El diario, debajo del botón de volver.
 	_panel_diario = PanelDiario.new()
@@ -759,6 +777,7 @@ func _terminar(victoria: bool) -> void:
 	_anotar(textos.get("victoria" if victoria else "derrota", ""), _textos_generales.get("diario", {}).get("final", ""), Diario.FINAL)
 	if victoria:
 		_dar_recompensa()
+	Sonido.fanfarria("victoria" if victoria else "derrota")
 
 	var palabras: Dictionary = _textos_generales.get("final", {})
 	var destruidas := 0

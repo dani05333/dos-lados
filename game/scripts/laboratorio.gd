@@ -35,6 +35,7 @@ var _desplazable_hojas: Control
 func _ready() -> void:
 	theme = Tema.crear(Tema.NEUTRO)
 	_textos = Contenido.textos_laboratorio()
+	Sonido.musica("laboratorio")
 	_datos_mejoras = Contenido.mejoras()
 	Juego.cargar()
 

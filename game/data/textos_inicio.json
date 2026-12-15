@@ -37,5 +37,11 @@
   },
   "bando": "Bando:",
   "objetivo": "Objetivo: tomar {lugar} en {turnos} turnos",
-  "dificultad": "Dificultad:"
+  "dificultad": "Dificultad:",
+  "sonido": {
+    "titulo": "Sonido",
+    "musica": "Música",
+    "efectos": "Efectos",
+    "listo": "Listo"
+  }
 }

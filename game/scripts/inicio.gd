@@ -16,6 +16,7 @@ const Introduccion = preload("res://scripts/inicio/introduccion.gd")
 const EjercitoEnMapa = preload("res://scripts/inicio/ejercito_en_mapa.gd")
 const Ejercitos = preload("res://scripts/reglas/ejercitos.gd")
 const Marcos = preload("res://scripts/marcos.gd")
+const AjustesSonido = preload("res://scripts/ajustes_sonido.gd")
 
 const BATALLA := "res://scenes/batalla/batalla.tscn"
 const LABORATORIO := "res://scenes/laboratorio.tscn"
@@ -56,6 +57,7 @@ func _ready() -> void:
 	theme = Tema.crear(Tema.NEUTRO)
 	Juego.cargar()
 	_textos = Contenido.textos_inicio()
+	Sonido.musica("inicio")
 
 	var fondo := ColorRect.new()
 	fondo.color = FONDO
@@ -237,6 +239,8 @@ func _armar_iconos() -> void:
 	fuentes.position = Vector2(x, y + 108)
 	var pruebas := _boton_icono("engranaje", _abrir_pruebas)
 	pruebas.position = Vector2(x, y + 216)
+	var sonido := _boton_icono("sonido", func() -> void: add_child(AjustesSonido.new()))
+	sonido.position = Vector2(x, y + 324)
 
 
 func _hay_algo_para_gastar() -> bool:

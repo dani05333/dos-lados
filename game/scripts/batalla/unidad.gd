@@ -186,10 +186,21 @@ func mover_por(camino: Array[Vector2i], _radio: float = 0.0) -> void:
 	for c in camino:
 		var destino := MapaHex.centro_vista(c)
 		tween.tween_callback(mirar_hacia.bind(destino))
+		tween.tween_callback(_sonar_paso)
 		tween.tween_property(self, "position", destino, SEGUNDOS_POR_CASILLA)
 		tween.parallel().tween_method(_saltito, 0.0, 1.0, SEGUNDOS_POR_CASILLA)
 	casilla = camino[-1]
 	await tween.finished
+
+
+## Pasos de soldados, cascos de caballo u orugas, según la unidad.
+func _sonar_paso() -> void:
+	if tipo.get("id", "") in ["tanque", "artilleria"] or _imagen == "de_blindado":
+		Sonido.efecto("orugas", -4.0)
+	elif tipo.get("id", "") == "caballeria":
+		Sonido.efecto("galope", -8.0)
+	else:
+		Sonido.efecto("pasos", -4.0)
 
 
 func _saltito(p: float) -> void:
@@ -230,9 +241,11 @@ func embestir(hacia: Vector2) -> void:
 func _disparo_tanque(frente: Vector2, blanco: Vector2) -> void:
 	var boca := position + frente * 40.0 + Vector2(0, -16)
 	_retroceso(frente, 7.0)
+	Sonido.efecto("canon")
 	Efectos.fogonazo(get_parent(), boca, 1.1)
 	Efectos.humo(get_parent(), boca, 1, 0.6)
 	await Efectos.proyectil(get_parent(), boca, blanco, 0.16)
+	Sonido.efecto("explosion", -2.0)
 	Efectos.explosion(get_parent(), blanco, false)
 
 
@@ -240,10 +253,13 @@ func _disparo_tanque(frente: Vector2, blanco: Vector2) -> void:
 func _disparo_artilleria(frente: Vector2, blanco: Vector2) -> void:
 	var boca := position + frente * 42.0 + Vector2(0, -22)
 	_retroceso(frente, 11.0)
+	Sonido.efecto("obus")
 	Efectos.fogonazo(get_parent(), boca, 1.5)
 	Efectos.humo(get_parent(), boca, 3, 0.8)
 	var distancia := boca.distance_to(blanco)
+	get_tree().create_timer(0.12).timeout.connect(Sonido.efecto.bind("silbido", -6.0))
 	await Efectos.proyectil(get_parent(), boca, blanco, 0.45, clampf(distancia * 0.45, 50.0, 160.0))
+	Sonido.efecto("explosion_grande")
 	Efectos.explosion(get_parent(), blanco, true)
 
 
@@ -255,6 +271,7 @@ func _fuego_infanteria(frente: Vector2, blanco: Vector2) -> void:
 		for b in bocas:
 			var boca := position + b + Vector2(0, -22)
 			var desvio := Vector2(randf_range(-12, 12), randf_range(-6, 6))
+			Sonido.efecto("fusil", -8.0, 0.12)
 			Efectos.fogonazo(get_parent(), boca, 0.6)
 			Efectos.trazadora(get_parent(), boca, blanco + desvio)
 			await get_tree().create_timer(0.07).timeout
@@ -268,9 +285,11 @@ func _carga(hacia: Vector2) -> void:
 	var inicio := _ficha.position
 	var golpe := (hacia - position) * 0.7
 	Efectos.polvo(get_parent(), position, 2)
+	Sonido.efecto("galope")
 	var ida := create_tween()
 	ida.tween_property(_ficha, "position", inicio + golpe, 0.2).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	await ida.finished
+	Sonido.efecto("sable")
 	Efectos.destello(get_parent(), position + golpe + Vector2(0, -40))
 	Efectos.polvo(get_parent(), hacia, 3)
 	# La vuelta no se espera: el daño se ve mientras regresa.
@@ -295,6 +314,7 @@ func recibir(dano: int) -> void:
 		temblor.tween_property(_ficha, "position", Vector2(7 if i % 2 == 0 else -7, 0), 0.04)
 	temblor.tween_property(_ficha, "position", Vector2.ZERO, 0.04)
 	if dano > 0:
+		Sonido.efecto("impacto", -10.0)
 		_numero_flotante("-%d" % dano, Color("#ff6b5a"))
 
 
@@ -319,6 +339,7 @@ func muerta() -> bool:
 
 ## Humo y fuego, se hunde y se desvanece. Después se borra del mapa.
 func morir() -> void:
+	Sonido.efecto("destruida")
 	Efectos.explosion(get_parent(), position + Vector2(0, -10), false)
 	Efectos.humo(get_parent(), position + Vector2(0, -10), 4, 1.2)
 	_material.set_shader_parameter("gris", 0.9)

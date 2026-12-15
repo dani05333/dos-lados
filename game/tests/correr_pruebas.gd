@@ -34,6 +34,7 @@ func _init() -> void:
 	_igual(r["red"], 5, "la red no tiene tope")
 
 	_probar_juego()
+	_probar_sonido()
 	_probar_contenido()
 	_probar_tema()
 	_probar_red()
@@ -232,6 +233,16 @@ func _probar_enemigo() -> void:
 	var con_bosque: Array = [Vector2i(0, 2), Vector2i(1, 2)]
 	_igual(Enemigo.mejor_destino(Vector2i(0, 0), con_bosque, [Vector2i(0, 5)], 3, {Vector2i(1, 2): 2}),
 		Vector2i(1, 2), "a igual distancia, prefiere el bosque")
+
+
+## Cada sonido que pide el código tiene su archivo.
+func _probar_sonido() -> void:
+	var efectos := ["clic", "canon", "explosion", "obus", "silbido", "explosion_grande", "fusil", "galope",
+		"sable", "impacto", "destruida", "pasos", "orugas"]
+	for nombre: String in efectos:
+		_igual(ResourceLoader.exists("res://assets/sonido/efectos/%s.wav" % nombre), true, "existe el efecto %s" % nombre)
+	for nombre: String in ["inicio", "batalla", "laboratorio", "victoria", "derrota"]:
+		_igual(ResourceLoader.exists("res://assets/sonido/musica/%s.ogg" % nombre), true, "existe la música %s" % nombre)
 
 
 func _probar_diario() -> void:
