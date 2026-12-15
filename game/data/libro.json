@@ -45,6 +45,7 @@
       "id": "guderian-corredor", "fecha": "1939-09-01", "batalla": "corredor", "nombre": "Heinz Guderian", "pais": "de", "rol": "militar",
       "cargo": "General, XIX Cuerpo de Ejército",
       "texto": "Mandaba las tropas con tanques que entraron en el corredor el 1 de septiembre y lo cortaron en tres días.",
+      "retrato": {"archivo": "guderian.png", "fuente": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-139-1112-17,_Heinz_Guderian.jpg", "autor": "Ludwig Knobloch / Bundesarchiv, Bild 101I-139-1112-17", "licencia": "CC BY-SA 3.0 DE"},
       "fuentes": ["F048", "F050"], "verificado": true
     },
     {

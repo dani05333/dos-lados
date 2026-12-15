@@ -226,7 +226,19 @@ func _ficha_persona(persona: Dictionary) -> Control:
 	linea.add_child(_sello(str(_textos.get("civil" if civil else "militar", "")), VERDE_CIVIL if civil else Color("#4a4f57")))
 	cuerpo.add_child(_linea_pais_y_batalla(persona))
 	cuerpo.add_child(_parrafo(str(persona.get("texto", ""))))
+	if retrato.foto != null:
+		cuerpo.add_child(_credito_foto(persona.get("retrato", {})))
 	return ficha
+
+
+## Quién sacó la foto y con qué licencia (las libres piden decirlo).
+func _credito_foto(datos: Dictionary) -> Label:
+	var texto := str(_textos.get("foto", "Foto: {autor} · {licencia}")).format({
+		"autor": str(datos.get("autor", "")), "licencia": str(datos.get("licencia", ""))})
+	var credito := _etiqueta(texto, Tema.FUENTE_TEXTO, 600, 20, Marcos.TEXTO_SUAVE)
+	credito.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	credito.custom_minimum_size = Vector2(300, 0)
+	return credito
 
 
 ## La fecha de lo que hizo la persona o, si no hay una, las fechas de su batalla.
@@ -485,6 +497,7 @@ class Retrato extends Control:
 				var rel := (p - c) / (2.0 * r) + Vector2(0.5, 0.5)
 				uvs.append((origen + rel * lado) / t)
 			draw_colored_polygon(circulo, Color.WHITE, uvs, foto)
+			draw_arc(c, r - 3.0, 0, TAU, 48, Color(0.1, 0.07, 0.04, 0.85), 2.0, true)
 		else:
 			draw_colored_polygon(circulo, color.darkened(0.35))
 			var sombra := Color(0.06, 0.07, 0.08, 0.92)

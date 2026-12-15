@@ -67,8 +67,8 @@ static func problemas(datos: Dictionary, batallas: Array, paises_conocidos: Dict
 				lista.append("libro.json: «fecha» de %s debe ser AAAA-MM-DD: %s" % [nombre, e.get("fecha", "")])
 			if e.has("retrato"):
 				var retrato: Variant = e.get("retrato")
-				if not retrato is Dictionary or str(retrato.get("archivo", "")).is_empty() or str(retrato.get("fuente", "")).is_empty() or str(retrato.get("licencia", "")).is_empty():
-					lista.append("libro.json: el «retrato» de %s necesita archivo, fuente y licencia" % nombre)
+				if not retrato is Dictionary or str(retrato.get("archivo", "")).is_empty() or str(retrato.get("fuente", "")).is_empty() or str(retrato.get("licencia", "")).is_empty() or str(retrato.get("autor", "")).is_empty():
+					lista.append("libro.json: el «retrato» de %s necesita archivo, fuente, autor y licencia" % nombre)
 				elif not ResourceLoader.exists("res://assets/retratos/%s" % retrato.get("archivo", "")):
 					lista.append("libro.json: no existe el retrato de %s: %s" % [nombre, retrato.get("archivo", "")])
 			if not e.has("verificado"):
