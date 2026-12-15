@@ -112,6 +112,30 @@
       "idioma": "Francés; hasta mediados del siglo XX también se hablaba mucho el flamenco francés.",
       "oficios": "El puerto y la pesca.",
       "fuentes": ["F121", "F122"], "verificado": true
+    },
+    {
+      "id": "saint-valery", "batalla": "saint-valery", "nombre": "Saint-Valery-en-Caux", "pais": "fr",
+      "historia": "Puerto de la costa de Normandía, entre grandes acantilados de tiza y una playa de piedras. Según la tradición, la fundó san Valerio en el siglo VII; hacia el año 990, el duque Ricardo I de Normandía se la dio a la abadía de Fécamp. Fue un puerto pesquero muy activo entre los siglos XIII y XVII.",
+      "poblacion": "2.566 habitantes en el censo de 1936.",
+      "idioma": "Francés.",
+      "oficios": "La pesca y el puerto.",
+      "fuentes": ["F132", "F133"], "verificado": true
+    },
+    {
+      "id": "saumur", "batalla": "saumur", "nombre": "Saumur", "pais": "fr",
+      "historia": "Ciudad a orillas del Loira, con un castillo que domina el río. Se nombra por primera vez en el año 968. Desde 1783 tiene una escuela de caballería, sede del Cadre Noir, la escuela de equitación francesa. Sus casas son casi todas de toba, una piedra blanca, y las cuevas de donde la sacaban sirven de bodegas.",
+      "poblacion": "17.158 habitantes en el censo de 1936.",
+      "idioma": "Francés.",
+      "oficios": "El vino y la escuela de caballería.",
+      "fuentes": ["F128", "F129"], "verificado": true
+    },
+    {
+      "id": "menton", "batalla": "pont-saint-louis", "nombre": "Menton", "pais": "fr",
+      "historia": "Ciudad de la Riviera, junto a la frontera con Italia. Desde 1346 fue de los príncipes de Mónaco; en 1848 se separó, en parte por un impuesto a la exportación de limones, y en 1860 pasó a Francia. Su clima templado atrajo a enfermos y a aristócratas británicos y rusos, que construyeron hoteles y villas. A comienzos de junio de 1940 la evacuaron.",
+      "poblacion": "21.703 habitantes en el censo de 1936.",
+      "idioma": "Francés.",
+      "oficios": "El turismo y los limones.",
+      "fuentes": ["F139", "F140"], "verificado": true
     }
   ],
   "personas": [
@@ -282,6 +306,36 @@
       "cargo": "Marino retirado, dueño del yate Sundowner",
       "texto": "Tenía 66 años y había sobrevivido al hundimiento del Titanic, donde era segundo oficial. Llevó su propio yate a Dunkerque, con su hijo Roger y un joven scout, y volvió con unos 127 soldados.",
       "fuentes": ["F126"], "verificado": true
+    },
+    {
+      "id": "fortune", "fecha": "1940-06-12", "batalla": "saint-valery", "nombre": "Victor Fortune", "pais": "gb", "rol": "militar",
+      "cargo": "General, 51.ª División (Highland)",
+      "texto": "Su división escocesa se quedó en Francia después de Dunkerque, junto al IX Cuerpo francés. Quedó rodeada contra la costa y, sin munición y sin barcos que pudieran llegar por la niebla, se rindió a Rommel en Saint-Valery.",
+      "fuentes": ["F134", "F131"], "verificado": true
+    },
+    {
+      "id": "michon", "fecha": "1940-06-19", "batalla": "saumur", "nombre": "Charles Michon", "pais": "fr", "rol": "militar",
+      "cargo": "Coronel, director de la Escuela de Caballería",
+      "texto": "Cuando Pétain ya había pedido dejar de combatir, decidió defender el Loira con sus alumnos y los soldados que se le sumaron, unos 2.200 hombres. Aguantó dos días y ordenó la retirada la noche del 20 de junio.",
+      "fuentes": ["F127"], "verificado": true
+    },
+    {
+      "id": "jehan-alain", "fecha": "1940-06-20", "batalla": "saumur", "nombre": "Jehan Alain", "pais": "fr", "rol": "militar",
+      "cargo": "Organista y compositor, motociclista del ejército",
+      "texto": "Autor de «Litanies», una de las obras para órgano más conocidas de su tiempo. Salió en moto a ver por dónde avanzaban los alemanes, al este de Saumur. En Le Petit-Puy se negó a rendirse y disparó hasta que lo mataron. Tenía 29 años.",
+      "fuentes": ["F130", "F127"], "verificado": true
+    },
+    {
+      "id": "gros", "fecha": "1940-06-20", "batalla": "pont-saint-louis", "nombre": "Charles Gros", "pais": "fr", "rol": "militar",
+      "cargo": "Subteniente, jefe del puesto de Pont Saint-Louis",
+      "texto": "Recién salido de la escuela de oficiales, tomó el mando del puesto el 17 de junio, el día en que Pétain pidió dejar de combatir, y lo mantuvo en guardia. Con nueve hombres cerró la carretera de la costa hasta el armisticio.",
+      "fuentes": ["F136", "F137"], "verificado": true
+    },
+    {
+      "id": "olry", "fecha": "1940-06-20", "batalla": "pont-saint-louis", "nombre": "René Olry", "pais": "fr", "rol": "militar",
+      "cargo": "General, jefe del Ejército de los Alpes",
+      "texto": "Con unos 190.000 hombres en la frontera de los Alpes, frenó el ataque italiano. Citó al puesto de Pont Saint-Louis y a sus hombres en la orden del ejército.",
+      "fuentes": ["F141", "F136"], "verificado": true
     }
   ]
 }

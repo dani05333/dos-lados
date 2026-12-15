@@ -1,0 +1,83 @@
+{
+  "id": "saumur",
+  "nombre": "Batalla de Saumur",
+  "fecha": "19 y 20 de junio de 1940",
+  "fecha_inicio": "1940-06-19",
+  "fecha_fin": "1940-06-20",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 3,
+  "partes_del_dia": ["al amanecer", "por la tarde", "de noche"],
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F127", "F128", "F130"],
+  "nota": "Mapa aproximado: Gennes, la isla de Offard, Saumur y su castillo, Le Petit-Puy, la granja de Aunis y Montsoreau van por su posición relativa a lo largo del Loira (F127). Cada hexágono mide algo más de 1 km. Los puentes ya están volados: cruzar el río es lento. Cada día tiene tres turnos, desde el 19 de junio. Los alumnos de la Escuela de Caballería, los tiradores argelinos y los soldados que se sumaron juegan juntos. La posición de las unidades es de juego, no un orden de batalla exacto.",
+  "ancho": 16,
+  "alto": 10,
+  "filas": [
+    "..B......B....B.",
+    "....B.........B.",
+    "......B.........",
+    "RR.RRRRCRRRRRRRR",
+    ".C....CC......C.",
+    "..B.....C.B.....",
+    ".B...B..........",
+    "...B.....B......",
+    "......B....B....",
+    "................"
+  ],
+  "lugares": [
+    { "nombre": "Loira",            "casilla": [11, 3] },
+    { "nombre": "Gennes",           "casilla": [1, 4] },
+    { "nombre": "Isla de Offard",   "casilla": [7, 3] },
+    { "nombre": "Saumur",           "casilla": [6, 4] },
+    { "nombre": "Castillo",         "casilla": [8, 5] },
+    { "nombre": "Le Petit-Puy",     "casilla": [10, 5] },
+    { "nombre": "Granja de Aunis",  "casilla": [12, 6] },
+    { "nombre": "Montsoreau",       "casilla": [14, 4] },
+    { "nombre": "Hacia Port-Boulet", "casilla": [14, 7] }
+  ],
+  "jugador": "fr",
+  "bandos": [
+    { "id": "fr", "nombre": "Francia", "color": "#2f4f9a" },
+    { "id": "de", "nombre": "Alemania", "color": "#5b6b7c" }
+  ],
+  "objetivo": { "tipo": "resistir", "casilla": [8, 5], "turnos": 6 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "fr", "casilla": [2, 3] },
+    { "tipo": "infanteria", "bando": "fr", "casilla": [1, 4] },
+    { "tipo": "infanteria", "bando": "fr", "casilla": [4, 4] },
+    { "tipo": "infanteria", "bando": "fr", "casilla": [7, 3] },
+    { "tipo": "infanteria", "bando": "fr", "casilla": [7, 4] },
+    { "tipo": "infanteria", "bando": "fr", "casilla": [10, 4] },
+    { "tipo": "infanteria", "bando": "fr", "casilla": [14, 4] },
+    { "tipo": "artilleria", "bando": "fr", "casilla": [8, 6] },
+    { "tipo": "artilleria", "bando": "fr", "casilla": [11, 6] },
+    { "tipo": "tanque",     "bando": "fr", "casilla": [9, 7] },
+
+    { "tipo": "caballeria", "bando": "de", "casilla": [1, 1] },
+    { "tipo": "caballeria", "bando": "de", "casilla": [8, 0] },
+    { "tipo": "caballeria", "bando": "de", "casilla": [13, 1] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [3, 1] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [6, 1] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [10, 1] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [5, 0] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [9, 1] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [14, 0] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [0, 2], "llega": 4 },
+    { "tipo": "infanteria", "bando": "de", "casilla": [15, 6], "llega": 5 },
+    { "tipo": "caballeria", "bando": "de", "casilla": [15, 7], "llega": 5 }
+  ],
+  "textos": {
+    "inicio": "Resiste en el castillo de Saumur 6 turnos: que no crucen el Loira",
+    "diario_inicio": "19 de junio de 1940. El 17 de junio, el mariscal Pétain pidió por radio dejar de combatir, pero en Saumur el coronel Charles Michon, director de la Escuela de Caballería, decide defender el Loira. Tiene a sus alumnos, a tiradores argelinos y a soldados que se retiraban: unos 2.200 hombres con fusiles, ametralladoras y cañones viejos. Esta madrugada volaron los puentes. Al otro lado llega la 1.ª División de Caballería alemana del general Kurt Feldt.",
+    "victoria": "20 de junio de 1940, 21:00. Con los alemanes ya en Tours y en Angers, el coronel Michon ordena la retirada al sur, y muchos cadetes se van en bicicleta hacia la abadía de Fontevraud. En dos días frenaron a una división entera. De 560 alumnos oficiales, 79 murieron y 47 quedaron heridos. Del lado alemán murieron 132 soldados.",
+    "derrota": "En la historia real, los cadetes de Saumur aguantaron dos días en el Loira, hasta que les ordenaron retirarse. Esta vez los alemanes llegaron antes al castillo. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "Al amanecer, un auto alemán se acercó al puente con bandera blanca y fue destruido: murieron los dos oficiales. Empieza el bombardeo: entre el 19 y el 20 de junio caen unos 2.000 obuses sobre Saumur." },
+    { "turno": 3, "texto": "A las 20:00, los alemanes cruzan en Gennes con unos 50 botes. Esa noche un zapador vuela el puente del sur de Gennes, y los defensores de la isla quedan aislados." },
+    { "turno": 4, "texto": "Sin munición, la isla de Gennes cae. A las 5:00 los alemanes cruzan entre Montsoreau y Saumur y llegan a Le Petit-Puy. Allí muere el organista y compositor Jehan Alain, que había salido de reconocimiento en moto." },
+    { "turno": 5, "texto": "A las 13:00, alumnos de la escuela de Saint-Maixent y tanques Hotchkiss contraatacan en la granja de Aunis, pero pierden dos tanques. Por el este, los alemanes toman el puente de Port-Boulet, que no se había caído del todo, y empiezan a rodear Saumur." },
+    { "turno": 6, "texto": "La granja de Aunis cae al final de la tarde." }
+  ]
+}

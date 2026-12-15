@@ -16,6 +16,7 @@
     { "id": "1940-noruega", "fecha": "1940-06-10", "pais": "no", "tipo": "capitulacion", "texto": "Noruega capitula, cuando las tropas aliadas ya se retiraban.", "fuentes": ["F069"], "verificado": true },
     { "id": "1940-italia", "fecha": "1940-06-10", "pais": "it", "tipo": "hecho", "texto": "Italia declara la guerra a Francia y al Reino Unido.", "fuentes": ["F076"], "verificado": false },
     { "id": "1940-balticos", "fecha": "1940-06-17", "pais": "lt", "tipo": "hecho", "texto": "Tras un ultimátum soviético, el Ejército Rojo ocupa Lituania el 15 de junio, y Letonia y Estonia el 17.", "fuentes": ["F074"], "verificado": false },
-    { "id": "1940-francia", "fecha": "1940-06-22", "pais": "fr", "tipo": "capitulacion", "texto": "Francia firma el armisticio con Alemania en Compiègne. Alemania ocupa la mitad norte del país y la costa atlántica.", "fuentes": ["F070", "F072"], "verificado": true }
+    { "id": "1940-francia", "fecha": "1940-06-22", "pais": "fr", "tipo": "capitulacion", "texto": "Francia firma el armisticio con Alemania en Compiègne. Alemania ocupa la mitad norte del país y la costa atlántica.", "fuentes": ["F070", "F072"], "verificado": true },
+    { "id": "1940-francia-italia", "fecha": "1940-06-24", "pais": "it", "tipo": "hecho", "texto": "Francia firma el armisticio con Italia en Roma, que entra en vigor el 25 de junio. Italia se queda con lo poco que ocupó, entre ello Menton.", "fuentes": ["F138", "F139"], "verificado": true }
   ]
 }

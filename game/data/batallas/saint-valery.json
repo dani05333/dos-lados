@@ -1,0 +1,73 @@
+{
+  "id": "saint-valery",
+  "nombre": "Saint-Valery-en-Caux",
+  "fecha": "10 al 12 de junio de 1940",
+  "fecha_inicio": "1940-06-10",
+  "fecha_fin": "1940-06-12",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 2,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F131", "F132", "F134"],
+  "nota": "Mapa aproximado: Veulettes-sur-Mer, el río Durdent, Cany, Saint-Valery-en-Caux y Veules-les-Roses van por su posición relativa en la costa de Normandía (F131, F132). Cada hexágono mide unos 2 km. Cada día tiene dos turnos, desde el 10 de junio. Los franceses del IX Cuerpo juegan en tu bando. La posición de las unidades es de juego, no un orden de batalla exacto. La aviación alemana no está como unidad: aparece en el diario.",
+  "ancho": 16,
+  "alto": 10,
+  "filas": [
+    "LLLLLLLLLLLLLLLL",
+    "LC.....CL..C....",
+    ".R..B......B....",
+    ".R......B......B",
+    ".R..B.......B...",
+    ".C....B.........",
+    "..B.........B...",
+    "......B.........",
+    "....B......B....",
+    "................"
+  ],
+  "lugares": [
+    { "nombre": "Canal de la Mancha",   "casilla": [13, 0] },
+    { "nombre": "Veulettes-sur-Mer",    "casilla": [1, 1] },
+    { "nombre": "Saint-Valery-en-Caux", "casilla": [7, 1] },
+    { "nombre": "Veules-les-Roses",     "casilla": [11, 1] },
+    { "nombre": "Río Durdent",          "casilla": [1, 3] },
+    { "nombre": "Cany",                 "casilla": [1, 5] },
+    { "nombre": "Camino de Yvetot",     "casilla": [6, 9] }
+  ],
+  "jugador": "gb",
+  "bandos": [
+    { "id": "gb", "nombre": "Reino Unido y Francia", "color": "#a8323e" },
+    { "id": "de", "nombre": "Alemania", "color": "#5b6b7c" }
+  ],
+  "objetivo": { "tipo": "resistir", "casilla": [11, 1], "turnos": 4 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "gb", "casilla": [5, 2] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [7, 2] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [9, 3] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [11, 2] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [13, 3] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [4, 4] },
+    { "tipo": "artilleria", "bando": "gb", "casilla": [7, 3] },
+    { "tipo": "artilleria", "bando": "gb", "casilla": [10, 2] },
+    { "tipo": "barco",      "bando": "gb", "casilla": [9, 0] },
+    { "tipo": "barco",      "bando": "gb", "casilla": [12, 0] },
+
+    { "tipo": "tanque",     "bando": "de", "casilla": [2, 6] },
+    { "tipo": "tanque",     "bando": "de", "casilla": [5, 8] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [3, 9] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [8, 9] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [4, 7] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [9, 8] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [15, 5], "llega": 3 }
+  ],
+  "textos": {
+    "inicio": "Resiste en Veules-les-Roses 4 turnos: que lleguen los barcos",
+    "diario_inicio": "10 de junio de 1940. Los tanques alemanes entraron en Rouen el 9 de junio, y la 51.ª División escocesa (Highland) del general Victor Fortune quedó cortada junto al IX Cuerpo francés del general Ihler. Querían llegar a El Havre, pero la 7.ª División Panzer de Rommel ya llega a la costa por Cany y Veulettes. Se repliegan hacia Saint-Valery-en-Caux, con la esperanza de que la marina los saque por mar.",
+    "victoria": "12 de junio de 1940. Aguantaste lo necesario: entre el 10 y el 11 de junio, la marina sacó por la playa de Veules-les-Roses a 2.137 soldados británicos y 1.184 franceses. Pero la niebla no dejó que los barcos llegaran a Saint-Valery. El jefe francés del lugar ya había negociado la rendición y, sin munición, Fortune se rindió a Rommel: más de 6.000 hombres de la 51.ª quedaron prisioneros.",
+    "derrota": "En la historia real, la marina alcanzó a sacar a más de 3.000 soldados por Veules-les-Roses antes de la rendición. Esta vez los alemanes llegaron antes a la playa. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "Rommel bloquea los cruces del río Durdent, entre Cany y Veulettes. La Arkforce del brigadier Stanley-Clarke, que salió la noche anterior a cuidar el camino a El Havre, alcanzó a pasar por Fécamp." },
+    { "turno": 3, "texto": "Los barcos empiezan a sacar soldados por la playa de Veules-les-Roses, bajo el fuego de la artillería alemana." },
+    { "turno": 4, "texto": "Esperan 67 mercantes y 140 barcos pequeños, pero esta noche una niebla espesa no los deja acercarse a la costa, y pocos tienen radio. Los destructores Ambuscade y Boadicea son dañados por la artillería alemana." }
+  ]
+}

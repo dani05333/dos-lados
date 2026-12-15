@@ -14,6 +14,9 @@
     { "id": "sedan", "lugar": [49.70, 4.94], "rotulo": "Sedán", "dificultad": 3 },
     { "id": "arras", "lugar": [50.29, 2.78], "rotulo": "Arras", "rotulo_a_la_izquierda": true, "dificultad": 2 },
     { "id": "dunkerque", "lugar": [51.03, 2.38], "rotulo": "Dunkerque", "rotulo_a_la_izquierda": true, "dificultad": 2 },
-    { "id": "narvik", "lugar": [68.44, 17.43], "rotulo": "Narvik", "dificultad": 2 }
+    { "id": "narvik", "lugar": [68.44, 17.43], "rotulo": "Narvik", "dificultad": 2 },
+    { "id": "saint-valery", "lugar": [49.87, 0.71], "rotulo": "Saint-Valery", "rotulo_a_la_izquierda": true, "dificultad": 2 },
+    { "id": "saumur", "lugar": [47.26, -0.08], "rotulo": "Saumur", "rotulo_a_la_izquierda": true, "dificultad": 2 },
+    { "id": "pont-saint-louis", "lugar": [43.78, 7.53], "rotulo": "Pont Saint-Louis", "dificultad": 2 }
   ]
 }
