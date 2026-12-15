@@ -12,14 +12,41 @@ static func nivel(ejercito: Dictionary, mejora: Dictionary) -> int:
 	return int(ejercito.get("mejoras", {}).get(mejora.get("id", ""), 0))
 
 
-static func puede_mejorar(ejercito: Dictionary, mejora: Dictionary) -> bool:
+## Lo que hace una mejora en cada nivel: lista de {"campo", "suma"}. Una mejora puede tener
+## una sola («campo» y «suma») o varias en «efectos», también restando (un tanque más blindado
+## pero más lento: +1 de defensa y -1 de movimiento).
+static func efectos(mejora: Dictionary) -> Array:
+	if mejora.has("efectos"):
+		return mejora["efectos"]
+	if mejora.has("campo"):
+		return [{"campo": mejora["campo"], "suma": int(mejora.get("suma", 0))}]
+	return []
+
+
+## Las mejoras que hay que tener antes (al menos en nivel 1): «requiere» es un id o una lista.
+static func requisitos(mejora: Dictionary) -> Array:
+	var r: Variant = mejora.get("requiere", [])
+	return [r] if r is String else r
+
+
+## Los requisitos que todavía faltan (ids).
+static func requisitos_que_faltan(ejercito: Dictionary, mejora: Dictionary) -> Array:
+	return requisitos(mejora).filter(func(id: String) -> bool:
+		return int(ejercito.get("mejoras", {}).get(id, 0)) < 1)
+
+
+## Se puede comprar el próximo nivel: existe en la fecha (si se da), tiene sus requisitos,
+## no está completa y alcanzan los puntos de mando.
+static func puede_mejorar(ejercito: Dictionary, mejora: Dictionary, fecha: String = "") -> bool:
 	var actual := nivel(ejercito, mejora)
 	return actual < int(mejora.get("niveles", 1)) \
+		and disponible(mejora, fecha) \
+		and requisitos_que_faltan(ejercito, mejora).is_empty() \
 		and int(ejercito.get("mando", 0)) >= costo_mejora(mejora, actual)
 
 
-static func mejorar(ejercito: Dictionary, mejora: Dictionary) -> Dictionary:
-	if not puede_mejorar(ejercito, mejora):
+static func mejorar(ejercito: Dictionary, mejora: Dictionary, fecha: String = "") -> Dictionary:
+	if not puede_mejorar(ejercito, mejora, fecha):
 		return {}
 	var resultado := ejercito.duplicate(true)
 	var actual := nivel(ejercito, mejora)
@@ -60,10 +87,33 @@ static func tipo_mejorado(tipo: Dictionary, ejercito: Dictionary, mejoras: Array
 	var resultado := tipo.duplicate()
 	for m: Dictionary in mejoras:
 		if m.get("tipo", "") == tipo.get("id", ""):
-			var campo: String = m.get("campo", "")
-			resultado[campo] = int(resultado.get(campo, 0)) + int(m.get("suma", 0)) * nivel(ejercito, m)
+			for e: Dictionary in efectos(m):
+				var campo: String = e.get("campo", "")
+				resultado[campo] = int(resultado.get(campo, 0)) + int(e.get("suma", 0)) * nivel(ejercito, m)
 	resultado["vida"] = int(resultado.get("vida", 0)) + nivel_experiencia
+	# Lo que una mejora resta nunca deja un valor en cero: una unidad siempre se mueve y pega algo.
+	for campo: String in ["ataque", "defensa", "movimiento", "vida"]:
+		if resultado.has(campo):
+			resultado[campo] = maxi(1, int(resultado[campo]))
 	return resultado
+
+
+## Cuánto investigó un país: niveles comprados de los que ya existen en la fecha,
+## cuántas mejoras existen y la próxima que llega (la de «desde» más cercana después de la fecha).
+static func progreso(ejercito: Dictionary, lista: Array, fecha: String) -> Dictionary:
+	var comprados := 0
+	var posibles := 0
+	var existen := 0
+	var proxima: Dictionary = {}
+	for m: Dictionary in lista:
+		if disponible(m, fecha):
+			existen += 1
+			comprados += nivel(ejercito, m)
+			posibles += int(m.get("niveles", 1))
+		elif proxima.is_empty() or str(m.get("desde", "")) < str(proxima.get("desde", "")):
+			proxima = m
+	return {"comprados": comprados, "posibles": posibles, "existen": existen,
+		"por_llegar": lista.size() - existen, "proxima": proxima}
 
 
 ## Las mejoras de un país: las que tienen su «pais» (y las generales, sin país).

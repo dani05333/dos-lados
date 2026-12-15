@@ -358,6 +358,26 @@ func _probar_laboratorio() -> void:
 	_igual(Laboratorio.fecha_del_pais("de", batallas, {"bzura": {}}), "1940-05-10", "al ganar una, la fecha pasa a la próxima batalla")
 	_igual(Laboratorio.fecha_del_pais("de", batallas, {"bzura": {}, "francia": {}}), "1940-05-10", "si ganó todas, la de la última")
 	_igual(Laboratorio.fecha_del_pais("pl", batallas, {}), "", "un país sin batallas no tiene fecha")
+	# Árbol: una mejora que requiere otra, y mejoras con varios efectos (también restando).
+	var panzer_iii := {"id": "p3", "tipo": "tanque", "campo": "defensa", "suma": 1, "niveles": 1, "costo": 3}
+	var canon_50 := {"id": "p3_50", "tipo": "tanque", "requiere": "p3", "niveles": 1, "costo": 3, "desde": "1940-08-01",
+		"efectos": [{"campo": "ataque", "suma": 2}, {"campo": "movimiento", "suma": -1}]}
+	var rico := {"mando": 99, "mejoras": {}}
+	_igual(Laboratorio.requisitos_que_faltan(rico, canon_50), ["p3"], "sin el Panzer III falta el requisito")
+	_igual(Laboratorio.puede_mejorar(rico, canon_50), false, "no se compra sin su requisito")
+	var con_p3 := Laboratorio.mejorar(rico, panzer_iii)
+	_igual(Laboratorio.puede_mejorar(con_p3, canon_50, "1940-06-01"), false, "ni antes de que exista")
+	_igual(Laboratorio.puede_mejorar(con_p3, canon_50, "1940-09-01"), true, "con el requisito y la fecha, sí")
+	var con_50 := Laboratorio.mejorar(con_p3, canon_50, "1940-09-01")
+	var tanque_base := {"id": "tanque", "ataque": 7, "defensa": 5, "vida": 10, "movimiento": 5}
+	var tanque_mejor := Laboratorio.tipo_mejorado(tanque_base, con_50, [panzer_iii, canon_50], 0)
+	_igual([tanque_mejor["ataque"], tanque_mejor["defensa"], tanque_mejor["movimiento"]], [9, 6, 4],
+		"los efectos suman y restan")
+	var lento := Laboratorio.tipo_mejorado({"id": "tanque", "movimiento": 1, "vida": 1}, con_50, [canon_50], 0)
+	_igual(lento["movimiento"], 1, "restar nunca deja un valor en cero")
+	var avance := Laboratorio.progreso(con_p3, [panzer_iii, canon_50, tiro], "1940-06-01")
+	_igual([avance["comprados"], avance["posibles"], avance["existen"], avance["por_llegar"], avance["proxima"].get("id")],
+		[1, 3, 2, 1, "p3_50"], "el progreso cuenta lo comprado y la próxima que llega")
 
 
 func _igual(obtenido: Variant, esperado: Variant, que: String) -> void:

@@ -6,6 +6,7 @@ const Fechas = preload("res://scripts/reglas/fechas.gd")
 const Ejercitos = preload("res://scripts/reglas/ejercitos.gd")
 const Hechos = preload("res://scripts/reglas/hechos.gd")
 const Libro = preload("res://scripts/reglas/libro.gd")
+const Laboratorio = preload("res://scripts/reglas/laboratorio.gd")
 const TIPOS: Array[String] = ["escena", "repartir", "tanque", "enigma", "batalla", "fin"]
 
 var errores: Array[String] = []
@@ -376,16 +377,30 @@ func _validar_mejoras() -> void:
 		for p: Dictionary in lista_paises.get("paises", []):
 			paises[p.get("id", "")] = true
 	for m: Dictionary in datos.get("mejoras", []):
-		for campo in ["id", "tipo", "campo", "suma", "niveles", "costo", "nombre", "descripcion"]:
+		for campo in ["id", "tipo", "niveles", "costo", "nombre", "descripcion"]:
 			if not m.has(campo):
 				errores.append("mejoras.json: falta «%s» en %s" % [campo, m.get("id", "?")])
 		if vistas.has(m.get("id", "")):
 			errores.append("mejoras.json: id repetido «%s»" % m.get("id", ""))
-		vistas[m.get("id", "")] = true
+		var efectos := Laboratorio.efectos(m)
+		if efectos.is_empty():
+			errores.append("mejoras.json: «%s» no dice qué mejora («campo» y «suma», o «efectos»)" % m.get("id", ""))
 		if not tipos.has(m.get("tipo", "")):
 			errores.append("mejoras.json: tipo desconocido en «%s»" % m.get("id", ""))
-		elif not tipos[m.get("tipo", "")].has(m.get("campo", "")):
-			errores.append("mejoras.json: «%s» mejora un campo que no existe" % m.get("id", ""))
+		else:
+			for e: Dictionary in efectos:
+				if not tipos[m.get("tipo", "")].has(e.get("campo", "")) or int(e.get("suma", 0)) == 0:
+					errores.append("mejoras.json: «%s» mejora un campo que no existe o suma 0" % m.get("id", ""))
+		# Un requisito tiene que estar antes en la lista (así no hay círculos), ser del mismo país
+		# y existir antes o a la vez.
+		for r: String in Laboratorio.requisitos(m):
+			if not vistas.has(r):
+				errores.append("mejoras.json: «%s» requiere «%s», que no está antes en la lista" % [m.get("id", ""), r])
+			elif vistas[r].get("pais", "") != m.get("pais", ""):
+				errores.append("mejoras.json: «%s» requiere una mejora de otro país" % m.get("id", ""))
+			elif str(vistas[r].get("desde", "")) > str(m.get("desde", "")):
+				errores.append("mejoras.json: «%s» llega antes que su requisito «%s»" % [m.get("id", ""), r])
+		vistas[m.get("id", "")] = m
 		if m.has("pais") and not paises.has(m.get("pais", "")):
 			errores.append("mejoras.json: país desconocido en «%s»" % m.get("id", ""))
 		if m.has("desde") and Fechas.sumar_dias(str(m.get("desde", "")), 0).is_empty():
