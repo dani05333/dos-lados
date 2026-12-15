@@ -1,6 +1,6 @@
 """Hace assets/interfaz/bandera_no.png a partir del banderín polaco (bandera_pl.png):
 mismo marco de bronce y textura de tela, con la bandera nacional de Noruega
-(cruz azul con borde blanco sobre rojo). Uso: python3 tools/interfaz/bandera_finlandia.py"""
+(cruz azul con borde blanco sobre rojo). Uso: python3 tools/interfaz/bandera_noruega.py"""
 from pathlib import Path
 import numpy as np
 from PIL import Image
