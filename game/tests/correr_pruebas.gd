@@ -241,7 +241,7 @@ func _probar_sonido() -> void:
 		"sable", "impacto", "destruida", "pasos", "orugas"]
 	for nombre: String in efectos:
 		_igual(ResourceLoader.exists("res://assets/sonido/efectos/%s.wav" % nombre), true, "existe el efecto %s" % nombre)
-	for nombre: String in ["inicio", "batalla", "laboratorio", "victoria", "derrota"]:
+	for nombre: String in ["inicio", "batalla", "laboratorio", "victoria", "derrota", "batalla_de", "batalla_fi", "batalla_pl"]:
 		_igual(ResourceLoader.exists("res://assets/sonido/musica/%s.ogg" % nombre), true, "existe la música %s" % nombre)
 
 
