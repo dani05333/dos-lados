@@ -135,7 +135,13 @@ func _validar_unidades() -> void:
 			for campo in ["id", "nombre", "ataque", "defensa", "vida", "movimiento", "alcance"]:
 				if not u.has(campo):
 					errores.append("unidades.json: falta «%s» en %s" % [campo, u.get("id", "?")])
-			tipos[u.get("id", "")] = true
+			tipos[u.get("id", "")] = u
+	var agua: Dictionary = {}
+	var terrenos: Variant = _leer("res://data/terrenos.json")
+	if terrenos is Dictionary:
+		for t: Dictionary in terrenos.get("terrenos", []):
+			if int(t.get("movimiento", 0)) <= 0:
+				agua[t.get("letra", "")] = true
 	for archivo in DirAccess.get_files_at("res://data/batallas"):
 		if not archivo.ends_with(".json"):
 			continue
@@ -160,11 +166,21 @@ func _validar_unidades() -> void:
 			elif vistas.has(str(c) + str(u.get("llega", 1))):
 				errores.append("%s: dos unidades en la misma casilla %s" % [ruta, c])
 			vistas[str(c) + str(u.get("llega", 1))] = true
+			# Un barco tiene que estar en el agua (no puede pisar tierra ni llegar de refuerzo).
+			if tipos.get(u.get("tipo", ""), {}).get("navega", false) and c.size() == 2:
+				var filas: Array = batalla.get("filas", [])
+				var fila: String = filas[c[1]] if c[1] < filas.size() else ""
+				if c[0] >= fila.length() or not agua.has(fila[c[0]]):
+					errores.append("%s: un barco está en tierra: %s" % [ruta, c])
+				if int(u.get("llega", 1)) > 1:
+					errores.append("%s: los barcos no pueden llegar de refuerzo: %s" % [ruta, c])
 			var llega := int(u.get("llega", 1))
 			if llega < 1 or (batalla.has("objetivo") and llega > int(batalla["objetivo"].get("turnos", 0))):
 				errores.append("%s: una unidad llega en un turno que no existe: %s" % [ruta, llega])
 		if int(batalla.get("turnos_por_dia", 1)) < 1:
 			errores.append("%s: «turnos_por_dia» tiene que ser 1 o más" % ruta)
+		if batalla.has("partes_del_dia") and (batalla["partes_del_dia"] as Array).size() != int(batalla.get("turnos_por_dia", 1)):
+			errores.append("%s: «partes_del_dia» tiene que tener un nombre por cada turno del día" % ruta)
 		var objetivo: Dictionary = batalla.get("objetivo", {})
 		if not objetivo.is_empty():
 			var o: Array = objetivo.get("casilla", [])

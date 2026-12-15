@@ -19,7 +19,7 @@ const Combate = preload("res://scripts/reglas/combate.gd")
 const Enemigo = preload("res://scripts/reglas/enemigo.gd")
 
 const PARTIDAS := 300
-const BATALLAS := ["corredor", "mlawa", "westerplatte", "varsovia", "bzura", "kock", "suomussalmi", "sedan"]
+const BATALLAS := ["corredor", "mlawa", "westerplatte", "varsovia", "bzura", "kock", "suomussalmi", "tolvajarvi", "drobak", "sedan", "narvik"]
 
 var _tipos: Dictionary = {}
 var _terrenos: Dictionary = {}  # letra -> terreno
@@ -107,7 +107,7 @@ func _casilla(u: Dictionary) -> Vector2i:
 func _nueva(u: Dictionary, casilla: Vector2i) -> Dictionary:
 	var tipo: Dictionary = _tipos[u["tipo"]]
 	return {"tipo": tipo, "bando": u["bando"], "casilla": casilla, "vida": int(tipo["vida"]),
-		"defiende": u.get("defiende", false), "movida": false, "ataco": false}
+		"defiende": u.get("defiende", false), "fija": u.get("fija", false), "movida": false, "ataco": false}
 
 
 ## Costo de movimiento de cada casilla hasta el objetivo (sin contar unidades).
@@ -202,7 +202,9 @@ func _alcance(unidad: Dictionary) -> Dictionary:
 	for u: Dictionary in _enemigas_de(unidad):
 		enemigas.append(u["casilla"])
 		bloqueadas[u["casilla"]] = true
-	var alcance := Movimiento.alcanzables(unidad["casilla"], int(unidad["tipo"]["movimiento"]), _costos,
+	var costos := Movimiento.para_barcos(_costos) if unidad["tipo"].get("navega", false) else _costos
+	var pasos := 0 if unidad.get("fija", false) else int(unidad["tipo"]["movimiento"])
+	var alcance := Movimiento.alcanzables(unidad["casilla"], pasos, costos,
 		bloqueadas, Movimiento.alrededor(enemigas))
 	for u: Dictionary in _unidades:
 		if u != unidad:
@@ -290,7 +292,10 @@ func _mover(u: Dictionary, robot: String) -> void:
 	var mejor: Vector2i = u["casilla"]
 	var mejor_puntaje := -INF
 	for c: Vector2i in alcance:
-		var puntaje := -float(_distancia_objetivo.get(c, 999)) + 0.3 * float(_defensas.get(c, 0))
+		# Los barcos no tienen camino por tierra: se acercan en línea recta por el agua.
+		var lejos := float(Hex.distancia(c, _objetivo)) if u["tipo"].get("navega", false) \
+			else float(_distancia_objetivo.get(c, 999))
+		var puntaje := -lejos + 0.3 * float(_defensas.get(c, 0))
 		if robot == "cuidadoso":
 			# Le gusta terminar con alguien a su alcance (sobre todo si está débil).
 			var blancos := _blancos(u, c)

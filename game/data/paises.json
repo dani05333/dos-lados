@@ -20,6 +20,14 @@
       "lema": "Resistir a un vecino enorme",
       "indicadores": ["Ejército"],
       "colores": {"fondo": "#1d3553", "fondo2": "#2a4a72", "acento": "#ffffff", "sobre_acento": "#1d3553", "suave": "#cfdcec"}
+    },
+    {
+      "id": "no",
+      "nombre": "Noruega",
+      "lema": "Ganar tiempo frente a la invasión",
+      "indicadores": ["Ejército"],
+      "colores": {"fondo": "#1f2d4c", "fondo2": "#2c3f66", "acento": "#d23a45", "sobre_acento": "#ffffff", "suave": "#dfe3ee"}
     }
+
   ]
 }

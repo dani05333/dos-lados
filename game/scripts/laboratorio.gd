@@ -215,6 +215,8 @@ func _llenar_experiencia(ejercito: Dictionary) -> void:
 	_seccion(textos)
 	var experiencia: Dictionary = ejercito.get("experiencia", {})
 	for tipo: Dictionary in Contenido.tipos_de_unidad().values():
+		if tipo.get("navega", false):
+			continue  # los barcos solo aparecen como enemigos, no se mejoran
 		var id_tipo: String = tipo.get("id", "")
 		var puntos := int(experiencia.get(id_tipo, 0))
 		var nivel := Recompensas.nivel_de_experiencia(puntos)

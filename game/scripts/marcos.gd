@@ -48,7 +48,7 @@ const EMBLEMA_OSCURO := Color("#8a5a14")
 const EMBLEMA_TINTA := Color("#2b1a06")
 const FIGURAS := "res://assets/batalla/figura_%s_%s.png"
 ## Si un país no tiene figura de ese tipo, se usa la de otro (por ahora solo hay alemanas y polacas).
-const FIGURA_DE_RESERVA := {"infanteria": "de", "tanque": "de", "artilleria": "de", "caballeria": "pl"}
+const FIGURA_DE_RESERVA := {"infanteria": "de", "tanque": "de", "artilleria": "de", "caballeria": "pl", "barco": "de"}
 
 static var _recortes: Dictionary = {}
 

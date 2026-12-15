@@ -33,7 +33,7 @@ const NEUTRAL_DATOS := Color("#dccfab")
 const PAPEL := Color("#d4bd8b")
 const ESTIRON := 22.0          ## grosor (px) con que el color de un país se estira hacia la costa pintada
 ## La parte del dibujo (en sus píxeles) que tiene que verse: el mapa la «cubre» y la centra.
-const VISTA := Rect2(40, 400, 1375, 1460)
+const VISTA := Rect2(40, 75, 1375, 1600)
 ## Lugar que deja libre la cinta con la fecha (abajo a la izquierda), para los ejércitos.
 const ZONA_FECHA := Vector2(360, 72)
 const DURACION_CAMBIO := 2.5  ## segundos que tarda en aparecer la foto nueva

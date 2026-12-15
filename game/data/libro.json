@@ -64,6 +64,30 @@
       "idioma": "Polaco y yidis.",
       "oficios": "Sastres, sombrereros, zapateros y curtidores.",
       "fuentes": ["F102", "F097"], "verificado": true
+    },
+    {
+      "id": "tolvajarvi", "batalla": "tolvajarvi", "nombre": "Tolvajärvi (Korpiselkä)", "pais": "fi",
+      "historia": "Zona de lagos y bosques del municipio de Korpiselkä, en la Carelia finlandesa, cerca de la frontera soviética. En junio de 1939 se abrió allí un hotel de turismo de 40 camas, sobre la cresta entre los lagos; alcanzó a funcionar cerca de un mes antes de la guerra.",
+      "poblacion": "El municipio de Korpiselkä tenía 3.527 habitantes en 1939.",
+      "idioma": "Finés. La mayoría de la gente era ortodoxa: unas 2.200 personas en 1938.",
+      "oficios": "Agricultura y trabajo en el bosque; los troncos bajaban flotando por las aguas de Tolvajärvi.",
+      "fuentes": ["F106", "F104"], "verificado": true
+    },
+    {
+      "id": "drobak", "batalla": "drobak", "nombre": "Drøbak", "pais": "no",
+      "historia": "Pueblo a la orilla del fiordo de Oslo, frente a la fortaleza de Oscarsborg. Es ciudad desde 1842. Cuando el fiordo se helaba, era el puerto de invierno de Oslo, y en el siglo XVII exportaba madera. Después del ferrocarril perdió comercio y se volvió un lugar de veraneo.",
+      "poblacion": "No encontramos una cifra confiable para 1940: era un pueblo pequeño.",
+      "idioma": "Noruego.",
+      "oficios": "Puerto y comercio; con el tiempo, turismo de verano.",
+      "fuentes": ["F112", "F108"], "verificado": true
+    },
+    {
+      "id": "narvik", "batalla": "narvik", "nombre": "Narvik", "pais": "no",
+      "historia": "Ciudad del norte de Noruega, en el Ofotfjord, al norte del círculo polar. Nació como puerto para el mineral de hierro sueco de Kiruna y Gällivare, porque su puerto no se hiela en invierno. El tren de Ofoten, que trae el mineral desde Suecia, abrió en 1902. En sami del norte se llama Áhkanjárga.",
+      "poblacion": "Tenía 3.705 habitantes cuando se hizo ciudad, en 1902. No encontramos la cifra de 1940.",
+      "idioma": "Noruego; en la región también se habla sami.",
+      "oficios": "Puerto y ferrocarril del mineral de hierro.",
+      "fuentes": ["F113", "F110"], "verificado": true
     }
   ],
   "personas": [
@@ -156,6 +180,36 @@
       "cargo": "General, Grupo Operativo Polesie",
       "texto": "Siguió peleando con unos 16.000 hombres cuando Varsovia ya había caído. En Kock hizo retroceder a las divisiones motorizadas alemanas, hasta quedarse sin municiones ni comida.",
       "fuentes": ["F096", "F097"], "verificado": true
+    },
+    {
+      "id": "talvela", "fecha": "1939-12-12", "batalla": "tolvajarvi", "nombre": "Paavo Talvela", "pais": "fi", "rol": "militar",
+      "cargo": "Jefe del Grupo Talvela",
+      "texto": "Mandaba las tropas finlandesas de Tolvajärvi. Con unos 4.000 hombres frente a unos 20.000 soviéticos, dirigió el ataque que ganó la batalla.",
+      "fuentes": ["F104", "F105"], "verificado": true
+    },
+    {
+      "id": "pajari", "fecha": "1939-12-12", "batalla": "tolvajarvi", "nombre": "Aaro Pajari", "pais": "fi", "rol": "militar",
+      "cargo": "Teniente coronel, Regimiento de Infantería 16",
+      "texto": "Dirigió el ataque por la península de Tolvajärvi y tomó la colina del hotel el mismo 12 de diciembre. Seis días después lo ascendieron a coronel.",
+      "fuentes": ["F104", "F107"], "verificado": true
+    },
+    {
+      "id": "eriksen", "fecha": "1940-04-09", "batalla": "drobak", "nombre": "Birger Eriksen", "pais": "no", "rol": "militar",
+      "cargo": "Coronel, fortaleza de Oscarsborg",
+      "texto": "Con 64 años, ordenó disparar contra la flota alemana sin saber si el gobierno lo apoyaría: «O me condecoran o me llevan a consejo de guerra». Sus cañones y torpedos hundieron al Blücher.",
+      "fuentes": ["F108", "F109"], "verificado": true
+    },
+    {
+      "id": "anderssen", "fecha": "1940-04-09", "batalla": "drobak", "nombre": "Andreas Anderssen", "pais": "no", "rol": "militar",
+      "cargo": "Oficial retirado, batería de torpedos de Kaholmen",
+      "texto": "Ya estaba retirado, pero esa noche dirigió la batería de torpedos de Kaholmen. Sus torpedos dieron al Blücher, que se hundió poco después.",
+      "fuentes": ["F108"], "verificado": true
+    },
+    {
+      "id": "fleischer", "fecha": "1940-05-28", "batalla": "narvik", "nombre": "Carl Gustav Fleischer", "pais": "no", "rol": "militar",
+      "cargo": "General, 6.ª División noruega",
+      "texto": "Coordinó a noruegos, franceses, polacos y británicos para recuperar Narvik. Fue el primer jefe aliado en ganar una gran batalla en tierra en la guerra.",
+      "fuentes": ["F111", "F110"], "verificado": true
     }
   ]
 }

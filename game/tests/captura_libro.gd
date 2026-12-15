@@ -1,12 +1,12 @@
 extends SceneTree
 ## El libro de la guerra, con guardados de prueba (no toca tu partida):
 ## sin batallas ganadas está vacío; con el corredor y el Bzura ganados muestra solo lo de esas
-## dos batallas; con todas, las cuatro. Guarda una captura por sección y dice
+## dos batallas; con todas, todo. Guarda una captura por sección y dice
 ## «Libro: todo bien» si todo cuadra. Necesita ventana (no --headless).
 ## godot --path game --script res://tests/captura_libro.gd -- <carpeta>
 
 const POLONIA := ["corredor", "mlawa", "westerplatte", "varsovia", "bzura", "kock"]
-const TODAS := ["corredor", "mlawa", "westerplatte", "varsovia", "bzura", "kock", "suomussalmi", "sedan"]
+const TODAS := ["corredor", "mlawa", "westerplatte", "varsovia", "bzura", "kock", "suomussalmi", "tolvajarvi", "drobak", "sedan", "narvik"]
 
 var _carpeta: String = ""
 var _fallos: int = 0
@@ -67,20 +67,21 @@ func _jugar() -> void:
 		await _segundos(0.2)
 
 	# Todo ganado: las personas de Suomussalmi, con la civil.
-	_preparar(juego, TODAS, "1940-05-17")
+	_preparar(juego, TODAS, "1940-05-29")
 	change_scene_to_file("res://scenes/inicio.tscn")
 	await _segundos(1.0)
 	current_scene.call("_cerrar_hojas")
 	current_scene.call("_abrir_libro", "personas")
 	await _segundos(0.6)
-	_igual(_nombres().has("Lempi"), true, "Lempi, la civil de Suomussalmi, aparece al final")
+	_igual(_nombres().has("Birger Eriksen") and _nombres().has("Carl Gustav Fleischer"), true, "Eriksen y Fleischer, de Noruega, están")
+	_igual(_nombres().has("Lempi"), true, "Lempi, la civil de Suomussalmi, aparece")
 	_foto("2_todas_personas")
 	_tocar(6)
 	await _segundos(0.3)
-	_igual(_abiertas(), 1, "al tocar a Lempi se abre su ficha")
+	_igual(_abiertas(), 1, "al tocar una persona se abre su ficha")
 	var libro: Node = current_scene.get("_capa_hojas").get_child(-1)
 	var desplazable: ScrollContainer = libro.get("_desplazable")
-	desplazable.scroll_vertical = 500
+	desplazable.scroll_vertical = 100000
 	await _segundos(0.3)
 	_foto("2_todas_personas_lempi")
 	current_scene.call("_cerrar_hojas")

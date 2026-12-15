@@ -285,7 +285,8 @@ func titulo_del_turno() -> String:
 	if not fecha.is_empty():
 		var dia := Fechas.en_palabras(fecha, textos_diario.get("fecha", "{dia} de {mes}"), _textos_generales.get("meses", []))
 		var parte := Fechas.parte_del_dia(turno, int(_datos.get("turnos_por_dia", 1)))
-		var partes: Array = textos_diario.get("partes_del_dia", [])
+		# Una batalla puede traer sus propias partes del día (por ejemplo, de madrugada).
+		var partes: Array = _datos.get("partes_del_dia", textos_diario.get("partes_del_dia", []))
 		if parte >= 0 and parte < partes.size():
 			var con_parte: String = textos_diario.get("fecha_y_parte", "{fecha}, {parte}")
 			return con_parte.format({"fecha": dia, "parte": partes[parte]})
@@ -316,6 +317,7 @@ func _crear_unidades() -> void:
 		var lugar: Array = u.get("casilla", [0, 0])
 		var unidad: Variant = _nueva_unidad(u.get("tipo", ""), u.get("bando", ""), Vector2i(int(lugar[0]), int(lugar[1])))
 		unidad.defiende = u.get("defiende", false)
+		unidad.fija = u.get("fija", false)
 
 
 ## Crea una unidad en el mapa. Si es del jugador, con las mejoras y la experiencia de su país.
@@ -388,6 +390,7 @@ func _llegadas() -> void:
 			casilla = libres[0]
 		var unidad: Variant = _nueva_unidad(u.get("tipo", ""), bando, casilla)
 		unidad.defiende = u.get("defiende", false)
+		unidad.fija = u.get("fija", false)
 		camara.seguir(mapa.centro_de(casilla))
 		unidad.aparecer()
 		var nombre: String = tipos.get(u.get("tipo", ""), {}).get("nombre", "")
@@ -598,8 +601,11 @@ func calcular_alcance(unidad) -> Dictionary:
 		if u.bando != unidad.bando:
 			enemigas.append(u.casilla)
 			bloqueadas[u.casilla] = true
+	var costos: Dictionary = mapa.costos()
+	if unidad.tipo.get("navega", false):
+		costos = Movimiento.para_barcos(costos)
 	var alcance := Movimiento.alcanzables(unidad.casilla, unidad.puntos_de_movimiento(),
-		mapa.costos(), bloqueadas, Movimiento.alrededor(enemigas))
+		costos, bloqueadas, Movimiento.alrededor(enemigas))
 	# Se puede pasar por casillas con unidades propias, pero no terminar ahí.
 	# Por eso cada destino guarda su camino completo antes de borrar esas casillas.
 	for destino: Vector2i in alcance:

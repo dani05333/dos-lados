@@ -1,4 +1,4 @@
-## Siluetas de las unidades, mirando a la derecha: tanque, soldado, cañón y jinete.
+## Siluetas de las unidades, mirando a la derecha: tanque, soldado, cañón, jinete y barco.
 ## Dibujadas con formas simples, en un espacio de unos 64 × 36 (escala 1) alrededor de «centro».
 ## «hueco» es el color de fondo, para las ruedas y los detalles que se «recortan».
 ## Uso: Siluetas.dibujar(lienzo, "tanque", centro, escala, tinta, hueco)
@@ -14,6 +14,8 @@ static func dibujar(lienzo: CanvasItem, id_tipo: String, centro: Vector2, escala
 			canon(lienzo, centro, escala, tinta, hueco)
 		"caballeria":
 			jinete(lienzo, centro, escala, tinta, hueco)
+		"barco":
+			barco(lienzo, centro, escala, tinta, hueco)
 
 
 ## Pasa una lista de puntos del dibujo (en el espacio de 64 × 36) al lienzo.
@@ -108,3 +110,17 @@ static func jinete(lienzo: CanvasItem, c: Vector2, e: float, tinta: Color, _huec
 	_linea(lienzo, c, e, Vector2(-1, -2), Vector2(2, 8), tinta, 3.0)
 	_forma(lienzo, c, e, tinta, [Vector2(-5, -1), Vector2(2, -1), Vector2(2, -13), Vector2(-3, -13)])
 	_circulo(lienzo, c, e, Vector2(-0.5, -16.5), 3.6, tinta)
+
+
+## Un barco de guerra: casco, superestructura con chimenea y mástil, y dos torretas.
+static func barco(lienzo: CanvasItem, c: Vector2, e: float, tinta: Color, hueco: Color) -> void:
+	_linea(lienzo, c, e, Vector2(2, -6), Vector2(2, -18), tinta, 1.6)
+	_forma(lienzo, c, e, tinta, [Vector2(-30, 2), Vector2(30, 0), Vector2(24, 12), Vector2(-26, 12)])
+	_forma(lienzo, c, e, tinta, [Vector2(-10, 2), Vector2(12, 2), Vector2(12, -6), Vector2(-10, -6)])
+	_forma(lienzo, c, e, tinta, [Vector2(-8, -6), Vector2(-3, -6), Vector2(-3, -12), Vector2(-8, -12)])
+	_linea(lienzo, c, e, Vector2(16, -2), Vector2(28, -3), tinta, 2.2)
+	_linea(lienzo, c, e, Vector2(-16, -2), Vector2(-28, -3), tinta, 2.2)
+	_forma(lienzo, c, e, tinta, [Vector2(14, 1), Vector2(22, 1), Vector2(21, -4), Vector2(15, -4)])
+	_forma(lienzo, c, e, tinta, [Vector2(-22, 1), Vector2(-14, 1), Vector2(-15, -4), Vector2(-21, -4)])
+	for x: float in [-18.0, -9.0, 0.0, 9.0, 18.0]:
+		_circulo(lienzo, c, e, Vector2(x, 6), 1.3, hueco)

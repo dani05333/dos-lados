@@ -1,0 +1,71 @@
+{
+  "id": "drobak",
+  "nombre": "Batalla del estrecho de Drøbak",
+  "fecha": "9 de abril de 1940",
+  "fecha_inicio": "1940-04-09",
+  "fecha_fin": "1940-04-09",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 4,
+  "partes_del_dia": ["de madrugada", "al amanecer", "por la mañana", "por la tarde"],
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F108", "F109"],
+  "nota": "Mapa esquemático del estrecho de Drøbak, en el fiordo de Oslo, unos 25 km al sur de la capital (F108): el canal entre la isla de Håøya y la costa este, las dos islitas de Kaholmen con la fortaleza de Oscarsborg (el cañón principal en la del sur y la batería de torpedos en la del norte), las baterías de Kopås y Husvik en la costa este y el pueblo de Drøbak. El agua del fiordo es «L»: solo la cruzan los barcos. La lancha torpedera, los dragaminas y los aviones no están. Cuatro turnos en un día, porque el combate naval duró unas horas.",
+  "ancho": 13,
+  "alto": 13,
+  "filas": [
+    "BB.LLLLLL.BBB",
+    "BB.LLLLLL..BB",
+    "BBB.LLLLL.CBB",
+    "BB..LLLLB.CBB",
+    "BBB.LLLL..BBB",
+    "BBBLCLL.BBBBB",
+    "BBBLCLLB.BBBB",
+    "BBBLLLLLL.BBB",
+    "B..LLLLLL..BB",
+    "BB.LLLLLLL.BB",
+    "B.LLLLLLLL..B",
+    "B.LLLLLLLLL.B",
+    "BBLLLLLLLLL.B"
+  ],
+  "lugares": [
+    { "nombre": "Paso a Oslo",          "casilla": [6, 0] },
+    { "nombre": "Drøbak",               "casilla": [10, 2] },
+    { "nombre": "Husvik",               "casilla": [8, 3] },
+    { "nombre": "Håøya",                "casilla": [1, 5] },
+    { "nombre": "Kaholmen norte",       "casilla": [4, 5] },
+    { "nombre": "Oscarsborg",           "casilla": [4, 6] },
+    { "nombre": "Kopås",                "casilla": [7, 6] },
+    { "nombre": "fiordo de Oslo",       "casilla": [6, 11] }
+  ],
+  "jugador": "no",
+  "bandos": [
+    { "id": "no", "nombre": "Noruega",  "color": "#b8303b" },
+    { "id": "de", "nombre": "Alemania", "color": "#5a5f66" }
+  ],
+  "objetivo": { "casilla": [6, 0], "turnos": 4, "tipo": "resistir" },
+  "unidades": [
+    { "tipo": "artilleria", "bando": "no", "casilla": [4, 6], "fija": true },
+    { "tipo": "artilleria", "bando": "no", "casilla": [4, 5], "fija": true },
+    { "tipo": "artilleria", "bando": "no", "casilla": [7, 6], "fija": true },
+    { "tipo": "artilleria", "bando": "no", "casilla": [8, 3], "fija": true },
+    { "tipo": "infanteria", "bando": "no", "casilla": [10, 2] },
+
+    { "tipo": "barco",      "bando": "de", "casilla": [6, 10] },
+    { "tipo": "barco",      "bando": "de", "casilla": [5, 11] },
+    { "tipo": "barco",      "bando": "de", "casilla": [7, 12] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [11, 11], "llega": 3 },
+    { "tipo": "infanteria", "bando": "de", "casilla": [11, 12], "llega": 3 }
+  ],
+  "textos": {
+    "inicio": "Resiste 4 turnos: que la flota alemana no pase el estrecho hacia Oslo",
+    "diario_inicio": "Madrugada del 9 de abril de 1940. Alemania invade Noruega. Por el fiordo sube hacia Oslo una flota alemana encabezada por el crucero pesado Blücher, con tropas a bordo para tomar la capital. En la fortaleza de Oscarsborg, el coronel Birger Eriksen, de 64 años, no tiene órdenes claras ni sabe si los barcos son alemanes o aliados.",
+    "victoria": "9 de abril de 1940. Los cañones de Oscarsborg y Kopås y dos torpedos de la batería de Kaholmen hundieron al Blücher a las 6:22, y el resto de la flota se dio vuelta. Murieron entre 650 y 800 alemanes; en la fortaleza no murió nadie. El retraso dio tiempo para que el rey Haakon VII, el gobierno, el parlamento y las reservas de oro salieran de Oslo. Esa noche, sin infantería para seguir, Eriksen aceptó un alto el fuego.",
+    "derrota": "En la historia real, Oscarsborg hundió al Blücher y la flota no pasó el estrecho, y así el rey y el gobierno pudieron salir de Oslo. Esta vez no lo lograste. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "A las 4:21, Eriksen ordenó disparar sin aviso: «O me condecoran o me llevan a consejo de guerra. ¡Fuego!». De los tres cañones grandes, solo Moses y Aron tenían artilleros." },
+    { "turno": 3, "texto": "La batería de torpedos de Kaholmen, al mando de Andreas Anderssen, un oficial ya retirado, dispara dos torpedos. Los aviones alemanes bombardean la fortaleza durante casi nueve horas." },
+    { "turno": 4, "texto": "Ese día, los alemanes llegan a Oslo con tropas que aterrizan en el aeropuerto de Fornebu y con otras que desembarcan en Son, al sur de Drøbak." }
+  ]
+}

@@ -26,13 +26,13 @@ const COLOR_ARO_CLARO := Color("#f3eee2")
 const COLOR_CONTORNO := Color("#2b2620")
 
 ## Juego de fichas de cada bando: «de» (gris) o «pl» (oliva). Los que no están usan «pl».
-const JUEGO_DE_FICHAS := {"de": "de", "a": "de", "fi": "de", "pl": "pl", "b": "pl", "su": "pl", "fr": "pl"}
+const JUEGO_DE_FICHAS := {"de": "de", "a": "de", "fi": "de", "pl": "pl", "b": "pl", "su": "pl", "fr": "pl", "no": "pl"}
 ## Bandos cuya base se tiñe con el color del bando (los que no tienen fichas propias).
-const TENIDOS := ["fi", "su", "fr"]
+const TENIDOS := ["fi", "su", "fr", "no"]
 ## Qué imagen usa cada tipo en cada juego de fichas.
 const IMAGEN := {
-	"de": {"tanque": "de_tanque", "infanteria": "de_infanteria", "artilleria": "de_artilleria", "caballeria": "de_blindado"},
-	"pl": {"tanque": "pl_tanqueta", "infanteria": "pl_infanteria", "artilleria": "pl_artilleria", "caballeria": "pl_caballeria"},
+	"de": {"tanque": "de_tanque", "infanteria": "de_infanteria", "artilleria": "de_artilleria", "caballeria": "de_blindado", "barco": "de_barco"},
+	"pl": {"tanque": "pl_tanqueta", "infanteria": "pl_infanteria", "artilleria": "pl_artilleria", "caballeria": "pl_caballeria", "barco": "de_barco"},
 }
 ## Imágenes que en el arte miran a la izquierda (las demás miran a la derecha).
 const MIRAN_A_LA_IZQUIERDA := ["de_blindado", "pl_tanqueta", "pl_infanteria", "pl_artilleria", "pl_caballeria"]
@@ -77,6 +77,8 @@ var movida: bool = false
 var ataco: bool = false
 ## true si en la batalla debe quedarse quieta defendiendo (solo ataca).
 var defiende: bool = false
+## Cañones de un fuerte: disparan pero no se mueven (vale también para las tuyas).
+var fija: bool = false
 var elegida: bool = false:
 	set(valor):
 		elegida = valor
@@ -175,6 +177,8 @@ func mirar_hacia(punto: Vector2) -> void:
 
 
 func puntos_de_movimiento() -> int:
+	if fija:
+		return 0
 	return int(tipo.get("movimiento", 0))
 
 
@@ -195,6 +199,8 @@ func mover_por(camino: Array[Vector2i], _radio: float = 0.0) -> void:
 
 ## Pasos de soldados, cascos de caballo u orugas, según la unidad.
 func _sonar_paso() -> void:
+	if tipo.get("navega", false):
+		return
 	if tipo.get("id", "") in ["tanque", "artilleria"] or _imagen == "de_blindado":
 		Sonido.efecto("orugas", -4.0)
 	elif tipo.get("id", "") == "caballeria":
@@ -204,7 +210,7 @@ func _sonar_paso() -> void:
 
 
 func _saltito(p: float) -> void:
-	_ficha.position.y = -10.0 * sin(p * PI) * (0.6 if tipo.get("id", "") in ["tanque", "artilleria"] else 1.0)
+	_ficha.position.y = -10.0 * sin(p * PI) * (0.6 if tipo.get("id", "") in ["tanque", "artilleria"] else 0.2 if tipo.get("navega", false) else 1.0)
 
 
 func vida_maxima() -> int:
@@ -226,7 +232,7 @@ func embestir(hacia: Vector2) -> void:
 	match tipo.get("id", ""):
 		"tanque":
 			await _disparo_tanque(frente, blanco)
-		"artilleria":
+		"artilleria", "barco":
 			await _disparo_artilleria(frente, blanco)
 		"caballeria":
 			if _imagen == "de_blindado":
