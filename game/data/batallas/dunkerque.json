@@ -1,0 +1,82 @@
+{
+  "id": "dunkerque",
+  "nombre": "Batalla de Dunkerque",
+  "fecha": "26 de mayo al 4 de junio de 1940",
+  "fecha_inicio": "1940-05-26",
+  "fecha_fin": "1940-06-04",
+  "dias_por_turno": 2,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F120", "F079", "F121", "F125"],
+  "nota": "Mapa aproximado: Gravelinas, Dunkerque, Malo-les-Bains, Bray-Dunes, La Panne, Nieuport, Bergues, Furnes, los canales del perímetro y los pólderes inundados van por su posición relativa (F120, F121). Cada hexágono mide unos 3 km. Cada turno son dos días, desde el 26 de mayo. Los franceses que defendían el oeste del perímetro juegan en tu bando. La posición de las unidades es de juego, no un orden de batalla exacto. La aviación de los dos bandos no está como unidad: aparece en el diario.",
+  "ancho": 16,
+  "alto": 10,
+  "filas": [
+    "LLLLLLLLLLLLLLLL",
+    "LC...C.C.C.C...C",
+    ".R..P...P.P..RR.",
+    ".R.P.P.P...PC...",
+    ".RRRRRCRRRRR....",
+    "......B.........",
+    "..B.....B...B...",
+    "...........B....",
+    "........B.......",
+    "................"
+  ],
+  "lugares": [
+    { "nombre": "Canal de la Mancha", "casilla": [13, 0] },
+    { "nombre": "Gravelinas",      "casilla": [1, 1] },
+    { "nombre": "Dunkerque",       "casilla": [5, 1] },
+    { "nombre": "Malo-les-Bains",  "casilla": [7, 1] },
+    { "nombre": "Bray-Dunes",      "casilla": [9, 1] },
+    { "nombre": "La Panne",        "casilla": [11, 1] },
+    { "nombre": "Nieuport",        "casilla": [15, 1] },
+    { "nombre": "Furnes",          "casilla": [12, 3] },
+    { "nombre": "Bergues",         "casilla": [6, 4] },
+    { "nombre": "Canal",           "casilla": [3, 4] }
+  ],
+  "jugador": "gb",
+  "bandos": [
+    { "id": "gb", "nombre": "Reino Unido y Francia", "color": "#a8323e" },
+    { "id": "de", "nombre": "Alemania", "color": "#5b6b7c" }
+  ],
+  "objetivo": { "tipo": "resistir", "casilla": [5, 1], "turnos": 5 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "gb", "casilla": [2, 3] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [6, 4] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [9, 3] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [12, 3] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [15, 1] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [5, 1] },
+    { "tipo": "artilleria", "bando": "gb", "casilla": [5, 2] },
+    { "tipo": "artilleria", "bando": "gb", "casilla": [10, 2] },
+    { "tipo": "barco",      "bando": "gb", "casilla": [4, 0] },
+    { "tipo": "barco",      "bando": "gb", "casilla": [10, 0] },
+
+    { "tipo": "infanteria", "bando": "de", "casilla": [2, 8] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [6, 8] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [10, 8] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [5, 7] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [10, 7] },
+    { "tipo": "tanque",     "bando": "de", "casilla": [4, 9], "llega": 2 },
+    { "tipo": "tanque",     "bando": "de", "casilla": [8, 9], "llega": 2 },
+    { "tipo": "infanteria", "bando": "de", "casilla": [0, 2], "llega": 2 },
+    { "tipo": "infanteria", "bando": "de", "casilla": [15, 4], "llega": 2 },
+    { "tipo": "tanque",     "bando": "de", "casilla": [0, 3], "llega": 3 },
+    { "tipo": "infanteria", "bando": "de", "casilla": [15, 5], "llega": 3 },
+    { "tipo": "infanteria", "bando": "de", "casilla": [3, 9], "llega": 3 },
+    { "tipo": "infanteria", "bando": "de", "casilla": [7, 9], "llega": 4 }
+  ],
+  "textos": {
+    "inicio": "Resiste en Dunkerque 5 turnos: que salgan los barcos",
+    "diario_inicio": "26 de mayo de 1940. El ejército británico y parte del francés quedaron rodeados contra el mar, en Dunkerque. Desde el 24 de mayo, los tanques alemanes estaban detenidos por orden de Hitler; esta noche se levanta la orden y vuelven a avanzar. Desde los túneles del castillo de Dover, el vicealmirante Bertram Ramsay dirige la operación Dynamo para sacarlos por mar. Hay que aguantar detrás de los canales, de Gravelinas a Nieuport.",
+    "victoria": "4 de junio de 1940. A las 10:20, los alemanes izan su bandera en el puerto de Dunkerque, con la ciudad destruida en un 90 %. Pero en nueve días salieron unos 338.000 soldados, unos 215.000 británicos y 123.000 franceses, en 861 barcos, de los que se hundieron 243. Entre ellos iban los «pequeños barcos»: pesqueros, yates y ferris que se acercaban a la playa. Entre 30.000 y 40.000 soldados franceses, que cubrieron la retirada hasta el final, quedaron prisioneros.",
+    "derrota": "En la historia real, el perímetro aguantó lo suficiente para sacar por mar a más de 338.000 soldados. Esta vez los alemanes llegaron antes al puerto. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "El capitán Tennant usa el espigón del este del puerto, que sigue en pie, para cargar los barcos mucho más rápido. Bélgica capitula y el flanco del este queda abierto: cerca de Nieuport, los carros blindados británicos frenan a los alemanes." },
+    { "turno": 3, "texto": "Llegan los pequeños barcos: pesqueros, yates de paseo y ferris, guiados por la marina, recogen a los soldados en la orilla, donde esperan con el agua a la cintura o al cuello." },
+    { "turno": 4, "texto": "El 31 de mayo salen más de 68.000 hombres en un solo día. En Furnes, los británicos tienen que retroceder, y la Guardia Coldstream recupera la línea." },
+    { "turno": 5, "texto": "Los franceses defienden el perímetro para que salgan los últimos barcos. El último día salen más de 26.000 soldados franceses." }
+  ]
+}

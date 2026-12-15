@@ -6,7 +6,7 @@ extends SceneTree
 ## godot --path game --script res://tests/captura_libro.gd -- <carpeta>
 
 const POLONIA := ["corredor", "mlawa", "westerplatte", "varsovia", "bzura", "kock"]
-const TODAS := ["corredor", "mlawa", "westerplatte", "varsovia", "bzura", "kock", "suomussalmi", "tolvajarvi", "drobak", "sedan", "narvik"]
+const TODAS := ["corredor", "mlawa", "westerplatte", "varsovia", "bzura", "kock", "suomussalmi", "tolvajarvi", "drobak", "eben-emael", "sedan", "arras", "dunkerque", "narvik"]
 
 var _carpeta: String = ""
 var _fallos: int = 0
@@ -75,6 +75,7 @@ func _jugar() -> void:
 	await _segundos(0.6)
 	_igual(_nombres().has("Birger Eriksen") and _nombres().has("Carl Gustav Fleischer"), true, "Eriksen y Fleischer, de Noruega, están")
 	_igual(_nombres().has("Lempi"), true, "Lempi, la civil de Suomussalmi, aparece")
+	_igual(_nombres().has("Jean Jottrand") and _nombres().has("Charles Lightoller"), true, "Jottrand y Lightoller, de Eben-Emael y Dunkerque, están")
 	_foto("2_todas_personas")
 	_tocar(6)
 	await _segundos(0.3)

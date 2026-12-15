@@ -1,0 +1,80 @@
+{
+  "id": "eben-emael",
+  "nombre": "Fuerte Eben-Emael",
+  "fecha": "10 y 11 de mayo de 1940",
+  "fecha_inicio": "1940-05-10",
+  "fecha_fin": "1940-05-11",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 3,
+  "partes_del_dia": ["al amanecer", "a mediodía", "de noche"],
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F114", "F115", "F116", "F124"],
+  "nota": "Mapa aproximado: el fuerte, el canal Alberto al este, el río Jeker al oeste, el pueblo de Eben-Emael, Kanne y Lanaye van por su posición relativa (F115, F116). Los bloques del fuerte que se ven (Maastricht 2, las cúpulas Norte, Sur y de 120 mm, y la entrada) van donde caen en el juego, no en su lugar exacto; los demás, como Maastricht 1 y Visé 1, se dan por inutilizados al empezar. Cada hexágono mide unos 150 m. Tres turnos por día (al amanecer, a mediodía y de noche), desde el 10 de mayo. Los cañones del fuerte están fijos: disparan pero no se mueven. Los puentes de Veldwezelt y Vroenhoven quedan fuera del mapa y aparecen en el diario.",
+  "ancho": 13,
+  "alto": 12,
+  "filas": [
+    "..B...B.C.R..",
+    ".R.B......R..",
+    ".R........R.B",
+    "BR........R..",
+    ".R........R..",
+    ".R.B......R..",
+    ".R........R.B",
+    ".R........R..",
+    "CR.B......R..",
+    "CR..C.....R..",
+    ".R.B.B..B.R..",
+    "BR...B..C.R.."
+  ],
+  "lugares": [
+    { "nombre": "Kanne",          "casilla": [8, 0] },
+    { "nombre": "Maastricht 2",   "casilla": [8, 2] },
+    { "nombre": "Cúpula Norte",   "casilla": [6, 3] },
+    { "nombre": "Canal Alberto",  "casilla": [10, 5] },
+    { "nombre": "Cúpula de 120",  "casilla": [5, 5] },
+    { "nombre": "Jeker",          "casilla": [1, 6] },
+    { "nombre": "Cúpula Sur",     "casilla": [7, 7] },
+    { "nombre": "Eben-Emael",     "casilla": [0, 8] },
+    { "nombre": "Entrada del fuerte", "casilla": [4, 9] },
+    { "nombre": "Lanaye",         "casilla": [8, 11] }
+  ],
+  "jugador": "de",
+  "bandos": [
+    { "id": "de", "nombre": "Alemania", "color": "#5b6b7c" },
+    { "id": "be", "nombre": "Bélgica",  "color": "#b8902a" }
+  ],
+  "objetivo": { "casilla": [4, 9], "turnos": 5 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "de", "casilla": [6, 1] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [7, 2] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [5, 3] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [8, 4] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [6, 5] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [5, 6] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [12, 4], "llega": 3 },
+    { "tipo": "infanteria", "bando": "de", "casilla": [12, 6], "llega": 3 },
+    { "tipo": "artilleria", "bando": "de", "casilla": [12, 5], "llega": 4 },
+
+    { "tipo": "artilleria", "bando": "be", "casilla": [8, 2], "fija": true },
+    { "tipo": "artilleria", "bando": "be", "casilla": [6, 3], "fija": true },
+    { "tipo": "artilleria", "bando": "be", "casilla": [5, 5], "fija": true },
+    { "tipo": "artilleria", "bando": "be", "casilla": [7, 7], "fija": true },
+    { "tipo": "infanteria", "bando": "be", "casilla": [4, 9], "defiende": true },
+    { "tipo": "infanteria", "bando": "be", "casilla": [5, 9], "defiende": true },
+    { "tipo": "infanteria", "bando": "be", "casilla": [3, 10], "llega": 2 },
+    { "tipo": "infanteria", "bando": "be", "casilla": [0, 9], "llega": 3 }
+  ],
+  "textos": {
+    "inicio": "Toma la entrada del fuerte en 5 turnos",
+    "diario_inicio": "10 de mayo de 1940. Alemania ataca Bélgica, los Países Bajos, Luxemburgo y Francia. Al amanecer, once planeadores bajan en silencio sobre el techo del fuerte Eben-Emael, que vigila el canal Alberto cerca de Maastricht. Son unos 85 hombres del grupo Granito, con cargas explosivas para inutilizar los cañones. Adentro hay unos 750 soldados belgas del mayor Jean Jottrand. El planeador del jefe del grupo, el teniente Rudolf Witzig, bajó en Alemania: por ahora manda el sargento Helmut Wenzel.",
+    "victoria": "11 de mayo de 1940, 12:30. La guarnición del fuerte Eben-Emael se rinde a las tropas alemanas que llegaron a la entrada. El grupo Granito tuvo 6 muertos y 19 heridos; los belgas, 23 muertos y 59 heridos, y más de 1.000 prisioneros. Con los puentes del canal Alberto en sus manos, el ejército alemán entra en Bélgica.",
+    "derrota": "En la historia real, los hombres de los planeadores dejaron fuera de combate los cañones del fuerte y lo mantuvieron cerrado hasta que llegó la ayuda; la guarnición se rindió el 11 de mayo. Esta vez no lo lograste. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "Unas dos horas después del ataque llega Witzig: su planeador volvió a despegar remolcado por otro avión. A los puentes del canal también bajaron planeadores: los alemanes toman intactos los de Veldwezelt y Vroenhoven, pero los belgas vuelan el de Kanne." },
+    { "turno": 3, "texto": "El mayor Jottrand pide a la artillería de los fuertes vecinos que dispare sobre el techo de Eben-Emael, donde están los alemanes. Los alemanes pasan la noche arriba, con los belgas encerrados adentro." },
+    { "turno": 4, "texto": "A las 7:00 del 11 de mayo llegan los ingenieros alemanes que cruzaron el canal y relevan al grupo Granito." },
+    { "turno": 5, "texto": "Cerca del mediodía, Jottrand abre conversaciones para rendirse." }
+  ]
+}

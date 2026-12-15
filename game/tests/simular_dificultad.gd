@@ -19,7 +19,7 @@ const Combate = preload("res://scripts/reglas/combate.gd")
 const Enemigo = preload("res://scripts/reglas/enemigo.gd")
 
 const PARTIDAS := 300
-const BATALLAS := ["corredor", "mlawa", "westerplatte", "varsovia", "bzura", "kock", "suomussalmi", "tolvajarvi", "drobak", "sedan", "narvik"]
+const BATALLAS := ["corredor", "mlawa", "westerplatte", "varsovia", "bzura", "kock", "suomussalmi", "tolvajarvi", "drobak", "eben-emael", "sedan", "arras", "dunkerque", "narvik"]
 
 var _tipos: Dictionary = {}
 var _terrenos: Dictionary = {}  # letra -> terreno

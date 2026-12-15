@@ -25,7 +25,8 @@ func _jugar() -> void:
 	juego.set("vio_introduccion", true)
 	# Todas abiertas: así se pueden elegir en el mapa.
 	juego.set("mejores", {"corredor": {}, "mlawa": {}, "westerplatte": {}, "varsovia": {}, "bzura": {},
-		"kock": {}, "suomussalmi": {}, "tolvajarvi": {}, "drobak": {}, "sedan": {}})
+		"kock": {}, "suomussalmi": {}, "tolvajarvi": {}, "drobak": {}, "eben-emael": {}, "sedan": {},
+		"arras": {}, "dunkerque": {}})
 	# Las noticias ya vistas hasta la fecha de Narvik: así no tapan el mapa.
 	juego.set("fecha_noticias", "1940-05-28")
 	juego.call("guardar")
