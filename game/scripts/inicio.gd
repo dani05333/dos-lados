@@ -19,6 +19,7 @@ const Marcos = preload("res://scripts/marcos.gd")
 const AjustesSonido = preload("res://scripts/ajustes_sonido.gd")
 const Hechos = preload("res://scripts/reglas/hechos.gd")
 const Noticias = preload("res://scripts/inicio/noticias.gd")
+const LibroDeLaGuerra = preload("res://scripts/inicio/libro.gd")
 
 const BATALLA := "res://scenes/batalla/batalla.tscn"
 const LABORATORIO := "res://scenes/laboratorio.tscn"
@@ -257,6 +258,15 @@ func _marcar_noticias_vistas() -> void:
 		Juego.guardar()
 
 
+## El libro de la guerra: batallas ganadas, sus ciudades y personas, y la crónica.
+func _abrir_libro(seccion: String = "batallas") -> void:
+	_cerrar_hojas()
+	var libro := LibroDeLaGuerra.new()
+	libro.paises = Ejercitos.paises(Contenido.fronteras())
+	libro.seccion = seccion
+	_capa_hojas.add_child(libro)
+
+
 func _ids_campana() -> Array:
 	return Contenido.campana().map(func(b: Dictionary) -> String: return b.get("id", ""))
 
@@ -278,6 +288,8 @@ func _armar_iconos() -> void:
 	pruebas.position = Vector2(x, y + 216)
 	var sonido := _boton_icono("sonido", func() -> void: add_child(AjustesSonido.new()))
 	sonido.position = Vector2(x, y + 324)
+	var libro := _boton_icono("libro", _abrir_libro)
+	libro.position = Vector2(x, y + 432)
 
 
 func _hay_algo_para_gastar() -> bool:
