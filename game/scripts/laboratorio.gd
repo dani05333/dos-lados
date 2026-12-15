@@ -251,7 +251,7 @@ func _llenar_mejoras(ejercito: Dictionary) -> void:
 		var arriba := HBoxContainer.new()
 		arriba.add_theme_constant_override("separation", 18)
 		columna.add_child(arriba)
-		arriba.add_child(_lamina(str(mejora.get("tipo", ""))))
+		arriba.add_child(_lamina(mejora))
 		var textos_mejora := VBoxContainer.new()
 		textos_mejora.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		textos_mejora.add_theme_constant_override("separation", 2)
@@ -398,9 +398,21 @@ func _icono_imagen(textura: Texture2D, lado: float) -> TextureRect:
 	return t
 
 
-## La figura de la ficha de batalla de ese tipo, recortada a lo que tiene dibujo.
+## La figura de ese tipo de unidad: la ilustración del laboratorio si hay una
+## («figura_<país>_<tipo>»), o si no la de la ficha de batalla, recortada a lo que tiene dibujo.
 func _figura(id_tipo: String) -> Texture2D:
+	var propia := Marcos.CARPETA % ("figura_%s_%s" % [_pais, id_tipo])
+	if ResourceLoader.exists(propia):
+		return load(propia)
 	return Marcos.figura(_pais, id_tipo)
+
+
+## La ilustración de la mejora («mejora_<id>»), o la figura de su tipo si todavía no tiene.
+func _dibujo_mejora(mejora: Dictionary) -> Texture2D:
+	var propia := Marcos.CARPETA % ("mejora_" + str(mejora.get("id", "")))
+	if ResourceLoader.exists(propia):
+		return load(propia)
+	return _figura(str(mejora.get("tipo", "")))
 
 
 ## Una fila de metal con la figura del tipo de unidad y su nombre. Lo demás se agrega a la fila.
@@ -471,8 +483,8 @@ func _insignia(texto: String) -> Control:
 	return caja
 
 
-## La lámina de papel de una mejora, con la figura de su tipo de unidad.
-func _lamina(id_tipo: String) -> Control:
+## La lámina de papel de una mejora, con su ilustración.
+func _lamina(mejora: Dictionary) -> Control:
 	var lamina := PanelContainer.new()
 	lamina.custom_minimum_size = Vector2(140, 140)
 	lamina.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
@@ -488,7 +500,7 @@ func _lamina(id_tipo: String) -> Control:
 	estilo.shadow_offset = Vector2(3, 4)
 	estilo.set_content_margin_all(10)
 	lamina.add_theme_stylebox_override("panel", estilo)
-	lamina.add_child(_icono_imagen(_figura(id_tipo), 116))
+	lamina.add_child(_icono_imagen(_dibujo_mejora(mejora), 116))
 	return lamina
 
 
@@ -501,39 +513,10 @@ func _boton_bloqueado(boton: Button, texto: String, con_candado: bool = true) ->
 	boton.add_theme_font_size_override("font_size", 28)
 	boton.add_theme_color_override("font_disabled_color", Marcos.TEXTO_SUAVE)
 	boton.add_theme_constant_override("h_separation", 10)
-	if con_candado:
-		boton.icon = _candado()
-	else:
-		boton.icon = Marcos.textura("icono_visto")
-		boton.expand_icon = true
-		boton.add_theme_constant_override("icon_max_width", 30)
-	boton.add_theme_color_override("icon_disabled_color", Marcos.TEXTO_SUAVE)
-
-
-var _textura_candado: Texture2D
-
-## Un candado chico dibujado en una imagen (no hay ícono en la hoja de Gemini).
-func _candado() -> Texture2D:
-	if _textura_candado != null:
-		return _textura_candado
-	var img := Image.create(24, 28, false, Image.FORMAT_RGBA8)
-	var color := Color.WHITE
-	# El cuerpo.
-	for y in range(12, 28):
-		for x in range(1, 23):
-			img.set_pixel(x, y, color)
-	# El arco.
-	for y in range(0, 13):
-		for x in range(0, 24):
-			var d := Vector2(x - 11.5, y - 11.0).length()
-			if d >= 6.5 and d <= 10.0 and y <= 11:
-				img.set_pixel(x, y, color)
-	# La cerradura.
-	for y in range(17, 24):
-		for x in range(10, 14):
-			img.set_pixel(x, y, Color(0, 0, 0, 0))
-	_textura_candado = ImageTexture.create_from_image(img)
-	return _textura_candado
+	boton.icon = Marcos.textura("candado" if con_candado else "icono_visto")
+	boton.expand_icon = true
+	boton.add_theme_constant_override("icon_max_width", 26 if con_candado else 30)
+	boton.add_theme_color_override("icon_disabled_color", Color.WHITE if con_candado else Marcos.TEXTO_SUAVE)
 
 
 func _icono_cofre() -> Control:
