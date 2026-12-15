@@ -31,8 +31,11 @@
     "vida_valor": "{vida}/{maximo}"
   },
   "final": {
-    "victoria": "Victoria",
+    "victoria": "¡Victoria!",
     "derrota": "Derrota",
+    "parte_victoria": "Parte de victoria · Batalla concluida",
+    "parte_derrota": "Parte de derrota · Batalla perdida",
+    "diario": "Diario de batalla",
     "reintentar": "Reintentar",
     "jugar_de_nuevo": "Jugar de nuevo",
     "seguir": "Seguir la campaña",
@@ -43,10 +46,13 @@
     "destruidas": "Enemigos destruidos"
   },
   "recompensas": {
-    "mando": "+{n} puntos de mando",
-    "botin": "+{n} de botín de guerra (material capturado)",
-    "experiencia": "Experiencia: {lista}",
-    "experiencia_tipo": "{tipo} +{n}",
+    "titulo": "Recompensas",
+    "mando": "+{n} Puntos de mando",
+    "botin": "+{n} Botín de guerra",
+    "botin_detalle": "(Material capturado)",
+    "experiencia_titulo": "Experiencia obtenida",
+    "experiencia_tipo": "{tipo}:",
+    "experiencia_xp": "+{n} XP",
     "nada_nuevo": "Ya habías ganado esta batalla así o mejor: esta vez no hay recompensa nueva.",
     "de_prueba": "Batalla abierta desde Pruebas: no da recompensas ni avanza la campaña."
   },

@@ -42,6 +42,11 @@ const TINTA_DORADO := Color("#2a1a05")
 const TEXTO_CLARO := Color("#f1e7cf")
 const TEXTO_SUAVE := Color("#c9bfa6")
 const DORADO := Color("#ffcf4a")
+const FIGURAS := "res://assets/batalla/figura_%s_%s.png"
+## Si un país no tiene figura de ese tipo, se usa la de otro (por ahora solo hay alemanas y polacas).
+const FIGURA_DE_RESERVA := {"infanteria": "de", "tanque": "de", "artilleria": "de", "caballeria": "pl"}
+
+static var _recortes: Dictionary = {}
 
 
 ## Una caja que estira la imagen «nombre» en 9 partes.
@@ -125,3 +130,45 @@ static func _estilos(b: Button, normal: String, apretado: String) -> void:
 	foco.set_corner_radius_all(10)
 	foco.set_expand_margin_all(4)
 	b.add_theme_stylebox_override("focus", foco)
+
+
+## La figura de la ficha de batalla de ese país y tipo, recortada a lo que tiene dibujo
+## (null si no hay ninguna).
+static func figura(id_pais: String, id_tipo: String) -> Texture2D:
+	var clave := id_pais + "/" + id_tipo
+	if _recortes.has(clave):
+		return _recortes[clave]
+	var ruta := FIGURAS % [id_pais, id_tipo]
+	if not ResourceLoader.exists(ruta):
+		ruta = FIGURAS % [FIGURA_DE_RESERVA.get(id_tipo, "de"), id_tipo]
+	if not ResourceLoader.exists(ruta):
+		_recortes[clave] = null
+		return null
+	var textura: Texture2D = load(ruta)
+	var recorte := AtlasTexture.new()
+	recorte.atlas = textura
+	recorte.region = Rect2(textura.get_image().get_used_rect())
+	_recortes[clave] = recorte
+	return recorte
+
+
+## Un cofre de botín dibujado en código (no hay ícono en la hoja de Gemini). Mide 70×66
+## y se achica con «escala».
+static func cofre(escala: float = 1.0) -> Control:
+	var dibujo := Control.new()
+	dibujo.custom_minimum_size = Vector2(70, 66) * escala
+	dibujo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dibujo.draw.connect(func() -> void:
+		dibujo.draw_set_transform(Vector2.ZERO, 0.0, Vector2(escala, escala))
+		var madera := Color("#6b5a3a")
+		var oscuro := Color("#2e271b")
+		var metal := Color("#9a8a6a")
+		var tapa := PackedVector2Array([Vector2(6, 26), Vector2(10, 12), Vector2(60, 12), Vector2(64, 26)])
+		dibujo.draw_colored_polygon(tapa, madera.lightened(0.1))
+		dibujo.draw_rect(Rect2(6, 26, 58, 34), madera)
+		dibujo.draw_polyline(PackedVector2Array([Vector2(6, 26), Vector2(10, 12), Vector2(60, 12), Vector2(64, 26), Vector2(64, 60), Vector2(6, 60), Vector2(6, 26), Vector2(64, 26)]), oscuro, 3.0, true)
+		for x in [16.0, 54.0]:
+			dibujo.draw_line(Vector2(x, 12), Vector2(x, 60), metal, 5.0)
+		dibujo.draw_rect(Rect2(29, 22, 12, 14), metal)
+		dibujo.draw_rect(Rect2(29, 22, 12, 14), oscuro, false, 2.0))
+	return dibujo

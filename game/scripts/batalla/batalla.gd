@@ -762,9 +762,9 @@ func _terminar(victoria: bool) -> void:
 	for tipo: String in _destruidas_por_tipo:
 		destruidas += int(_destruidas_por_tipo[tipo])
 	var cifras: Array[Dictionary] = [
-		{"nombre": palabras.get("turnos", ""), "valor": str(palabras.get("turnos_valor", "{n}/{total}")).format({"n": turno, "total": turnos_maximos}) if turnos_maximos > 0 else str(turno)},
-		{"nombre": palabras.get("bajas", ""), "valor": str(_perdidas)},
-		{"nombre": palabras.get("destruidas", ""), "valor": str(destruidas)},
+		{"nombre": palabras.get("turnos", ""), "icono": "reloj", "valor": str(palabras.get("turnos_valor", "{n}/{total}")).format({"n": turno, "total": turnos_maximos}) if turnos_maximos > 0 else str(turno)},
+		{"nombre": palabras.get("bajas", ""), "icono": "corazon", "valor": str(_perdidas)},
+		{"nombre": palabras.get("destruidas", ""), "icono": "espadas", "valor": str(destruidas)},
 	]
 
 	# Si ganas, lo principal es seguir la campaña (en el mapa se abre la batalla siguiente).
@@ -780,10 +780,13 @@ func _terminar(victoria: bool) -> void:
 	if victoria:
 		reintentar.theme_type_variation = "BotonSecundario"
 	reintentar.pressed.connect(func() -> void: get_tree().reload_current_scene())
+	if victoria:
+		reintentar.set_meta("icono", "otra_vez")
 	botones.append(reintentar)
 	# El diario se abre desde la tarjeta, para releer la batalla antes de seguir.
 	var leer := Button.new()
-	leer.text = _textos_generales.get("diario", {}).get("titulo", "")
+	leer.text = palabras.get("diario", _textos_generales.get("diario", {}).get("titulo", ""))
+	leer.set_meta("icono", "libro")
 	leer.theme_type_variation = "BotonSecundario"
 	leer.pressed.connect(_panel_diario.abrir)
 	botones.append(leer)
@@ -791,8 +794,9 @@ func _terminar(victoria: bool) -> void:
 	# Sin fecha arriba: el texto final ya empieza con la fecha real («19 de septiembre…»).
 	var tarjeta := TarjetaFinal.new()
 	_hud.add_child(tarjeta)
-	tarjeta.armar(victoria, palabras.get("victoria" if victoria else "derrota", ""), "",
-		textos.get("victoria" if victoria else "derrota", ""), cifras, _lineas_de_recompensa(), botones)
+	tarjeta.armar(victoria, palabras.get("victoria" if victoria else "derrota", ""),
+		palabras.get("parte_victoria" if victoria else "parte_derrota", ""),
+		textos.get("victoria" if victoria else "derrota", ""), cifras, _premio_para_tarjeta(), botones)
 	# La hoja del diario queda encima de la tarjeta; su botoncito se esconde (está en la tarjeta).
 	_hud.move_child(_panel_diario, -1)
 	_panel_diario.esconder_boton()
@@ -822,41 +826,32 @@ func _dar_recompensa() -> void:
 	Juego.guardar()
 
 
-## Las líneas de «lo que ganaste» para la tarjeta final (vacío si no hubo recompensa).
-func _lineas_de_recompensa() -> Array[Label]:
-	var lineas: Array[Label] = []
+## Lo que ganaste, para la tarjeta final: puntos, botín y experiencia por tipo de unidad,
+## o una nota (batalla de prueba, o ya ganada antes así o mejor). Vacío si no hubo recompensa.
+func _premio_para_tarjeta() -> Dictionary:
 	if not _hubo_victoria_historica:
-		return lineas
+		return {}
 	var textos: Dictionary = _textos_generales.get("recompensas", {})
 	if Juego.de_prueba or Recompensas.esta_vacia(recompensa):
-		var nada := Label.new()
-		nada.text = textos.get("de_prueba" if Juego.de_prueba else "nada_nuevo", "")
-		nada.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		nada.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		nada.add_theme_font_size_override("font_size", 26)
-		nada.add_theme_color_override("font_color", Color(Tema.NEUTRO["suave"]))
-		lineas.append(nada)
-		return lineas
+		return {"nota": textos.get("de_prueba" if Juego.de_prueba else "nada_nuevo", "")}
 	var tipos := Contenido.tipos_de_unidad()
-	var renglones: Array[String] = []
-	if int(recompensa["mando"]) > 0:
-		renglones.append(String(textos.get("mando", "")).format({"n": recompensa["mando"]}))
-	if int(recompensa["botin"]) > 0:
-		renglones.append(String(textos.get("botin", "")).format({"n": recompensa["botin"]}))
-	var experiencia: Dictionary = recompensa["experiencia"]
-	# Toda la experiencia en una línea: «Experiencia: Infantería +4 · Tanques +2».
-	var partes: Array[String] = []
-	for tipo: String in experiencia:
-		partes.append(String(textos.get("experiencia_tipo", "{tipo} +{n}")).format({
-			"tipo": tipos.get(tipo, {}).get("nombre", tipo), "n": experiencia[tipo]}))
-	if not partes.is_empty():
-		renglones.append(String(textos.get("experiencia", "{lista}")).format({"lista": " · ".join(partes)}))
-	for i in renglones.size():
-		var etiqueta := Label.new()
-		etiqueta.text = renglones[i]
-		etiqueta.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		etiqueta.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		etiqueta.add_theme_font_size_override("font_size", 26)
-		etiqueta.add_theme_color_override("font_color", COLOR_AVISO_BUENO if i == 0 else Color.WHITE)
-		lineas.append(etiqueta)
-	return lineas
+	var experiencia: Array[Dictionary] = []
+	var ganada: Dictionary = recompensa["experiencia"]
+	for tipo: String in ganada:
+		if int(ganada[tipo]) <= 0:
+			continue
+		experiencia.append({
+			"tipo": tipo, "pais": jugador,
+			"nombre": String(textos.get("experiencia_tipo", "{tipo}:")).format({"tipo": tipos.get(tipo, {}).get("nombre", tipo)}),
+			"xp": String(textos.get("experiencia_xp", "+{n} XP")).format({"n": ganada[tipo]}),
+		})
+	return {
+		"titulo": textos.get("titulo", ""),
+		"mando": int(recompensa["mando"]),
+		"mando_texto": String(textos.get("mando", "")).format({"n": recompensa["mando"]}),
+		"botin": int(recompensa["botin"]),
+		"botin_texto": String(textos.get("botin", "")).format({"n": recompensa["botin"]}),
+		"botin_detalle": textos.get("botin_detalle", ""),
+		"experiencia_titulo": textos.get("experiencia_titulo", ""),
+		"experiencia": experiencia,
+	}
