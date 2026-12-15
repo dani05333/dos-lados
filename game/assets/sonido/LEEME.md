@@ -7,6 +7,7 @@ de nadie más. Son de uso libre (CC0): se pueden usar, cambiar y compartir sin p
 |---|---|---|
 | `efectos/` | Disparos, cañón, obús, explosiones, pasos, orugas, galope, sable, clic | `tools/sonido/generar_efectos.py` |
 | `musica/` | Marcha del inicio, marcha de batalla, pieza tranquila del laboratorio, victoria y derrota | `tools/sonido/componer_musica.py` |
+| `musica/batalla_de.ogg`, `batalla_fi.ogg`, `batalla_pl.ogg` | Marcha de batalla de cada país | `tools/sonido/componer_marchas.py` |
 
 ## Agregar música bajada de internet
 
@@ -20,4 +21,15 @@ de nadie más. Son de uso libre (CC0): se pueden usar, cambiar y compartir sin p
 
 ## Música y sonidos de otras personas
 
-(Todavía ninguno.)
+No hay grabaciones de nadie más en el juego.
+
+Las marchas de cada país las compusimos nosotros. Para el tempo, el compás y el tono escuchamos
+grabaciones de estas marchas, que no están en el juego:
+
+| País | Marcha de referencia | Qué se tomó |
+|---|---|---|
+| Alemania (`batalla_de`) | *Alte Kameraden*, Carl Teike (1889), dominio público | Tempo (117), marcha de dos tiempos en si bemol, trío con glockenspiel |
+| Finlandia (`batalla_fi`) | *Porilaisten marssi*, melodía del siglo XVIII, dominio público | Tempo (98), carácter solemne, si bemol mayor, ritmo con puntillo |
+| Polonia (`batalla_pl`) | *My, Pierwsza Brygada*, melodía de comienzos del siglo XX, dominio público | Tempo (112), do menor, y la primera frase de la melodía (re do mi♭ re, mi♭ re si…) |
+
+El resto de las melodías son nuevas. Francia todavía no es un país jugable, así que no tiene marcha.
