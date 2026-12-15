@@ -13,6 +13,9 @@ const Marcos = preload("res://scripts/marcos.gd")
 const ANCHO := 660.0
 ## Cuánto se mete el emblema dentro del marco.
 const EMBLEMA_ADENTRO := 44.0
+## Lo que la cinta deja a cada lado del texto, y el ancho que le queda al texto.
+const MARGEN_CINTA := 60
+const ANCHO_CINTA := 460.0
 const PAPEL := Color("#e9dec2")
 const PAPEL_RECUADRO := Color("#f1e8d1")
 const BORDE_PAPEL := Color("#7a6a48")
@@ -98,6 +101,8 @@ func abrir() -> void:
 	if _abierto:
 		return
 	_abierto = true
+	# Por encima de todo lo demás de la pantalla (también del emblema de la tarjeta final).
+	z_index = 10
 	_llenar()
 	diario.marcar_leido()
 	_boton.queue_redraw()
@@ -128,6 +133,7 @@ func cerrar_hoja() -> void:
 func _esconder_tarjeta() -> void:
 	if not _abierto:
 		_tarjeta.visible = false
+		z_index = 0
 
 
 func _toque_en_velo(evento: InputEvent) -> void:
@@ -246,14 +252,23 @@ func _encabezado(nombre_batalla: String) -> Control:
 	var cinta := PanelContainer.new()
 	cinta.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var estilo_cinta := Marcos.caja("cinta_oscura")
-	estilo_cinta.content_margin_left = 70
-	estilo_cinta.content_margin_right = 70
+	estilo_cinta.content_margin_left = MARGEN_CINTA
+	estilo_cinta.content_margin_right = MARGEN_CINTA
 	cinta.add_theme_stylebox_override("panel", estilo_cinta)
 	var letras := Label.new()
 	letras.text = subtitulo
 	letras.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	letras.add_theme_font_override("font", Tema.fuente(Tema.FUENTE_TEXTO, 600))
-	letras.add_theme_font_size_override("font_size", 24)
+	var fuente := Tema.fuente(Tema.FUENTE_TEXTO, 600)
+	letras.add_theme_font_override("font", fuente)
+	# Un nombre largo («Batalla de Suomussalmi») achica la letra en vez de ensanchar el diario.
+	var tamano := 24
+	while tamano > 16 and fuente.get_string_size(subtitulo, HORIZONTAL_ALIGNMENT_LEFT, -1, tamano).x > ANCHO_CINTA:
+		tamano -= 1
+	letras.add_theme_font_size_override("font_size", tamano)
+	# Con clip_text la etiqueta no pide ancho: se lo damos, sin pasar del de la cinta.
+	letras.custom_minimum_size.x = minf(ANCHO_CINTA, ceilf(fuente.get_string_size(subtitulo, HORIZONTAL_ALIGNMENT_LEFT, -1, tamano).x) + 2.0)
+	letras.clip_text = true
+	letras.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	letras.add_theme_color_override("font_color", Color("#efe2c4"))
 	cinta.add_child(letras)
 	columna.add_child(cinta)
@@ -261,12 +276,16 @@ func _encabezado(nombre_batalla: String) -> Control:
 
 
 ## Pone la tarjeta al centro, del alto de la pantalla.
+## Usa el tamaño de este panel (que cubre la pantalla), y si la pantalla es angosta, achica
+## el diario entero para que quepa a lo ancho.
 func _ubicar() -> void:
-	var pantalla := get_viewport_rect().size
-	var alto := pantalla.y - 40.0
+	var pantalla := size
+	var escala := minf(1.0, (pantalla.x - 20.0) / ANCHO)
+	var alto := (pantalla.y - 40.0) / escala
 	_tarjeta.custom_minimum_size = Vector2(ANCHO, alto)
 	_tarjeta.size = Vector2(ANCHO, alto)
-	_tarjeta.position = Vector2((pantalla.x - ANCHO) / 2.0, 20.0)
+	_tarjeta.scale = Vector2(escala, escala)
+	_tarjeta.position = Vector2((pantalla.x - ANCHO * escala) / 2.0, 20.0)
 
 
 # --- Lo anotado ---------------------------------------------------------------
