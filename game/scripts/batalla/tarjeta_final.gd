@@ -48,7 +48,7 @@ func armar(victoria: bool, titulo: String, parte: String, texto: String,
 	_tarjeta.add_theme_constant_override("separation", -int(EMBLEMA_ADENTRO))
 	centro.add_child(_tarjeta)
 
-	var emblema := _emblema(victoria)
+	var emblema := Marcos.emblema(ANCHO, victoria)
 	_tarjeta.add_child(emblema)
 
 	var panel := PanelContainer.new()
@@ -138,43 +138,6 @@ func _ajustar_escala() -> void:
 
 
 # --- Partes -------------------------------------------------------------------
-
-## Una estrella dorada en un círculo, con alas a los lados (gris si perdiste).
-func _emblema(victoria: bool) -> Control:
-	var dibujo := Control.new()
-	dibujo.custom_minimum_size = Vector2(ANCHO, 120)
-	dibujo.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var estrella := Marcos.textura("estrella_llena")
-	dibujo.draw.connect(func() -> void:
-		var c := Vector2(dibujo.size.x / 2.0, 62)
-		var claro := DORADO_CLARO if victoria else Color("#c9c9c9")
-		var medio := DORADO if victoria else Color("#8d9096")
-		var oscuro := DORADO_OSCURO if victoria else Color("#3e4146")
-		# Alas: plumas largas que salen del círculo hacia los lados, de arriba a abajo.
-		for lado: float in [-1.0, 1.0]:
-			for i in 5:
-				var largo := 150.0 - i * 22.0
-				var alto := 30.0 - i * 2.0
-				var y0 := c.y - 30.0 + i * 13.0
-				var base: float = c.x + lado * 30.0
-				var punta: Vector2 = Vector2(base + lado * largo, y0 - 14.0 + i * 4.0)
-				var pluma := PackedVector2Array([
-					Vector2(base, y0), punta, Vector2(base + lado * (largo - 26.0), y0 + alto * 0.55),
-					Vector2(base, y0 + alto)])
-				var tono := claro.lerp(oscuro, i / 5.0)
-				dibujo.draw_colored_polygon(pluma, tono)
-				pluma.append(pluma[0])
-				dibujo.draw_polyline(pluma, TINTA_TITULO, 2.0, true)
-		# Círculo con borde y la estrella.
-		dibujo.draw_circle(c, 52.0, TINTA_TITULO)
-		dibujo.draw_circle(c, 48.0, medio)
-		dibujo.draw_circle(c, 40.0, oscuro.darkened(0.35))
-		dibujo.draw_arc(c, 44.0, 0.0, TAU, 48, claro, 2.0, true)
-		var lado_estrella := 62.0
-		dibujo.draw_texture_rect(estrella, Rect2(c - Vector2(lado_estrella, lado_estrella) / 2.0 - Vector2(0, 2),
-			Vector2(lado_estrella, lado_estrella)), false, Color.WHITE if victoria else Color(0.75, 0.75, 0.78)))
-	return dibujo
-
 
 ## Una rama de laurel dorada, curvada hacia el título.
 func _laurel(espejo: bool) -> Control:

@@ -15,7 +15,12 @@
     "vacio": "Todavía no hay nada anotado.",
     "turno": "Turno {n}",
     "fecha": "{dia} de {mes}",
-    "final": "Al terminar",
+    "final": "Al terminar (conclusión)",
+    "encabezado": "Diario de batalla",
+    "subtitulo": "Registro de operaciones · {batalla}",
+    "subtitulo_sin_batalla": "Registro de operaciones",
+    "informe": "Informe",
+    "cerrar": "Cerrar",
     "fecha_y_parte": "{fecha}, {parte}",
     "partes_del_dia": ["por la mañana", "por la tarde"]
   },

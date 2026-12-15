@@ -246,6 +246,11 @@ func _probar_diario() -> void:
 	_igual(diario.sin_leer, 0, "al abrirlo queda todo leído")
 	_igual(diario.agrupadas(), [["9 de septiembre", ["Empieza la batalla."]], ["10 de septiembre", ["Cae una unidad.", "Cae otra."]]],
 		"agrupa las anotaciones por día")
+	diario.anotar("10 de septiembre", "Perdiste una unidad: Tanques", Diario.PERDIDA)
+	var grupos := diario.grupos()
+	_igual(grupos.size(), 2, "lo del mismo día sigue en el mismo grupo")
+	_igual(grupos[1][1][0]["tipo"], Diario.RELATO, "sin tipo, una anotación es relato")
+	_igual(grupos[1][1][2]["tipo"], Diario.PERDIDA, "guarda el tipo de cada anotación")
 
 
 func _probar_fechas() -> void:
