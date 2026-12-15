@@ -8,6 +8,9 @@ extends SceneTree
 ## Dos robots:
 ## - «novato»: va derecho al objetivo y solo ataca lo que le queda al alcance.
 ## - «cuidadoso»: primero ataca lo que pueda (al más débil) y después avanza.
+## En las batallas de «resistir» (defender la casilla objetivo):
+## - «novato»: se junta alrededor del objetivo y ataca lo que tenga al alcance.
+## - «cuidadoso»: ataca si puede; si no, se queda cerca del objetivo en casillas que protejan.
 ## No usa mejoras ni refuerzos de la campaña: es la batalla «pelada», como la primera vez.
 
 const Hex = preload("res://scripts/reglas/hex.gd")
@@ -16,7 +19,7 @@ const Combate = preload("res://scripts/reglas/combate.gd")
 const Enemigo = preload("res://scripts/reglas/enemigo.gd")
 
 const PARTIDAS := 300
-const BATALLAS := ["corredor", "bzura", "suomussalmi", "sedan"]
+const BATALLAS := ["corredor", "mlawa", "westerplatte", "varsovia", "bzura", "kock", "suomussalmi", "sedan"]
 
 var _tipos: Dictionary = {}
 var _terrenos: Dictionary = {}  # letra -> terreno
@@ -25,6 +28,7 @@ var _terrenos: Dictionary = {}  # letra -> terreno
 var _datos: Dictionary
 var _jugador: String
 var _objetivo: Vector2i
+var _resistir: bool
 var _costos: Dictionary
 var _defensas: Dictionary
 var _distancia_objetivo: Dictionary
@@ -76,6 +80,7 @@ func _preparar(nombre: String) -> void:
 	_jugador = _datos["jugador"]
 	var o: Array = _datos["objetivo"]["casilla"]
 	_objetivo = Vector2i(int(o[0]), int(o[1]))
+	_resistir = _datos["objetivo"].get("tipo", "") == "resistir"
 	_costos = {}
 	_defensas = {}
 	var filas: Array = _datos["filas"]
@@ -140,10 +145,18 @@ func _jugar(nombre: String, robot: String) -> Dictionary:
 			u["ataco"] = false
 		if _turno_jugador(robot):
 			return {"gano": true, "turno": turno, "perdidas": propias_inicio - _de(_jugador).size()}
-		_turno_enemigo()
+		if _turno_enemigo():
+			break
 		if _de(_jugador).is_empty():
 			break
-	return {"gano": false, "turno": turnos, "perdidas": propias_inicio - _de(_jugador).size()}
+	var aguanto := _resistir and not _de(_jugador).is_empty() and not _tomado()
+	return {"gano": aguanto, "turno": turnos, "perdidas": propias_inicio - _de(_jugador).size()}
+
+
+## Al resistir: el enemigo está en la casilla que defiendes.
+func _tomado() -> bool:
+	var en := _en(_objetivo)
+	return not en.is_empty() and en["bando"] != _jugador
 
 
 func _de(bando: String) -> Array:
@@ -227,7 +240,7 @@ func _atacar(a: Dictionary, d: Dictionary) -> void:
 
 func _gano() -> bool:
 	var en := _en(_objetivo)
-	if not en.is_empty() and en["bando"] == _jugador:
+	if not _resistir and not en.is_empty() and en["bando"] == _jugador:
 		return true
 	return _unidades.all(func(u: Dictionary) -> bool: return u["bando"] == _jugador) \
 		and _por_llegar.all(func(u: Dictionary) -> bool: return u["bando"] == _jugador)
@@ -267,6 +280,9 @@ func _turno_jugador(robot: String) -> bool:
 
 
 func _mover(u: Dictionary, robot: String) -> void:
+	if _resistir:
+		_mover_resistiendo(u, robot)
+		return
 	var alcance := _alcance(u)
 	if alcance.has(_objetivo):
 		u["casilla"] = _objetivo
@@ -286,21 +302,56 @@ func _mover(u: Dictionary, robot: String) -> void:
 	u["casilla"] = mejor
 
 
-## Igual que _jugar_enemigo de batalla.gd.
-func _turno_enemigo() -> void:
+## Al resistir, el novato va lo más cerca posible del objetivo. El cuidadoso no se aleja más
+## de 2 del objetivo, y busca casillas con defensa desde donde pueda atacar.
+func _mover_resistiendo(u: Dictionary, robot: String) -> void:
+	if robot == "novato":
+		if u["casilla"] == _objetivo:
+			return
+		var cerca: Vector2i = u["casilla"]
+		for c: Vector2i in _alcance(u):
+			if Hex.distancia(c, _objetivo) < Hex.distancia(cerca, _objetivo):
+				cerca = c
+		u["casilla"] = cerca
+		return
+	var mejor: Vector2i = u["casilla"]
+	var mejor_puntaje := -INF
+	var alcance := _alcance(u)
+	alcance[u["casilla"]] = true
+	for c: Vector2i in alcance:
+		var lejos := Hex.distancia(c, _objetivo)
+		var puntaje := -float(maxi(0, lejos - 2)) * 10.0 + float(_defensas.get(c, 0))
+		var blancos := _blancos(u, c)
+		if not blancos.is_empty():
+			puntaje += 4.0 - 0.3 * float(_mas_debil(blancos)["vida"])
+		if puntaje > mejor_puntaje:
+			mejor_puntaje = puntaje
+			mejor = c
+	u["casilla"] = mejor
+
+
+## Igual que _jugar_enemigo de batalla.gd. Devuelve true si (al resistir) el enemigo tomó el objetivo.
+func _turno_enemigo() -> bool:
 	for u: Dictionary in _unidades.duplicate():
 		if not u in _unidades or u["bando"] == _jugador:
 			continue
 		var tuyas := _de(_jugador)
 		if tuyas.is_empty():
-			return
+			return false
 		var casillas: Array = tuyas.map(func(t: Dictionary) -> Vector2i: return t["casilla"])
 		if not u["defiende"]:
 			var alcance := _alcance(u)
-			u["casilla"] = Enemigo.mejor_destino(u["casilla"], alcance.keys(), casillas,
-				int(u["tipo"]["alcance"]), _defensas)
+			if _resistir:
+				u["casilla"] = Enemigo.destino_para_tomar(u["casilla"], alcance.keys(), _objetivo, casillas,
+					int(u["tipo"]["alcance"]), _defensas)
+				if u["casilla"] == _objetivo:
+					return true
+			else:
+				u["casilla"] = Enemigo.mejor_destino(u["casilla"], alcance.keys(), casillas,
+					int(u["tipo"]["alcance"]), _defensas)
 		var candidatos: Array = tuyas.map(func(t: Dictionary) -> Dictionary:
 			return {"casilla": t["casilla"], "vida": t["vida"]})
 		var elegido := Enemigo.elegir_objetivo(u["casilla"], int(u["tipo"]["alcance"]), candidatos)
 		if elegido >= 0:
 			_atacar(u, tuyas[elegido])
+	return false

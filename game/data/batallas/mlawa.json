@@ -1,0 +1,78 @@
+{
+  "id": "mlawa",
+  "nombre": "Batalla de Mława",
+  "fecha": "1 al 3 de septiembre de 1939",
+  "fecha_inicio": "1939-09-01",
+  "fecha_fin": "1939-09-03",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 2,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F090", "F091"],
+  "nota": "Mapa aproximado: Mława, Działdowo, Nidzica, Rzęgnowo y Grudusk van por coordenadas aproximadas; el valle del Mławka y los pantanos de Niemyje, trazados a mano según F091. Cada hexágono mide unos 3,5 km. Dos turnos por día (mañana y tarde), desde el 1 de septiembre. Los búnkeres de la línea fortificada no se dibujan; los bosques hacen de cobertura. La posición de las unidades es de juego, no un orden de batalla exacto. Las bajas de cada bando difieren mucho entre fuentes (F090 y F091): el juego no da cifras.",
+  "ancho": 16,
+  "alto": 13,
+  "filas": [
+    "..BBB.....BBB...",
+    "..BB....C...BB..",
+    "................",
+    "....B......BB...",
+    "...C....B..BBB..",
+    ".......B........",
+    "..RRRRRR.B....B.",
+    ".BB.BB.RBPPP....",
+    "....BB.CRPPPPC..",
+    "...BB...RPP.....",
+    "........R....C..",
+    ".....BB.R.B.....",
+    "..C...B.R..BB..."
+  ],
+  "lugares": [
+    { "nombre": "Nidzica",    "casilla": [8, 1] },
+    { "nombre": "Działdowo",  "casilla": [3, 4] },
+    { "nombre": "Mławka",     "casilla": [4, 6] },
+    { "nombre": "Uniszki",    "casilla": [9, 6] },
+    { "nombre": "Niemyje",    "casilla": [10, 8] },
+    { "nombre": "Mława",      "casilla": [7, 8] },
+    { "nombre": "Rzęgnowo",   "casilla": [13, 8] },
+    { "nombre": "Grudusk",    "casilla": [13, 10] },
+    { "nombre": "Szreńsk",    "casilla": [2, 12] }
+  ],
+  "jugador": "pl",
+  "bandos": [
+    { "id": "pl", "nombre": "Polonia",  "color": "#9b2437" },
+    { "id": "de", "nombre": "Alemania", "color": "#5b6b7c" }
+  ],
+  "objetivo": { "tipo": "resistir", "casilla": [7, 8], "turnos": 6 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "pl", "casilla": [2, 7] },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [5, 7] },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [7, 8] },
+    { "tipo": "artilleria", "bando": "pl", "casilla": [6, 9] },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [13, 8] },
+    { "tipo": "caballeria", "bando": "pl", "casilla": [14, 6] },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [6, 12], "llega": 3 },
+
+    { "tipo": "tanque",     "bando": "de", "casilla": [8, 2] },
+    { "tipo": "tanque",     "bando": "de", "casilla": [10, 2] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [9, 3] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [5, 2] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [7, 1] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [13, 2] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [15, 4], "llega": 4 },
+    { "tipo": "tanque",     "bando": "de", "casilla": [15, 8], "llega": 5 },
+    { "tipo": "infanteria", "bando": "de", "casilla": [15, 11], "llega": 5 }
+  ],
+  "textos": {
+    "inicio": "Defiende Mława 6 turnos: que ninguna unidad alemana llegue a la ciudad",
+    "diario_inicio": "1 de septiembre de 1939. Al norte de Mława, la 20.ª División de Infantería polaca, del coronel Wilhelm Liszka-Lawicz, espera en una línea de búnkeres sobre el valle del Mławka. Del otro lado de la frontera, en Prusia Oriental, el 3.er Ejército alemán ataca hacia el sur, camino de Varsovia. Al mediodía empieza el asalto.",
+    "victoria": "La línea de Mława aguantó tres días, como en la historia real. Los tanques no pasaron. Pero el 3 de septiembre, los alemanes la rodean por el este, por Grudusk, y la 8.ª División, que debía ayudar, se deshace en la confusión. La 20.ª queda casi cercada.",
+    "derrota": "En la historia real, la 20.ª División aguantó tres días en sus búnkeres. Esta vez los alemanes entraron en Mława antes. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "A las 15:00 atacan los tanques del 7.º Regimiento Panzer. Una zanja antitanque de unos 6 metros los frena y los cañones polacos de 37 mm destruyen 7. Hacia las 19:00 los alemanes se retiran. Antes, en Uniszki Zawadzkie, la infantería polaca detuvo a las SS." },
+    { "turno": 3, "texto": "Los alemanes buscan otro camino: por el este, al lado de Rzęgnowo, intentan rodear la línea." },
+    { "turno": 5, "texto": "La 8.ª División polaca, que venía a ayudar, se deshace en la confusión. Solo un regimiento, el de Stanisław Sosabowski, llega entero a Modlin." },
+    { "turno": 6, "texto": "Por la tarde, los alemanes rompen el frente por el este, cerca de Grudusk." }
+  ]
+}

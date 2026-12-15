@@ -48,3 +48,31 @@ static func mejor_destino(desde: Vector2i, alcanzables: Array, objetivos: Array,
 			mejor_puntaje = puntaje
 			mejor = c
 	return mejor
+
+
+## En las batallas de «resistir» el enemigo ataca: va a tomar la «meta» (la casilla que defiendes)
+## y no le importa la distancia. Si puede entrar a la meta (libre), entra. Si no, se acerca a ella,
+## y entre casillas igual de cerca prefiere las que le dejan atacar a una unidad tuya, y después
+## las que protegen. Devuelve «desde» si conviene quedarse.
+static func destino_para_tomar(desde: Vector2i, alcanzables: Array, meta: Vector2i, objetivos: Array,
+		alcance: int, defensas: Dictionary) -> Vector2i:
+	if meta in alcanzables:
+		return meta
+	var mejor := desde
+	var mejor_puntaje := _puntaje_para_tomar(desde, meta, objetivos, alcance, defensas)
+	for c: Vector2i in alcanzables:
+		var puntaje := _puntaje_para_tomar(c, meta, objetivos, alcance, defensas)
+		if puntaje > mejor_puntaje:
+			mejor_puntaje = puntaje
+			mejor = c
+	return mejor
+
+
+static func _puntaje_para_tomar(c: Vector2i, meta: Vector2i, objetivos: Array, alcance: int,
+		defensas: Dictionary) -> float:
+	var puntaje := -float(Hex.distancia(c, meta)) * 10.0 + float(defensas.get(c, 0))
+	for o: Vector2i in objetivos:
+		if Hex.distancia(c, o) <= alcance:
+			puntaje += 5.0
+			break
+	return puntaje

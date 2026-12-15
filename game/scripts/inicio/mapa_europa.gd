@@ -244,6 +244,7 @@ func agregar_marcador(id: String, lugar: Array, rotulo: String, a_la_izquierda: 
 	marcador.lugar = Vector2(lugar[1], lugar[0])
 	marcador.rotulo = rotulo
 	marcador.rotulo_a_la_izquierda = a_la_izquierda
+	marcador.lado_izquierdo = a_la_izquierda
 	marcador.tocado.connect(_al_tocar_marcador)
 	add_child(marcador)
 	_marcadores.append(marcador)
@@ -339,6 +340,46 @@ func _al_tocar_ejercito(id: String) -> void:
 func elegir(id: String) -> void:
 	for m in _marcadores:
 		m.elegido = m.id == id
+	_acomodar_rotulos()
+
+
+## Que los nombres de los marcadores no se pisen: primero el elegido, después el que toca jugar y
+## después los demás en orden. Cada nombre va a su lado preferido; si choca con un nombre ya
+## puesto o con otro punto, prueba el otro lado; si también choca, no se muestra (se ve al tocarlo).
+## El elegido se muestra siempre.
+func _acomodar_rotulos() -> void:
+	var orden: Array[Marcador] = []
+	for m in _marcadores:
+		if m.elegido:
+			orden.append(m)
+	for m in _marcadores:
+		if not m.elegido and m.estado == "actual":
+			orden.append(m)
+	for m in _marcadores:
+		if not m in orden:
+			orden.append(m)
+	var puestas: Array[Rect2] = []
+	for m in orden:
+		var puesto := false
+		for izquierda: bool in [m.rotulo_a_la_izquierda, not m.rotulo_a_la_izquierda]:
+			var zona := m.zona_rotulo(izquierda)
+			if zona.size == Vector2.ZERO:
+				break
+			var choca := puestas.any(func(r: Rect2) -> bool: return r.intersects(zona))
+			for otro in _marcadores:
+				if otro != m and otro.zona_punto().intersects(zona):
+					choca = true
+			if not choca:
+				m.lado_izquierdo = izquierda
+				puestas.append(zona)
+				puesto = true
+				break
+		# El elegido siempre muestra su nombre, aunque tape un punto vecino.
+		if not puesto and m.elegido and m.zona_rotulo(m.rotulo_a_la_izquierda).size != Vector2.ZERO:
+			m.lado_izquierdo = m.rotulo_a_la_izquierda
+			puestas.append(m.zona_rotulo(m.lado_izquierdo))
+			puesto = true
+		m.mostrar_rotulo = puesto
 
 
 ## De longitud y latitud a un punto de este Control.
@@ -438,6 +479,7 @@ func _a_pantalla(regiones: Array[Dictionary]) -> Array[Dictionary]:
 func _ubicar_marcadores() -> void:
 	for m in _marcadores:
 		m.position = proyectar(m.lugar.x, m.lugar.y) - m.size / 2.0
+	_acomodar_rotulos()
 	_ubicar_ejercitos()
 
 
@@ -625,3 +667,4 @@ func _dibujar_nombres(lienzo: CanvasItem, regiones: Array[Dictionary], opacidad:
 func poner_estados(estados: Dictionary) -> void:
 	for m in _marcadores:
 		m.estado = estados.get(m.id, "actual")
+	_acomodar_rotulos()

@@ -1,0 +1,71 @@
+{
+  "id": "westerplatte",
+  "nombre": "Defensa de Westerplatte",
+  "fecha": "1 al 7 de septiembre de 1939",
+  "fecha_inicio": "1939-09-01",
+  "fecha_fin": "1939-09-07",
+  "dias_por_turno": 1,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F088", "F089"],
+  "nota": "Mapa esquemático, no un plano exacto: la península de Westerplatte, entre el canal del puerto de Dánzig (oeste) y la bahía (este). Cada hexágono mide unos 150 m. El agua no se puede pisar. Las posiciones polacas (cuarteles, puesto de guardia n.º 5, puestos Prom y Fuerte) van donde las ubican F088 y F089, a ojo. El acorazado Schleswig-Holstein es una artillería fija en el canal. Un turno = un día, desde el 1 de septiembre. La guarnición polaca era de unos 182 soldados, 5 oficiales y un médico (F088; otras estimaciones llegan a 225).",
+  "ancho": 13,
+  "alto": 13,
+  "filas": [
+    "LLLLLLLLLLLLL",
+    "LLLLB.BBLLLLL",
+    "LL.BBB.BBLLLL",
+    "LL.BB.BB.BLLL",
+    "LLBB.BC.BBLLL",
+    "LL.B..BB.B.LL",
+    "LL.BB.B.BBBLL",
+    "LLB.B...BB.LL",
+    "LL.BB.B.B..LL",
+    "LL.B......BLL",
+    "LLC..B...B..L",
+    "LL...........",
+    "LL..........."
+  ],
+  "lugares": [
+    { "nombre": "Canal del puerto", "casilla": [0, 5] },
+    { "nombre": "Bahía de Dánzig",  "casilla": [12, 3] },
+    { "nombre": "Cuarteles",        "casilla": [6, 4] },
+    { "nombre": "Guardia n.º 5",    "casilla": [6, 8] },
+    { "nombre": "Prom",             "casilla": [2, 9] },
+    { "nombre": "Fuerte",           "casilla": [2, 10] }
+  ],
+  "jugador": "pl",
+  "bandos": [
+    { "id": "pl", "nombre": "Polonia",  "color": "#9b2437" },
+    { "id": "de", "nombre": "Alemania", "color": "#5b6b7c" }
+  ],
+  "objetivo": { "tipo": "resistir", "casilla": [6, 4], "turnos": 7 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "pl", "casilla": [6, 4] },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [6, 8] },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [2, 9] },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [9, 9] },
+    { "tipo": "artilleria", "bando": "pl", "casilla": [5, 6] },
+
+    { "tipo": "artilleria", "bando": "de", "casilla": [1, 7], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [3, 12] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [6, 12] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [9, 12] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [4, 12], "llega": 3 },
+    { "tipo": "infanteria", "bando": "de", "casilla": [10, 12], "llega": 4 },
+    { "tipo": "infanteria", "bando": "de", "casilla": [5, 12], "llega": 6 }
+  ],
+  "textos": {
+    "inicio": "Resiste en los cuarteles de Westerplatte 7 turnos: que no los tomen",
+    "diario_inicio": "1 de septiembre de 1939, 4:45. En el puerto de Dánzig, el acorazado alemán Schleswig-Holstein abre fuego contra Westerplatte, un depósito militar polaco en una península. Lo defienden unos 180 hombres del mayor Henryk Sucharski. Creen que la ayuda llegará pronto. Enseguida atacan los soldados de asalto bajados del barco.",
+    "victoria": "Aguantaste siete días, como ellos. El 7 de septiembre, sin agua, sin medicinas para los heridos y después de una semana de bombardeos, Sucharski decidió capitular y colgaron una bandera blanca en una ventana de los cuarteles. El general alemán Eberhardt le dejó conservar su sable, en reconocimiento a la defensa. Murieron 15 defensores. Westerplatte se volvió el símbolo de la resistencia polaca.",
+    "derrota": "En la historia real, unos 180 hombres resistieron siete días, esperando una ayuda que nunca llegó. Esta vez los alemanes tomaron los cuarteles antes. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "El primer asalto fracasó el mismo 1 de septiembre, y el segundo, a las 8:55, también: los morteros del teniente Leon Pająk lo rechazaron, y el puesto Prom causó las peores bajas alemanas. Hacia las 18:00, unos 60 bombarderos Stuka atacan durante media hora. Destruyen el puesto de guardia n.º 5: mueren 10 defensores. Se pierden el agua, la cocina y los morteros." },
+    { "turno": 3, "texto": "Después del bombardeo, Sucharski manda quemar los códigos y decide rendirse. El capitán Franciszek Dąbrowski se opone con firmeza en un consejo de oficiales, y siguen peleando. Llega una buena noticia: Francia y el Reino Unido declararon la guerra a Alemania." },
+    { "turno": 4, "texto": "La ayuda que esperan no llega." },
+    { "turno": 5, "texto": "Los alemanes intentan dos veces quemar el bosque con cisternas de combustible para sacar a los defensores." },
+    { "turno": 7, "texto": "Entre las 4:30 y las 5:00, el último ataque. El médico, capitán Mieczysław Słaby, ya no puede atender a los heridos." }
+  ]
+}
