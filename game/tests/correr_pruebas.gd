@@ -195,6 +195,8 @@ func _probar_movimiento() -> void:
 	alcance = Movimiento.alcanzables(Vector2i(0, 0), 5, costos, nada, zona)
 	_igual(alcance.has(Vector2i(0, 2)), true, "puede llegar junto al enemigo")
 	_igual(alcance.has(Vector2i(0, 4)), false, "pero ahí se detiene y no pasa de largo")
+	var agua := Movimiento.para_barcos(costos)
+	_igual([agua[Vector2i(2, 1)], agua[Vector2i(0, 0)]], [1, 0], "un barco navega por el agua y no pisa tierra")
 	var propias: Array[Vector2i] = [Vector2i(2, 2)]
 	var libres := Movimiento.casillas_libres_cerca(propias, 2, costos, {Vector2i(2, 3): true}, {})
 	_igual(libres.size(), 2, "encuentra lugar para 2 refuerzos")
@@ -285,6 +287,8 @@ func _probar_fechas() -> void:
 	_igual(Fechas.del_turno("1939-12-11", 3, 3, 1), "1939-12-17", "tres días por turno")
 	_igual([Fechas.parte_del_dia(1, 2), Fechas.parte_del_dia(2, 2), Fechas.parte_del_dia(3, 2)], [0, 1, 0], "mañana, tarde, mañana")
 	_igual(Fechas.parte_del_dia(5, 1), -1, "con un turno por día no hay mañana ni tarde")
+	_igual([Fechas.parte_del_dia(3, 4), Fechas.del_turno("1940-04-09", 4, 1, 4), Fechas.del_turno("1940-04-09", 5, 1, 4)],
+		[2, "1940-04-09", "1940-04-10"], "con cuatro turnos por día, el quinto es al día siguiente")
 	var meses := ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
 		"agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 	_igual(Fechas.en_palabras("1939-09-09", "{dia} de {mes}", meses), "9 de septiembre", "la fecha en palabras")

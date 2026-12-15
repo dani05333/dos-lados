@@ -1,0 +1,75 @@
+{
+  "id": "tolvajarvi",
+  "nombre": "Batalla de Tolvajärvi",
+  "fecha": "12 y 13 de diciembre de 1939",
+  "fecha_inicio": "1939-12-12",
+  "fecha_fin": "1939-12-13",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 3,
+  "partes_del_dia": ["por la mañana", "por la tarde", "de noche"],
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F104", "F105", "F106", "F107"],
+  "nota": "Mapa esquemático: el lago Hirvasjärvi al norte, el Tolvajärvi al sur con la isla Kotisaari, la cresta de Hirvasharju entre los dos, el hotel de turismo junto al camino y el paso de Kivisalmi hacia el este (F104, F106). Los lagos van helados. La batalla siguió hasta el 23 de diciembre (Ägläjärvi y el río Aittojoki); aquí se juega el ataque de Pajari del 12 y la retirada soviética del 13. La posición de las unidades es de juego, no un orden de batalla exacto. Las cifras de bajas no coinciden entre fuentes (F104), así que el juego no las da.",
+  "ancho": 16,
+  "alto": 13,
+  "filas": [
+    "BBBBBBHHHHHBBBBB",
+    "BBB.BHHHHHHHBBBB",
+    "BBBBBHHHHHHBB.BB",
+    "BBBBBBHHHBBBBBBB",
+    "BBB.BBBB..BBBBBB",
+    "....B...B.B.BBBB",
+    "......C..R......",
+    "BBBB..BBHHBBBBBB",
+    "BBBBBHHHHHHBBBBB",
+    "BBBBHHHBHHHHBBBB",
+    "BBBBBHHHHHHHBBBB",
+    "BBBBBBHHHHHBBBBB",
+    "BBBBBBBBBBBBBBBB"
+  ],
+  "lugares": [
+    { "nombre": "Hirvasvaara",     "casilla": [3, 1] },
+    { "nombre": "Hirvasjärvi",     "casilla": [8, 1] },
+    { "nombre": "Hirvasharju",     "casilla": [7, 4] },
+    { "nombre": "hacia Korpiselkä", "casilla": [1, 6] },
+    { "nombre": "Hotel de turismo", "casilla": [6, 6] },
+    { "nombre": "Kivisalmi",       "casilla": [9, 6] },
+    { "nombre": "hacia Ristisalmi", "casilla": [14, 6] },
+    { "nombre": "Tolvajärvi",      "casilla": [9, 10] },
+    { "nombre": "Kotisaari",       "casilla": [7, 9] }
+  ],
+  "jugador": "fi",
+  "bandos": [
+    { "id": "fi", "nombre": "Finlandia",      "color": "#2f5d8a" },
+    { "id": "su", "nombre": "Unión Soviética", "color": "#8a2a22" }
+  ],
+  "objetivo": { "casilla": [6, 6], "turnos": 5 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "fi", "casilla": [1, 5] },
+    { "tipo": "infanteria", "bando": "fi", "casilla": [1, 7] },
+    { "tipo": "infanteria", "bando": "fi", "casilla": [2, 4] },
+    { "tipo": "infanteria", "bando": "fi", "casilla": [3, 1] },
+    { "tipo": "infanteria", "bando": "fi", "casilla": [3, 8] },
+    { "tipo": "artilleria", "bando": "fi", "casilla": [0, 6] },
+
+    { "tipo": "infanteria", "bando": "su", "casilla": [6, 6], "defiende": true },
+    { "tipo": "infanteria", "bando": "su", "casilla": [6, 4] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [9, 4] },
+    { "tipo": "tanque",     "bando": "su", "casilla": [8, 6] },
+    { "tipo": "artilleria", "bando": "su", "casilla": [11, 6], "defiende": true },
+    { "tipo": "infanteria", "bando": "su", "casilla": [12, 5] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [15, 6], "llega": 2 },
+    { "tipo": "tanque",     "bando": "su", "casilla": [15, 7], "llega": 3 }
+  ],
+  "textos": {
+    "inicio": "Toma el hotel de turismo de Tolvajärvi en 5 turnos",
+    "diario_inicio": "Es la Guerra de Invierno. La 139.ª División soviética avanza al norte del lago Ladoga, hacia la retaguardia del ejército finlandés. El 12 de diciembre de 1939, el teniente coronel Pajari ataca por la península de Tolvajärvi, mientras el destacamento de Malkamäki intenta rodear el lago Hirvasjärvi por el norte. Son unos 4.000 finlandeses contra unos 20.000 soviéticos.",
+    "victoria": "13 de diciembre de 1939. Los finlandeses tomaron la colina del hotel y amenazaron el camino de abastecimiento en Kivisalmi, y el comandante soviético Beliáyev ordenó retirarse hacia Ristisalmi. Es la primera gran victoria finlandesa en un ataque durante la Guerra de Invierno. El grupo lo mandaba Paavo Talvela.",
+    "derrota": "En la historia real, el ataque de Pajari tomó la colina del hotel el mismo 12 de diciembre y los soviéticos se retiraron. Esta vez no lo lograste. Vuelve a intentarlo."
+  },
+  "notas": [
+    {"turno": 2, "texto": "Esa mañana, el ataque de Malkamäki por el norte del Hirvasjärvi chocó con dos batallones soviéticos que preparaban su propio ataque, y los dos se anularon. Cerca del hotel quedan fuera de combate tres tanques soviéticos, y Pajari manda sus reservas contra la colina del hotel y Hirvasharju."},
+    {"turno": 3, "texto": "Los finlandeses vuelven a atacar la isla de Kotisaari y amenazan el camino de abastecimiento soviético en Kivisalmi."}
+  ]
+}

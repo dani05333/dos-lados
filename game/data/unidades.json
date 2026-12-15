@@ -3,6 +3,7 @@
     { "id": "infanteria", "nombre": "Infantería", "ataque": 4, "defensa": 4, "vida": 10, "movimiento": 3, "alcance": 1 },
     { "id": "tanque",     "nombre": "Tanques",    "ataque": 7, "defensa": 5, "vida": 10, "movimiento": 5, "alcance": 1 },
     { "id": "artilleria", "nombre": "Artillería", "ataque": 6, "defensa": 2, "vida": 8,  "movimiento": 2, "alcance": 2 },
-    { "id": "caballeria", "nombre": "Caballería", "ataque": 4, "defensa": 3, "vida": 8,  "movimiento": 4, "alcance": 1 }
+    { "id": "caballeria", "nombre": "Caballería", "ataque": 4, "defensa": 3, "vida": 8,  "movimiento": 4, "alcance": 1 },
+    { "id": "barco",      "nombre": "Barco de guerra", "ataque": 7, "defensa": 4, "vida": 12, "movimiento": 3, "alcance": 2, "navega": true }
   ]
 }

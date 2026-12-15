@@ -63,6 +63,15 @@ static func alrededor(casillas: Array[Vector2i]) -> Dictionary:
 	return zona
 
 
+## Los costos para un barco: solo navega por el agua (las casillas que en tierra no se
+## pueden pisar, como los lagos y el mar) y no puede subir a tierra.
+static func para_barcos(costos: Dictionary) -> Dictionary:
+	var resultado: Dictionary = {}
+	for c: Vector2i in costos:
+		resultado[c] = 1 if int(costos[c]) <= 0 else 0
+	return resultado
+
+
 ## Casillas libres cerca de las «propias», para poner refuerzos: se busca en anillos
 ## alrededor (primero las vecinas, después las de 2 pasos...). Sirven las casillas
 ## que se pueden pisar y no tienen unidad; se prefieren las de costo 1 (llano, ciudad).

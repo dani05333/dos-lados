@@ -1,0 +1,64 @@
+extends SceneTree
+## Las batallas de Finlandia y Noruega que se sumaron a la campaña (Tolvajärvi, Drøbak, Narvik):
+## la tarjeta de cada una en el mapa de inicio, cada batalla al empezar, con el mapa entero, y
+## la tarjeta final al ganar. Usa un guardado de prueba (no toca tu partida).
+## Necesita ventana (no --headless). Correr con:
+## godot --path game --script res://tests/captura_noruega.gd -- <carpeta>
+
+const NUEVAS := ["tolvajarvi", "drobak", "narvik"]
+
+var _carpeta: String = ""
+
+
+func _init() -> void:
+	_jugar.call_deferred()
+
+
+func _jugar() -> void:
+	var argumentos := OS.get_cmdline_user_args()
+	_carpeta = argumentos[0] if argumentos.size() > 0 else OS.get_user_data_dir()
+	root.size = Vector2i(720, 1280)
+	var juego: Node = root.get_node("Juego")
+	juego.set("ruta_guardado", "user://captura_noruega.json")
+	juego.call("borrar_guardado")
+	juego.set("vio_bienvenida", true)
+	juego.set("vio_introduccion", true)
+	# Todas abiertas: así se pueden elegir en el mapa.
+	juego.set("mejores", {"corredor": {}, "mlawa": {}, "westerplatte": {}, "varsovia": {}, "bzura": {},
+		"kock": {}, "suomussalmi": {}, "tolvajarvi": {}, "drobak": {}, "sedan": {}})
+	# Las noticias ya vistas hasta la fecha de Narvik: así no tapan el mapa.
+	juego.set("fecha_noticias", "1940-05-28")
+	juego.call("guardar")
+
+	change_scene_to_file("res://scenes/inicio.tscn")
+	await _segundos(1.2)
+	_foto("inicio_mapa")
+	for id: String in NUEVAS:
+		current_scene.call("_elegir_batalla", id)
+		await _segundos(0.6)
+		_foto("inicio_%s" % id)
+
+	for id: String in NUEVAS:
+		juego.set("batalla", id)
+		change_scene_to_file("res://scenes/batalla/batalla.tscn")
+		await _segundos(1.4)
+		_foto("%s_a_inicio" % id)
+		var batalla: Node = current_scene
+		batalla.get("_objetivo").call("minimizar")
+		batalla.get("camara").call("poner_zoom", 0.55)
+		await _segundos(2.5)
+		_foto("%s_b_mapa" % id)
+		batalla.call("_terminar", true)
+		await _segundos(1.0)
+		_foto("%s_c_final" % id)
+	juego.call("borrar_guardado")
+	quit()
+
+
+func _segundos(cuanto: float) -> void:
+	await create_timer(cuanto).timeout
+	await RenderingServer.frame_post_draw
+
+
+func _foto(nombre: String) -> void:
+	root.get_texture().get_image().save_png("%s/noruega_%s.png" % [_carpeta, nombre])

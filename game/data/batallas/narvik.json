@@ -1,0 +1,75 @@
+{
+  "id": "narvik",
+  "nombre": "Reconquista de Narvik",
+  "fecha": "28 de mayo de 1940",
+  "fecha_inicio": "1940-05-28",
+  "fecha_fin": "1940-05-28",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 4,
+  "partes_del_dia": ["pasada la medianoche", "de madrugada", "por la mañana", "por la tarde"],
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F110", "F111", "F069"],
+  "nota": "Mapa esquemático de la península de Narvik entre el Rombaksfjord (norte) y el Beisfjord (sur), con el Ofotfjord al oeste (F110). El cruce del Rombaksfjord ya pasó: las tropas empiezan desembarcadas en Ornes. Un solo bando aliado, «Noruega y aliados»: los batallones noruegos, la Legión Extranjera y los cazadores alpinos franceses, los polacos frente a Ankenes y los barcos británicos que bombardean desde el fiordo. Cuatro turnos para el 28 de mayo. La posición de las unidades es de juego, no un orden de batalla exacto.",
+  "ancho": 16,
+  "alto": 13,
+  "filas": [
+    "LLLL..BBB..BBBBB",
+    "LLLLLLLLLLLLLLLL",
+    "LLL..BB..BBBBBBB",
+    "LLL...BB.BB..BBB",
+    "LL.CC..BBBB.BBBB",
+    "LL.CC....BB...BB",
+    "LLL.....BBB..BBB",
+    "LLLLLLLLLLLLLLBB",
+    "LLL..BBBBBB.BBBB",
+    "LL..BBBBBBBBBBBB",
+    "LL.BBBBBBBBBBBBB",
+    "LLLBBBBBBBBBBBBB",
+    "LLLLBBBBBBBBBBBB"
+  ],
+  "lugares": [
+    { "nombre": "Rombaksfjord",    "casilla": [9, 1] },
+    { "nombre": "Ornes",           "casilla": [4, 2] },
+    { "nombre": "Taraldsvik",      "casilla": [8, 3] },
+    { "nombre": "Narvik",          "casilla": [4, 4] },
+    { "nombre": "Ofotfjord",       "casilla": [0, 6] },
+    { "nombre": "hacia la frontera sueca", "casilla": [14, 5] },
+    { "nombre": "Beisfjord",       "casilla": [9, 7] },
+    { "nombre": "Ankenes",         "casilla": [4, 8] }
+  ],
+  "jugador": "no",
+  "bandos": [
+    { "id": "no", "nombre": "Noruega y aliados", "color": "#b8303b" },
+    { "id": "de", "nombre": "Alemania",          "color": "#5a5f66" }
+  ],
+  "objetivo": { "casilla": [4, 4], "turnos": 4 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "no", "casilla": [7, 2] },
+    { "tipo": "infanteria", "bando": "no", "casilla": [5, 2] },
+    { "tipo": "infanteria", "bando": "no", "casilla": [8, 2] },
+    { "tipo": "infanteria", "bando": "no", "casilla": [3, 8] },
+    { "tipo": "infanteria", "bando": "no", "casilla": [5, 8] },
+    { "tipo": "barco",      "bando": "no", "casilla": [0, 3] },
+    { "tipo": "barco",      "bando": "no", "casilla": [0, 6] },
+
+    { "tipo": "infanteria", "bando": "de", "casilla": [4, 4], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [3, 5] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [3, 3] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [6, 3] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [8, 3] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [6, 5] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [6, 9] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [11, 5], "llega": 2 }
+  ],
+  "textos": {
+    "inicio": "Recupera Narvik en 4 turnos",
+    "diario_inicio": "Noruega, mayo de 1940. Desde el 9 de abril, los cazadores de montaña alemanes del general Dietl tienen Narvik, el puerto por donde sale el hierro de Suecia. A las 23:40 del 27 de mayo, los barcos aliados empiezan a bombardear desde el norte, y dos batallones franceses y uno noruego cruzan el Rombaksfjord en barcazas. Al sur, los polacos atacan hacia Ankenes.",
+    "victoria": "28 de mayo de 1940. Antes de las 7 de la mañana, Dietl decidió dejar la ciudad y se retiró por el Beisfjord. Es la primera gran victoria aliada en tierra de la guerra. El general noruego Carl Gustav Fleischer coordinó a noruegos, franceses, polacos y británicos.",
+    "derrota": "En la historia real, los aliados cruzaron el fiordo de noche y el 28 de mayo los alemanes dejaron Narvik. Esta vez no lo lograste. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "Las barcazas llevan como máximo 290 soldados por viaje, y los refuerzos llegan con 45 minutos de atraso." },
+    { "turno": 3, "texto": "Los franceses avanzan hacia la ciudad y por la vía del tren hacia el este; los noruegos van hacia el monte de Taraldsvik." }
+  ]
+}
