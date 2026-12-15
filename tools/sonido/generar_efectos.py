@@ -246,6 +246,24 @@ def impacto():
     return eco(mezclar(golpe, grave), 0.3, 0.2)
 
 
+def aviones():
+    """Una escuadrilla que pasa en picada: motores que suben y bajan, y un silbido que cae."""
+    d = 2.4
+    t = tiempo(d)
+    # Cerca de la mitad pasan por encima: más fuerte y el tono baja (efecto Doppler).
+    cerca = np.exp(-((t - 1.1) / 0.55) ** 2)
+    tono = 1.0 + 0.18 * np.tanh((1.1 - t) / 0.3)
+    motores = np.zeros(len(t))
+    for base in (88.0, 93.0, 97.5):
+        fase = 2 * np.pi * np.cumsum(base * tono) / FRECUENCIA
+        motores += np.sign(np.sin(fase)) * 0.25 + np.sin(2 * fase) * 0.2
+    motores = filtrar(motores, 60, 900)
+    rumor = filtrar(ruido(d), 80, 1200) * 0.6
+    picada = barrido(d, 900, 420, 1.3) * np.clip((t - 0.5) / 0.4, 0, 1) * np.clip((1.9 - t) / 0.4, 0, 1) * 0.18
+    envolvente = (0.25 + 0.75 * cerca) * np.clip(t / 0.3, 0, 1) * np.clip((d - t) / 0.5, 0, 1)
+    return saturar((motores + rumor) * envolvente + picada, 1.4)
+
+
 if __name__ == "__main__":
     guardar("fusil", fusil())
     guardar("canon", canon())
@@ -260,3 +278,4 @@ if __name__ == "__main__":
     guardar("orugas", orugas(), 0.6)
     guardar("clic", clic(), 0.5)
     guardar("impacto", impacto(), 0.7)
+    guardar("aviones", aviones(), 0.6)

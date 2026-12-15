@@ -29,6 +29,8 @@ const TarjetaFinal = preload("res://scripts/batalla/tarjeta_final.gd")
 const AjustesSonido = preload("res://scripts/ajustes_sonido.gd")
 const Marcos = preload("res://scripts/marcos.gd")
 const Iconos = preload("res://scripts/iconos.gd")
+const ApoyoAereo = preload("res://scripts/reglas/apoyo_aereo.gd")
+const Aviones2D = preload("res://scripts/batalla/aviones_2d.gd")
 
 ## Para el tutorial: «elegir», «mover», «atacar», «terminar_turno» o «turno_nuevo».
 signal paso_tutorial(evento: String)
@@ -96,6 +98,13 @@ var _alcance: Dictionary = {}
 var _blancos: Dictionary = {}
 ## true mientras algo se anima (una unidad camina, pelea, o juega el enemigo).
 var _ocupado: bool = false
+## El apoyo aéreo de la batalla (vacío si no tiene; ver reglas/apoyo_aereo.gd).
+var _apoyo: Dictionary = {}
+var usos_aereos: int = 0
+var _aereo_este_turno: bool = false
+## true después de tocar el botón del avión: el próximo toque en el mapa elige dónde atacan.
+var apuntando_aviones: bool = false
+var _boton_aviones: Button
 
 
 func _ready() -> void:
@@ -112,6 +121,7 @@ func _ready() -> void:
 	var lugar: Array = objetivo.get("casilla", [-1, -1])
 	turnos_maximos = int(objetivo.get("turnos", 0))
 	resistir = objetivo.get("tipo", "") == "resistir"
+	_apoyo = ApoyoAereo.de_batalla(_datos)
 	_armar_vista()
 	mapa.objetivo = Vector2i(int(lugar[0]), int(lugar[1]))
 	_poner_objetos()
@@ -207,6 +217,7 @@ func _empezar() -> void:
 	await _traer_refuerzos()
 	_ocupado = false
 	_actualizar_listas()
+	_avisar_aviones_listos()
 	if toca_tutorial():
 		_tutorial = Tutorial.new()
 		add_child(_tutorial)
@@ -467,6 +478,8 @@ func _armar_hud() -> void:
 	sonido.pressed.connect(func() -> void: add_child(AjustesSonido.new()))
 	_hud.add_child(sonido)
 
+	_armar_boton_aviones()
+
 	# El diario, debajo del botón de volver.
 	_panel_diario = PanelDiario.new()
 	_hud.add_child(_panel_diario)
@@ -540,6 +553,10 @@ func _tocar(punto_en_mapa: Vector2) -> void:
 	if _ocupado or terminada:
 		return
 	var casilla := _casilla_tocada(punto_en_mapa)
+	if apuntando_aviones:
+		if mapa.dentro(casilla):
+			await llamar_aviones(casilla)
+		return
 	if _elegida != null and _blancos.has(casilla):
 		var atacante = _elegida
 		var defensor = _blancos[casilla]
@@ -642,6 +659,154 @@ func _mover_elegida(destino: Vector2i) -> void:
 	paso_tutorial.emit("mover")
 
 
+# --- Apoyo aéreo --------------------------------------------------------------
+# Solo en batallas con «apoyo_aereo» (ver reglas/apoyo_aereo.gd). Botón abajo a la izquierda:
+# un toque lo prepara (el próximo toque en el mapa elige dónde atacan), otro toque lo cancela.
+
+## El botón del avión, con los usos que quedan en una medallita. No aparece si la batalla no tiene.
+func _armar_boton_aviones() -> void:
+	if _apoyo.is_empty():
+		return
+	_boton_aviones = Button.new()
+	Marcos.boton_metal(_boton_aviones)
+	_boton_aviones.custom_minimum_size = Vector2(96, 96)
+	_boton_aviones.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	_boton_aviones.offset_left = 20
+	_boton_aviones.offset_right = 116
+	_boton_aviones.offset_top = -116
+	_boton_aviones.offset_bottom = -20
+	_boton_aviones.draw.connect(_dibujar_boton_aviones)
+	_boton_aviones.pressed.connect(_tocar_boton_aviones)
+	_hud.add_child(_boton_aviones)
+
+
+func _dibujar_boton_aviones() -> void:
+	var b := _boton_aviones
+	var hundido := 2.0 if b.is_pressed() else 0.0
+	var listo := puede_llamar_aviones()
+	var centro := b.size / 2.0 + Vector2(-4, 2 + hundido)
+	if apuntando_aviones:
+		b.draw_rect(Rect2(Vector2(6, 6), b.size - Vector2(12, 12)), Color(COLOR_AVISO_BUENO, 0.28))
+		b.draw_rect(Rect2(Vector2(6, 6), b.size - Vector2(12, 12)), COLOR_AVISO_BUENO, false, 4.0)
+	var tinta := Marcos.TEXTO_CLARO if listo or apuntando_aviones else Color(0.55, 0.55, 0.55)
+	Iconos.avion(b, centro, tinta, 1.25)
+	# La medallita con los usos que quedan.
+	var quedan := ApoyoAereo.usos(_apoyo) - usos_aereos
+	var lugar := Vector2(b.size.x - 22, 22)
+	b.draw_circle(lugar, 17.0, Color("#16130e"))
+	b.draw_circle(lugar, 14.0, Avisos.ORO if quedan > 0 else Color(0.45, 0.45, 0.45))
+	var fuente := b.get_theme_default_font()
+	var texto := str(quedan)
+	var ancho := fuente.get_string_size(texto, HORIZONTAL_ALIGNMENT_CENTER, -1, 22).x
+	b.draw_string(fuente, lugar + Vector2(-ancho / 2.0, 8), texto, HORIZONTAL_ALIGNMENT_CENTER, -1, 22, Color("#16130e"))
+
+
+## true si ahora se puede llamar a los aviones (tu turno, quedan usos, hay aviones este turno).
+func puede_llamar_aviones() -> bool:
+	return not terminada and ApoyoAereo.se_puede_usar(_apoyo, turno, usos_aereos, _aereo_este_turno)
+
+
+func _tocar_boton_aviones() -> void:
+	if _ocupado or terminada:
+		return
+	if apuntando_aviones:
+		_dejar_de_apuntar()
+		return
+	if not puede_llamar_aviones():
+		_avisar_por_que_no_hay_aviones()
+		return
+	_soltar()
+	apuntando_aviones = true
+	# Se marcan en rojo los enemigos, para que se vea dónde conviene atacar.
+	var enemigos: Dictionary = {}
+	for u in unidades:
+		if u.bando != jugador:
+			enemigos[u.casilla] = u
+	_marcar({}, enemigos)
+	_avisar("aviones_apuntar", {"nombre": _apoyo.get("nombre", "")}, COLOR_AVISO_BUENO)
+	_boton_aviones.queue_redraw()
+
+
+func _dejar_de_apuntar() -> void:
+	if not apuntando_aviones:
+		return
+	apuntando_aviones = false
+	_marcar({}, {})
+	if _boton_aviones != null:
+		_boton_aviones.queue_redraw()
+
+
+func _avisar_por_que_no_hay_aviones() -> void:
+	var quedan := ApoyoAereo.usos(_apoyo) - usos_aereos
+	var hasta := int(_apoyo.get("hasta_turno", 0))
+	if quedan <= 0:
+		_avisar("aviones_no_quedan")
+	elif turno < ApoyoAereo.primer_turno(_apoyo):
+		_avisar("aviones_despues", {"n": ApoyoAereo.primer_turno(_apoyo)})
+	elif hasta > 0 and turno > hasta:
+		_avisar("aviones_se_fueron")
+	else:
+		_avisar("aviones_ya")
+
+
+## Al empezar un turno en que hay aviones por primera vez, un aviso para que se note el botón.
+func _avisar_aviones_listos() -> void:
+	if puede_llamar_aviones() and usos_aereos == 0 and turno == ApoyoAereo.primer_turno(_apoyo):
+		_avisar("aviones_listos", {"nombre": _apoyo.get("nombre", ""), "n": ApoyoAereo.usos(_apoyo)}, COLOR_AVISO_BUENO)
+	if _boton_aviones != null:
+		_boton_aviones.queue_redraw()
+
+
+## Los aviones atacan «centro» y las casillas de alrededor. Solo dañan al enemigo.
+func llamar_aviones(centro: Vector2i) -> void:
+	_dejar_de_apuntar()
+	_soltar()
+	_ocupado = true
+	usos_aereos += 1
+	_aereo_este_turno = true
+	_boton_aviones.queue_redraw()
+	var casillas := ApoyoAereo.casillas(centro, mapa.ancho, mapa.alto)
+	var heridas: Array = []
+	for u in unidades:
+		if u.bando != jugador and casillas.has(u.casilla):
+			heridas.append(u)
+	if usos_aereos == 1 and not str(_apoyo.get("diario", "")).is_empty():
+		_anotar(_apoyo.get("diario", ""))
+	camara.seguir(mapa.centro_de(centro))
+	await _animar_aviones(centro, casillas, heridas)
+	var muertas: Array = []
+	for u in heridas:
+		if not is_instance_valid(u):
+			continue
+		u.recibir(ApoyoAereo.dano(u.casilla == centro, _defensa_terreno(u)))
+		if u.muerta():
+			muertas.append(u)
+	var clave := "aviones_atacan" if heridas.size() > 1 else ("aviones_atacan_una" if heridas.size() == 1 else "aviones_sin_blanco")
+	var datos := {"nombre": _apoyo.get("nombre", ""), "n": heridas.size()}
+	_avisar(clave, datos, COLOR_AVISO_BUENO)
+	_anotar(_texto_aviso(clave, datos))
+	await _esperar(0.5)
+	for u in muertas:
+		await _quitar(u, null)
+	_ocupado = false
+	_revisar_victoria()
+	_actualizar_listas()
+
+
+## La animación de los aviones (en la 2D, la escuadrilla y las bombas). La 3D puede cambiarla.
+func _animar_aviones(_centro: Vector2i, casillas: Array[Vector2i], heridas: Array) -> void:
+	if _capa_unidades == null:
+		await _esperar(0.6)
+		return
+	# Bombas sobre cada enemigo, y alguna más en el centro aunque esté vacío.
+	var blancos: Array[Vector2] = []
+	for u in heridas:
+		blancos.append(u.position + Vector2(0, -8))
+	if heridas.is_empty() or not heridas.any(func(u) -> bool: return u.casilla == casillas[0]):
+		blancos.append(mapa.centro_de(casillas[0]))
+	await Aviones2D.atacar(_capa_unidades, mapa.centro_de(casillas[0]), blancos)
+
+
 # --- Combate ----------------------------------------------------------------
 
 ## Un ataque completo: embestida, daño, y contraataque si el defensor sobrevive y alcanza.
@@ -705,6 +870,7 @@ func _esperar(segundos: float) -> void:
 func _terminar_turno() -> void:
 	if _ocupado or terminada:
 		return
+	_dejar_de_apuntar()
 	_soltar()
 	_actualizar_listas(false)
 	paso_tutorial.emit("terminar_turno")
@@ -730,6 +896,7 @@ func _terminar_turno() -> void:
 	for u in unidades:
 		u.movida = false
 		u.ataco = false
+	_aereo_este_turno = false
 	_actualizar_turno()
 	_avisar_turno()
 	_ocupado = true
@@ -737,6 +904,7 @@ func _terminar_turno() -> void:
 	_ocupado = false
 	_boton_terminar.disabled = false
 	_actualizar_listas()
+	_avisar_aviones_listos()
 	paso_tutorial.emit("turno_nuevo")
 
 
@@ -851,6 +1019,9 @@ func _terminar(victoria: bool) -> void:
 	if _objetivo != null:
 		_objetivo.visible = false
 	_boton_terminar.disabled = true
+	_dejar_de_apuntar()
+	if _boton_aviones != null:
+		_boton_aviones.visible = false
 	var textos: Dictionary = _textos
 	_anotar(textos.get("victoria" if victoria else "derrota", ""), _textos_generales.get("diario", {}).get("final", ""), Diario.FINAL)
 	if victoria:
