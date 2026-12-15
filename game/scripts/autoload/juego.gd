@@ -1,13 +1,17 @@
 extends Node
 ## Estado de la partida: país, paso del prólogo, mes, recursos, marcas y red.
-## Se guarda en user://partida.json. Siempre está cargado (autoload «Juego»).
+## Cada perfil tiene su archivo (lo elige el autoload «Cuenta»: user://perfiles/<id>.json).
+## Siempre está cargado (autoload «Juego»).
 
 signal recursos_cambiaron(recursos: Dictionary)
 @warning_ignore("unused_signal")  # se usará al cerrar meses en el acto 2
 signal mes_cerrado(mes: String)
+## Avisa después de guardar bien (la Cuenta la sube a la nube si el perfil está en tu cuenta).
+signal guardada
 
 const Recursos = preload("res://scripts/reglas/recursos.gd")
 const Recompensas = preload("res://scripts/reglas/recompensas.gd")
+## Dónde se guardaba antes de los perfiles. La Cuenta la copia al primer perfil.
 const RUTA_GUARDADO := "user://partida.json"
 const VERSION := 1
 ## Cuántas letras puede tener el nombre de quien juega.
@@ -136,7 +140,16 @@ func guardar() -> bool:
 		push_error("No se pudo guardar la partida en %s" % ruta_guardado)
 		return false
 	archivo.store_string(JSON.stringify(a_diccionario(), "\t"))
+	archivo.close()
+	guardada.emit()
 	return true
+
+
+## Deja todo como una partida que recién empieza (al cambiar de perfil).
+func reiniciar() -> void:
+	desde_diccionario({})
+	batalla = ""
+	de_prueba = false
 
 
 ## Carga la partida guardada. Devuelve false si no hay o está dañada.

@@ -22,6 +22,7 @@ const AjustesSonido = preload("res://scripts/ajustes_sonido.gd")
 const Hechos = preload("res://scripts/reglas/hechos.gd")
 const Noticias = preload("res://scripts/inicio/noticias.gd")
 const LibroDeLaGuerra = preload("res://scripts/inicio/libro.gd")
+const Perfiles = preload("res://scripts/inicio/perfiles.gd")
 
 const BATALLA := "res://scenes/batalla/batalla.tscn"
 const LABORATORIO := "res://scenes/laboratorio.tscn"
@@ -67,6 +68,8 @@ func _ready() -> void:
 	Juego.cargar()
 	_textos = Contenido.textos_inicio()
 	Sonido.musica("inicio")
+	# Si llega de la nube una partida más nueva de tu perfil (jugaste en otro aparato), se vuelve a armar.
+	Cuenta.partida_recargada.connect(func() -> void: get_tree().reload_current_scene())
 
 	var fondo := ColorRect.new()
 	fondo.color = FONDO
@@ -292,6 +295,14 @@ func _armar_iconos() -> void:
 	sonido.position = Vector2(x, y + 324)
 	var libro := _boton_icono("libro", _abrir_libro)
 	libro.position = Vector2(x, y + 432)
+	var perfiles := _boton_icono("perfil", _abrir_perfiles)
+	perfiles.position = Vector2(x, y + 540)
+
+
+## Perfiles y cuenta: entrar con Google, elegir con quién juegas y crear un perfil nuevo.
+func _abrir_perfiles() -> void:
+	_cerrar_hojas()
+	_abrir_hoja(_textos.get("perfiles", {}).get("titulo", ""), Perfiles.new())
 
 
 func _hay_algo_para_gastar() -> bool:

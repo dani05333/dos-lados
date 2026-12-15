@@ -18,14 +18,15 @@ dos-lados/
     data/              TODO el contenido en JSON (ver docs/datos.md)
     scenes/            escenas .tscn (pantallas y piezas)
     scripts/           código .gd
-      autoload/        singletons: Juego (estado y guardado), Contenido (carga JSON)
+      autoload/        singletons: Juego (estado y guardado), Contenido (carga JSON), Sonido, Cuenta (perfiles y nube)
     assets/            fuentes, imágenes, sonido
     tests/             pruebas que se corren sin ventana
 ```
 
 ## Piezas
 - `Contenido` (autoload): lee `data/*.json` al iniciar y ofrece funciones como `pais("de")`, `paso("de", 3)`, `mes(5)`.
-- `Juego` (autoload): estado de la partida (país, paso del prólogo, mes, recursos, marcas, red). Guarda en `user://partida.json`. Emite señales (`recursos_cambiaron`, `mes_cerrado`).
+- `Juego` (autoload): estado de la partida (país, paso del prólogo, mes, recursos, marcas, red). Guarda en el archivo del perfil elegido (`user://perfiles/<id>.json`). Emite señales (`recursos_cambiaron`, `mes_cerrado`, `guardada`).
+- `Cuenta` (autoload): perfiles, sesión de Google y guardado en Supabase. Ver `docs/nube.md`.
 - Pantallas (escenas): `Inicio` (elegir país), `Escena` (ilustración + texto), una escena por tipo de misión (`MisionRepartir`, `MisionTanque`, `MisionEnigma`, `MisionBatalla`), `Mes` (con pestañas Mes, Noticias, Red, Vida) y `Final`.
 - `Mapa`: dibuja Europa con polígonos por país y colores según la fecha (datos en `data/mapa.json`).
 - Batalla: `scripts/batalla/batalla.gd` tiene todo lo común (turnos, enemigo, llegadas, tutorial, diario, final, recompensas) y dibuja en 2D isométrico, que es lo que usa el juego: mapa (`mapa_hex.gd`, hexágonos aplastados con texturas y objetos de `assets/batalla/`), fichas (`unidad.gd`: base hexagonal dibujada en código y figura de `figura_*.png`, con un shader para teñir y destellar) y ataques (`efectos_2d.gd`). Unidades y objetos van en una capa ordenada por altura (`y_sort`). La interfaz (botones, contador, ficha de unidad, tutorial, nombres de lugares) usa los marcos e íconos de `assets/interfaz/` con `scripts/marcos.gd`. `scripts/batalla3d/batalla_3d.gd` hereda de ella y solo reemplaza la sección «Vista» (`_armar_vista`, `_crear_modelo`, `_casilla_tocada`, `_marcar`, `poner_senal_en_mapa`): mapa en 3D (`mapa_3d.gd`), unidades (`unidad_3d.gd`, `modelos_3d.gd`) y cámara (`camara_3d.gd`). Las unidades 2D y 3D no tienen tipo común: la batalla las usa sin tipo fijo y las dos tienen las mismas propiedades y funciones. Escenas: `scenes/batalla/batalla.tscn` y `scenes/batalla3d/batalla_3d.tscn`. Capturas: `tests/captura_bzura.gd -- <carpeta> [batalla]`, `tests/captura_ataques.gd -- <carpeta>`, `tests/captura_3d.gd -- <carpeta> [batalla]` y `tests/captura_tutorial.gd -- <carpeta> [3d]`.
