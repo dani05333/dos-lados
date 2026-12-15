@@ -4,7 +4,7 @@ extends Control
 
 const Tema = preload("res://scripts/tema.gd")
 const Diario = preload("res://scripts/reglas/diario.gd")
-const Iconos = preload("res://scripts/iconos.gd")
+const Marcos = preload("res://scripts/marcos.gd")
 
 const PAPEL := Color("#f4f1ea")
 const TINTA := Color("#2a2620")
@@ -36,14 +36,18 @@ func armar(el_diario: Diario, textos_diario: Dictionary, posicion_boton: Vector2
 	add_child(_velo)
 
 	_boton = Button.new()
-	_boton.theme = Tema.crear(Tema.NEUTRO)
-	_boton.theme_type_variation = "BotonSecundario"
+	Marcos.boton_metal(_boton)
 	_boton.custom_minimum_size = Vector2(88, 88)
 	_boton.size = Vector2(88, 88)
 	_boton.position = posicion_boton
 	_boton.pressed.connect(abrir)
 	_boton.draw.connect(_dibujar_icono)
 	add_child(_boton)
+	var libro := Marcos.icono("libro", 56)
+	libro.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	libro.offset_left = 14
+	libro.offset_right = -14
+	_boton.add_child(libro)
 
 	_hoja = PanelContainer.new()
 	var caja := StyleBoxFlat.new()
@@ -160,8 +164,9 @@ func _texto(contenido: String, color: Color, fuente: String, tamano: int) -> Lab
 	return etiqueta
 
 
-## Un librito abierto dibujado con líneas, y el punto rojo si hay algo sin leer.
+## El punto rojo si hay algo sin leer (el librito es un ícono dentro del botón).
 func _dibujar_icono() -> void:
-	Iconos.libro(_boton, _boton.size / 2.0, Color.WHITE)
 	if diario != null and diario.sin_leer > 0:
-		_boton.draw_circle(Vector2(_boton.size.x - 14, 14), 11.0, ROJO)
+		var punto := Vector2(_boton.size.x - 8, 8)
+		_boton.draw_circle(punto, 13.0, Color("#16130e"))
+		_boton.draw_circle(punto, 11.0, ROJO)

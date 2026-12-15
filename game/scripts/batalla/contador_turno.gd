@@ -1,14 +1,15 @@
-extends PanelContainer
-## El contador de arriba a la derecha: la fecha del turno («1 de septiembre, por la mañana»)
-## y «Turno 1 de 8». Cuando quedan pocos turnos, el número se pone rojo. Se usa en la 2D y la 3D.
+extends VBoxContainer
+## El contador de arriba a la derecha: un banderín con la fecha del turno
+## («1 de septiembre, por la mañana») y debajo un cartel con «TURNO 1 DE 8» y un reloj de
+## arena. Cuando quedan pocos turnos, el número se pone rojo. Se usa en la 2D y la 3D.
 
 const Tema = preload("res://scripts/tema.gd")
+const Marcos = preload("res://scripts/marcos.gd")
 
-const COLOR_FONDO := Color("#15161a")
-const COLOR_NORMAL := Color("#ffd34d")
+const COLOR_NORMAL := Color("#ffcf4a")
 const COLOR_URGENTE := Color("#ff6b5a")
-const COLOR_SUAVE := Color("#c3c6cc")
 
+var _banderin: PanelContainer
 var _fecha: Label
 var _turno: Label
 
@@ -16,42 +17,54 @@ var _turno: Label
 func armar() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	offset_right = -20
-	offset_top = 20
+	offset_right = -14
+	offset_top = 16
 	grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	var estilo := StyleBoxFlat.new()
-	estilo.bg_color = Color(COLOR_FONDO, 0.9)
-	estilo.set_corner_radius_all(10)
-	estilo.content_margin_left = 20
-	estilo.content_margin_right = 20
-	estilo.content_margin_top = 8
-	estilo.content_margin_bottom = 10
-	estilo.shadow_color = Color(0, 0, 0, 0.35)
-	estilo.shadow_size = 8
-	add_theme_stylebox_override("panel", estilo)
-	var columna := VBoxContainer.new()
-	columna.add_theme_constant_override("separation", -4)
-	add_child(columna)
-	_fecha = Label.new()
-	_fecha.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_fecha.add_theme_font_override("font", Tema.fuente(Tema.FUENTE_TEXTO, 600))
-	_fecha.add_theme_font_size_override("font_size", 26)
-	_fecha.add_theme_color_override("font_color", COLOR_SUAVE)
-	columna.add_child(_fecha)
-	_turno = Label.new()
-	_turno.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_turno.add_theme_font_override("font", Tema.fuente(Tema.FUENTE_TITULO, 800))
-	_turno.add_theme_font_size_override("font_size", 38)
-	columna.add_child(_turno)
+	add_theme_constant_override("separation", -40)
+	alignment = BoxContainer.ALIGNMENT_BEGIN
+
+	_banderin = PanelContainer.new()
+	_banderin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_banderin.add_theme_stylebox_override("panel", Marcos.caja("banderin"))
+	_banderin.size_flags_horizontal = Control.SIZE_SHRINK_END
+	add_child(_banderin)
+	_fecha = _etiqueta(Tema.fuente(Tema.FUENTE_TEXTO, 600), 25, Marcos.TEXTO_CLARO)
+	_fecha.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_banderin.add_child(_fecha)
+
+	# El cartel del turno va un poco encima de la cola del banderín, alineado a la derecha.
+	var cartel := PanelContainer.new()
+	cartel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cartel.add_theme_stylebox_override("panel", Marcos.caja("cartel_oscuro"))
+	cartel.size_flags_horizontal = Control.SIZE_SHRINK_END
+	add_child(cartel)
+	var fila := HBoxContainer.new()
+	fila.add_theme_constant_override("separation", 10)
+	cartel.add_child(fila)
+	_turno = _etiqueta(Tema.fuente(Tema.FUENTE_TITULO, 800), 40, COLOR_NORMAL)
+	fila.add_child(_turno)
+	fila.add_child(Marcos.icono("reloj", 40))
 
 
 ## «fecha» puede ir vacía (batallas sin fecha). «urgente»: quedan pocos turnos.
 func poner(fecha: String, turno: String, urgente: bool) -> void:
 	_fecha.text = fecha
-	_fecha.visible = not fecha.is_empty()
-	_turno.text = turno
+	_banderin.visible = not fecha.is_empty()
+	add_theme_constant_override("separation", -40 if _banderin.visible else 0)
+	_turno.text = turno.to_upper()
 	_turno.add_theme_color_override("font_color", COLOR_URGENTE if urgente else COLOR_NORMAL)
 	# Va anclado arriba a la derecha y crece hacia la izquierda: al dejarlo sin ancho,
 	# toma justo el ancho del texto nuevo (más largo o más corto).
 	offset_left = offset_right
 	offset_bottom = offset_top
+
+
+func _etiqueta(fuente: Font, tamano: int, color: Color) -> Label:
+	var e := Label.new()
+	e.add_theme_font_override("font", fuente)
+	e.add_theme_font_size_override("font_size", tamano)
+	e.add_theme_color_override("font_color", color)
+	e.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.6))
+	e.add_theme_constant_override("shadow_offset_y", 2)
+	e.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return e

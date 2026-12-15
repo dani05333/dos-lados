@@ -9,6 +9,7 @@ extends Node2D
 
 const Hex = preload("res://scripts/reglas/hex.gd")
 const Tema = preload("res://scripts/tema.gd")
+const Marcos = preload("res://scripts/marcos.gd")
 
 const RADIO := 56.0
 ## Los nombres de lugares van encima de árboles y casas, y debajo de las unidades.
@@ -56,6 +57,7 @@ var terrenos: Dictionary = {}
 ## Nombres de lugares para escribir en el mapa: [{"nombre": "Kutno", "casilla": [x, y]}].
 var lugares: Array = []
 var _fuente: Font
+var _caja_cartel: StyleBoxTexture
 var _rotulos: Node2D
 ## La capa de unidades y objetos (ver poner_objetos) y las casillas con una unidad encima.
 var _capa: Node2D
@@ -487,13 +489,16 @@ func _process(_delta: float) -> void:
 		_rotulos.queue_redraw()
 
 
-## El nombre de cada lugar, sobre el borde de abajo de su casilla, en una etiqueta oscura.
-## Se ve siempre del mismo tamaño en la pantalla, aunque se aleje o acerque el mapa.
+## El nombre de cada lugar, sobre el borde de abajo de su casilla, en un cartelito de metal
+## (assets/interfaz/cartel.png). Se ve siempre del mismo tamaño en la pantalla, aunque se aleje
+## o acerque el mapa: se calcula en pixeles de pantalla y se dibuja achicado por el zoom.
 func _dibujar_lugares() -> void:
+	if _caja_cartel == null:
+		_caja_cartel = Marcos.caja("cartel")
 	# En la pantalla: TAMANO_ROTULO al acercar; algo menos con el mapa entero, para que no se pisen.
-	var en_pantalla := minf(TAMANO_ROTULO, TAMANO_ROTULO * 1.4 * zoom_camara)
-	var tamano_letra := int(round(en_pantalla / zoom_camara))
-	var margen := Vector2(10, 3) / zoom_camara
+	var tamano_letra := int(round(minf(TAMANO_ROTULO, TAMANO_ROTULO * 1.4 * zoom_camara)))
+	var a_mundo := 1.0 / zoom_camara
+	var margen := Vector2(24, 7)
 	var puestas: Array[Rect2] = []
 	for lugar: Dictionary in lugares:
 		var c: Array = lugar.get("casilla", [0, 0])
@@ -501,7 +506,8 @@ func _dibujar_lugares() -> void:
 		var centro := centro_vista(casilla)
 		var nombre: String = lugar.get("nombre", "")
 		var medida := _fuente.get_string_size(nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, tamano_letra)
-		var caja := Rect2(centro + Vector2(-medida.x / 2.0, RADIO * 0.87 * APLASTADO - medida.y / 2.0) - margen, medida + margen * 2.0)
+		var tam := (medida + margen * 2.0) * a_mundo
+		var caja := Rect2(centro + Vector2(-tam.x / 2.0, RADIO * 0.87 * APLASTADO - tam.y / 2.0), tam)
 		if _ocupadas.has(casilla):
 			caja.position.y = centro.y + ROTULO_BAJO_UNIDAD
 		# Que no se salga por los costados del mapa (por ejemplo, un lugar en la última columna).
@@ -512,9 +518,12 @@ func _dibujar_lugares() -> void:
 			choca = false
 			for otra in puestas:
 				if otra.intersects(caja):
-					caja.position.y = otra.end.y + 2.0 / zoom_camara
+					caja.position.y = otra.end.y + 2.0 * a_mundo
 					choca = true
 		puestas.append(caja)
-		_rotulos.draw_rect(caja, Color(0.08, 0.09, 0.1, 0.78))
-		var base := Vector2(caja.position.x + margen.x, caja.position.y + margen.y + _fuente.get_ascent(tamano_letra))
-		_rotulos.draw_string(_fuente, base, nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, tamano_letra, Color.WHITE)
+		_rotulos.draw_set_transform(caja.position, 0.0, Vector2(a_mundo, a_mundo))
+		_rotulos.draw_style_box(_caja_cartel, Rect2(Vector2.ZERO, medida + margen * 2.0))
+		var base := Vector2(margen.x, margen.y + _fuente.get_ascent(tamano_letra))
+		_rotulos.draw_string(_fuente, base + Vector2(0, 2), nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, tamano_letra, Color(0, 0, 0, 0.7))
+		_rotulos.draw_string(_fuente, base, nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, tamano_letra, Marcos.TEXTO_CLARO)
+	_rotulos.draw_set_transform(Vector2.ZERO)
