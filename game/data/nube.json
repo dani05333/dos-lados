@@ -1,0 +1,5 @@
+{
+  "_nota": "Datos públicos del proyecto de Supabase. La clave pública se puede ver en el juego: protege la base de datos con las reglas de docs/nube.md. La clave secreta (service_role o sb_secret) NUNCA va aquí.",
+  "supabase_url": "",
+  "clave_publica": ""
+}

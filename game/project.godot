@@ -14,6 +14,7 @@ config/features=PackedStringArray("4.8", "GL Compatibility")
 Contenido="*res://scripts/autoload/contenido.gd"
 Juego="*res://scripts/autoload/juego.gd"
 Sonido="*res://scripts/autoload/sonido.gd"
+Cuenta="*res://scripts/autoload/cuenta.gd"
 
 [display]
 

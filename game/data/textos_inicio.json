@@ -48,7 +48,12 @@
   },
   "libro": {
     "titulo": "Libro de la guerra",
-    "secciones": {"batallas": "Batallas", "ciudades": "Ciudades", "personas": "Personas", "cronica": "Crónica"},
+    "secciones": {
+      "batallas": "Batallas",
+      "ciudades": "Ciudades",
+      "personas": "Personas",
+      "cronica": "Crónica"
+    },
     "vacio": "Todavía no hay nada aquí. Se va llenando a medida que ganas batallas.",
     "faltan": "Faltan {n} por descubrir en las próximas batallas.",
     "jugada": "La ganaste",
@@ -66,5 +71,38 @@
     "musica": "Música",
     "efectos": "Efectos",
     "listo": "Listo"
+  },
+  "perfiles": {
+    "titulo": "Perfiles",
+    "sin_cuenta": "Sin cuenta, tus perfiles se guardan solo en este aparato. Entra con Google para tenerlos en cualquier aparato.",
+    "no_configurado": "Entrar con Google llega pronto. Mientras, tus perfiles se guardan en este aparato.",
+    "solo_web": "Entrar con Google funciona en la versión web del juego.",
+    "entrar": "Entrar con Google",
+    "conectado_como": "Conectado como {email}",
+    "salir": "Salir de la cuenta",
+    "estados": {
+      "al_dia": "Todo guardado en tu cuenta.",
+      "subiendo": "Guardando en tu cuenta...",
+      "sin_conexion": "Sin internet: se guarda aquí y se sube cuando vuelva.",
+      "sesion_vencida": "Tu sesión terminó. Entra otra vez para seguir guardando en tu cuenta.",
+      "error_google": "No se pudo entrar con Google. Prueba otra vez.",
+      "conectando": "Abriendo Google..."
+    },
+    "en_la_cuenta": "En tu cuenta",
+    "solo_aqui": "Solo en este aparato",
+    "ganadas_0": "Sin batallas ganadas",
+    "ganadas_1": "1 batalla ganada",
+    "ganadas_n": "{n} batallas ganadas",
+    "jugando": "Jugando ahora",
+    "usar": "Jugar",
+    "subir": "Subir a mi cuenta",
+    "borrar": "Borrar",
+    "seguro": "Toca otra vez para borrar",
+    "no_se_pudo": "No se pudo. Revisa tu internet y prueba otra vez.",
+    "nuevo": "Nuevo perfil",
+    "nuevo_texto": "Cada perfil tiene su propia partida. Los otros no se tocan.",
+    "pista_nombre": "Nombre, por ejemplo Dani",
+    "crear": "Crear y empezar",
+    "maximo": "Ya tienes {n} perfiles. Borra uno para crear otro."
   }
 }
