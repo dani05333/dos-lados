@@ -3,6 +3,7 @@
   "nombre": "Batalla de Suomussalmi",
   "fecha": "11 de diciembre de 1939 al 7 de enero de 1940",
   "fecha_inicio": "1939-12-11",
+  "fecha_fin": "1940-01-07",
   "dias_por_turno": 3,
   "historica": true,
   "verificado": true,

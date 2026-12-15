@@ -3,6 +3,7 @@
   "nombre": "El corredor polaco",
   "fecha": "1 al 4 de septiembre de 1939",
   "fecha_inicio": "1939-09-01",
+  "fecha_fin": "1939-09-04",
   "dias_por_turno": 1,
   "turnos_por_dia": 2,
   "historica": true,

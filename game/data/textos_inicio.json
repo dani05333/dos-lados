@@ -38,6 +38,12 @@
   "bando": "Bando:",
   "objetivo": "Objetivo: tomar {lugar} en {turnos} turnos",
   "dificultad": "Dificultad:",
+  "noticias": {
+    "titulo": "Noticias del frente",
+    "subtitulo": "Lo que pasó en la guerra hasta el {fecha}",
+    "capitulacion": "Capitulación",
+    "seguir": "Seguir"
+  },
   "sonido": {
     "titulo": "Sonido",
     "musica": "Música",

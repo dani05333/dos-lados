@@ -3,6 +3,7 @@
   "nombre": "Batalla del Bzura",
   "fecha": "9 al 19 de septiembre de 1939",
   "fecha_inicio": "1939-09-09",
+  "fecha_fin": "1939-09-19",
   "dias_por_turno": 1,
   "historica": true,
   "verificado": true,
