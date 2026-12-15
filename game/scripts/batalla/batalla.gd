@@ -97,7 +97,9 @@ func _ready() -> void:
 	turnos_maximos = int(objetivo.get("turnos", 0))
 	_armar_vista()
 	mapa.objetivo = Vector2i(int(lugar[0]), int(lugar[1]))
+	_poner_objetos()
 	_crear_unidades()
+	_orientar_unidades()
 	camara.tocado.connect(_tocar)
 	_armar_hud()
 	_empezar.call_deferred()
@@ -112,7 +114,9 @@ func _armar_vista() -> void:
 	mapa = MapaHex.new()
 	mapa.cargar(_datos, Contenido.terrenos())
 	add_child(mapa)
+	# Unidades y objetos del mapa (árboles, casas) juntos, de atrás hacia adelante.
 	_capa_unidades = Node2D.new()
+	_capa_unidades.y_sort_enabled = true
 	add_child(_capa_unidades)
 	camara = CamaraMapa.new()
 	add_child(camara)
@@ -127,6 +131,32 @@ func _crear_modelo(base: Dictionary, tipo: Dictionary, bando: String, casilla: V
 	unidad.preparar(tipo, bando, _colores.get(bando, Color.GRAY), casilla, MapaHex.RADIO)
 	_capa_unidades.add_child(unidad)
 	return unidad
+
+
+## Árboles, casas y la bandera del objetivo, en la misma capa que las unidades.
+func _poner_objetos() -> void:
+	if mapa.has_method("poner_objetos"):
+		mapa.poner_objetos(_capa_unidades)
+
+
+## Al empezar, cada ficha mira hacia el otro bando (las tuyas, hacia el objetivo).
+func _orientar_unidades() -> void:
+	if unidades.is_empty() or not unidades[0].has_method("mirar_hacia"):
+		return
+	var meta: Vector2 = mapa.centro_de(mapa.objetivo)
+	var tuyas := Vector2.ZERO
+	var cuantas := 0
+	for u in unidades:
+		if u.bando == jugador:
+			tuyas += u.position
+			cuantas += 1
+	for u in unidades:
+		if not u.has_method("mirar_hacia"):
+			continue
+		if u.bando == jugador:
+			u.mirar_hacia(meta)
+		elif cuantas > 0:
+			u.mirar_hacia(tuyas / cuantas)
 
 
 ## Qué casilla tocó el jugador. «punto» es lo que manda la cámara (en la 2D, un punto del mapa).

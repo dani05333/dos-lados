@@ -16,7 +16,7 @@ const Introduccion = preload("res://scripts/inicio/introduccion.gd")
 const EjercitoEnMapa = preload("res://scripts/inicio/ejercito_en_mapa.gd")
 const Ejercitos = preload("res://scripts/reglas/ejercitos.gd")
 
-const BATALLA := "res://scenes/batalla3d/batalla_3d.tscn"
+const BATALLA := "res://scenes/batalla/batalla.tscn"
 const LABORATORIO := "res://scenes/laboratorio.tscn"
 const ESCENA := "res://scenes/escena.tscn"
 const PROTOTIPO := "res://scenes/prototipo/escena_animada.tscn"
