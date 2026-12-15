@@ -78,6 +78,10 @@ var _contador
 ## La tarjetita de abajo con los datos de la unidad tocada (tuya o enemiga).
 var _tutorial: Tutorial
 var _ficha
+## Lo que tapa el botón «Terminar turno» al fondo de la pantalla.
+const BORDE_ABAJO := 132.0
+## Cuánto mapa dejar a la vista entre la unidad elegida y la ficha (una casilla, más o menos).
+const AIRE_SOBRE_FICHA := 140.0
 var _elegida = null
 ## Casillas adonde puede ir la unidad elegida (ver reglas/movimiento.gd).
 var _alcance: Dictionary = {}
@@ -443,6 +447,9 @@ func _armar_hud() -> void:
 	_ficha.offset_right = -20
 	_ficha.offset_bottom = -132
 	_ficha.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	# El botón de abajo tapa el borde del mapa: se puede subir el mapa por encima de él.
+	if "margen_abajo" in camara:
+		camara.margen_abajo = BORDE_ABAJO
 
 
 ## Muestra en la ficha qué es la unidad: «Tanques · Alemania», sus valores y cuánto se mueve.
@@ -453,6 +460,20 @@ func _mostrar_ficha(unidad) -> void:
 		if b.get("id", "") == unidad.bando:
 			nombre_bando = b.get("nombre", unidad.bando)
 	_ficha.mostrar(unidad, nombre_bando, unidad.bando == jugador)
+	_despejar(unidad)
+
+
+## Si la unidad quedó debajo de la ficha, sube el mapa para verla (y lo que la rodea).
+## Desde ahora el mapa se puede subir lo que tapa la ficha, para llegar a las últimas filas.
+func _despejar(unidad) -> void:
+	if not "margen_abajo" in camara:
+		return
+	await get_tree().process_frame
+	if _ficha == null or not _ficha.visible or not is_instance_valid(unidad):
+		return
+	var tope: float = _ficha.get_global_rect().position.y
+	camara.margen_abajo = maxf(camara.margen_abajo, get_viewport().get_visible_rect().size.y - tope)
+	camara.subir_por_encima(unidad.position, tope - AIRE_SOBRE_FICHA)
 
 
 func _ocultar_ficha() -> void:

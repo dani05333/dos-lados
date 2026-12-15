@@ -13,6 +13,9 @@ const TOLERANCIA_TOQUE := 16.0
 
 ## Tamaño del mapa: el centro de la cámara no sale de ahí.
 var limites := Vector2.ZERO
+## Cuánto tapan los botones y la ficha de abajo (en puntos de pantalla). El mapa se puede
+## subir eso de más, para que las últimas filas queden por encima y se puedan tocar.
+var margen_abajo := 0.0
 
 ## Dedos apoyados en la pantalla: índice -> posición.
 var _dedos: Dictionary = {}
@@ -142,15 +145,28 @@ func _centro_dedos() -> Vector2:
 	return ((puntos[0] as Vector2) + (puntos[1] as Vector2)) / 2.0
 
 
+## Lleva la cámara lo justo para que un punto del mapa quede a la vista por encima de
+## «tope» (una altura de la pantalla, por ejemplo el borde de arriba de la ficha).
+func subir_por_encima(punto: Vector2, tope: float) -> void:
+	var y := mapa_a_pantalla(punto).y
+	if y <= tope:
+		return
+	seguir(position + Vector2(0, (y - tope) / zoom.x))
+
+
 ## Dónde puede estar el centro de la cámara para no mostrar fondo vacío:
-## si el mapa es más grande que la pantalla (en ese eje), el borde de la pantalla no pasa del borde del mapa;
-## si es más chico, queda centrado.
+## si el mapa es más grande que la pantalla (en ese eje), el borde de la pantalla no pasa del borde del mapa
+## (abajo, con el margen de lo que tapan los botones); si es más chico, queda centrado.
 func _dentro_del_mapa(punto: Vector2) -> Vector2:
 	var media := get_viewport_rect().size / 2.0 / zoom.x
 	var resultado := punto
 	for eje in 2:
-		if limites[eje] > media[eje] * 2.0:
-			resultado[eje] = clampf(punto[eje], media[eje], limites[eje] - media[eje])
+		var minimo: float = media[eje]
+		var maximo: float = limites[eje] - media[eje]
+		if eje == 1:
+			maximo += margen_abajo / zoom.x
+		if minimo <= maximo:
+			resultado[eje] = clampf(punto[eje], minimo, maximo)
 		else:
 			resultado[eje] = limites[eje] / 2.0
 	return resultado
