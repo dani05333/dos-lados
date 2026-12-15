@@ -49,3 +49,10 @@ static func engranaje(lienzo: CanvasItem, c: Vector2, tinta: Color) -> void:
 		lienzo.draw_line(c + dir * 12.0, c + dir * 21.0, tinta, 7.0)
 	lienzo.draw_circle(c, 15.0, tinta)
 	lienzo.draw_circle(c, 6.0, Color(0.08, 0.09, 0.1))
+
+
+## Flecha de volver: un ángulo grueso que apunta a la izquierda, con contorno oscuro.
+static func volver(lienzo: CanvasItem, c: Vector2, tinta: Color, s: float = 1.0) -> void:
+	var p := PackedVector2Array([c + Vector2(8, -18) * s, c + Vector2(-10, 0) * s, c + Vector2(8, 18) * s])
+	lienzo.draw_polyline(p, Color("#16130e"), 13.0 * s, true)
+	lienzo.draw_polyline(p, tinta, 8.0 * s, true)

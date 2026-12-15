@@ -6,6 +6,7 @@ extends Node
 ## Al terminar o saltarlo, marca Juego.vio_tutorial y lo guarda.
 
 const Tema = preload("res://scripts/tema.gd")
+const Marcos = preload("res://scripts/marcos.gd")
 const AMARILLO := Color("#ffd34d")
 
 var _batalla: Node
@@ -37,14 +38,9 @@ func _armar_globo() -> void:
 	_globo.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	_globo.offset_left = 128
 	_globo.offset_right = -20
-	_globo.offset_top = 96
-	var estilo := StyleBoxFlat.new()
-	estilo.bg_color = Color("#1d1f24f2")
-	estilo.border_color = AMARILLO
-	estilo.set_border_width_all(3)
-	estilo.set_corner_radius_all(14)
-	estilo.set_content_margin_all(20)
-	_globo.add_theme_stylebox_override("panel", estilo)
+	# Debajo del contador de turnos (banderín y cartel), en un panel de metal.
+	_globo.offset_top = 140
+	_globo.add_theme_stylebox_override("panel", Marcos.caja("panel"))
 	_hud.add_child(_globo)
 	var columna := VBoxContainer.new()
 	columna.add_theme_constant_override("separation", 16)
@@ -57,13 +53,17 @@ func _armar_globo() -> void:
 	fila.add_theme_constant_override("separation", 12)
 	columna.add_child(fila)
 	var saltar := Button.new()
-	saltar.theme_type_variation = "BotonSecundario"
+	Marcos.boton_metal(saltar)
+	saltar.add_theme_color_override("font_color", Marcos.TEXTO_CLARO)
+	saltar.add_theme_color_override("font_pressed_color", Marcos.TEXTO_CLARO)
+	saltar.add_theme_color_override("font_hover_color", Marcos.TEXTO_CLARO)
 	saltar.text = _textos.get("saltar", "")
 	saltar.custom_minimum_size = Vector2(0, 88)
 	saltar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	saltar.pressed.connect(terminar)
 	fila.add_child(saltar)
 	_boton = Button.new()
+	Marcos.boton_dorado(_boton, 34)
 	_boton.custom_minimum_size = Vector2(0, 88)
 	_boton.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_boton.pressed.connect(func() -> void: _ir_a(_actual + 1))

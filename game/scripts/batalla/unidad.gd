@@ -101,6 +101,8 @@ var _dibujo: Sprite2D
 var _ficha: Node2D
 var _peana: Node2D
 var _color_cara := Color.GRAY
+## La figura de la ficha (sin la base): la usa también el retrato de la ficha de datos.
+var figura: Texture2D
 var _material: ShaderMaterial
 var _barra: Node2D
 var _imagen: String = ""
@@ -143,8 +145,9 @@ func _armar_dibujo() -> void:
 	_peana = Node2D.new()
 	_peana.draw.connect(_dibujar_peana)
 	_ficha.add_child(_peana)
+	figura = load("res://assets/batalla/figura_%s.png" % _imagen)
 	_dibujo = Sprite2D.new()
-	_dibujo.texture = load("res://assets/batalla/figura_%s.png" % _imagen)
+	_dibujo.texture = figura
 	_dibujo.centered = false
 	_dibujo.scale = Vector2(ESCALA, ESCALA)
 	_dibujo.material = _material

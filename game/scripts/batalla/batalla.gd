@@ -22,6 +22,8 @@ const Tutorial = preload("res://scripts/batalla/tutorial.gd")
 const FichaUnidad = preload("res://scripts/batalla/ficha_unidad.gd")
 const ContadorTurno = preload("res://scripts/batalla/contador_turno.gd")
 const TarjetaFinal = preload("res://scripts/batalla/tarjeta_final.gd")
+const Marcos = preload("res://scripts/marcos.gd")
+const Iconos = preload("res://scripts/iconos.gd")
 
 ## Para el tutorial: «elegir», «mover», «atacar», «terminar_turno» o «turno_nuevo».
 signal paso_tutorial(evento: String)
@@ -378,14 +380,13 @@ func unidad_en(casilla: Vector2i) -> Variant:
 func _armar_hud() -> void:
 	_hud = CanvasLayer.new()
 	add_child(_hud)
-	var tema := Tema.crear(Tema.NEUTRO)
 
 	var volver := Button.new()
-	volver.theme = tema
-	volver.theme_type_variation = "BotonSecundario"
-	volver.text = "‹"
+	Marcos.boton_metal(volver)
 	volver.custom_minimum_size = Vector2(88, 88)
 	volver.position = Vector2(20, 20)
+	volver.draw.connect(func() -> void:
+		Iconos.volver(volver, volver.size / 2.0 + Vector2(0, 2.0 if volver.is_pressed() else 0.0), Marcos.TEXTO_CLARO, 0.95))
 	volver.pressed.connect(func() -> void: get_tree().change_scene_to_file(INICIO))
 	_hud.add_child(volver)
 
@@ -394,10 +395,12 @@ func _armar_hud() -> void:
 	_contador.armar()
 
 	_boton_terminar = Button.new()
-	_boton_terminar.theme = tema
-	_boton_terminar.text = str(_textos_generales.get("hud", {}).get("terminar_turno", "Terminar turno"))
+	Marcos.boton_dorado(_boton_terminar)
+	_boton_terminar.text = str(_textos_generales.get("hud", {}).get("terminar_turno", "Terminar turno")).to_upper()
+	_boton_terminar.icon = Marcos.textura("icono_visto")
+	_boton_terminar.add_theme_constant_override("icon_max_width", 42)
 	_boton_terminar.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
-	_boton_terminar.offset_left = -320
+	_boton_terminar.offset_left = -380
 	_boton_terminar.offset_top = -116
 	_boton_terminar.offset_right = -20
 	_boton_terminar.offset_bottom = -20

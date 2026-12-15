@@ -22,7 +22,7 @@
   "ficha": {
     "titulo": "{tipo} · {bando}",
     "valores": "Ataque {ataque} · Defensa {defensa} · Vida {vida} de {maximo}",
-    "movimiento": "Se mueve {n} casillas",
+    "movimiento": "Se mueve hasta {n} casillas", "movimiento_titulo": "Movimiento", "casillas": "{n} casillas",
     "alcance_1": "ataca a la de al lado",
     "alcance_n": "dispara a {n} casillas",
     "ataque": "Ataque",
