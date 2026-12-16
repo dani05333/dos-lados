@@ -131,6 +131,30 @@ func frentes() -> Array:
 	return datos.get("frentes", []) if datos is Dictionary else []
 
 
+## Un frente de data/frentes.json ({} si no existe).
+func frente(id: String) -> Dictionary:
+	for f: Dictionary in frentes():
+		if f.get("id", "") == id:
+			return f
+	return {}
+
+
+## Lo que necesita el mapa de un frente: {"costas", "fondo", "fronteras"}, ya leídos.
+func mapa_del_frente(id: String) -> Dictionary:
+	var f := frente(id)
+	var resultado := {}
+	for clave: String in ["costas", "fondo", "fronteras"]:
+		var archivo := str(f.get(clave, ""))
+		var datos: Variant = leer(archivo) if not archivo.is_empty() else null
+		resultado[clave] = datos if datos is Dictionary else {}
+	return resultado
+
+
+## Si una batalla de campana.json sale en el mapa de un frente (sin «frentes», sale en Europa).
+func batalla_en_frente(batalla: Dictionary, frente_id: String) -> bool:
+	return frente_id in batalla.get("frentes", ["europa"])
+
+
 func fronteras() -> Dictionary:
 	var datos: Variant = leer("fronteras.json")
 	return datos if datos is Dictionary else {}

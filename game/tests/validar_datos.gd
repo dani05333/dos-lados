@@ -382,17 +382,17 @@ func _validar_campana() -> void:
 
 ## El mapa pintado del inicio: las imágenes existen y la grilla de puntos está completa.
 ## Se genera con tools/mapa/alinear_mapa.py.
-func _validar_mapa_fondo() -> void:
-	var datos: Variant = _leer("res://data/mapa_fondo.json")
+func _validar_mapa_fondo(archivo: String = "mapa_fondo.json") -> void:
+	var datos: Variant = _leer("res://data/" + archivo)
 	if not datos is Dictionary:
 		return
 	for clave in ["imagen", "tierra", "tierra_adentro"]:
 		if not ResourceLoader.exists(str(datos.get(clave, ""))):
-			errores.append("mapa_fondo.json: no existe la imagen de «%s»" % clave)
+			errores.append("%s: no existe la imagen de «%s»" % [archivo, clave])
 	var grilla: Dictionary = datos.get("grilla", {})
 	var esperados := int(grilla.get("columnas", 0)) * int(grilla.get("filas", 0)) * 2
 	if esperados == 0 or datos.get("nudos", []).size() != esperados:
-		errores.append("mapa_fondo.json: la grilla tiene %d números y debería tener %d" % [datos.get("nudos", []).size(), esperados])
+		errores.append("%s: la grilla tiene %d números y debería tener %d" % [archivo, datos.get("nudos", []).size(), esperados])
 
 
 ## Frentes: ids sin repetir, con nombre, y Europa (el mapa que ya existe) lista.
@@ -408,8 +408,26 @@ func _validar_frentes() -> void:
 		if vistos.has(id):
 			errores.append("frentes.json: «%s» está repetido" % id)
 		vistos[id] = bool(f.get("listo", false))
+		# Un frente listo trae sus tres archivos y se pueden leer.
+		if bool(f.get("listo", false)):
+			for clave: String in ["costas", "fondo", "fronteras"]:
+				if not FileAccess.file_exists("res://data/" + str(f.get(clave, ""))):
+					errores.append("frentes.json: a «%s» le falta su archivo de «%s»" % [id, clave])
+			if id != "europa":
+				_validar_mapa_fondo(str(f.get("fondo", "")))
+				_validar_fronteras(str(f.get("fronteras", "")))
+				var costas: Variant = _leer("res://data/" + str(f.get("costas", "")))
+				if not costas is Dictionary or costas.get("tierras", []).is_empty() or costas.get("limites", []).size() != 4:
+					errores.append("frentes.json: las costas de «%s» no tienen «tierras» o «limites»" % id)
 	if not vistos.get("europa", false):
 		errores.append("frentes.json: Europa tiene que estar lista (es el mapa que se abre)")
+	# Las batallas de la campaña salen en frentes que existen y están listos.
+	var campana: Variant = _leer("res://data/campana.json")
+	if campana is Dictionary:
+		for b: Dictionary in campana.get("batallas", []):
+			for frente: Variant in b.get("frentes", ["europa"]):
+				if not vistos.get(str(frente), false):
+					errores.append("campana.json: «%s» sale en el frente «%s», que no existe o no está listo" % [b.get("id", ""), frente])
 
 
 ## Mejoras y refuerzos: campos completos y tipos de unidad que existan.
@@ -465,32 +483,32 @@ func _validar_mejoras() -> void:
 
 ## Cada foto de fronteras.json tiene fecha (en orden), nombre y regiones con color, rótulo y
 ## polígonos que se pueden dibujar.
-func _validar_fronteras() -> void:
-	var datos: Variant = _leer("res://data/fronteras.json")
+func _validar_fronteras(archivo: String = "fronteras.json") -> void:
+	var datos: Variant = _leer("res://data/" + archivo)
 	if not datos is Dictionary:
 		return
 	var fotos: Array = datos.get("estados", [])
 	if fotos.is_empty():
-		errores.append("fronteras.json: no hay «estados»")
+		errores.append("%s: no hay «estados»" % archivo)
 		return
 	var anterior := ""
 	for foto: Dictionary in fotos:
 		var fecha: String = foto.get("fecha", "")
 		if fecha.length() != 10 or fecha <= anterior:
-			errores.append("fronteras.json: la fecha «%s» falta o no va en orden" % fecha)
+			errores.append("%s: la fecha «%s» falta o no va en orden" % [archivo, fecha])
 		anterior = fecha
 		if str(foto.get("nombre", "")).is_empty() or foto.get("regiones", []).is_empty():
-			errores.append("fronteras.json: a la foto «%s» le falta «nombre» o «regiones»" % fecha)
+			errores.append("%s: a la foto «%s» le falta «nombre» o «regiones»" % [archivo, fecha])
 		for r: Dictionary in foto.get("regiones", []):
 			var id: String = r.get("id", "")
 			if not Color.html_is_valid(str(r.get("color", ""))) or r.get("rotulo", []).size() != 2:
-				errores.append("fronteras.json (%s): a «%s» le falta «color» o «rotulo»" % [fecha, id])
+				errores.append("%s (%s): a «%s» le falta «color» o «rotulo»" % [archivo, fecha, id])
 			for plano: Array in r.get("poligonos", []):
 				var puntos := PackedVector2Array()
 				for k in range(0, plano.size() - 1, 2):
 					puntos.append(Vector2(plano[k], plano[k + 1]))
 				if Geometry2D.triangulate_polygon(puntos).is_empty():
-					errores.append("fronteras.json (%s): un polígono de «%s» no se puede dibujar" % [fecha, id])
+					errores.append("%s (%s): un polígono de «%s» no se puede dibujar" % [archivo, fecha, id])
 
 
 ## Los ejércitos del mapa de inicio (data/ejercitos.json), si ya existe: cada fecha es una foto

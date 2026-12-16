@@ -1,13 +1,15 @@
-"""Alinea las costas reales (data/mapa_europa.json, Natural Earth) con el mapa pintado de Gemini.
+"""Alinea las costas reales (Natural Earth) con un mapa pintado de Gemini: uno por frente.
 
 El mapa de fondo es un dibujo: sus costas se parecen a las reales, pero no están en una
 proyección exacta. Este script busca una deformación suave (placa delgada) que lleva (longitud, latitud) a un
 pixel del dibujo, tal que las costas reales caigan sobre las costas pintadas (ICP: cada punto de
 costa real se empareja con el pixel de costa pintada más cercano y se reajusta), anclada en puntos de control leídos a ojo.
+Los puntos, el marco y los límites de cada frente están en tools/mapa/frentes_mapa.py.
 
-Uso:  python tools/mapa/alinear_mapa.py <mapa.jpeg> [vista_previa.png]
-Escribe game/assets/mapa/fondo.jpg, game/assets/mapa/tierra.png (máscara de tierra) y
-game/data/mapa_fondo.json (marco y deformación). Necesita Pillow y numpy.
+Uso:  python tools/mapa/alinear_mapa.py <frente> <mapa.png> [vista_previa.png]
+Escribe game/assets/mapa/[<carpeta>/]fondo.jpg, tierra.png y tierra_adentro.png (máscaras de tierra)
+y game/data/<datos> (marco y deformación). Las costas (game/data/<costas>) salen antes de
+tools/mapa/costas.py. Necesita Pillow y numpy.
 """
 import json
 import sys
@@ -20,82 +22,21 @@ RAIZ = Path(__file__).resolve().parents[2]
 DATOS = RAIZ / "game" / "data"
 ASSETS = RAIZ / "game" / "assets" / "mapa"
 
-# Zona del dibujo que es mapa (sin el borde de papel), en pixeles del original de 1449 × 2576.
-MARCO = (40, 50, 1415, 2540)
-UMBRAL_TIERRA = 45
-ACHIQUE_FRONTERAS = 12  # pixeles del original  # rojo menos azul: el mar es gris azulado, la tierra es ocre
+UMBRAL_TIERRA = 45  # rojo menos azul: el mar es gris azulado, la tierra es ocre
+ACHIQUE_FRONTERAS = 12  # pixeles del original
 
-# Puntos de control leídos a ojo en el dibujo: (longitud, latitud) → pixel del original.
-# Anclan el ajuste; después las costas lo afinan solas.
-PUNTOS = [
-    ((25.78, 71.17), (1010, 122)),   # cabo Norte
-    ((24.15, 65.85), (945, 500)),    # Tornio, fondo del golfo de Botnia
-    ((32.4, 67.15), (1190, 420)),    # Kandalaksha
-    ((30.3, 59.93), (1140, 825)),    # San Petersburgo
-    ((31.5, 60.9), (1175, 775)),     # lago Ladoga
-    ((20.0, 60.2), (860, 810)),      # Åland
-    ((18.1, 59.3), (800, 860)),      # Estocolmo
-    ((18.5, 57.5), (820, 955)),      # Gotland
-    ((16.6, 56.7), (770, 990)),      # Öland
-    ((24.1, 57.0), (965, 970)),      # Riga
-    ((24.9, 60.17), (1020, 808)),    # Helsinki
-    ((24.75, 59.44), (1020, 850)),   # Tallin
-    ((10.6, 57.74), (605, 855)),     # Skagen
-    ((14.9, 55.1), (725, 1070)),     # Bornholm
-    ((18.65, 54.4), (840, 1110)),    # Gdańsk
-    ((7.05, 57.98), (520, 925)),     # Lindesnes
-    ((5.3, 60.4), (460, 760)),       # Bergen
-    ((12.1, 67.8), (660, 385)),      # Lofoten
-    ((-5.7, 50.07), (175, 1310)),    # Land's End
-    ((-3.37, 58.67), (230, 885)),    # Dunnet Head
-    ((-1.3, 60.3), (290, 800)),      # Shetland
-    ((-9.8, 51.45), (55, 1245)),     # Mizen Head
-    ((-7.4, 55.38), (130, 1060)),    # Malin Head
-    ((1.76, 52.48), (378, 1185)),    # Lowestoft
-    ((1.35, 51.13), (360, 1255)),    # Dover
-    ((4.76, 52.96), (460, 1155)),    # Den Helder
-    ((-4.5, 54.2), (205, 1110)),     # isla de Man
-    ((-4.8, 48.4), (195, 1380)),     # punta de Bretaña
-    ((-9.3, 43.0), (75, 1620)),      # Finisterre
-    ((-7.7, 43.8), (100, 1585)),     # Estaca de Bares
-    ((-1.5, 43.5), (285, 1590)),     # Bayona
-    ((-9.5, 38.8), (70, 1820)),      # cabo da Roca
-    ((-9.0, 37.0), (80, 1905)),      # cabo San Vicente
-    ((-5.35, 36.14), (170, 1950)),   # Gibraltar
-    ((-2.2, 36.7), (290, 1895)),     # cabo de Gata
-    ((0.2, 38.7), (345, 1735)),      # cabo de la Nao
-    ((3.3, 42.3), (410, 1630)),      # cabo de Creus
-    ((5.3, 43.3), (480, 1630)),      # Marsella
-    ((8.9, 44.4), (550, 1580)),      # Génova
-    ((3.0, 39.6), (405, 1785)),      # Mallorca
-    ((9.4, 43.0), (578, 1635)),      # norte de Córcega
-    ((8.9, 38.9), (570, 1820)),      # sur de Cerdeña
-    ((12.3, 45.4), (660, 1525)),     # Venecia
-    ((18.4, 39.8), (825, 1785)),     # tacón de Italia
-    ((15.65, 38.0), (755, 1860)),    # Reggio
-    ((12.4, 37.8), (665, 1870)),     # Marsala
-    ((15.1, 36.7), (735, 1915)),     # cabo Passero
-    ((22.5, 36.4), (940, 1935)),     # cabo Matapán
-    ((23.6, 35.5), (960, 1970)),     # oeste de Creta
-    ((26.3, 35.2), (1040, 1965)),    # este de Creta
-    ((22.9, 40.6), (950, 1755)),     # Tesalónica
-    ((30.7, 46.5), (1175, 1470)),    # Odesa
-    ((33.5, 44.6), (1245, 1570)),    # Sebastopol
-    ((36.5, 45.3), (1295, 1525)),    # estrecho de Kerch
-    ((29.6, 45.2), (1110, 1545)),    # delta del Danubio
-    ((27.9, 43.2), (1085, 1630)),    # Varna
-    ((29.0, 41.1), (1115, 1720)),    # Bósforo
-    ((26.4, 40.1), (1050, 1750)),    # Dardanelos
-    ((35.1, 42.0), (1260, 1680)),    # Sinop
-    ((28.2, 36.2), (1080, 1940)),    # Rodas
-]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from frentes_mapa import FRENTES  # noqa: E402
 
-# Grilla que se guarda: oeste, sur, este, norte, paso (grados).
-GRILLA = (-14.0, 32.0, 44.0, 73.0, 0.5)
-
-# Normalización de (lon, lat) para que el ajuste sea estable.
-LON0, LON_ESC = 15.0, 30.0
-LAT0, LAT_ESC = 52.0, 20.0
+FRENTE = FRENTES[sys.argv[1]] if len(sys.argv) > 2 and sys.argv[1] in FRENTES else None
+if FRENTE is None:
+    sys.exit(__doc__)
+MARCO = FRENTE["marco"]
+PUNTOS = FRENTE["puntos"]
+GRILLA = FRENTE["grilla"]
+LON0, LON_ESC, LAT0, LAT_ESC = FRENTE["centro"]
+CARPETA = ASSETS / FRENTE["carpeta"] if FRENTE["carpeta"] else ASSETS
+RUTA_RES = "res://assets/mapa/" + (FRENTE["carpeta"] + "/" if FRENTE["carpeta"] else "")
 
 
 def normalizar(lonlat):
@@ -156,7 +97,7 @@ def costa_pintada(tierra: np.ndarray) -> np.ndarray:
 
 
 def costa_real(paso_grados=0.15):
-    datos = json.loads((DATOS / "mapa_europa.json").read_text())
+    datos = json.loads((DATOS / FRENTE["costas"]).read_text())
     puntos = []
     for plano in datos["tierras"]:
         p = np.array(plano, float).reshape(-1, 2)
@@ -185,7 +126,7 @@ def mas_cercano(origen, destino, trozo=2000):
 
 
 def main():
-    img = Image.open(sys.argv[1]).convert("RGB")
+    img = Image.open(sys.argv[2]).convert("RGB")
     tierra = mascara_tierra(img)
     pintada = costa_pintada(tierra)
     pintada = pintada[:: max(1, len(pintada) // 25000)]
@@ -220,8 +161,8 @@ def main():
     lo, la = np.meshgrid(lons, lats)
     nudos = placa(np.stack([lo.ravel(), la.ravel()], 1))
 
-    ASSETS.mkdir(parents=True, exist_ok=True)
-    img.save(ASSETS / "fondo.jpg", quality=88)
+    CARPETA.mkdir(parents=True, exist_ok=True)
+    img.save(CARPETA / "fondo.jpg", quality=88)
     # Máscaras (blanco con transparencia): «tierra» recorta los colores de los países y
     # «tierra_adentro», unos pixeles más chica, recorta las fronteras para que no se vean
     # pegadas a la costa pintada (las costas reales y las pintadas no calzan del todo).
@@ -231,27 +172,29 @@ def main():
             m = m & np.roll(m, 1, 0) & np.roll(m, -1, 0) & np.roll(m, 1, 1) & np.roll(m, -1, 1)
         alfa = Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2))
         blanco = Image.new("L", alfa.size, 255)
-        Image.merge("LA", (blanco, alfa)).save(ASSETS / f"{nombre}.png", optimize=True)
+        Image.merge("LA", (blanco, alfa)).save(CARPETA / f"{nombre}.png", optimize=True)
     salida = {
         "nota": "Generado con tools/mapa/alinear_mapa.py: no editar a mano. «nudos» lleva (longitud, latitud) a un pixel de «imagen»: una grilla de «filas» × «columnas» nudos desde (oeste, sur), cada «paso» grados, fila por fila de sur a norte, dos números (x, y) por nudo. Entre nudos se interpola.",
-        "imagen": "res://assets/mapa/fondo.jpg",
-        "tierra": "res://assets/mapa/tierra.png",
-        "tierra_adentro": "res://assets/mapa/tierra_adentro.png",
+        "imagen": RUTA_RES + "fondo.jpg",
+        "tierra": RUTA_RES + "tierra.png",
+        "tierra_adentro": RUTA_RES + "tierra_adentro.png",
         "tamano": [img.width, img.height],
         "marco": list(MARCO),
+        "limites": list(FRENTE["limites"]),
+        **({"vista": list(FRENTE["vista"])} if "vista" in FRENTE else {}),
         "grilla": {"oeste": GRILLA[0], "sur": GRILLA[1], "columnas": len(lons), "filas": len(lats), "paso": GRILLA[4]},
         "nudos": [round(float(v), 1) for v in nudos.ravel()],
     }
-    (DATOS / "mapa_fondo.json").write_text(json.dumps(salida, ensure_ascii=False, indent=2) + "\n")
+    (DATOS / FRENTE["datos"]).write_text(json.dumps(salida, ensure_ascii=False, indent=2) + "\n")
 
-    if len(sys.argv) > 2:
+    if len(sys.argv) > 3:
         vista = img.copy()
         dib = ImageDraw.Draw(vista)
-        datos = json.loads((DATOS / "mapa_europa.json").read_text())
+        datos = json.loads((DATOS / FRENTE["costas"]).read_text())
         for plano in datos["tierras"]:
             p = placa(np.array(plano, float).reshape(-1, 2))
             dib.line([tuple(q) for q in p] + [tuple(p[0])], fill=(220, 0, 0), width=3)
-        vista.save(sys.argv[2])
+        vista.save(sys.argv[3])
 
 
 if __name__ == "__main__":

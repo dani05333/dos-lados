@@ -38,6 +38,7 @@ const NEUTRAL_DATOS := Color("#dccfab")
 const PAPEL := Color("#d4bd8b")
 const ESTIRON := 22.0          ## grosor (px) con que el color de un país se estira hacia la costa pintada
 ## La parte del dibujo (en sus píxeles) que tiene que verse: el mapa la «cubre» y la centra.
+## Es la de Europa; otro mapa trae la suya en «vista» (ver cargar_fondo).
 const VISTA := Rect2(40, 75, 1375, 1600)
 ## Lugar que deja libre la cinta con la fecha (abajo a la izquierda), para los ejércitos.
 const ZONA_FECHA := Vector2(360, 72)
@@ -60,6 +61,9 @@ signal ejercito_elegido(ejercito: Dictionary, pais: Dictionary)
 var limites: Array = [-12.0, 34.0, 42.0, 71.0]
 ## El mapa pintado y su grilla de data/mapa_fondo.json (vacía si no hay: se usa la proyección simple).
 var _textura_fondo: Texture2D
+var _vista := VISTA
+## Punto del dibujo que queda al medio cuando el mapa se ve entero (el medio de la vista si no se dijo otro).
+var _centro_inicial := Vector2.INF
 var _tamano_fondo := Vector2.ZERO
 var _nudos := PackedFloat32Array()
 var _grilla := {}
@@ -142,9 +146,13 @@ func cargar_fondo(datos: Dictionary) -> void:
 	_tamano_fondo = Vector2(tamano[0], tamano[1])
 	_grilla = datos.get("grilla", {})
 	_nudos = PackedFloat32Array(datos.get("nudos", []))
+	var vista: Array = datos.get("vista", [])
+	_vista = Rect2(vista[0], vista[1], vista[2], vista[3]) if vista.size() == 4 else VISTA
+	_centro_puesto = false
 	_tierras_dibujo.clear()
 	for r: Dictionary in _regiones + _viejas:
-		r.erase("_en_dibujo")
+		r.erase("_en_dibujo_poligonos")
+		r.erase("_en_dibujo_lineas")
 	_armar_capas()
 	_mascara_paises.texture = load(datos.get("tierra", ""))
 	_mascara_viejas.texture = _mascara_paises.texture
@@ -246,12 +254,26 @@ func _armar_regiones(foto: Dictionary) -> Array[Dictionary]:
 				push_warning("fronteras: no se puede dibujar un polígono de %s" % r.get("id", ""))
 				continue
 			poligonos.append(puntos)
+		# Las líneas de frontera: el borde de cada polígono, o las de «bordes» si la región las trae.
+		var lineas: Array[PackedVector2Array] = []
+		if r.has("bordes"):
+			for plano: Array in r["bordes"]:
+				var linea := PackedVector2Array()
+				for i in range(0, plano.size() - 1, 2):
+					linea.append(Vector2(plano[i], plano[i + 1]))
+				lineas.append(linea)
+		else:
+			for puntos in poligonos:
+				var cerrado := puntos.duplicate()
+				cerrado.append(puntos[0])
+				lineas.append(cerrado)
 		var rotulo: Array = r.get("rotulo", [0, 0])
 		resultado.append({
 			"nombre": r.get("nombre", ""),
 			"color": _sobre_papel(Color(r.get("color", "#d8ceb2"))),
 			"rotulo": Vector2(rotulo[1], rotulo[0]),
 			"poligonos": poligonos,
+			"lineas": lineas,
 		})
 	return resultado
 
@@ -457,10 +479,10 @@ func _proyectar_simple(lon: float, lat: float) -> Vector2:
 func _recalcular() -> void:
 	# El dibujo «cubre» el Control mostrando VISTA, centrada.
 	if _textura_fondo != null and size.x > 0.0 and size.y > 0.0:
-		_escala_base = maxf(size.x / VISTA.size.x, size.y / VISTA.size.y)
+		_escala_base = maxf(size.x / _vista.size.x, size.y / _vista.size.y)
 		_escala = _escala_base * zoom
 		if not _centro_puesto:
-			_centro = VISTA.get_center()
+			_centro = _centro_de_inicio()
 			_centro_puesto = true
 		_centro = _limitar_centro(_centro)
 		_origen = size / 2.0 - _centro * _escala
@@ -515,8 +537,21 @@ func mover(cuanto: Vector2) -> void:
 ## Vuelve a mostrar todo el dibujo.
 func alejar_todo() -> void:
 	zoom = 1.0
-	_centro = VISTA.get_center()
+	_centro = _centro_de_inicio()
 	_pedir_recalculo()
+
+
+## Con el zoom al mínimo, el mapa muestra este lugar al medio (si cabe: no se sale de la vista).
+func centrar_al_inicio_en(lon: float, lat: float) -> void:
+	if _nudos.is_empty():
+		return
+	_centro_inicial = en_el_dibujo(lon, lat)
+	_centro_puesto = false
+	_recalcular()
+
+
+func _centro_de_inicio() -> Vector2:
+	return _vista.get_center() if _centro_inicial == Vector2.INF else _centro_inicial
 
 
 ## Que el borde del dibujo (la VISTA) no quede adentro del mapa: no se ve nada fuera de él.
@@ -524,9 +559,9 @@ func _limitar_centro(c: Vector2) -> Vector2:
 	var mitad := size / (2.0 * _escala)
 	var resultado := c
 	for eje in 2:
-		var bajo := VISTA.position[eje] + mitad[eje]
-		var alto := VISTA.end[eje] - mitad[eje]
-		resultado[eje] = VISTA.get_center()[eje] if bajo > alto else clampf(c[eje], bajo, alto)
+		var bajo := _vista.position[eje] + mitad[eje]
+		var alto := _vista.end[eje] - mitad[eje]
+		resultado[eje] = _vista.get_center()[eje] if bajo > alto else clampf(c[eje], bajo, alto)
 	return resultado
 
 
@@ -620,10 +655,14 @@ func _a_pantalla(regiones: Array[Dictionary]) -> Array[Dictionary]:
 				izquierda = minf(izquierda, q.x)
 				derecha = maxf(derecha, q.x)
 			ancho = maxf(ancho, derecha - izquierda)
+		var lineas: Array[PackedVector2Array] = []
+		for linea: PackedVector2Array in _en_el_dibujo(r, "lineas"):
+			lineas.append(al_mapa * linea)
 		var rotulo: Vector2 = r["rotulo"]
 		resultado.append({
 			"color": r["color"],
 			"poligonos": en_pantalla,
+			"lineas": lineas,
 			"nombre": r["nombre"],
 			"rotulo": proyectar(rotulo.x, rotulo.y),
 			"ancho": ancho,
@@ -633,18 +672,19 @@ func _a_pantalla(regiones: Array[Dictionary]) -> Array[Dictionary]:
 
 ## Lo caro de proyectar es pasar de longitud y latitud al dibujo (la grilla). Eso no cambia con
 ## el zoom, así que se calcula una vez por región y se guarda; después basta escalar y mover.
-func _en_el_dibujo(r: Dictionary) -> Array:
-	if r.has("_en_dibujo"):
-		return r["_en_dibujo"]
+func _en_el_dibujo(r: Dictionary, clave: String = "poligonos") -> Array:
+	var guardado := "_en_dibujo_" + clave
+	if r.has(guardado):
+		return r[guardado]
 	var poligonos: Array = []
-	for poligono: PackedVector2Array in r["poligonos"]:
+	for poligono: PackedVector2Array in r[clave]:
 		var puntos := PackedVector2Array()
 		puntos.resize(poligono.size())
 		for i in poligono.size():
 			puntos[i] = _al_dibujo(poligono[i].x, poligono[i].y)
 		poligonos.append(puntos)
 	if not _nudos.is_empty():   # sin mapa pintado depende del tamaño: no se guarda
-		r["_en_dibujo"] = poligonos
+		r[guardado] = poligonos
 	return poligonos
 
 
@@ -777,10 +817,8 @@ func _pintar_fronteras(lienzo: CanvasItem) -> void:
 		var borde := FRONTERA
 		borde.a *= opacidad
 		for r: Dictionary in par[0]:
-			for puntos: PackedVector2Array in r["poligonos"]:
-				var cerrado := puntos.duplicate()
-				cerrado.append(puntos[0])
-				lienzo.draw_polyline(cerrado, borde, 1.6, true)
+			for linea: PackedVector2Array in r["lineas"]:
+				lienzo.draw_polyline(linea, borde, 1.6, true)
 
 
 ## Lo de arriba de todo: grilla, nombres de países y guías de los ejércitos corridos.
@@ -797,18 +835,22 @@ func _dibujar_encima() -> void:
 ## Meridianos y paralelos cada 5 grados, con sus números en el borde de arriba y de la izquierda.
 func _dibujar_grilla(lienzo: CanvasItem) -> void:
 	var fuente := _fuente_nombres
-	for lon in range(-10, 45, 5):
+	var oeste := int(ceil(float(limites[0]) / 5.0)) * 5
+	var sur := int(ceil(float(limites[1]) / 5.0)) * 5
+	var este := float(limites[2])
+	var norte := float(limites[3])
+	for lon in range(oeste, int(este) + 1, 5):
 		var linea := PackedVector2Array()
-		for k in range(0, 81):
-			linea.append(proyectar(lon, 30.0 + k * 0.5))
+		for k in range(0, int((norte - float(limites[1])) * 2.0) + 9):
+			linea.append(proyectar(lon, float(limites[1]) - 2.0 + k * 0.5))
 		lienzo.draw_polyline(linea, GRILLA, 1.0, true)
 		var arriba := _corte_horizontal(linea, 4.0)
 		if arriba.x > 20.0 and arriba.x < size.x - 20.0:
 			lienzo.draw_string(fuente, arriba + Vector2(-10, 16), "%d°" % lon, HORIZONTAL_ALIGNMENT_CENTER, 20, 13, NUMERO_GRILLA)
-	for lat in range(35, 75, 5):
+	for lat in range(sur, int(norte) + 1, 5):
 		var linea := PackedVector2Array()
-		for k in range(0, 121):
-			linea.append(proyectar(-14.0 + k * 0.5, lat))
+		for k in range(0, int((este - float(limites[0])) * 2.0) + 9):
+			linea.append(proyectar(float(limites[0]) - 2.0 + k * 0.5, lat))
 		lienzo.draw_polyline(linea, GRILLA, 1.0, true)
 		var izquierda := _corte_vertical(linea, 4.0)
 		if izquierda.y > 30.0 and izquierda.y < size.y - 20.0:
