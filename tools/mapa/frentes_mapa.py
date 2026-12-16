@@ -335,6 +335,63 @@ PUNTOS_ESTE = [
     ((48.3, 42.05), (1328, 2328)),   # Derbent
 ]
 
+PUNTOS_ASIA = [
+    ((104.3, 77.7), (605, 88)),      # cabo Cheliuskin
+    ((72.6, 66.6), (300, 345)),      # fondo del golfo del Obi
+    ((109.4, 55.75), (778, 647)),    # norte del Baikal
+    ((103.8, 51.7), (720, 790)),     # sur del Baikal
+    ((74.0, 46.3), (205, 975)),      # oeste del Baljash
+    ((79.2, 46.6), (303, 945)),      # este del Baljash
+    ((77.3, 42.45), (263, 1080)),    # Issyk-Kul
+    ((100.2, 36.9), (690, 1255)),    # lago Qinghai
+    ((156.7, 50.9), (1470, 490)),    # cabo Lopatka, Kamchatka
+    ((142.7, 54.4), (1240, 510)),    # norte de Sajalín
+    ((124.3, 39.9), (1160, 1112)),   # boca del Yalu
+    ((126.3, 34.6), (1210, 1225)),   # suroeste de Corea
+    ((129.1, 35.1), (1265, 1210)),   # Busan
+    ((126.5, 33.4), (1230, 1255)),   # Jeju
+    ((122.7, 37.4), (1130, 1150)),   # punta de Shandong
+    ((121.9, 31.3), (1150, 1365)),   # boca del Yangtsé
+    ((121.6, 25.3), (1225, 1548)),   # norte de Taiwán
+    ((120.85, 21.9), (1235, 1650)),  # sur de Taiwán
+    ((109.8, 19.2), (940, 1742)),    # Hainan
+    ((130.66, 31.0), (1335, 1294)),  # cabo Sata, sur de Kiushu
+    ((77.55, 8.08), (190, 2085)),    # cabo Comorín
+    ((80.6, 5.92), (275, 2138)),     # sur de Ceilán
+    ((80.0, 9.8), (250, 2028)),      # Jaffna
+    ((72.6, 22.3), (100, 1660)),     # fondo del golfo de Khambhat
+    ((88.1, 21.6), (455, 1695)),     # boca del Hugli
+    ((95.3, 5.6), (608, 2175)),      # punta norte de Sumatra
+    ((104.8, 8.6), (845, 2075)),     # Ca Mau
+    ((105.2, -6.8), (865, 2520)),    # oeste de Java
+    ((114.4, -8.6), (1105, 2550)),   # este de Java
+    ((116.9, 7.0), (1110, 2122)),    # Kudat, norte de Borneo
+    ((117.2, 8.4), (1098, 2078)),    # sur de Palawan
+    ((125.4, 5.6), (1350, 2120)),    # sur de Mindanao
+    ((120.6, 18.6), (1215, 1735)),   # norte de Luzón
+    ((121.2, 38.8), (1088, 1120)),   # Port Arthur, punta de Liaodong
+    ((72.85, 18.95), (115, 1760)),   # Bombay
+    ((83.3, 17.7), (322, 1795)),     # Visakhapatnam
+    ((91.8, 22.3), (535, 1705)),     # Chittagong
+    ((94.2, 16.0), (605, 1855)),     # cabo Negrais
+    ((106.7, 20.85), (868, 1728)),   # Haiphong
+    ((108.2, 16.05), (897, 1840)),   # Da Nang
+    ((109.46, 12.65), (950, 1935)),  # cabo Varella
+    ((141.9, 45.5), (1396, 778)),    # cabo Soya, Hokkaido
+    ((145.6, 43.4), (1469, 800)),    # cabo Nosappu, Hokkaido
+    ((140.0, 41.45), (1392, 905)),   # cabo Shirakami, Hokkaido
+    ((143.25, 41.93), (1435, 867)),  # cabo Erimo, Hokkaido
+    ((141.0, 41.5), (1411, 908)),    # Oma, norte de Honshu
+    ((140.85, 35.7), (1477, 1090)),  # Choshi
+    ((135.8, 33.45), (1408, 1186)),  # cabo Shiono, Kii
+    ((133.0, 32.7), (1346, 1202)),   # cabo Ashizuri, Shikoku
+    ((130.9, 33.95), (1308, 1202)),  # Shimonoseki
+    ((54.0, 70.7), (170, 185)),      # sur de Nueva Zembla
+    ((68.5, 76.95), (335, 88)),      # norte de Nueva Zembla
+    ((162.0, 54.8), (1478, 395)),    # cabo Kronotski, Kamchatka
+    ((164.5, 62.5), (1310, 165)),    # fondo del golfo de Pénzhina
+]
+
 FRENTES = {
     "europa": {
         "imagen": "res://assets/mapa/fondo.jpg",
@@ -380,6 +437,18 @@ FRENTES = {
         "grilla": (7.5, 33.0, 70.5, 75.0, 1.5),
         "centro": (38.0, 20.0, 55.0, 12.0),
         "huecos": True,  # el Caspio es un hueco de la tierra de Natural Earth: sus costas también cuentan
+    },
+    "asia": {
+        "carpeta": "asia",
+        "datos": "mapa_fondo_asia.json",
+        "costas": "mapa_asia.json",
+        "marco": (2, 2, 1510, 2686),
+        "vista": (2, 2, 1508, 2684),  # x, y, ancho, alto: lo que se ve con el zoom al mínimo
+        "puntos": PUNTOS_ASIA,
+        "limites": (35.0, -14.0, 192.0, 82.0),  # longitudes hasta 192: Chukotka pasa el cambio de fecha
+        "grilla": (34.5, -15.0, 192.0, 82.5, 1.5),
+        "centro": (110.0, 50.0, 35.0, 45.0),
+        "huecos": True,  # el Caspio
     },
     "pacifico": {
         "carpeta": "pacifico",
