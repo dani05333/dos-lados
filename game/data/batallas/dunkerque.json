@@ -50,8 +50,8 @@
     { "tipo": "infanteria", "bando": "gb", "casilla": [5, 1] },
     { "tipo": "artilleria", "bando": "gb", "casilla": [5, 2] },
     { "tipo": "artilleria", "bando": "gb", "casilla": [10, 2] },
-    { "tipo": "barco",      "bando": "gb", "casilla": [4, 0] },
-    { "tipo": "barco",      "bando": "gb", "casilla": [10, 0] },
+    { "tipo": "barco",      "bando": "gb", "casilla": [4, 0], "figura": "destructor" },
+    { "tipo": "barco",      "bando": "gb", "casilla": [10, 0], "figura": "destructor" },
 
     { "tipo": "infanteria", "bando": "de", "casilla": [2, 8] },
     { "tipo": "infanteria", "bando": "de", "casilla": [6, 8] },

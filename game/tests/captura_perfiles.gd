@@ -99,7 +99,7 @@ func _jugar() -> void:
 func _buscar_boton(texto: String, nodo: Node = null) -> Button:
 	if nodo == null:
 		nodo = current_scene
-	if nodo is Button and (nodo as Button).text == texto:
+	if nodo is Button and (nodo as Button).text.to_lower() == texto.to_lower():
 		return nodo
 	for hijo in nodo.get_children():
 		var hallado := _buscar_boton(texto, hijo)
@@ -122,7 +122,7 @@ func _hay_texto(texto: String, nodo: Node = null) -> bool:
 func _hay_boton(texto: String, nodo: Node = null) -> bool:
 	if nodo == null:
 		nodo = current_scene
-	if nodo is Button and (nodo as Button).text == texto:
+	if nodo is Button and (nodo as Button).text.to_lower() == texto.to_lower():
 		return true
 	for hijo in nodo.get_children():
 		if _hay_boton(texto, hijo):

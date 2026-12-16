@@ -50,15 +50,15 @@
     {"tipo": "barco", "bando": "gb", "casilla": [11, 9]},
     {"tipo": "barco", "bando": "gb", "casilla": [12, 8]},
     {"tipo": "barco", "bando": "gb", "casilla": [13, 9]},
-    {"tipo": "barco", "bando": "gb", "casilla": [10, 10]},
-    {"tipo": "barco", "bando": "gb", "casilla": [12, 10]},
-    {"tipo": "barco", "bando": "gb", "casilla": [13, 7]},
+    {"tipo": "barco", "bando": "gb", "casilla": [10, 10], "figura": "destructor"},
+    {"tipo": "barco", "bando": "gb", "casilla": [12, 10], "figura": "destructor"},
+    {"tipo": "barco", "bando": "gb", "casilla": [13, 7], "figura": "destructor"},
     {"tipo": "barco", "bando": "it", "casilla": [4, 4], "fija": true},
     {"tipo": "barco", "bando": "it", "casilla": [2, 3]},
     {"tipo": "barco", "bando": "it", "casilla": [3, 2]},
-    {"tipo": "barco", "bando": "it", "casilla": [1, 4]},
-    {"tipo": "barco", "bando": "it", "casilla": [5, 2]},
-    {"tipo": "barco", "bando": "it", "casilla": [0, 2]}
+    {"tipo": "barco", "bando": "it", "casilla": [1, 4], "figura": "destructor"},
+    {"tipo": "barco", "bando": "it", "casilla": [5, 2], "figura": "destructor"},
+    {"tipo": "barco", "bando": "it", "casilla": [0, 2], "figura": "destructor"}
   ],
   "textos": {
     "inicio": "Llega hasta el Crucero Pola antes de la medianoche, o hunde a toda la escuadra italiana",

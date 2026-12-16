@@ -26,14 +26,16 @@
     "titulo": "Información",
     "como_se_juega": "Cómo se juega",
     "introduccion": "Ver la introducción histórica",
-    "fuentes": "Fuentes"
+    "fuentes": "Fuentes y créditos"
   },
   "fuentes": {
-    "titulo": "Fuentes",
+    "titulo": "Fuentes y créditos",
     "parrafos": [
       "El dibujo del mapa lo hizo Gemini. Para ubicar todo encima se usan las costas de Natural Earth, de dominio público.",
       "Las fronteras de cada fecha no vienen en el dibujo: se trazan desde mapas históricos de la época (Ourednik; De Groot y otros). La lista está en docs/historia/fuentes.md.",
-      "Cada hecho del diario de una batalla sale de fuentes revisadas, como Wikidata, museos y archivos. La lista completa está en el proyecto, en docs/historia/fuentes.md."
+      "Cada hecho del diario de una batalla sale de fuentes revisadas, como Wikidata, museos y archivos. La lista completa está en el proyecto, en docs/historia/fuentes.md.",
+      "Las fichas, láminas, botones y marcos también los dibujó Gemini. Las letras son Big Shoulders Display, Source Serif 4 y Courier Prime, de licencia libre (OFL).",
+      "La música y los sonidos se hicieron para el juego con programas, sin grabaciones de nadie más."
     ]
   },
   "bando": "Bando:",
@@ -73,7 +75,7 @@
     "listo": "Listo"
   },
   "perfiles": {
-    "titulo": "Perfiles",
+    "titulo": "Perfiles de jugador",
     "sin_cuenta": "Sin cuenta, tus perfiles se guardan solo en este aparato. Entra con Google para tenerlos en cualquier aparato.",
     "no_configurado": "Entrar con Google llega pronto. Mientras, tus perfiles se guardan en este aparato.",
     "solo_web": "Entrar con Google funciona en la versión web del juego.",

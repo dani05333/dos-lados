@@ -7,9 +7,7 @@ extends Control
 signal terminada
 
 const Tema = preload("res://scripts/tema.gd")
-const FONDO := Color("#15161a")
-const PUNTO := 9.0          ## radio de los puntitos que dicen en qué página vas
-const ENTRE_PUNTOS := 32.0
+const Pantallas = preload("res://scripts/inicio/pantallas.gd")
 
 var _textos: Dictionary = {}
 var _paginas: Array = []
@@ -29,55 +27,47 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP   # que no se toque el mapa de atrás
 
 	var fondo := ColorRect.new()
-	fondo.color = FONDO
+	fondo.color = Pantallas.FONDO
 	fondo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(fondo)
 
 	var margen := MarginContainer.new()
 	margen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	margen.offset_bottom = -Pantallas.ALTO_PIE
 	for lado in ["left", "right"]:
-		margen.add_theme_constant_override("margin_" + lado, 48)
-	margen.add_theme_constant_override("margin_top", 32)
-	margen.add_theme_constant_override("margin_bottom", 48)
+		margen.add_theme_constant_override("margin_" + lado, 40)
+	margen.add_theme_constant_override("margin_top", 28)
+	margen.add_theme_constant_override("margin_bottom", 24)
 	add_child(margen)
 	var columna := VBoxContainer.new()
-	columna.add_theme_constant_override("separation", 24)
+	columna.add_theme_constant_override("separation", 20)
 	margen.add_child(columna)
 
-	# Arriba a la derecha: «Saltar».
+	# Arriba a la derecha: «Saltar», en metal.
 	var saltar := Button.new()
-	saltar.theme_type_variation = "BotonSecundario"
-	saltar.text = _textos.get("saltar", "Saltar")
-	saltar.custom_minimum_size = Vector2(200, 88)
+	Pantallas.boton_metal(saltar, _textos.get("saltar", "Saltar"))
 	saltar.size_flags_horizontal = Control.SIZE_SHRINK_END
 	saltar.pressed.connect(_terminar)
 	columna.add_child(saltar)
 
-	# En el medio: la página (título y párrafos), centrada en el alto.
+	# En el medio: la página (título con laureles, panel con el texto y el nombre).
 	_contenido = VBoxContainer.new()
-	_contenido.add_theme_constant_override("separation", 28)
+	_contenido.add_theme_constant_override("separation", 22)
 	_contenido.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_contenido.alignment = BoxContainer.ALIGNMENT_CENTER
 	columna.add_child(_contenido)
 
-	# Abajo: los puntitos y los botones.
-	_puntos = Control.new()
-	_puntos.custom_minimum_size = Vector2(0, PUNTO * 2 + 8)
-	_puntos.draw.connect(_dibujar_puntos)
+	# Abajo: los puntitos en su placa, y la banda con los botones.
+	_puntos = Pantallas.puntos(_paginas.size())
 	columna.add_child(_puntos)
-	var fila := HBoxContainer.new()
-	fila.add_theme_constant_override("separation", 20)
-	columna.add_child(fila)
+	var fila := Pantallas.pie(self)
 	_atras = Button.new()
-	_atras.theme_type_variation = "BotonSecundario"
-	_atras.text = _textos.get("atras", "Atrás")
-	_atras.custom_minimum_size = Vector2(0, 96)
-	_atras.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	Pantallas.boton_metal(_atras, _textos.get("atras", "Atrás"), 36, Pantallas.ALTO_BOTON)
+	_atras.custom_minimum_size.x = 200
 	_atras.pressed.connect(_ir_a.bind(-1))
 	fila.add_child(_atras)
 	_siguiente = Button.new()
-	_siguiente.custom_minimum_size = Vector2(0, 96)
-	_siguiente.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	Pantallas.boton_avanzar(_siguiente, "")
 	_siguiente.pressed.connect(_ir_a.bind(1))
 	fila.add_child(_siguiente)
 
@@ -112,44 +102,47 @@ func _mostrar_pagina() -> void:
 		return
 	var pagina: Dictionary = _paginas[_pagina]
 
-	var titulo := Label.new()
-	titulo.theme_type_variation = "Titulo"
-	titulo.text = pagina.get("titulo", "")
-	titulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_contenido.add_child(Pantallas.laureles_arriba(300))
+	var titulo := Pantallas.titulo_dorado(pagina.get("titulo", ""), 62)
+	titulo.add_theme_constant_override("line_spacing", -6)
 	_contenido.add_child(titulo)
-	for texto: String in pagina.get("parrafos", []):
-		var parrafo := Label.new()
-		parrafo.text = texto
-		parrafo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		_contenido.add_child(parrafo)
+	_contenido.add_child(Pantallas.laureles_abajo(560))
+	var panel := Pantallas.panel(14)
+	_contenido.add_child(panel)
+	var texto := VBoxContainer.new()
+	texto.add_theme_constant_override("separation", 16)
+	panel.add_child(texto)
+	for parrafo: String in pagina.get("parrafos", []):
+		texto.add_child(Pantallas.parrafo(parrafo))
 
 	if pagina.get("pide_nombre", false):
-		var pregunta := Label.new()
-		pregunta.theme_type_variation = "Lugar"
-		pregunta.text = _textos.get("pregunta_nombre", "")
+		var pregunta := HBoxContainer.new()
+		pregunta.add_theme_constant_override("separation", 12)
+		var estrella := TextureRect.new()
+		estrella.texture = Pantallas.Marcos.textura("estrella_llena")
+		estrella.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		estrella.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		estrella.custom_minimum_size = Vector2(40, 40)
+		pregunta.add_child(estrella)
+		var letrero := Pantallas.titulo_dorado(_textos.get("pregunta_nombre", ""), 40)
+		letrero.autowrap_mode = TextServer.AUTOWRAP_OFF
+		letrero.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		pregunta.add_child(letrero)
 		_contenido.add_child(pregunta)
 		_campo_nombre = LineEdit.new()
+		Pantallas.campo(_campo_nombre)
 		_campo_nombre.placeholder_text = _textos.get("pista_nombre", "")
 		_campo_nombre.max_length = Juego.LARGO_NOMBRE
 		_campo_nombre.text = Juego.nombre
-		_campo_nombre.custom_minimum_size = Vector2(0, 96)
-		_campo_nombre.add_theme_font_size_override("font_size", 34)
+		_campo_nombre.custom_minimum_size = Vector2(0, 92)
+		_campo_nombre.add_theme_font_size_override("font_size", 32)
 		_campo_nombre.text_submitted.connect(func(_texto: String) -> void: _ir_a(1))
 		_contenido.add_child(_campo_nombre)
 
 	_atras.visible = _pagina > 0
 	var ultima := _pagina == _paginas.size() - 1
-	_siguiente.text = _textos.get("empezar" if ultima else "siguiente", "")
-	_puntos.queue_redraw()
-
-
-func _dibujar_puntos() -> void:
-	var total := _paginas.size()
-	var ancho := (total - 1) * ENTRE_PUNTOS
-	var inicio := Vector2((_puntos.size.x - ancho) / 2.0, _puntos.size.y / 2.0)
-	for i in total:
-		var color := Color(Tema.NEUTRO["acento"]) if i == _pagina else Color(1, 1, 1, 0.25)
-		_puntos.draw_circle(inicio + Vector2(i * ENTRE_PUNTOS, 0), PUNTO, color)
+	_siguiente.text = str(_textos.get("empezar" if ultima else "siguiente", "")).to_upper()
+	Pantallas.marcar_punto(_puntos, _pagina)
 
 
 func _guardar_nombre_escrito() -> void:

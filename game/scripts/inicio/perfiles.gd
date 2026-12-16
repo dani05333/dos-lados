@@ -1,14 +1,15 @@
 extends ScrollContainer
-## Lo que va dentro de la hoja «Perfiles» del mapa de inicio:
-## arriba la cuenta (entrar con Google o salir), después la lista de perfiles y abajo
-## «Nuevo perfil». Se arma de nuevo cada vez que la Cuenta avisa un cambio.
+## Lo que va dentro de la pantalla «Perfiles de jugador» del mapa de inicio:
+## arriba la cuenta (entrar con Google o salir), después una tarjeta de metal por perfil
+## (la del perfil con que juegas, con borde dorado) y abajo «Nuevo perfil».
+## Se arma de nuevo cada vez que la Cuenta avisa un cambio.
 ## Los textos vienen de data/textos_inicio.json («perfiles»).
 
 const Tema = preload("res://scripts/tema.gd")
 const Marcos = preload("res://scripts/marcos.gd")
 const CuentaScript = preload("res://scripts/autoload/cuenta.gd")
-const ALTO := 820.0
-const ANCHO := 624.0
+const Pantallas = preload("res://scripts/inicio/pantallas.gd")
+const NARANJO := Color("#e8a36a")
 
 var _t: Dictionary = {}
 var _columna: VBoxContainer
@@ -17,16 +18,25 @@ var _aviso_texto: String = ""
 ## Id del perfil que pidió borrar (el segundo toque lo borra de verdad).
 var _por_borrar: String = ""
 var _ocupado: bool = false
+## Lo de adentro de la tarjeta de la cuenta.
+var _cuenta: VBoxContainer
 
 
 func _ready() -> void:
 	_t = Contenido.textos_inicio().get("perfiles", {})
-	custom_minimum_size = Vector2(ANCHO, ALTO)
+	size_flags_vertical = Control.SIZE_EXPAND_FILL
 	horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_columna = VBoxContainer.new()
 	_columna.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_columna.add_theme_constant_override("separation", 18)
-	add_child(_columna)
+	_columna.add_theme_constant_override("separation", 22)
+	var margen := MarginContainer.new()
+	margen.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for lado in ["left", "right"]:
+		margen.add_theme_constant_override("margin_" + lado, 26)
+	margen.add_theme_constant_override("margin_top", 26)
+	margen.add_theme_constant_override("margin_bottom", 30)
+	margen.add_child(_columna)
+	add_child(margen)
 	Cuenta.cambio.connect(_armar)
 	_armar()
 
@@ -34,13 +44,13 @@ func _ready() -> void:
 func _armar() -> void:
 	for hijo in _columna.get_children():
 		hijo.queue_free()
+	var tarjeta := _tarjeta(false)
+	_cuenta = tarjeta.get_child(0)
 	_armar_cuenta()
 	if not _aviso_texto.is_empty():
-		_columna.add_child(_texto(_aviso_texto, 26, Color("#e8a36a"), true))
-	_columna.add_child(HSeparator.new())
+		_cuenta.add_child(_texto(_aviso_texto, 26, NARANJO, true))
 	for perfil: Dictionary in Cuenta.perfiles:
-		_columna.add_child(_fila(perfil))
-	_columna.add_child(HSeparator.new())
+		_fila(perfil)
 	_armar_nuevo()
 
 
@@ -48,11 +58,11 @@ func _armar() -> void:
 
 func _armar_cuenta() -> void:
 	if Cuenta.conectado():
-		_columna.add_child(_texto(str(_t.get("conectado_como", "")).format({"email": Cuenta.email()}), 28, Marcos.TEXTO_CLARO, true))
+		_cuenta.add_child(_texto(str(_t.get("conectado_como", "")).format({"email": Cuenta.email()}), 30, Marcos.TEXTO_CLARO, true))
 		var con_error: bool = Cuenta.estado in [CuentaScript.Estado.ERROR_NUBE, CuentaScript.Estado.SIN_CONEXION]
-		_columna.add_child(_texto(_estado(), 26, Color("#e8a36a") if con_error else Marcos.TEXTO_SUAVE))
+		_cuenta.add_child(_texto(_estado(), 26, NARANJO if con_error else Marcos.TEXTO_SUAVE))
 		if con_error and not Cuenta.ultimo_error.is_empty():
-			_columna.add_child(_texto(Cuenta.ultimo_error, 22, Marcos.TEXTO_SUAVE))
+			_cuenta.add_child(_texto(Cuenta.ultimo_error, 22, Marcos.TEXTO_SUAVE))
 		var salir := _boton(_t.get("salir", ""), true)
 		salir.pressed.connect(func() -> void:
 			if _ocupado:
@@ -60,21 +70,22 @@ func _armar_cuenta() -> void:
 			_ocupado = true
 			await Cuenta.salir()
 			get_tree().reload_current_scene())
-		_columna.add_child(salir)
+		_cuenta.add_child(salir)
 		return
 	if not Cuenta.configurado():
-		_columna.add_child(_texto(_t.get("no_configurado", ""), 26, Marcos.TEXTO_SUAVE))
+		_cuenta.add_child(_texto(_t.get("no_configurado", ""), 26, Marcos.TEXTO_SUAVE))
 		return
 	var estado := _estado()
 	if not estado.is_empty():
-		_columna.add_child(_texto(estado, 26, Color("#e8a36a")))
-	_columna.add_child(_texto(_t.get("sin_cuenta" if Cuenta.puede_entrar() else "solo_web", ""), 26, Marcos.TEXTO_SUAVE))
+		_cuenta.add_child(_texto(estado, 26, NARANJO))
+	_cuenta.add_child(_texto(_t.get("sin_cuenta" if Cuenta.puede_entrar() else "solo_web", ""), 26, Marcos.TEXTO_SUAVE))
 	if Cuenta.puede_entrar():
 		var entrar := _boton(_t.get("entrar", ""), false)
 		entrar.icon = _logo_google()
+		entrar.add_theme_constant_override("icon_max_width", 44)
 		entrar.disabled = Cuenta.estado == CuentaScript.Estado.CONECTANDO
 		entrar.pressed.connect(Cuenta.entrar_con_google)
-		_columna.add_child(entrar)
+		_cuenta.add_child(entrar)
 
 
 func _estado() -> String:
@@ -102,35 +113,19 @@ func _estado() -> String:
 func _fila(perfil: Dictionary) -> Control:
 	var id := str(perfil["id"])
 	var es_activo := id == Cuenta.activo
-	var caja := PanelContainer.new()
-	var estilo := StyleBoxFlat.new()
-	estilo.bg_color = Color(1, 1, 1, 0.06)
-	estilo.set_corner_radius_all(14)
-	estilo.set_content_margin_all(18)
-	if es_activo:
-		estilo.border_color = Color(Tema.NEUTRO["acento"])
-		estilo.set_border_width_all(3)
-	caja.add_theme_stylebox_override("panel", estilo)
-	caja.mouse_filter = Control.MOUSE_FILTER_PASS
-	var columna := VBoxContainer.new()
-	columna.add_theme_constant_override("separation", 8)
-	caja.add_child(columna)
-	columna.add_child(_texto(str(perfil.get("nombre", "")), 34, Marcos.TEXTO_CLARO, true))
-	var detalle := [_ganadas(int(perfil.get("ganadas", 0)))]
+	var caja := _tarjeta(es_activo)
+	var columna: VBoxContainer = caja.get_child(0)
+	var donde := ""
 	if Cuenta.conectado() or perfil.get("nube", false):
-		detalle.append(_t.get("en_la_cuenta" if perfil.get("nube", false) else "solo_aqui", ""))
+		donde = " (%s)" % _t.get("en_la_cuenta" if perfil.get("nube", false) else "solo_aqui", "")
+	var nombre := Pantallas.etiqueta(str(perfil.get("nombre", "")) + donde, Tema.FUENTE_TITULO, 800, 40,
+		Pantallas.DORADO_TITULO if es_activo else Marcos.TEXTO_CLARO)
+	columna.add_child(nombre)
+	var detalle := [_ganadas(int(perfil.get("ganadas", 0)))]
 	if es_activo:
 		detalle.append(_t.get("jugando", ""))
 	columna.add_child(_texto(" · ".join(detalle), 26, Marcos.TEXTO_SUAVE))
 
-	var botones := HBoxContainer.new()
-	botones.add_theme_constant_override("separation", 12)
-	if not es_activo:
-		var usar := _boton(_t.get("usar", ""), false)
-		usar.pressed.connect(func() -> void:
-			Cuenta.elegir(id)
-			get_tree().reload_current_scene())
-		botones.add_child(usar)
 	if Cuenta.conectado() and not perfil.get("nube", false):
 		var subir := _boton(_t.get("subir", ""), true)
 		subir.pressed.connect(func() -> void:
@@ -138,7 +133,7 @@ func _fila(perfil: Dictionary) -> Control:
 				return
 			_ocupado = true
 			_aviso_texto = ""
-			subir.text = _t.get("subiendo_perfil", "")
+			subir.text = str(_t.get("subiendo_perfil", "")).to_upper()
 			subir.disabled = true
 			var bien: bool = await Cuenta.subir_a_la_cuenta(id)
 			_ocupado = false
@@ -146,9 +141,18 @@ func _fila(perfil: Dictionary) -> Control:
 				_avisar(_t.get("no_se_pudo", ""))
 			else:
 				_armar())
-		botones.add_child(subir)
+		columna.add_child(subir)
+	var botones := HBoxContainer.new()
+	botones.add_theme_constant_override("separation", 14)
 	if not es_activo:
+		var usar := _boton(_t.get("usar", ""), false)
+		usar.pressed.connect(func() -> void:
+			Cuenta.elegir(id)
+			get_tree().reload_current_scene())
+		botones.add_child(usar)
 		var borrar := _boton(_t.get("seguro" if _por_borrar == id else "borrar", ""), true)
+		if _por_borrar == id:
+			borrar.add_theme_font_size_override("font_size", 28)
 		borrar.pressed.connect(_borrar.bind(id))
 		botones.add_child(borrar)
 	if botones.get_child_count() > 0:
@@ -182,33 +186,38 @@ func _ganadas(n: int) -> String:
 # --- Perfil nuevo ---------------------------------------------------------------
 
 func _armar_nuevo() -> void:
-	_columna.add_child(_texto(_t.get("nuevo", ""), 34, Marcos.TEXTO_CLARO, true))
+	var tarjeta := _tarjeta(false)
+	var dentro: VBoxContainer = tarjeta.get_child(0)
+	var titulo := Pantallas.etiqueta(str(_t.get("nuevo", "")).to_upper(), Tema.FUENTE_TITULO, 800, 40, Pantallas.DORADO_TITULO)
+	dentro.add_child(titulo)
 	if Cuenta.perfiles.size() >= CuentaScript.MAX_PERFILES:
-		_columna.add_child(_texto(str(_t.get("maximo", "")).format({"n": CuentaScript.MAX_PERFILES}), 26, Marcos.TEXTO_SUAVE))
+		dentro.add_child(_texto(str(_t.get("maximo", "")).format({"n": CuentaScript.MAX_PERFILES}), 26, Marcos.TEXTO_SUAVE))
 		return
-	_columna.add_child(_texto(_t.get("nuevo_texto", ""), 26, Marcos.TEXTO_SUAVE))
+	dentro.add_child(_texto(_t.get("nuevo_texto", ""), 26, Marcos.TEXTO_SUAVE))
 	if _en_la_web():
 		# En el iPhone el teclado tapaba el campo y el botón de crear quedaba fuera de la hoja:
 		# en la web el nombre se pide con la ventanita del propio navegador.
-		var nuevo := _boton(_t.get("crear_nuevo", ""), false)
+		var nuevo := _boton(_t.get("crear_nuevo", ""), true)
 		nuevo.pressed.connect(func() -> void:
 			var pregunta := JSON.stringify(str(_t.get("pregunta_nombre", "")))
 			var nombre: Variant = JavaScriptBridge.eval("window.prompt(%s, '')" % pregunta, true)
 			if nombre == null:
 				return   # tocó Cancelar
 			_crear(str(nombre), nuevo))
-		_columna.add_child(nuevo)
+		dentro.add_child(nuevo)
 		return
 	var campo := LineEdit.new()
+	Pantallas.campo(campo)
 	campo.placeholder_text = _t.get("pista_nombre", "")
 	campo.max_length = 20
 	campo.custom_minimum_size = Vector2(0, 96)
 	campo.add_theme_font_size_override("font_size", 32)
-	_columna.add_child(campo)
+	dentro.add_child(campo)
 	var crear := _boton(_t.get("crear", ""), false)
+	crear.size_flags_horizontal = Control.SIZE_FILL
 	crear.pressed.connect(func() -> void: _crear(campo.text, crear))
 	campo.text_submitted.connect(func(texto: String) -> void: _crear(texto, crear))
-	_columna.add_child(crear)
+	dentro.add_child(crear)
 
 
 func _crear(nombre: String, boton: Button) -> void:
@@ -219,7 +228,7 @@ func _crear(nombre: String, boton: Button) -> void:
 		return
 	_ocupado = true
 	_aviso_texto = ""
-	boton.text = _t.get("creando", "")
+	boton.text = str(_t.get("creando", "")).to_upper()
 	boton.disabled = true
 	var id: String = await Cuenta.crear_perfil(nombre)
 	_ocupado = false
@@ -237,23 +246,46 @@ func _en_la_web() -> bool:
 # --- Piezas -------------------------------------------------------------------
 
 func _texto(texto: String, tamano: int, color: Color, negrita: bool = false) -> Label:
-	var etiqueta := Label.new()
-	etiqueta.text = texto
-	etiqueta.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	etiqueta.custom_minimum_size = Vector2(ANCHO - 40, 0)
-	etiqueta.add_theme_font_override("font", Tema.fuente(Tema.FUENTE_TEXTO, 700 if negrita else 500))
-	etiqueta.add_theme_font_size_override("font_size", tamano)
-	etiqueta.add_theme_color_override("font_color", color)
-	etiqueta.mouse_filter = Control.MOUSE_FILTER_PASS
+	var etiqueta := Pantallas.etiqueta(texto, Tema.FUENTE_TEXTO, 700 if negrita else 500, tamano, color)
+	etiqueta.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return etiqueta
 
 
+## Una tarjeta de metal con remaches en la lista. La del perfil con que juegas lleva borde dorado.
+func _tarjeta(dorada: bool) -> PanelContainer:
+	var caja := Pantallas.panel()
+	var estilo: StyleBoxTexture = caja.get_theme_stylebox("panel").duplicate()
+	estilo.content_margin_left = 34
+	estilo.content_margin_right = 34
+	estilo.content_margin_top = 30
+	estilo.content_margin_bottom = 32
+	caja.add_theme_stylebox_override("panel", estilo)
+	if dorada:
+		var borde := StyleBoxFlat.new()
+		borde.draw_center = false
+		borde.set_border_width_all(4)
+		borde.border_color = Pantallas.DORADO_TITULO
+		borde.set_corner_radius_all(14)
+		borde.shadow_color = Color(Pantallas.DORADO_TITULO, 0.35)
+		borde.shadow_size = 8
+		caja.draw.connect(func() -> void:
+			caja.draw_style_box(borde, Rect2(Vector2(4, 4), caja.size - Vector2(8, 8))))
+	var columna := VBoxContainer.new()
+	columna.add_theme_constant_override("separation", 12)
+	caja.add_child(columna)
+	_columna.add_child(caja)
+	return caja
+
+
+## Botón de la lista: dorado para la acción principal, de metal para las demás.
 func _boton(texto: String, secundario: bool) -> Button:
 	var boton := Button.new()
-	boton.text = texto
 	if secundario:
-		boton.theme_type_variation = "BotonSecundario"
-	boton.custom_minimum_size = Vector2(0, 88)
+		Pantallas.boton_metal(boton, texto, 32, 88)
+	else:
+		Pantallas.boton_avanzar(boton, texto, false)
+		boton.add_theme_font_size_override("font_size", 36)
+		boton.custom_minimum_size.y = 88
 	boton.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	# Que arrastrar sobre un botón también mueva la lista (en el iPhone se pegaba).
 	boton.mouse_filter = Control.MOUSE_FILTER_PASS

@@ -53,9 +53,9 @@
     {"tipo": "barco", "bando": "gb", "casilla": [2, 0]},
     {"tipo": "barco", "bando": "gb", "casilla": [4, 0]},
     {"tipo": "barco", "bando": "gb", "casilla": [6, 0]},
-    {"tipo": "barco", "bando": "gb", "casilla": [9, 1]},
-    {"tipo": "barco", "bando": "gb", "casilla": [10, 3]},
-    {"tipo": "barco", "bando": "gb", "casilla": [11, 2]}
+    {"tipo": "barco", "bando": "gb", "casilla": [9, 1], "figura": "crucero"},
+    {"tipo": "barco", "bando": "gb", "casilla": [10, 3], "figura": "crucero"},
+    {"tipo": "barco", "bando": "gb", "casilla": [11, 2], "figura": "destructor"}
   ],
   "textos": {
     "inicio": "Saca un buque al Mar abierto antes del anochecer, rumbo a Toulon",

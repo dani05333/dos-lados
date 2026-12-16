@@ -24,6 +24,7 @@ const Hechos = preload("res://scripts/reglas/hechos.gd")
 const Noticias = preload("res://scripts/inicio/noticias.gd")
 const LibroDeLaGuerra = preload("res://scripts/inicio/libro.gd")
 const Perfiles = preload("res://scripts/inicio/perfiles.gd")
+const Pantallas = preload("res://scripts/inicio/pantallas.gd")
 
 const BATALLA := "res://scenes/batalla/batalla.tscn"
 const LABORATORIO := "res://scenes/laboratorio.tscn"
@@ -303,7 +304,7 @@ func _armar_iconos() -> void:
 ## Perfiles y cuenta: entrar con Google, elegir con quién juegas y crear un perfil nuevo.
 func _abrir_perfiles() -> void:
 	_cerrar_hojas()
-	_abrir_hoja(_textos.get("perfiles", {}).get("titulo", ""), Perfiles.new())
+	_abrir_pantalla(_textos.get("perfiles", {}).get("titulo", ""), Perfiles.new(), "", true, false)
 
 
 func _hay_algo_para_gastar() -> bool:
@@ -624,9 +625,7 @@ func _abrir_info() -> void:
 	}
 	for clave: String in acciones:
 		var boton := Button.new()
-		boton.theme_type_variation = "BotonSecundario"
-		boton.text = info.get(clave, clave)
-		boton.custom_minimum_size = Vector2(0, 88)
+		Pantallas.boton_metal(boton, info.get(clave, clave), 34, 96)
 		boton.pressed.connect(acciones[clave])
 		contenido.add_child(boton)
 	_abrir_hoja(info.get("titulo", ""), contenido)
@@ -708,11 +707,13 @@ func _cerrar_hojas() -> void:
 
 func _abrir_fuentes() -> void:
 	var fuentes: Dictionary = _textos.get("fuentes", {})
-	var contenido := VBoxContainer.new()
-	contenido.add_theme_constant_override("separation", 16)
+	var papel := Pantallas.pergamino()
+	var columna := VBoxContainer.new()
+	columna.add_theme_constant_override("separation", 26)
+	papel.add_child(columna)
 	for p: String in fuentes.get("parrafos", []):
-		contenido.add_child(_parrafo(p, ""))
-	_abrir_hoja(fuentes.get("titulo", ""), contenido)
+		columna.add_child(Pantallas.parrafo(p, true, 30))
+	_abrir_pantalla(fuentes.get("titulo", ""), papel, "documento", false, true)
 
 
 func _parrafo(texto: String, variacion: String) -> Label:
@@ -732,21 +733,17 @@ func _abrir_hoja(titulo: String, contenido: Control) -> void:
 	_capa_hojas.add_child(velo)
 
 	var hoja := PanelContainer.new()
+	hoja.add_theme_stylebox_override("panel", Marcos.caja("panel"))
 	hoja.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	hoja.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_capa_hojas.add_child(hoja)
 	var columna := VBoxContainer.new()
 	columna.add_theme_constant_override("separation", 20)
 	hoja.add_child(columna)
-	var cabeza := Label.new()
-	cabeza.theme_type_variation = "Titulo"
-	cabeza.add_theme_font_size_override("font_size", 48)
-	cabeza.text = titulo
-	columna.add_child(cabeza)
+	columna.add_child(Pantallas.titulo_dorado(titulo, 52))
 	columna.add_child(contenido)
 	var cerrar := Button.new()
-	cerrar.text = _textos.get("cerrar", "Cerrar")
-	cerrar.custom_minimum_size = Vector2(0, 96)
+	Pantallas.boton_avanzar(cerrar, _textos.get("cerrar", "Cerrar"), false)
 	columna.add_child(cerrar)
 
 	var cerrar_hoja := func() -> void:
@@ -768,6 +765,54 @@ func _abrir_hoja(titulo: String, contenido: Control) -> void:
 	var entrada := create_tween().set_parallel()
 	entrada.tween_property(velo, "color:a", 0.55, 0.3)
 	entrada.tween_property(hoja, "position:y", destino, 0.35).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+
+## Una pantalla entera al estilo de la maqueta: barra de metal arriba con «volver» y el título,
+## el contenido al medio (con su propio desplazamiento) y abajo un «Cerrar» dorado.
+## «sobre_mapa» deja ver el mapa oscurecido detrás; si no, el fondo es liso.
+func _abrir_pantalla(titulo: String, contenido: Control, icono: String, con_emblema: bool, sobre_mapa: bool) -> void:
+	var pantalla := Control.new()
+	pantalla.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	pantalla.mouse_filter = Control.MOUSE_FILTER_STOP
+	pantalla.modulate.a = 0.0
+	_capa_hojas.add_child(pantalla)
+	var fondo := ColorRect.new()
+	fondo.color = Color(Pantallas.FONDO, 0.96) if sobre_mapa else Pantallas.FONDO
+	fondo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	fondo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pantalla.add_child(fondo)
+
+	var medio := MarginContainer.new()
+	medio.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	medio.offset_top = Pantallas.ALTO_CABECERA
+	medio.offset_bottom = -Pantallas.ALTO_PIE
+	pantalla.add_child(medio)
+	if contenido is ScrollContainer:
+		medio.add_child(contenido)
+	else:
+		var desliza := ScrollContainer.new()
+		desliza.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		var margen := MarginContainer.new()
+		margen.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		for lado in ["left", "right", "top", "bottom"]:
+			margen.add_theme_constant_override("margin_" + lado, 30)
+		contenido.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		margen.add_child(contenido)
+		desliza.add_child(margen)
+		medio.add_child(desliza)
+
+	var cerrar_pantalla := func() -> void:
+		var salida := create_tween()
+		salida.tween_property(pantalla, "modulate:a", 0.0, 0.2)
+		await salida.finished
+		pantalla.queue_free()
+	pantalla.add_child(Pantallas.cabecera(titulo, cerrar_pantalla, icono, con_emblema))
+	var pie := Pantallas.pie(pantalla)
+	var cerrar := Button.new()
+	Pantallas.boton_avanzar(cerrar, _textos.get("cerrar", "Cerrar"), false)
+	cerrar.pressed.connect(cerrar_pantalla)
+	pie.add_child(cerrar)
+	create_tween().tween_property(pantalla, "modulate:a", 1.0, 0.25)
 
 
 ## La ficha de un ejército tocado en el mapa: su fichita en grande, el país, el nombre y el texto.

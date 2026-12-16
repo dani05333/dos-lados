@@ -329,6 +329,7 @@ func _crear_unidades() -> void:
 		var unidad: Variant = _nueva_unidad(u.get("tipo", ""), u.get("bando", ""), Vector2i(int(lugar[0]), int(lugar[1])))
 		unidad.defiende = u.get("defiende", false)
 		unidad.fija = u.get("fija", false)
+		unidad.usar_figura(str(u.get("figura", "")))
 
 
 ## Crea una unidad en el mapa. Si es del jugador, con las mejoras y la experiencia de su país.
@@ -402,6 +403,7 @@ func _llegadas() -> void:
 		var unidad: Variant = _nueva_unidad(u.get("tipo", ""), bando, casilla)
 		unidad.defiende = u.get("defiende", false)
 		unidad.fija = u.get("fija", false)
+		unidad.usar_figura(str(u.get("figura", "")))
 		camara.seguir(mapa.centro_de(casilla))
 		unidad.aparecer()
 		var nombre: String = tipos.get(u.get("tipo", ""), {}).get("nombre", "")

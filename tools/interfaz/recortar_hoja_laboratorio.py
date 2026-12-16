@@ -1,8 +1,8 @@
 """Recorta las hojas del laboratorio de Gemini (fondo magenta) en láminas sueltas.
 
-Uso:  python tools/interfaz/recortar_hoja_laboratorio.py <tanda 1|2> <hoja.jpeg>
+Uso:  python tools/interfaz/recortar_hoja_laboratorio.py <tanda 1|2|5> <hoja.jpeg>
 Escribe en game/assets/interfaz/. Necesita Pillow y numpy.
-Las cajas son las de las dos tandas del 2026-12-15 (1728 × 2304 px cada una).
+Las cajas son las de las tandas del 2026-12-15 y 16 (1728 × 2304 px cada una).
 Cada mejora con lámina se llama «mejora_<id de la mejora>»; una mejora sin lámina
 sigue mostrando la figura de su ficha de batalla. «figura_<país>_<tipo>» reemplaza
 la figura de ese tipo en el laboratorio.
@@ -36,6 +36,17 @@ TANDAS = {
         "mejora_fi_molotov": (141, 1625, 495, 2164, 0.42),
         "mejora_fi_suomi": (603, 1700, 1121, 2117, 0.42),
         "figura_fi_infanteria": (1300, 1629, 1528, 2166, 0.42),
+    },
+    # Hoja 5 (2026-12-16): Gran Bretaña, Francia y Grecia. Las antenas son finas: margen de 6 px.
+    "5": {
+        "mejora_gb_25_libras": (64, 307, 566, 641, 0.42),
+        "mejora_gb_matilda_ii": (618, 241, 1112, 636, 0.42),
+        "mejora_fr_fm2429": (1162, 263, 1665, 640, 0.42),
+        "mejora_fr_75": (64, 1029, 568, 1378, 0.42),
+        "mejora_fr_somua": (613, 994, 1115, 1378, 0.42),
+        "mejora_fr_char_b1": (1159, 968, 1662, 1378, 0.42),
+        "mejora_gr_mannlicher": (66, 1773, 569, 2102, 0.42),
+        "mejora_gr_danglis": (612, 1774, 1117, 2115, 0.42),
     },
 }
 
@@ -83,7 +94,7 @@ def tapar(hoja: np.ndarray, x0, y0, x1, y1, solo_beige: bool) -> None:
 def main():
     tanda, ruta = sys.argv[1], sys.argv[2]
     hoja = np.array(Image.open(ruta).convert("RGB"))
-    for caja in TAPAR[tanda]:
+    for caja in TAPAR.get(tanda, []):
         tapar(hoja, *caja)
     SALIDA.mkdir(parents=True, exist_ok=True)
     for nombre, (x0, y0, x1, y1, escala) in TANDAS[tanda].items():
