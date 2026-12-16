@@ -86,6 +86,9 @@ var _tierras_dibujo: Array[PackedVector2Array] = []
 var _marcadores: Array[Marcador] = []
 ## Las fotos de data/fronteras.json, de la más vieja a la más nueva.
 var _fotos: Array = []
+## Los polígonos que comparten varias fotos («formas» de fronteras_*.json): una región con «forma»
+## en vez de «poligonos» usa los de esa clave.
+var _formas: Dictionary = {}
 ## Una entrada por región de la foto que se ve: {nombre, color, rotulo (lon, lat), poligonos}.
 var _regiones: Array[Dictionary] = []
 ## La foto anterior, mientras se desvanece.
@@ -205,6 +208,7 @@ func _mascara() -> TextureRect:
 ## Las fotos de Europa (data/fronteras.json). No dibuja nada hasta que se llama a mostrar_foto().
 func cargar_fronteras(datos: Dictionary) -> void:
 	_fotos = datos.get("estados", [])
+	_formas = datos.get("formas", {})
 	_paises = Ejercitos.paises(datos)
 
 
@@ -248,7 +252,7 @@ func _armar_regiones(foto: Dictionary) -> Array[Dictionary]:
 	var resultado: Array[Dictionary] = []
 	for r: Dictionary in foto.get("regiones", []):
 		var poligonos: Array[PackedVector2Array] = []
-		for plano: Array in r.get("poligonos", []):
+		for plano: Array in r.get("poligonos", _formas.get(r.get("forma", ""), [])):
 			var puntos := PackedVector2Array()
 			for i in range(0, plano.size() - 1, 2):
 				puntos.append(Vector2(plano[i], plano[i + 1]))
