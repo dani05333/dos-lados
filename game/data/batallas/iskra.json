@@ -1,0 +1,73 @@
+{
+  "id": "iskra",
+  "nombre": "Operación Iskra",
+  "fecha": "12 al 18 de enero de 1943",
+  "fecha_inicio": "1943-01-12",
+  "fecha_fin": "1943-01-18",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 1,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F262", "F264"],
+  "nota": "Mapa esquemático de la orilla sur del lago Ladoga, al este de Leningrado (F262): el río Neva medio congelado (hielo), Schlüsselburg en la desembocadura y, al este, los poblados obreros entre turberas (pantano) y bosque. El jugador es la Unión Soviética: el 67.º Ejército del Frente de Leningrado, que cruza el hielo del Neva, y el 2.º Ejército de Choque del Frente del Vóljov, que llega por el este. Gana si toma el Poblado Obrero n.º 5 en siete días, como el 18 de enero. Defiende el 18.º Ejército alemán de Georg Lindemann. Las alturas de Siniávino, al sur, quedaron en manos alemanas.",
+  "ancho": 14,
+  "alto": 12,
+  "filas": [
+    "LLLLLLLLLLLLLL",
+    "..CHLLLLLLLLLL",
+    "...H..C...B.BB",
+    "...H.PPP..BBBB",
+    "...H.PPPP..BBB",
+    "...HP.PPP.C.BB",
+    "...H.PPP...BBB",
+    "...HBB.PP..BBB",
+    "...H.BB.....BB",
+    "...HBBBB..B.BB",
+    "...H.BBBBBBBBB",
+    "...HBBBBBBBBBB"
+  ],
+  "lugares": [
+    { "nombre": "Schlüsselburg", "casilla": [2, 1] },
+    { "nombre": "Río Neva", "casilla": [3, 10] },
+    { "nombre": "Poblado Obrero n.º 5", "casilla": [10, 5] },
+    { "nombre": "Alturas de Siniávino", "casilla": [8, 10] }
+  ],
+  "jugador": "su",
+  "bandos": [
+    { "id": "su", "nombre": "Unión Soviética", "color": "#9e1b1b" },
+    { "id": "de", "nombre": "Alemania", "color": "#5b6b7c" }
+  ],
+  "objetivo": { "casilla": [10, 5], "turnos": 7 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "su", "casilla": [2, 3] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [2, 5] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [2, 7] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [1, 4] },
+    { "tipo": "tanque", "bando": "su", "casilla": [1, 6] },
+    { "tipo": "artilleria", "bando": "su", "casilla": [0, 3] },
+    { "tipo": "artilleria", "bando": "su", "casilla": [0, 6] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [13, 4], "llega": 2 },
+    { "tipo": "infanteria", "bando": "su", "casilla": [13, 6], "llega": 2 },
+    { "tipo": "tanque", "bando": "su", "casilla": [13, 5], "llega": 3 },
+    { "tipo": "infanteria", "bando": "de", "casilla": [4, 2], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [4, 6], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [4, 9] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [6, 2], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [10, 5], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [11, 4] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [11, 7] },
+    { "tipo": "tanque", "bando": "de", "casilla": [8, 8] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [9, 9] }
+  ],
+  "textos": {
+    "inicio": "Cruza el Neva y toma el Poblado Obrero n.º 5 en 7 turnos",
+    "juegas_con": "Juegas con {bando}, en la Operación Iskra",
+    "diario_inicio": "12 de enero de 1943. Desde 1941, Leningrado está cercada por los alemanes, y Schlüsselburg, en la salida del Neva, está ocupada desde el 8 de septiembre de ese año. Hoy, a las 9:30, empieza la Operación Iskra («chispa»): el Frente de Leningrado del general Leonid Góvorov cruza el Neva, que está solo a medias congelado, y el Frente del Vóljov ataca desde el este. Se tienen que juntar en los poblados obreros.",
+    "victoria": "18 de enero de 1943. Los soldados de los dos frentes se encuentran en los poblados obreros n.º 1 y n.º 5, y al día siguiente terminan de tomar Schlüsselburg. Se abre un corredor de tierra de 8 a 10 km de ancho. En unas semanas pasa por ahí un tren que, desde el 6 de febrero, lleva más comida a Leningrado que el camino sobre el hielo. El cerco sigue: termina del todo el 27 de enero de 1944.",
+    "derrota": "En la historia real, los dos frentes soviéticos se juntaron el 18 de enero y abrieron un corredor hasta Leningrado. Esta vez no se juntaron. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "Por el este llega el 2.º Ejército de Choque del Frente del Vóljov, del general Kiril Meretskov." },
+    { "turno": 4, "texto": "El alto mando soviético mandó al general Gueorgui Zhúkov a coordinar el ataque de los dos frentes." }
+  ]
+}
