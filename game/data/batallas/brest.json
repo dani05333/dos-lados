@@ -1,0 +1,79 @@
+{
+  "id": "brest",
+  "nombre": "Defensa de la fortaleza de Brest",
+  "fecha": "22 al 25 de junio de 1941",
+  "fecha_inicio": "1941-06-22",
+  "fecha_fin": "1941-06-25",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 1,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F191", "F196"],
+  "nota": "Mapa esquemático de la fortaleza de Brest, en la frontera entre la Unión Soviética y la zona alemana de Polonia (F191): el río Bug al oeste, la ciudadela (C) en el medio y el Fuerte del Este (C) al noreste. El jugador es la guarnición soviética: unos 9.000 soldados, tanquistas, guardias de frontera y agentes de la NKVD. Gana si la ciudadela no cae en cuatro días, del 22 al 25 de junio. Alemania ataca con la 45.ª División de Infantería, unos 17.000 hombres, con artillería y lanzacohetes, y esperaba tomar Brest el primer día. Las 300 familias que vivían en la fortaleza no están como unidades.",
+  "ancho": 15,
+  "alto": 11,
+  "filas": [
+    "..R....B.......",
+    "..R.B..........",
+    "B.R...B..B.C...",
+    "..R.B.....B.B..",
+    "..R..B.B.B.....",
+    "..R...BCB...B..",
+    "..R..B...B.....",
+    "B.R....B.....B.",
+    "..R.B....B.B...",
+    "..R.......B....",
+    "..R..B.....B..."
+  ],
+  "lugares": [
+    {"nombre": "Ciudadela", "casilla": [7, 5]},
+    {"nombre": "Fuerte del Este", "casilla": [11, 2]},
+    {"nombre": "Río Bug", "casilla": [2, 9]},
+    {"nombre": "Hacia Brest", "casilla": [14, 7]}
+  ],
+  "jugador": "su",
+  "bandos": [
+    {"id": "su", "nombre": "Unión Soviética", "color": "#9e1b1b"},
+    {"id": "de", "nombre": "Alemania", "color": "#5b6b7c"}
+  ],
+  "objetivo": {"tipo": "resistir", "casilla": [7, 5], "turnos": 4},
+  "unidades": [
+    {"tipo": "infanteria", "bando": "su", "casilla": [7, 5]},
+    {"tipo": "infanteria", "bando": "su", "casilla": [6, 4]},
+    {"tipo": "infanteria", "bando": "su", "casilla": [8, 6]},
+    {"tipo": "infanteria", "bando": "su", "casilla": [11, 2], "defiende": true},
+    {"tipo": "infanteria", "bando": "su", "casilla": [5, 7]},
+    {"tipo": "infanteria", "bando": "su", "casilla": [9, 4]},
+    {"tipo": "artilleria", "bando": "su", "casilla": [8, 4]},
+    {"tipo": "infanteria", "bando": "de", "casilla": [0, 3]},
+    {"tipo": "infanteria", "bando": "de", "casilla": [0, 6]},
+    {"tipo": "infanteria", "bando": "de", "casilla": [1, 8]},
+    {"tipo": "infanteria", "bando": "de", "casilla": [1, 1]},
+    {"tipo": "infanteria", "bando": "de", "casilla": [6, 0]},
+    {"tipo": "infanteria", "bando": "de", "casilla": [8, 10]},
+    {"tipo": "artilleria", "bando": "de", "casilla": [0, 5]},
+    {"tipo": "artilleria", "bando": "de", "casilla": [0, 9]},
+    {"tipo": "infanteria", "bando": "de", "casilla": [0, 4], "llega": 2},
+    {"tipo": "infanteria", "bando": "de", "casilla": [5, 10], "llega": 2},
+    {"tipo": "infanteria", "bando": "de", "casilla": [12, 0], "llega": 3},
+    {"tipo": "infanteria", "bando": "de", "casilla": [14, 5], "llega": 3},
+    {"tipo": "infanteria", "bando": "de", "casilla": [1, 2]},
+    {"tipo": "infanteria", "bando": "de", "casilla": [1, 7]},
+    {"tipo": "artilleria", "bando": "de", "casilla": [1, 4]},
+    {"tipo": "infanteria", "bando": "de", "casilla": [14, 9], "llega": 2},
+    {"tipo": "infanteria", "bando": "de", "casilla": [3, 10], "llega": 3},
+    {"tipo": "artilleria", "bando": "de", "casilla": [1, 6]},
+    {"tipo": "infanteria", "bando": "de", "casilla": [3, 9]}
+  ],
+  "textos": {
+    "inicio": "Resiste 4 días: que Alemania no tome la Ciudadela de Brest",
+    "diario_inicio": "22 de junio de 1941. De madrugada, Alemania invade la Unión Soviética con más de 3,8 millones de soldados, en un frente de 2.900 kilómetros. En la frontera, sobre el río Bug, la fortaleza de Brest despierta con 29 minutos de artillería y lanzacohetes. Adentro hay unos 9.000 soldados y 300 familias de militares. La 45.ª División alemana espera tomarla hoy.",
+    "victoria": "25 de junio de 1941. La ciudadela sigue resistiendo: Alemania esperaba tomar Brest el primer día y tardó una semana. El 29 de junio la aviación alemana bombardeó dos veces el Fuerte del Este y sus unos 360 defensores se rindieron. Murieron unos 2.000 soldados soviéticos y unos 6.800 cayeron prisioneros; los alemanes tuvieron unos 429 muertos. En un muro alguien escribió: «Muero, pero no me rindo. Adiós, Patria. 20.VII.41». En 1965 la fortaleza recibió el título de Fortaleza Heroica.",
+    "derrota": "En la historia real, la fortaleza de Brest resistió una semana entera, mucho más de lo que Alemania esperaba. Esta vez cayó antes. Vuelve a intentarlo."
+  },
+  "notas": [
+    {"turno": 2, "texto": "La fortaleza no cayó el primer día, como esperaban los alemanes. Los defensores quedaron aislados en varias partes, sin contacto entre ellas."},
+    {"turno": 3, "texto": "El capitán Ivan Zubachyov toma el mando de las tropas que logran unirse en la ciudadela, con el comisario Yefim Fomin como segundo."},
+    {"turno": 4, "texto": "El mayor Piotr Gavrilov sigue resistiendo en el Fuerte del Este con sus hombres y algunas familias."}
+  ]
+}

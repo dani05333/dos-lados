@@ -20,6 +20,9 @@
     { "id": "pont-saint-louis", "lugar": [43.78, 7.53], "rotulo": "Pont Saint-Louis", "dificultad": 2 },
     { "id": "mers-el-kebir", "lugar": [35.73, -0.69], "rotulo": "Mers-el-Kébir", "dificultad": 2 },
     { "id": "elaia-kalamas", "lugar": [39.88, 20.63], "rotulo": "Elaia–Kalamas", "rotulo_a_la_izquierda": true, "dificultad": 2 },
-    { "id": "matapan", "lugar": [36.38, 22.48], "rotulo": "Matapán", "dificultad": 2 }
+    { "id": "matapan", "lugar": [36.38, 22.48], "rotulo": "Matapán", "dificultad": 2 },
+    { "id": "rupel", "lugar": [41.36, 23.33], "rotulo": "Rupel", "dificultad": 2 },
+    { "id": "creta", "lugar": [35.54, 23.78], "rotulo": "Creta", "dificultad": 2 },
+    { "id": "brest", "lugar": [52.08, 23.65], "rotulo": "Brest", "dificultad": 2 }
   ]
 }

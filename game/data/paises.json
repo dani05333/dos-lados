@@ -48,6 +48,13 @@
       "lema": "Frenar una invasión en los cerros",
       "indicadores": ["Ejército"],
       "colores": {"fondo": "#14315e", "fondo2": "#22477f", "acento": "#ffffff", "sobre_acento": "#14315e", "suave": "#dbe5f3"}
+    },
+    {
+      "id": "su",
+      "nombre": "Unión Soviética",
+      "lema": "Resistir el primer golpe en la frontera",
+      "indicadores": ["Ejército"],
+      "colores": {"fondo": "#5a1212", "fondo2": "#7a1c1c", "acento": "#e8b923", "sobre_acento": "#5a1212", "suave": "#f2dede"}
     }
 
   ]
