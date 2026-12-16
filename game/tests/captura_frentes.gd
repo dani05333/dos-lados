@@ -27,9 +27,11 @@ func _jugar() -> void:
 	var contenido: Node = root.get_node("Contenido")
 	var en_europa := 0
 	var en_mediterraneo := 0
+	var en_atlantico := 0
 	for b: Dictionary in contenido.call("campana"):
 		en_europa += 1 if contenido.call("batalla_en_frente", b, "europa") else 0
 		en_mediterraneo += 1 if contenido.call("batalla_en_frente", b, "mediterraneo") else 0
+		en_atlantico += 1 if contenido.call("batalla_en_frente", b, "atlantico") else 0
 	_revisar_marcadores(inicio, en_europa, "Europa")
 
 	var antes := Time.get_ticks_msec()
@@ -58,6 +60,28 @@ func _jugar() -> void:
 	await _segundos(0.8)
 	_foto("e_hoja")
 	inicio.call("_cerrar_hojas")
+
+	# El Atlántico: de Groenlandia al cabo de Hornos.
+	antes = Time.get_ticks_msec()
+	inicio.call("_cambiar_frente", "atlantico")
+	print("cambiar al Atlántico tardó %d ms" % (Time.get_ticks_msec() - antes))
+	await _segundos(0.8)
+	_revisar_marcadores(inicio, en_atlantico, "Atlántico")
+	mapa = inicio.get("_mapa")
+	if mapa.get("_textura_fondo") == null:
+		_fallas.append("el Atlántico no cargó su mapa pintado")
+	_foto("g_atlantico")
+	mapa.call("acercar_en", mapa.call("proyectar", -72.0, 19.0), 2.5)
+	await _segundos(0.4)
+	_foto("h_caribe")
+	mapa.call("alejar_todo")
+	mapa.call("mover", Vector2(0, -3000))
+	await _segundos(0.4)
+	_foto("i_sudamerica")
+	mapa.call("alejar_todo")
+	mapa.call("acercar_en", mapa.call("proyectar", -5.0, 55.0), 2.5)
+	await _segundos(0.4)
+	_foto("j_islas_britanicas")
 
 	inicio.call("_cambiar_frente", "europa")
 	await _segundos(0.8)

@@ -4,7 +4,7 @@
     {"id": "europa", "nombre": "Europa", "listo": true, "costas": "mapa_europa.json", "fondo": "mapa_fondo.json", "fronteras": "fronteras.json", "ejercitos": true},
     {"id": "este", "nombre": "Frente del Este"},
     {"id": "mediterraneo", "nombre": "Mediterráneo y África", "listo": true, "costas": "mapa_mediterraneo.json", "fondo": "mapa_fondo_mediterraneo.json", "fronteras": "fronteras_mediterraneo.json", "centro": [33.0, 16.0]},
-    {"id": "atlantico", "nombre": "Atlántico"},
+    {"id": "atlantico", "nombre": "Atlántico", "listo": true, "costas": "mapa_atlantico.json", "fondo": "mapa_fondo_atlantico.json", "fronteras": "fronteras_atlantico.json", "centro": [45.0, -27.0]},
     {"id": "asia", "nombre": "China y Asia"},
     {"id": "pacifico", "nombre": "Pacífico"}
   ]
