@@ -532,6 +532,54 @@
       "oficios": "Madera y ferias de ganado.",
       "fuentes": ["F299"],
       "verificado": true
+    },
+    {
+      "id": "iwo-jima",
+      "batalla": "iwo-jima",
+      "nombre": "Iwo Jima",
+      "pais": "jp",
+      "historia": "Isla volcánica del Pacífico, a unos 1.200 km al sur de Tokio, en las islas Volcano del archipiélago de Ogasawara. En japonés se llama Iōtō, «isla del azufre». En julio de 1944, Japón sacó a la fuerza a todos sus civiles para fortificarla. Estados Unidos la ocupó después de la batalla y se la devolvió a Japón el 26 de junio de 1968. Hoy no viven civiles: solo hay una base de las Fuerzas de Autodefensa.",
+      "poblacion": "1.018 habitantes en 1943, en seis pueblos.",
+      "idioma": "Japonés.",
+      "oficios": "Minas de azufre, caña de azúcar y pesca. El arroz llegaba de las islas principales.",
+      "fuentes": ["F304"],
+      "verificado": true
+    },
+    {
+      "id": "meiktila",
+      "batalla": "meiktila",
+      "nombre": "Meiktila",
+      "pais": "birmania",
+      "historia": "Ciudad del centro de Birmania, a orillas del lago Meiktila, donde se cruzan varios caminos importantes. Su nombre viene de Mithila, un antiguo reino de la India. La zona fue parte de los reinos bamar desde el siglo XI, y el Imperio británico tomó toda la Alta Birmania en 1885. Poco después de la independencia de 1948, la ocuparon por un tiempo los rebeldes karen.",
+      "poblacion": "Sin cifra de la época verificada.",
+      "idioma": "Birmano.",
+      "oficios": "Sin dato verificado de la época.",
+      "fuentes": ["F307"],
+      "verificado": true
+    },
+    {
+      "id": "remagen",
+      "batalla": "remagen",
+      "nombre": "Remagen",
+      "pais": "de",
+      "historia": "Pueblo a orillas del Rin, en Alemania. Los romanos levantaron ahí el fuerte de Rigomagus. Según la leyenda, en 1164 un barco con reliquias de san Apolinar se detuvo en el río hasta que las bajaron a tierra; su iglesia de hoy es de 1839 a 1842. El puente Ludendorff se construyó en la Primera Guerra Mundial para llevar tropas al oeste, y nunca se volvió a levantar.",
+      "poblacion": "Sin cifra de la época verificada.",
+      "idioma": "Alemán.",
+      "oficios": "Sin dato verificado de la época.",
+      "fuentes": ["F311"],
+      "verificado": true
+    },
+    {
+      "id": "reichstag",
+      "batalla": "reichstag",
+      "nombre": "Reichstag",
+      "pais": "de",
+      "historia": "Edificio del parlamento alemán en Berlín, levantado entre 1884 y 1894 según el proyecto de Paul Wallot. En 1916 le pusieron la frase «Dem deutschen Volke», «Al pueblo alemán». En 1918 se proclamó la república desde uno de sus balcones. Un incendio lo arrasó en 1933, y los nazis nunca volvieron a reunir ahí al parlamento. Todavía se ven pintadas de los soldados soviéticos de 1945. Desde 1999 tiene una cúpula de vidrio de Norman Foster y es la sede del Bundestag.",
+      "poblacion": "No es una ciudad: es un edificio de Berlín.",
+      "idioma": "Alemán.",
+      "oficios": "Parlamento hasta 1933.",
+      "fuentes": ["F314"],
+      "verificado": true
     }
   ],
   "personas": [
@@ -1175,6 +1223,54 @@
       "cargo": "General de brigada, al mando de la 101.ª en Bastogne",
       "texto": "Nació en 1898 en Washington. Mandaba la artillería de la 101.ª División Aerotransportada, también el día D. En Bastogne quedó al mando porque el general Taylor no estaba, y a la carta que pedía la rendición contestó «Nuts!». Llegó a general de cuatro estrellas y mandó el ejército de Estados Unidos en Europa. Murió en 1975. En Bastogne hay una plaza con su nombre.",
       "fuentes": ["F300", "F298"],
+      "verificado": true
+    },
+    {
+      "id": "harold-schrier",
+      "fecha": "1945-02-23",
+      "batalla": "iwo-jima",
+      "nombre": "Harold Schrier",
+      "pais": "us",
+      "rol": "militar",
+      "cargo": "Oficial de la compañía E, 28.º Regimiento de Marines",
+      "texto": "Nació en 1916 en Corder, Missouri. Entró a los marines en 1936 y cuidó la embajada de Estados Unidos en Pekín. Con los Raiders peleó en Guadalcanal. En Iwo Jima se ofreció a llevar una patrulla al Suribachi, tomó la cima y levantó la primera bandera, hacia las 10:30 del 23 de febrero. Recibió la Cruz de la Armada. Fue herido en Corea en 1950 y murió en Florida en 1971.",
+      "fuentes": ["F305", "F303"],
+      "verificado": true
+    },
+    {
+      "id": "cowan",
+      "fecha": "1945-02-28",
+      "batalla": "meiktila",
+      "nombre": "David Tennant Cowan",
+      "pais": "gb",
+      "rol": "militar",
+      "cargo": "General de división, 17.ª División india",
+      "texto": "Le decían «Punch». Nació en 1896 en Málaga, España. Desde 1942 mandó la 17.ª División india: la retirada de Birmania a la India, Imphal en 1944 y Meiktila en 1945. Slim escribió que su manera de llevar esa batalla fue «impresionante». A principios de 1945 murió su hijo, oficial de su antiguo batallón gurka. Después mandó la división británica e india en el Japón ocupado. Murió en 1983.",
+      "fuentes": ["F308", "F306"],
+      "verificado": true
+    },
+    {
+      "id": "timmermann",
+      "fecha": "1945-03-07",
+      "batalla": "remagen",
+      "nombre": "Karl Timmermann",
+      "pais": "us",
+      "rol": "militar",
+      "cargo": "Subteniente, 27.º Batallón de Infantería Blindada",
+      "texto": "Nació en 1922 en Fráncfort, Alemania: su padre era un soldado estadounidense y su madre, alemana. La familia se fue a Nebraska antes de que él cumpliera dos años. En Remagen llevó a su compañía por el puente, ayudó a sacar cargas explosivas y fue el primer oficial estadounidense en cruzar el Rin. Recibió la Cruz por Servicio Distinguido. Murió de cáncer en 1951, con 29 años.",
+      "fuentes": ["F312", "F309"],
+      "verificado": true
+    },
+    {
+      "id": "kantaria",
+      "fecha": "1945-04-30",
+      "batalla": "reichstag",
+      "nombre": "Melitón Kantaria",
+      "pais": "su",
+      "rol": "militar",
+      "cargo": "Soldado del 756.º Regimiento de Fusileros",
+      "texto": "Nació en 1920 en Jvari, Georgia. Era de la 150.ª División de Fusileros. A él, a Mijaíl Yegórov y a Alekséi Berest se les atribuye haber puesto la Bandera de la Victoria sobre el Reichstag. En 1946 lo nombraron Héroe de la Unión Soviética. En la guerra de Abjasia le destruyeron su casa en Ochamchire, y murió en Moscú en 1993.",
+      "fuentes": ["F315"],
       "verificado": true
     }
   ]

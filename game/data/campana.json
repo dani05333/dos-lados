@@ -51,6 +51,10 @@
     { "id": "gesiowka", "frentes": ["europa", "este"], "lugar": [52.25, 20.99], "rotulo": "Gęsiówka", "dificultad": 2 },
     { "id": "puente-arnhem", "lugar": [51.98, 5.91], "rotulo": "Arnhem", "dificultad": 2 },
     { "id": "samar", "frentes": ["pacifico"], "lugar": [11.70, 126.00], "rotulo": "Samar", "dificultad": 3 },
-    { "id": "bastogne", "lugar": [50.00, 5.72], "rotulo": "Bastogne", "dificultad": 2 }
+    { "id": "bastogne", "lugar": [50.00, 5.72], "rotulo": "Bastogne", "dificultad": 2 },
+    { "id": "iwo-jima", "frentes": ["pacifico"], "lugar": [24.78, 141.32], "rotulo": "Iwo Jima", "dificultad": 2 },
+    { "id": "meiktila", "frentes": ["asia"], "lugar": [20.88, 95.86], "rotulo": "Meiktila", "dificultad": 2 },
+    { "id": "remagen", "lugar": [50.58, 7.23], "rotulo": "Remagen", "dificultad": 2 },
+    { "id": "reichstag", "frentes": ["europa", "este"], "lugar": [52.52, 13.38], "rotulo": "Reichstag", "dificultad": 2 }
   ]
 }
