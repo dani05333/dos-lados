@@ -261,7 +261,7 @@ func _mostrar_foto_de_la_guerra() -> void:
 	for id: String in _ids_campana():
 		var datos: Dictionary = Contenido.batalla(id)
 		batallas.append({"id": id, "fecha_inicio": datos.get("fecha_inicio", ""), "fecha_fin": datos.get("fecha_fin", "")})
-	_fecha_guerra = Fronteras.fecha_de_la_guerra(batallas, Juego.mejores)
+	_fecha_guerra = Fronteras.fecha_de_la_guerra(batallas, Juego.mejores, Contenido.fin_de_la_guerra())
 	var fechas := _mapa.fechas_de_fotos()
 	if fechas.is_empty():
 		return

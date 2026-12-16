@@ -1,0 +1,64 @@
+{
+  "id": "itter",
+  "nombre": "La batalla del castillo de Itter",
+  "fecha": "5 de mayo de 1945",
+  "fecha_inicio": "1945-05-05",
+  "fecha_fin": "1945-05-05",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 4,
+  "partes_del_dia": ["por la mañana", "a mediodía", "por la tarde", "a las 16"],
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F318", "F319"],
+  "nota": "Mapa esquemático del castillo de Itter, en una loma a la entrada del valle de Brixental, en el Tirol austríaco (F319). El jugador defiende el castillo: el teniente estadounidense Jack Lee con su tanque, y como infantería los soldados del mayor alemán Josef Gangl, la resistencia austríaca y los presos franceses. Atacan entre 100 y 150 hombres de la 17.ª División de las Waffen-SS. Gana si aguanta hasta las 16:00, cuando llegó el 142.º Regimiento de Infantería.",
+  "ancho": 14,
+  "alto": 12,
+  "filas": [
+    "BBB....BBBB...",
+    "BB..C.....BBB.",
+    "B..CC...B..BB.",
+    "...C...B......",
+    "..B....CC.B...",
+    "B.....CCC...B.",
+    ".B.....C...B..",
+    "BB..........BB",
+    "B..B....B...BB",
+    "BB...B.....BBB",
+    "BBB......BBBBB",
+    "BBBB....BBBBBB"
+  ],
+  "lugares": [
+    { "nombre": "Castillo de Itter", "casilla": [7, 5] },
+    { "nombre": "Itter", "casilla": [3, 3] }
+  ],
+  "jugador": "us",
+  "bandos": [
+    { "id": "us", "nombre": "Estados Unidos", "color": "#2f4a86" },
+    { "id": "de", "nombre": "Waffen-SS", "color": "#5b6b7c" }
+  ],
+  "objetivo": { "tipo": "resistir", "casilla": [7, 5], "turnos": 4 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "us", "casilla": [7, 5] },
+    { "tipo": "infanteria", "bando": "us", "casilla": [6, 5] },
+    { "tipo": "infanteria", "bando": "us", "casilla": [8, 4] },
+    { "tipo": "tanque", "bando": "us", "casilla": [8, 5] },
+    { "tipo": "infanteria", "bando": "us", "casilla": [5, 11], "llega": 4 },
+    { "tipo": "tanque", "bando": "us", "casilla": [6, 11], "llega": 4 },
+    { "tipo": "infanteria", "bando": "de", "casilla": [1, 1] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [12, 1] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [2, 10] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [12, 9] }
+  ],
+  "textos": {
+    "inicio": "Resiste en el castillo de Itter hasta las 16:00",
+    "juegas_con": "Juegas con {bando}, Lee y sus aliados del castillo",
+    "objetivo_tarjeta": "Objetivo: que no tomen el {lugar} en {turnos} turnos",
+    "diario_inicio": "5 de mayo de 1945, Tirol, en Austria. En el castillo de Itter, un anexo del campo de Dachau, los nazis tienen presos a franceses importantes: los ex primeros ministros Paul Reynaud y Édouard Daladier, los generales Maxime Weygand y Maurice Gamelin y el tenista Jean Borotra. Los defienden el teniente estadounidense Jack Lee con su tanque Sherman «Besotten Jenny», soldados del mayor alemán Josef Gangl, la resistencia austríaca y los propios presos. Atacan entre 100 y 150 soldados de las Waffen-SS.",
+    "victoria": "5 de mayo de 1945. Hacia las 16:00 llegan tropas del 142.º Regimiento de Infantería de Estados Unidos y derrotan a los SS: toman presos a unos 100. El mayor Gangl muere de un disparo cuando intenta poner a salvo a Reynaud; es el único defensor muerto. Esa noche los presos salen hacia Francia, y llegan a París el 10 de mayo.",
+    "derrota": "En la historia real, los defensores aguantaron en el castillo hasta que llegaron refuerzos a las 16:00. Esta vez lo perdieron. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "El tenista Jean Borotra salió del castillo para avisar a las tropas que vienen a ayudar." },
+    { "turno": 3, "texto": "Un cañón antitanque de los SS destruye el Sherman «Besotten Jenny» en la entrada." }
+  ]
+}

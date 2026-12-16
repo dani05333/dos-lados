@@ -580,6 +580,30 @@
       "oficios": "Parlamento hasta 1933.",
       "fuentes": ["F314"],
       "verificado": true
+    },
+    {
+      "id": "itter",
+      "batalla": "itter",
+      "nombre": "Itter",
+      "pais": "de",
+      "historia": "Pueblo del Tirol, en Austria, a la entrada del valle de Brixental; en 1945 Austria era parte de Alemania desde la anexión de 1938. Su castillo, en una loma de 666 metros, aparece por primera vez en un documento de 1241. Se cayó a pedazos y se usó como cantera, y el de hoy se construyó desde 1878. La pianista Sophie Menter lo compró en 1884, y la visitaron Franz Liszt y Chaikovski. En 1943 los nazis lo hicieron cárcel para franceses importantes, como anexo de Dachau. Desde 1950 fue hotel, y hoy es privado.",
+      "poblacion": "Sin cifra de la época verificada.",
+      "idioma": "Alemán.",
+      "oficios": "Sin dato verificado de la época.",
+      "fuentes": ["F319"],
+      "verificado": true
+    },
+    {
+      "id": "mudanjiang",
+      "batalla": "mudanjiang",
+      "nombre": "Mudanjiang",
+      "pais": "manchukuo",
+      "historia": "Ciudad de Manchuria, a orillas del río Mudan. Cerca está Longquan Fu, la antigua capital del reino de Balhae. Creció desde 1903 con una estación del Ferrocarril Oriental Chino que construyó la Rusia imperial. Con la ocupación japonesa de 1931 se llamó Botankou, y en los años 30 fue un centro militar y de gobierno; el Manchukuo la hizo ciudad en 1937. Los soviéticos la tomaron el 16 de agosto de 1945.",
+      "poblacion": "Sin cifra de la época verificada.",
+      "idioma": "Chino; su nombre manchú es Mudan bira.",
+      "oficios": "Industria liviana, madera y alimentos en los años 30.",
+      "fuentes": ["F323"],
+      "verificado": true
     }
   ],
   "personas": [
@@ -1271,6 +1295,30 @@
       "cargo": "Soldado del 756.º Regimiento de Fusileros",
       "texto": "Nació en 1920 en Jvari, Georgia. Era de la 150.ª División de Fusileros. A él, a Mijaíl Yegórov y a Alekséi Berest se les atribuye haber puesto la Bandera de la Victoria sobre el Reichstag. En 1946 lo nombraron Héroe de la Unión Soviética. En la guerra de Abjasia le destruyeron su casa en Ochamchire, y murió en Moscú en 1993.",
       "fuentes": ["F315"],
+      "verificado": true
+    },
+    {
+      "id": "gangl",
+      "fecha": "1945-05-05",
+      "batalla": "itter",
+      "nombre": "Josef Gangl",
+      "pais": "de",
+      "rol": "militar",
+      "cargo": "Mayor del ejército alemán",
+      "texto": "Nació en 1910 en Obertraubling, Baviera. Mandaba un batallón de lanzacohetes y, al final de la guerra, en Wörgl, le dio información y armas a la resistencia austríaca, y se quedó para proteger a los vecinos de las represalias. El 4 de mayo fue con bandera blanca a pedir ayuda a los estadounidenses para salvar a los presos de Itter. Al día siguiente murió de un disparo cuando intentaba poner a salvo a Paul Reynaud. Austria lo honra como héroe de su resistencia, y en Wörgl hay una calle con su nombre.",
+      "fuentes": ["F320", "F318"],
+      "verificado": true
+    },
+    {
+      "id": "beloborodov",
+      "fecha": "1945-08-12",
+      "batalla": "mudanjiang",
+      "nombre": "Afanasi Beloborodov",
+      "pais": "su",
+      "rol": "militar",
+      "cargo": "Coronel general, 1.er Ejército de la Bandera Roja",
+      "texto": "Nació en 1903 en Akinino, un pueblo de Siberia, en una familia campesina, y solo hizo tres años de escuela. Con 16 años se unió a los partisanos. En 1941, su división peleó en la defensa de Moscú y pasó a ser de la Guardia. En 1944 mandó el 43.º Ejército en la Operación Bagration y en Königsberg. En Manchuria tomó Mudanjiang y Harbin. Fue dos veces Héroe de la Unión Soviética y murió en Moscú en 1990.",
+      "fuentes": ["F324", "F321"],
       "verificado": true
     }
   ]
