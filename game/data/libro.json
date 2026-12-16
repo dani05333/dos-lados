@@ -484,6 +484,54 @@
       "oficios": "Sin dato verificado de la época.",
       "fuentes": ["F283", "F279"],
       "verificado": true
+    },
+    {
+      "id": "muranow",
+      "batalla": "gesiowka",
+      "nombre": "Muranów",
+      "pais": "pl",
+      "historia": "Barrio del centro de Varsovia, fundado en el siglo XVII. Su nombre viene del palacio del arquitecto italiano Simone Giuseppe Belotti, que lo llamó así por Murano, su isla natal junto a Venecia. En 1940 los alemanes encerraron ahí el gueto de Varsovia, donde murieron unas 92.000 personas; a la mayoría de los demás los mandaron a Treblinka. Después del levantamiento del gueto de 1943 arrasaron el barrio. Se reconstruyó sobre los escombros.",
+      "poblacion": "Sin cifra verificada. Entre las dos guerras, cerca del 90 % de los vecinos eran judíos.",
+      "idioma": "Polaco y yidis; hasta la Primera Guerra Mundial también se oían el hebreo y el ruso.",
+      "oficios": "Sin dato verificado de la época.",
+      "fuentes": ["F290"],
+      "verificado": true
+    },
+    {
+      "id": "arnhem",
+      "batalla": "puente-arnhem",
+      "nombre": "Arnhem",
+      "pais": "nl",
+      "historia": "Capital de Güeldres, en los Países Bajos, a orillas del Nederrijn. Su nombre aparece por primera vez en el año 893. El conde Otto II de Güeldres le dio derechos de ciudad en 1233, y en 1443 entró en la Liga Hanseática. Después de la batalla de 1944, los alemanes sacaron a la fuerza a sus habitantes, que volvieron en el verano de 1945. La reconstrucción terminó en 1969.",
+      "poblacion": "Sin cifra de la época verificada.",
+      "idioma": "Neerlandés; el dialecto local es el ernems.",
+      "oficios": "Sin dato verificado de la época.",
+      "fuentes": ["F293"],
+      "verificado": true
+    },
+    {
+      "id": "samar",
+      "batalla": "samar",
+      "nombre": "Samar",
+      "pais": "filipinas",
+      "historia": "La tercera isla más grande de Filipinas, en las Bisayas Orientales. Magallanes la vio el 16 de marzo de 1521, pero desembarcó al día siguiente en la isla vecina de Homonhon. El 28 de septiembre de 1901, filipinos de Eugenio Daza y Valeriano Abanador atacaron a una compañía del ejército de Estados Unidos en Balangiga, y la represalia mató a unos 2.000 filipinos. En 1944 se peleó frente a su costa este.",
+      "poblacion": "Sin cifra de la época verificada.",
+      "idioma": "Waray.",
+      "oficios": "Sin dato verificado de la época.",
+      "fuentes": ["F296"],
+      "verificado": true
+    },
+    {
+      "id": "bastogne",
+      "batalla": "bastogne",
+      "nombre": "Bastogne",
+      "pais": "be",
+      "historia": "Pueblo de las Ardenas, en la provincia belga de Luxemburgo. Su nombre aparece en el año 634. En 1332, Juan el Ciego le dio carta y murallas; todavía queda una de sus puertas, la de Trèves. En el siglo XIX vivió de la madera y de las ferias de ganado. Liberado en septiembre de 1944, en diciembre quedó cercado. Desde 1950, el memorial del Mardasson recuerda a los soldados estadounidenses.",
+      "poblacion": "Sin cifra de la época verificada.",
+      "idioma": "Francés.",
+      "oficios": "Madera y ferias de ganado.",
+      "fuentes": ["F299"],
+      "verificado": true
     }
   ],
   "personas": [
@@ -1079,6 +1127,54 @@
       "cargo": "Teniente coronel, 2.º Batallón de Rangers",
       "texto": "Nació en 1910 en Eden, Texas. Antes de la guerra fue profesor y entrenador de fútbol americano. En Pointe du Hoc mandó a los rangers y lo hirieron dos veces. Después fue comisionado de tierras de Texas y, desde 1959, presidente de la Universidad Texas A&M. Murió en 1970.",
       "fuentes": ["F287", "F279"],
+      "verificado": true
+    },
+    {
+      "id": "micuta",
+      "fecha": "1944-08-05",
+      "batalla": "gesiowka",
+      "nombre": "Wacław Micuta",
+      "pais": "pl",
+      "rol": "militar",
+      "cargo": "Jefe del pelotón blindado del batallón Zośka",
+      "texto": "Nació en 1915 en Petrogrado. En el levantamiento de Varsovia mandó el pelotón que formaron con los dos Panther capturados, y él mismo mandaba el Magda en la liberación de Gęsiówka. Lo hirieron en el pulmón izquierdo. Después trabajó muchos años para Naciones Unidas, en el Congo, Ruanda, Burundi y Chad. Murió en Ginebra en 2008.",
+      "fuentes": ["F291", "F289"],
+      "verificado": true
+    },
+    {
+      "id": "john-frost",
+      "fecha": "1944-09-17",
+      "batalla": "puente-arnhem",
+      "nombre": "John Frost",
+      "pais": "gb",
+      "rol": "militar",
+      "cargo": "Teniente coronel, 2.º Batallón Paracaidista",
+      "texto": "Nació en 1912 en Poona, en la India británica. En 1942 mandó la incursión de Bruneval, que se llevó una pieza de un radar alemán, y peleó en Túnez y Sicilia. En Arnhem lo hirieron y lo tomaron preso cuando se acabó la munición; los estadounidenses lo liberaron en 1945. Se retiró como general de división y crió ganado. Murió en 1993, y desde 1978 el puente lleva su nombre.",
+      "fuentes": ["F294", "F292"],
+      "verificado": true
+    },
+    {
+      "id": "ernest-evans",
+      "fecha": "1944-10-25",
+      "batalla": "samar",
+      "nombre": "Ernest E. Evans",
+      "pais": "us",
+      "rol": "militar",
+      "cargo": "Comandante del destructor Johnston",
+      "texto": "Nació en 1908 en Pawnee, Oklahoma, de origen cheroqui y creek. Cuando el Johnston entró en servicio, le dijo a su tripulación: «Este va a ser un barco de combate». Frente a Samar cubrió a los portaaviones con humo y atacó con torpedos. Un cañonazo del Yamato le arrancó dos dedos, y pidió que atendieran primero a sus hombres. Lo vieron por última vez en cubierta al hundirse el barco. Recibió la Medalla de Honor después de muerto.",
+      "fuentes": ["F297", "F295"],
+      "verificado": true
+    },
+    {
+      "id": "mcauliffe",
+      "fecha": "1944-12-22",
+      "batalla": "bastogne",
+      "nombre": "Anthony McAuliffe",
+      "pais": "us",
+      "rol": "militar",
+      "cargo": "General de brigada, al mando de la 101.ª en Bastogne",
+      "texto": "Nació en 1898 en Washington. Mandaba la artillería de la 101.ª División Aerotransportada, también el día D. En Bastogne quedó al mando porque el general Taylor no estaba, y a la carta que pedía la rendición contestó «Nuts!». Llegó a general de cuatro estrellas y mandó el ejército de Estados Unidos en Europa. Murió en 1975. En Bastogne hay una plaza con su nombre.",
+      "fuentes": ["F300", "F298"],
       "verificado": true
     }
   ]

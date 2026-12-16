@@ -1,0 +1,69 @@
+{
+  "id": "gesiowka",
+  "nombre": "La liberación de Gęsiówka",
+  "fecha": "5 de agosto de 1944",
+  "fecha_inicio": "1944-08-05",
+  "fecha_fin": "1944-08-05",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 4,
+  "partes_del_dia": ["turno 1", "turno 2", "turno 3", "turno 4"],
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F288", "F289"],
+  "nota": "Mapa esquemático del norte de Varsovia en el levantamiento (F289): la cárcel de la calle Gęsia, que los alemanes hicieron campo de concentración en 1943 (KL Warschau), cerca de la calle Okopowa y del cementerio judío, en las ruinas del gueto. Los muros del campo y las ruinas son ciudad. El jugador es Polonia: el batallón Zośka del Ejército Nacional, con el Panther capturado Magda. El día real no tiene horas en la fuente, así que los turnos van numerados. Gana si llega al patio del campo en cuatro turnos.",
+  "ancho": 14,
+  "alto": 12,
+  "filas": [
+    "BBBB..C.C.C.C.",
+    "BBBB.......C..",
+    "BBBB...CCCC..C",
+    "BBBB...C..C.C.",
+    "BBB....C..C...",
+    "BBB....CCCC.C.",
+    "..............",
+    "CC..C.C..C.C..",
+    "CCC....C...C.C",
+    "CC.C.C...C....",
+    "CCC..........C",
+    "CC.C..C.C.C..."
+  ],
+  "lugares": [
+    { "nombre": "Gęsiówka", "casilla": [9, 4] },
+    { "nombre": "Cementerio judío", "casilla": [1, 2] },
+    { "nombre": "Calle Okopowa", "casilla": [4, 6] },
+    { "nombre": "Wola", "casilla": [1, 10] }
+  ],
+  "jugador": "pl",
+  "bandos": [
+    { "id": "pl", "nombre": "Polonia", "color": "#9b2437" },
+    { "id": "de", "nombre": "Alemania", "color": "#5b6b7c" }
+  ],
+  "objetivo": { "casilla": [9, 4], "turnos": 4 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "pl", "casilla": [3, 8] },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [5, 7] },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [4, 9] },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [6, 9] },
+    { "tipo": "tanque", "bando": "pl", "casilla": [2, 7] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [8, 3], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [10, 4], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [10, 5], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [7, 4], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [9, 4], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [12, 3] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [12, 6] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [11, 1], "fija": true }
+  ],
+  "textos": {
+    "inicio": "Toma el campo de Gęsiówka en 4 turnos",
+    "juegas_con": "Juegas con {bando}, el batallón Zośka",
+    "objetivo_tarjeta": "Objetivo: tomar {lugar} en {turnos} turnos",
+    "diario_inicio": "5 de agosto de 1944. Varsovia se levantó contra los alemanes el 1 de agosto, a las 17:00. El 2, en el barrio de Wola, el batallón Zośka del Ejército Nacional capturó dos tanques Panther; uno se llama Magda y lo manda Wacław Micuta. Hoy van por Gęsiówka, la cárcel de la calle Gęsia que los alemanes hicieron campo de concentración en 1943. Adentro quedan unos 350 prisioneros judíos, muchos traídos de otros países, sobre todo de Grecia y Hungría.",
+    "victoria": "5 de agosto de 1944. El batallón Zośka toma Gęsiówka y libera a 348 prisioneros judíos. Mueren dos de los atacantes. Muchos liberados se suman al levantamiento, y la mayoría muere en las nueve semanas siguientes, como cerca del 70 % del batallón Zośka. Varsovia se rinde el 2 de octubre.",
+    "derrota": "En la historia real, el batallón Zośka tomó Gęsiówka y liberó a 348 prisioneros. Esta vez no llegaron. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "El Panther Magda dispara su cañón contra el campo para cubrir el ataque." },
+    { "turno": 3, "texto": "Ese mismo día, en Wola, empieza una masacre: hasta el 8 de agosto, los alemanes matan a unas 40.000 personas en el barrio." }
+  ]
+}

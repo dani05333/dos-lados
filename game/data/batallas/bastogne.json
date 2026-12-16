@@ -1,0 +1,65 @@
+{
+  "id": "bastogne",
+  "nombre": "El sitio de Bastogne",
+  "fecha": "21 al 26 de diciembre de 1944",
+  "fecha_inicio": "1944-12-21",
+  "fecha_fin": "1944-12-26",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 1,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F298", "F299"],
+  "nota": "Mapa esquemático de Bastogne y los bosques de las Ardenas, en Bélgica (F298). Siete caminos llegan al pueblo; el juego no tiene caminos. El jugador es Estados Unidos: la 101.ª División Aerotransportada, al mando del general de brigada Anthony McAuliffe, con el Comando de Combate B de la 10.ª División Blindada. Los rodean unos 54.000 alemanes del general von Lüttwitz. Gana si Bastogne aguanta seis días; el último llega la 4.ª División Blindada por el suroeste.",
+  "ancho": 14,
+  "alto": 12,
+  "filas": [
+    "BB..BBB..BB.BB",
+    "B..C.BB.B..C.B",
+    "..B..B..B.B...",
+    "B.BB....B..BB.",
+    "B..B.CC.C..B..",
+    ".B..CCCC..B..B",
+    "B..CCCCC...B..",
+    ".B..CC.C.B..B.",
+    "BB.....B..B..B",
+    "..B.C.BB...C..",
+    "B.BB..B..BB..B",
+    ".B...BB.B..BB."
+  ],
+  "lugares": [
+    { "nombre": "Bastogne", "casilla": [6, 5] }
+  ],
+  "jugador": "us",
+  "bandos": [
+    { "id": "us", "nombre": "Estados Unidos", "color": "#2f4a86" },
+    { "id": "de", "nombre": "Alemania", "color": "#5b6b7c" }
+  ],
+  "objetivo": { "tipo": "resistir", "casilla": [6, 5], "turnos": 6 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "us", "casilla": [6, 5] },
+    { "tipo": "infanteria", "bando": "us", "casilla": [4, 6] },
+    { "tipo": "infanteria", "bando": "us", "casilla": [7, 5] },
+    { "tipo": "infanteria", "bando": "us", "casilla": [4, 5] },
+    { "tipo": "tanque", "bando": "us", "casilla": [5, 4] },
+    { "tipo": "artilleria", "bando": "us", "casilla": [6, 4] },
+    { "tipo": "tanque", "bando": "us", "casilla": [0, 11], "llega": 6 },
+    { "tipo": "infanteria", "bando": "de", "casilla": [1, 1] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [12, 1] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [2, 10] },
+    { "tipo": "tanque", "bando": "de", "casilla": [0, 5] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [13, 9] }
+  ],
+  "apoyo_aereo": { "usos": 2, "desde_turno": 3, "nombre": "aviones aliados", "diario": "23 de diciembre. El cielo se despeja y los aviones aliados por fin pueden volar sobre Bastogne.", "fuentes": ["F298"] },
+  "textos": {
+    "inicio": "Resiste 6 días: que no tomen Bastogne",
+    "juegas_con": "Juegas con {bando}, la 101.ª Aerotransportada",
+    "objetivo_tarjeta": "Objetivo: que no tomen {lugar} en {turnos} días",
+    "diario_inicio": "21 de diciembre de 1944. Alemania contraataca en las Ardenas, en Bélgica. Bastogne es el cruce de siete caminos, y hoy a mediodía los alemanes ya cortaron todos. Adentro quedan unos 22.800 estadounidenses: la 101.ª División Aerotransportada y los tanques del Comando de Combate B. Su jefe, el general Maxwell Taylor, no está: manda el general de brigada Anthony McAuliffe.",
+    "victoria": "26 de diciembre de 1944. A las 16:50 llega por el suroeste el primer tanque de la 4.ª División Blindada, el «Cobra King»: el cerco está roto. Entre el 19 de diciembre y el 6 de enero, la 101.ª tuvo 341 muertos, 1.691 heridos y 516 desaparecidos.",
+    "derrota": "En la historia real, Bastogne aguantó hasta que llegó la 4.ª División Blindada el 26 de diciembre. Esta vez cayó. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "22 de diciembre. Los alemanes piden la rendición. McAuliffe contesta con una sola palabra: «Nuts!», algo como «¡ni locos!»." },
+    { "turno": 5, "texto": "25 de diciembre. Navidad en el cerco." }
+  ]
+}

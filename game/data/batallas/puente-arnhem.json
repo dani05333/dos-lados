@@ -1,0 +1,62 @@
+{
+  "id": "puente-arnhem",
+  "nombre": "El puente de Arnhem",
+  "fecha": "17 al 20 de septiembre de 1944",
+  "fecha_inicio": "1944-09-17",
+  "fecha_fin": "1944-09-20",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 1,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F292", "F293"],
+  "nota": "Mapa esquemático del puente de la carretera sobre el Nederrijn en Arnhem, en los Países Bajos (F292). El jugador es el 2.º Batallón Paracaidista del teniente coronel John Frost, unos 740 hombres, en las casas del extremo norte del puente. Defienden contra el II Cuerpo Panzer SS. El plan esperaba que el XXX Cuerpo llegara en dos o tres días: el jugador gana si aguanta cuatro días. En la historia real aguantaron hasta la madrugada del 21 de septiembre.",
+  "ancho": 14,
+  "alto": 12,
+  "filas": [
+    "B.CC.CCC.CC.BB",
+    "B..C.C.C.C..BB",
+    "BB.CC.CCC.C.CB",
+    "B..C..C.C..C.B",
+    "BB.C.CC.CC.C..",
+    "B...C.CCC.C...",
+    "....C.CCC.C...",
+    "LLLLLLLCLLLLLL",
+    "LLLLLLLCLLLLLL",
+    "......C.......",
+    "..B.........B.",
+    ".............."
+  ],
+  "lugares": [
+    { "nombre": "Puente de Arnhem", "casilla": [7, 6] },
+    { "nombre": "Nederrijn", "casilla": [2, 8] },
+    { "nombre": "Hacia Oosterbeek", "casilla": [0, 4] }
+  ],
+  "jugador": "gb",
+  "bandos": [
+    { "id": "gb", "nombre": "Reino Unido", "color": "#a8323e" },
+    { "id": "de", "nombre": "Alemania", "color": "#5b6b7c" }
+  ],
+  "objetivo": { "tipo": "resistir", "casilla": [7, 6], "turnos": 4 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "gb", "casilla": [7, 6] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [6, 6] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [8, 6] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [6, 5] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [8, 5] },
+    { "tipo": "tanque", "bando": "de", "casilla": [7, 10] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [12, 4] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [11, 1] }
+  ],
+  "textos": {
+    "inicio": "Resiste 4 días en el puente de Arnhem",
+    "juegas_con": "Juegas con {bando}, el batallón de Frost",
+    "objetivo_tarjeta": "Objetivo: que no recuperen el puente en {turnos} días",
+    "diario_inicio": "17 de septiembre de 1944. Empieza la Operación Market Garden: paracaidistas aliados bajan para tomar los puentes de los Países Bajos y abrir camino al XXX Cuerpo británico. Arnhem es el último. Al anochecer, el 2.º Batallón Paracaidista del teniente coronel John Frost llega al extremo norte del puente. Pero en Arnhem está el II Cuerpo Panzer SS.",
+    "victoria": "Aguantaste los días que pedía el plan. En la historia real, el XXX Cuerpo se atrasó en Nijmegen. Los hombres de Frost, heridos y sin munición, aguantaron hasta la madrugada del 21 de septiembre. La división del general Urquhart resistió en Oosterbeek hasta la noche del 25, cuando cruzaron el río unos 2.400 hombres. Murieron 1.174, y 5.903 quedaron presos o desaparecidos. Hoy el puente se llama John Frost.",
+    "derrota": "En la historia real, el batallón de Frost aguantó en el puente hasta la madrugada del 21 de septiembre. Esta vez lo perdieron antes. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "El plan esperaba que el XXX Cuerpo llegara al puente en dos o tres días." },
+    { "turno": 4, "texto": "El XXX Cuerpo está atrasado en Nijmegen, todavía lejos del puente." }
+  ]
+}
