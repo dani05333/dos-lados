@@ -10,6 +10,11 @@ extends Control
 ## Como las costas reales y las pintadas no calzan del todo, el color de los países se recorta con
 ## la tierra pintada (assets/mapa/tierra.png) y se estira un poco hacia la costa para no dejar
 ## huecos; las fronteras se recortan con la tierra un poco achicada (tierra_adentro.png).
+##
+## El dibujo se acerca pellizcando con dos dedos, con la rueda del mouse o con doble toque, y se
+## mueve arrastrando un dedo. Al acercar todo se vuelve a proyectar (no se estira la imagen): las
+## letras, marcadores y fichitas quedan del mismo tamaño y nítidos. Un toque que termina en
+## arrastre no elige el marcador ni el ejército donde empezó («arrastrando»).
 
 const Marcador = preload("res://scripts/inicio/marcador.gd")
 const EjercitoEnMapa = preload("res://scripts/inicio/ejercito_en_mapa.gd")
@@ -41,6 +46,9 @@ const SEPARACION := 4.0        ## espacio mínimo entre dos fichitas de ejércit
 const MARGEN_EJERCITOS := 6.0  ## distancia mínima de una fichita al borde del mapa
 const PASADAS_SEPARAR := 60
 const DISTANCIA_GUIA := 8.0    ## si una fichita se movió más que esto, se dibuja la línea a su lugar
+const ZOOM_MAXIMO := 4.0
+const UMBRAL_ARRASTRE := 14.0  ## px que hay que mover el dedo para que el toque sea arrastre
+const PASO_RUEDA := 1.15
 
 signal batalla_elegida(id: String)
 ## Cambió la foto que se ve: su nombre («1 de septiembre de 1939»).
@@ -67,6 +75,8 @@ var _fuente_nombres: Font
 var _tierras: Array = []
 ## Las tierras ya pasadas a píxeles (se recalculan si cambia el tamaño).
 var _tierras_en_pantalla: Array[PackedVector2Array] = []
+## Las tierras en coordenadas del dibujo (no cambian con el zoom).
+var _tierras_dibujo: Array[PackedVector2Array] = []
 var _marcadores: Array[Marcador] = []
 ## Las fotos de data/fronteras.json, de la más vieja a la más nueva.
 var _fotos: Array = []
@@ -90,6 +100,21 @@ var _ejercitos: Array[EjercitoEnMapa] = []
 var _capa_ejercitos: Control
 ## Zonas del mapa (en sus coordenadas) que los ejércitos no deben tapar: por ejemplo, los
 ## botones redondos de la pantalla de inicio que quedan encima del mapa.
+## Cuánto está acercado el dibujo: 1 = se ve toda la VISTA.
+var zoom: float = 1.0
+## El toque que se está haciendo ya movió el mapa: al soltarlo no se elige nada.
+var arrastrando: bool = false
+## Punto del dibujo que queda al centro del mapa.
+var _centro := Vector2.ZERO
+var _centro_puesto := false
+var _escala_base := 1.0
+var _apretado := false
+var _inicio_toque := Vector2.ZERO
+## Dedos apoyados (índice → posición en el mapa), para el pellizco.
+var _dedos: Dictionary = {}
+var _pellizco_distancia := 0.0
+var _pellizco_medio := Vector2.ZERO
+var _recalculo_pendiente := false
 var obstaculos_extra: Array[Rect2] = []:
 	set(valor):
 		obstaculos_extra = valor
@@ -117,6 +142,9 @@ func cargar_fondo(datos: Dictionary) -> void:
 	_tamano_fondo = Vector2(tamano[0], tamano[1])
 	_grilla = datos.get("grilla", {})
 	_nudos = PackedFloat32Array(datos.get("nudos", []))
+	_tierras_dibujo.clear()
+	for r: Dictionary in _regiones + _viejas:
+		r.erase("_en_dibujo")
 	_armar_capas()
 	_mascara_paises.texture = load(datos.get("tierra", ""))
 	_mascara_viejas.texture = _mascara_paises.texture
@@ -429,41 +457,168 @@ func _proyectar_simple(lon: float, lat: float) -> Vector2:
 func _recalcular() -> void:
 	# El dibujo «cubre» el Control mostrando VISTA, centrada.
 	if _textura_fondo != null and size.x > 0.0 and size.y > 0.0:
-		_escala = maxf(size.x / VISTA.size.x, size.y / VISTA.size.y)
-		_origen = size / 2.0 - VISTA.get_center() * _escala
+		_escala_base = maxf(size.x / VISTA.size.x, size.y / VISTA.size.y)
+		_escala = _escala_base * zoom
+		if not _centro_puesto:
+			_centro = VISTA.get_center()
+			_centro_puesto = true
+		_centro = _limitar_centro(_centro)
+		_origen = size / 2.0 - _centro * _escala
 		for mascara in [_mascara_viejas, _mascara_paises, _mascara_fronteras]:
 			mascara.position = _origen
 			mascara.size = _tamano_fondo * _escala
 			# Los pintores dibujan en coordenadas de este Control.
 			for hijo in mascara.get_children():
 				(hijo as Node2D).position = -_origen
+	if _tierras_dibujo.size() != _tierras.size() or _nudos.is_empty():
+		_tierras_dibujo.clear()
+		for plano: Array in _tierras:
+			var puntos := PackedVector2Array()
+			for i in range(0, plano.size(), 2):
+				puntos.append(_al_dibujo(plano[i], plano[i + 1]))
+			_tierras_dibujo.append(puntos)
 	_tierras_en_pantalla.clear()
-	for plano: Array in _tierras:
-		var puntos := PackedVector2Array()
-		for i in range(0, plano.size(), 2):
-			puntos.append(proyectar(plano[i], plano[i + 1]))
-		_tierras_en_pantalla.append(puntos)
+	var al_mapa := _al_mapa()
+	for puntos in _tierras_dibujo:
+		_tierras_en_pantalla.append(al_mapa * puntos)
 	_regiones_en_pantalla = _a_pantalla(_regiones)
 	_viejas_en_pantalla = _a_pantalla(_viejas)
 	_ubicar_marcadores()
 	_redibujar()
 
 
+# --- Zoom y arrastre --------------------------------------------------------------
+
+## Acerca (factor > 1) o aleja el dibujo dejando quieto el punto «donde» (en el mapa).
+func acercar_en(donde: Vector2, factor: float) -> void:
+	if _textura_fondo == null or _escala <= 0.0:
+		return
+	var nuevo_zoom := clampf(zoom * factor, 1.0, ZOOM_MAXIMO)
+	if is_equal_approx(nuevo_zoom, zoom):
+		return
+	var en_el_dibujo := (donde - _origen) / _escala
+	zoom = nuevo_zoom
+	var escala_nueva := _escala_base * zoom
+	var origen_nuevo := donde - en_el_dibujo * escala_nueva
+	_centro = (size / 2.0 - origen_nuevo) / escala_nueva
+	_pedir_recalculo()
+
+
+## Mueve el dibujo lo que se movió el dedo (en pixeles del mapa).
+func mover(cuanto: Vector2) -> void:
+	if _textura_fondo == null or _escala <= 0.0:
+		return
+	_centro -= cuanto / _escala
+	_pedir_recalculo()
+
+
+## Vuelve a mostrar todo el dibujo.
+func alejar_todo() -> void:
+	zoom = 1.0
+	_centro = VISTA.get_center()
+	_pedir_recalculo()
+
+
+## Que el borde del dibujo (la VISTA) no quede adentro del mapa: no se ve nada fuera de él.
+func _limitar_centro(c: Vector2) -> Vector2:
+	var mitad := size / (2.0 * _escala)
+	var resultado := c
+	for eje in 2:
+		var bajo := VISTA.position[eje] + mitad[eje]
+		var alto := VISTA.end[eje] - mitad[eje]
+		resultado[eje] = VISTA.get_center()[eje] if bajo > alto else clampf(c[eje], bajo, alto)
+	return resultado
+
+
+## Mientras se arrastra llegan muchos movimientos por cuadro: se proyecta una vez por cuadro.
+func _pedir_recalculo() -> void:
+	_recalculo_pendiente = true
+	set_process(true)
+
+
+func _process(_delta: float) -> void:
+	set_process(false)
+	if _recalculo_pendiente:
+		_recalculo_pendiente = false
+		_recalcular()
+
+
+## Llega directo o subiendo desde un marcador o un ejército (ellos dejan pasar el toque).
+func _gui_input(evento: InputEvent) -> void:
+	var boton := evento as InputEventMouseButton
+	if boton != null:
+		if boton.pressed and boton.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+			acercar_en(boton.position, PASO_RUEDA if boton.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / PASO_RUEDA)
+			accept_event()
+		elif boton.button_index == MOUSE_BUTTON_LEFT:
+			if boton.pressed:
+				_apretado = true
+				_inicio_toque = boton.position
+				arrastrando = _dedos.size() >= 2
+				if boton.double_click:
+					# Doble toque: acerca al doble; si ya está acercado, vuelve a verse todo.
+					acercar_en(boton.position, 2.0 if zoom < 1.9 else 1.0 / zoom)
+					arrastrando = true
+			else:
+				_apretado = false
+		return
+	var movimiento := evento as InputEventMouseMotion
+	if movimiento != null:
+		if not _apretado or _dedos.size() >= 2:
+			return
+		if not arrastrando and movimiento.position.distance_to(_inicio_toque) > UMBRAL_ARRASTRE:
+			arrastrando = true
+		if arrastrando:
+			mover(movimiento.relative)
+		return
+	var toque := evento as InputEventScreenTouch
+	if toque != null:
+		if toque.pressed:
+			_dedos[toque.index] = toque.position
+		else:
+			_dedos.erase(toque.index)
+		if _dedos.size() == 2:
+			_empezar_pellizco()
+			arrastrando = true
+		return
+	var dedo := evento as InputEventScreenDrag
+	if dedo != null and _dedos.has(dedo.index):
+		_dedos[dedo.index] = dedo.position
+		if _dedos.size() == 2:
+			_seguir_pellizco()
+
+
+func _empezar_pellizco() -> void:
+	var puntos: Array = _dedos.values()
+	_pellizco_distancia = maxf((puntos[0] as Vector2).distance_to(puntos[1]), 1.0)
+	_pellizco_medio = ((puntos[0] as Vector2) + (puntos[1] as Vector2)) / 2.0
+
+
+## Con dos dedos: se acerca lo que se abren y se mueve lo que se corre el punto medio.
+func _seguir_pellizco() -> void:
+	var puntos: Array = _dedos.values()
+	var distancia := maxf((puntos[0] as Vector2).distance_to(puntos[1]), 1.0)
+	var medio := ((puntos[0] as Vector2) + (puntos[1] as Vector2)) / 2.0
+	mover(medio - _pellizco_medio)
+	acercar_en(medio, distancia / _pellizco_distancia)
+	_pellizco_distancia = distancia
+	_pellizco_medio = medio
+
+
 func _a_pantalla(regiones: Array[Dictionary]) -> Array[Dictionary]:
 	var resultado: Array[Dictionary] = []
+	var al_mapa := _al_mapa()
 	for r: Dictionary in regiones:
 		var en_pantalla: Array[PackedVector2Array] = []
 		var ancho := 0.0
-		for poligono: PackedVector2Array in r["poligonos"]:
-			var puntos := PackedVector2Array()
+		for poligono: PackedVector2Array in _en_el_dibujo(r):
+			var puntos: PackedVector2Array = al_mapa * poligono
+			en_pantalla.append(puntos)
 			var izquierda := INF
 			var derecha := -INF
-			for p in poligono:
-				var q := proyectar(p.x, p.y)
-				puntos.append(q)
+			for q in puntos:
 				izquierda = minf(izquierda, q.x)
 				derecha = maxf(derecha, q.x)
-			en_pantalla.append(puntos)
 			ancho = maxf(ancho, derecha - izquierda)
 		var rotulo: Vector2 = r["rotulo"]
 		resultado.append({
@@ -476,6 +631,34 @@ func _a_pantalla(regiones: Array[Dictionary]) -> Array[Dictionary]:
 	return resultado
 
 
+## Lo caro de proyectar es pasar de longitud y latitud al dibujo (la grilla). Eso no cambia con
+## el zoom, así que se calcula una vez por región y se guarda; después basta escalar y mover.
+func _en_el_dibujo(r: Dictionary) -> Array:
+	if r.has("_en_dibujo"):
+		return r["_en_dibujo"]
+	var poligonos: Array = []
+	for poligono: PackedVector2Array in r["poligonos"]:
+		var puntos := PackedVector2Array()
+		puntos.resize(poligono.size())
+		for i in poligono.size():
+			puntos[i] = _al_dibujo(poligono[i].x, poligono[i].y)
+		poligonos.append(puntos)
+	if not _nudos.is_empty():   # sin mapa pintado depende del tamaño: no se guarda
+		r["_en_dibujo"] = poligonos
+	return poligonos
+
+
+## Sin mapa pintado, «el dibujo» es directamente la pantalla (y el zoom no se usa).
+func _al_dibujo(lon: float, lat: float) -> Vector2:
+	return _proyectar_simple(lon, lat) if _nudos.is_empty() else en_el_dibujo(lon, lat)
+
+
+func _al_mapa() -> Transform2D:
+	if _nudos.is_empty():
+		return Transform2D.IDENTITY
+	return Transform2D(0.0, Vector2(_escala, _escala), 0.0, _origen)
+
+
 func _ubicar_marcadores() -> void:
 	for m in _marcadores:
 		m.position = proyectar(m.lugar.x, m.lugar.y) - m.size / 2.0
@@ -484,13 +667,20 @@ func _ubicar_marcadores() -> void:
 
 
 ## Pone cada ejército en su lugar y después separa los que se pisan entre sí, con los marcadores
-## o con «obstaculos_extra». Se calcula en el tamaño normal del mapa (el zoom usa scale y no cambia esto).
+## o con «obstaculos_extra». Se calcula de nuevo con cada zoom (las fichitas no crecen al acercar).
 func _ubicar_ejercitos() -> void:
 	if _ejercitos.is_empty():
 		return
+	# Con el mapa acercado, los que quedan fuera se esconden (si no, se juntarían en el borde).
+	var adentro: Array[EjercitoEnMapa] = []
 	var puntos := PackedVector2Array()
+	var vista := Rect2(Vector2.ZERO, size).grow(EjercitoEnMapa.TAMANO * 0.3)
 	for e in _ejercitos:
-		puntos.append(proyectar(e.lugar.x, e.lugar.y))
+		var punto := proyectar(e.lugar.x, e.lugar.y)
+		e.visible = vista.has_point(punto)
+		if e.visible:
+			adentro.append(e)
+			puntos.append(punto)
 	var obstaculos: Array[Rect2] = obstaculos_extra.duplicate()
 	for m in _marcadores:
 		obstaculos.append_array(m.zonas_ocupadas())
@@ -501,9 +691,9 @@ func _ubicar_ejercitos() -> void:
 	var limites := Rect2(Vector2.ZERO, size).grow(-MARGEN_EJERCITOS)
 	var separados := Ejercitos.separar(puntos, tamano, obstaculos, limites, PASADAS_SEPARAR)
 	var mitad := Vector2(EjercitoEnMapa.TAMANO, EjercitoEnMapa.TAMANO) / 2.0
-	for i in _ejercitos.size():
-		_ejercitos[i].position = separados[i] - mitad
-		_ejercitos[i].real = puntos[i]
+	for i in adentro.size():
+		adentro[i].position = separados[i] - mitad
+		adentro[i].real = puntos[i]
 	_redibujar()
 
 
@@ -515,7 +705,7 @@ func _dibujar_guias(lienzo: CanvasItem) -> void:
 	var mitad := Vector2(EjercitoEnMapa.TAMANO, EjercitoEnMapa.TAMANO) / 2.0
 	for e in _ejercitos:
 		var centro := e.position + mitad
-		if centro.distance_to(e.real) <= DISTANCIA_GUIA:
+		if not e.visible or centro.distance_to(e.real) <= DISTANCIA_GUIA:
 			continue
 		var color := Color(e.fondo, 0.75 * e.modulate.a)
 		lienzo.draw_line(centro, e.real, color, 2.0, true)

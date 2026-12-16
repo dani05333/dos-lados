@@ -125,6 +125,12 @@ func mapa_fondo() -> Dictionary:
 
 ## Cómo estaba Europa en cada momento de la campaña (data/fronteras.json, hecho con
 ## tools/fronteras/fronteras.js): una foto por fecha.
+## Los frentes de la guerra, cada uno con su mapa (data/frentes.json). Solo los «listo» se pueden ver.
+func frentes() -> Array:
+	var datos: Variant = leer("frentes.json")
+	return datos.get("frentes", []) if datos is Dictionary else []
+
+
 func fronteras() -> Dictionary:
 	var datos: Variant = leer("fronteras.json")
 	return datos if datos is Dictionary else {}

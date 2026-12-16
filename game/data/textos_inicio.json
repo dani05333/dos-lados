@@ -112,5 +112,10 @@
     "crear_nuevo": "Crear perfil nuevo",
     "pregunta_nombre": "¿Cómo se llama el perfil nuevo?",
     "falta_nombre": "Escribe un nombre para el perfil."
+  },
+  "frentes": {
+    "titulo": "Frentes de la guerra",
+    "texto": "Cada frente tendrá su mapa. Pellizca con dos dedos para acercar, arrastra para moverte y toca dos veces para acercar o volver a ver todo.",
+    "pronto": "{nombre} (pronto)"
   }
 }

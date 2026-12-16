@@ -59,6 +59,8 @@ var _titulo: Control
 var _iconos: Array[Button] = []
 var _saludo: Label
 var _fila_saludo: HBoxContainer
+var _boton_frente: Button
+var _frente: String = "europa"
 ## La fecha de la campaña (la de la próxima batalla, o el final de la última si ganó todas).
 var _fecha_guerra: String = ""
 ## Si al entrar el mapa pasa de la foto vieja a la nueva (las noticias esperan a que termine).
@@ -82,9 +84,10 @@ func _ready() -> void:
 	_armar_titulo()
 	_armar_iconos()
 	_armar_tarjeta()
-	# Los ejércitos del mapa no se ponen debajo de los botones redondos.
+	_armar_boton_frente()
+	# Los ejércitos del mapa no se ponen debajo de los botones redondos ni del de frentes.
 	var zonas: Array[Rect2] = []
-	for icono in _iconos:
+	for icono: Control in _iconos + [_boton_frente]:
 		zonas.append(Rect2(icono.position - Vector2(_mapa.offset_left, _mapa.offset_top), icono.size))
 	_mapa.obstaculos_extra = zonas
 
@@ -299,6 +302,62 @@ func _armar_iconos() -> void:
 	libro.position = Vector2(x, y + 432)
 	var perfiles := _boton_icono("perfil", _abrir_perfiles)
 	perfiles.position = Vector2(x, y + 540)
+
+
+## Arriba a la izquierda del mapa: el frente que se ve. Al tocarlo se elige otro.
+func _armar_boton_frente() -> void:
+	_boton_frente = Button.new()
+	Pantallas.boton_metal(_boton_frente, _nombre_frente(_frente), 30, 72)
+	_boton_frente.position = Vector2(16, ALTO_TITULO + 14)
+	_boton_frente.size = Vector2(0, 72)
+	var estilo: StyleBoxTexture = _boton_frente.get_theme_stylebox("normal")
+	for estado in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+		var s: StyleBoxTexture = _boton_frente.get_theme_stylebox(estado).duplicate()
+		s.content_margin_right = estilo.content_margin_right + 30
+		_boton_frente.add_theme_stylebox_override(estado, s)
+	_boton_frente.draw.connect(func() -> void:
+		var x := _boton_frente.size.x - 36.0
+		var y := _boton_frente.size.y / 2.0 + (2.0 if _boton_frente.is_pressed() else 0.0)
+		_boton_frente.draw_colored_polygon(PackedVector2Array([Vector2(x - 10, y - 5), Vector2(x + 10, y - 5), Vector2(x, y + 7)]),
+			Pantallas.LETRA_METAL))
+	_boton_frente.pressed.connect(_abrir_frentes)
+	add_child(_boton_frente)
+	_boton_frente.reset_size()
+
+
+func _nombre_frente(id: String) -> String:
+	for f: Dictionary in Contenido.frentes():
+		if f.get("id", "") == id:
+			return str(f.get("nombre", id))
+	return id
+
+
+## La hoja con los frentes de la guerra. Los que aún no tienen mapa salen apagados.
+func _abrir_frentes() -> void:
+	var textos: Dictionary = _textos.get("frentes", {})
+	var contenido := VBoxContainer.new()
+	contenido.add_theme_constant_override("separation", 14)
+	contenido.add_child(_parrafo(textos.get("texto", ""), "TextoSuave"))
+	for f: Dictionary in Contenido.frentes():
+		var id := str(f.get("id", ""))
+		var listo := bool(f.get("listo", false))
+		var boton := Button.new()
+		var nombre := str(f.get("nombre", id))
+		if id == _frente:
+			Pantallas.boton_avanzar(boton, nombre, false)
+			boton.add_theme_font_size_override("font_size", 34)
+			boton.custom_minimum_size.y = 88
+		else:
+			Pantallas.boton_metal(boton, nombre if listo else str(textos.get("pronto", "{nombre}")).format({"nombre": nombre}), 32, 88)
+		boton.disabled = not listo
+		boton.pressed.connect(func() -> void:
+			_cerrar_hojas()
+			_frente = id
+			_boton_frente.text = nombre.to_upper()
+			_boton_frente.reset_size()
+			_mapa.alejar_todo())
+		contenido.add_child(boton)
+	_abrir_hoja(textos.get("titulo", ""), contenido)
 
 
 ## Perfiles y cuenta: entrar con Google, elegir con quién juegas y crear un perfil nuevo.
@@ -560,7 +619,7 @@ func _jugar() -> void:
 	var tween := create_tween().set_parallel()
 	tween.tween_property(_mapa, "scale", Vector2(5, 5), 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 	tween.tween_property(negro, "color:a", 1.0, 0.7).set_ease(Tween.EASE_IN)
-	var a_esconder: Array[Control] = [_tarjeta, _titulo, _cinta_fecha]
+	var a_esconder: Array[Control] = [_tarjeta, _titulo, _cinta_fecha, _boton_frente]
 	a_esconder.append_array(_iconos)
 	for otro: Control in a_esconder:
 		tween.tween_property(otro, "modulate:a", 0.0, 0.25)
@@ -667,7 +726,7 @@ func _al_terminar_introduccion(empezar: bool) -> void:
 func _mostrar_interfaz(mostrar: bool) -> void:
 	_mapa.mostrar_marcadores(mostrar)
 	var tween := create_tween().set_parallel()
-	var controles: Array[Control] = [_tarjeta, _titulo]
+	var controles: Array[Control] = [_tarjeta, _titulo, _boton_frente]
 	controles.append_array(_iconos)
 	if not _texto_cinta.text.is_empty():
 		controles.append(_cinta_fecha)
