@@ -1,0 +1,73 @@
+{
+  "id": "reichstag",
+  "nombre": "El asalto al Reichstag",
+  "fecha": "30 de abril de 1945",
+  "fecha_inicio": "1945-04-30",
+  "fecha_fin": "1945-04-30",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 5,
+  "partes_del_dia": ["a las 6", "a las 10", "a las 14", "a las 18", "a las 22"],
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F313", "F314"],
+  "nota": "Mapa esquemático de la Königsplatz de Berlín (F313): unos 400 metros abiertos entre el Ministerio del Interior, al norte, y el Reichstag, al este, con un foso de agua donde se hundió un túnel. La Ópera Kroll queda al oeste y el Tiergarten al sur. El jugador es la 150.ª División de Fusileros soviética del general de división Shatilov. Gana si toma el Reichstag antes de la noche.",
+  "ancho": 14,
+  "alto": 12,
+  "filas": [
+    "CC.CCLLLLLLLLL",
+    "CCCCC.CLLLLLLL",
+    ".CCC....CC.LLL",
+    "............LL",
+    "........L....L",
+    "CC......L.CCC.",
+    "CC.........CCC",
+    "CC......L.CCC.",
+    "C.............",
+    "BBBBBBBBBB....",
+    "BBBBBBBBBBBB..",
+    "BBBBBBBBBBBBB."
+  ],
+  "lugares": [
+    { "nombre": "Reichstag", "casilla": [11, 6] },
+    { "nombre": "Ministerio del Interior", "casilla": [2, 0] },
+    { "nombre": "Ópera Kroll", "casilla": [0, 6] },
+    { "nombre": "Tiergarten", "casilla": [5, 10] }
+  ],
+  "jugador": "su",
+  "bandos": [
+    { "id": "su", "nombre": "Unión Soviética", "color": "#9e1b1b" },
+    { "id": "de", "nombre": "Alemania", "color": "#5b6b7c" }
+  ],
+  "objetivo": { "casilla": [11, 6], "turnos": 5 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "su", "casilla": [1, 2] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [2, 2] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [3, 2] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [4, 3] },
+    { "tipo": "tanque", "bando": "su", "casilla": [5, 2] },
+    { "tipo": "artilleria", "bando": "su", "casilla": [0, 2] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [11, 6], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [12, 5], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [11, 5], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [10, 5], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [12, 6], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [13, 6], "defiende": true },
+    { "tipo": "artilleria", "bando": "de", "casilla": [12, 4], "fija": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [10, 6], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [0, 5] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [3, 11], "fija": true }
+  ],
+  "textos": {
+    "inicio": "Toma el Reichstag antes de la noche",
+    "juegas_con": "Juegas con {bando}, la 150.ª División de Fusileros",
+    "objetivo_tarjeta": "Objetivo: tomar el {lugar} en {turnos} turnos",
+    "diario_inicio": "30 de abril de 1945, Berlín. El 28, al anochecer, los soviéticos cruzaron el río Spree por el puente Moltke, y ayer la 150.ª División de Fusileros tomó el Ministerio del Interior, cuarto por cuarto. Ahora solo los separa del Reichstag la Königsplatz: unos 400 metros al descubierto, con un foso de agua. Adentro esperan cerca de 1.000 defensores: marinos, SS y chicos de las Juventudes Hitlerianas.",
+    "victoria": "30 de abril de 1945. Moscú anuncia que a las 22:50 hay una bandera roja sobre el Reichstag, aunque se pelea cuarto por cuarto hasta el 1 de mayo. Unos 300 defensores se rinden, 200 están muertos y 500 heridos en el sótano. El 2 de mayo, a las 6:00, se rinde el general Weidling, que defendía Berlín.",
+    "derrota": "En la historia real, los soviéticos entraron al Reichstag esa misma noche. Esta vez no llegaron. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "A las 10 los soldados llegan al foso, pero el fuego de la torre antiaérea del zoológico los frena." },
+    { "turno": 3, "texto": "Esta tarde, en su búnker de Berlín, Hitler se suicida." },
+    { "turno": 4, "texto": "A las 18:00, tres regimientos atacan el Reichstag detrás de una barrera de artillería." }
+  ]
+}

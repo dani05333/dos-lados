@@ -1,0 +1,70 @@
+{
+  "id": "iwo-jima",
+  "nombre": "Iwo Jima: el monte Suribachi",
+  "fecha": "19 al 23 de febrero de 1945",
+  "fecha_inicio": "1945-02-19",
+  "fecha_fin": "1945-02-23",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 1,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F303", "F304"],
+  "nota": "Mapa esquemático del sur de Iwo Jima (F303). El monte Suribachi, un volcán de 169 metros lleno de búnkeres, se marca como ciudad porque el juego todavía no tiene cerros. El jugador es la 5.ª División de Marines, que desembarcó en las playas del sureste, con el 28.º Regimiento de Marines encargado de aislar el monte. Gana si llega a la cima en cinco días: la cima se tomó el 23 de febrero.",
+  "ancho": 14,
+  "alto": 12,
+  "filas": [
+    "LLLLLLLL......",
+    "LLLLLL..B.B...",
+    "LLLLL....B...L",
+    "LLLL...C....LL",
+    "LLLL......LLLL",
+    "LLL......LLLLL",
+    "LLL.....LLLLLL",
+    "LLL....LLLLLLL",
+    "LLL...LLLLLLLL",
+    "LLLCC.LLLLLLLL",
+    "LLCCCLLLLLLLLL",
+    "LLLCLLLLLLLLLL"
+  ],
+  "lugares": [
+    { "nombre": "Monte Suribachi", "casilla": [3, 10] },
+    { "nombre": "Playas", "casilla": [6, 7] }
+  ],
+  "jugador": "us",
+  "bandos": [
+    { "id": "us", "nombre": "Estados Unidos", "color": "#2f4a86" },
+    { "id": "jp", "nombre": "Japón", "color": "#c8b46a" }
+  ],
+  "objetivo": { "casilla": [3, 10], "turnos": 5 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "us", "casilla": [6, 6] },
+    { "tipo": "infanteria", "bando": "us", "casilla": [7, 6] },
+    { "tipo": "infanteria", "bando": "us", "casilla": [6, 7] },
+    { "tipo": "infanteria", "bando": "us", "casilla": [8, 5] },
+    { "tipo": "tanque", "bando": "us", "casilla": [7, 5] },
+    { "tipo": "barco", "bando": "us", "casilla": [9, 6] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [3, 10], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [4, 9], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [2, 10], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [3, 9], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [5, 9], "defiende": true },
+    { "tipo": "artilleria", "bando": "jp", "casilla": [4, 10], "fija": true },
+    { "tipo": "artilleria", "bando": "jp", "casilla": [7, 3], "fija": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [9, 1] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [5, 3] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [8, 2] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [4, 8], "defiende": true }
+  ],
+  "textos": {
+    "inicio": "Toma el monte Suribachi en 5 días",
+    "juegas_con": "Juegas con {bando}, la 5.ª División de Marines",
+    "objetivo_tarjeta": "Objetivo: tomar el {lugar} en {turnos} días",
+    "diario_inicio": "19 de febrero de 1945. A las 8:59, los primeros marines desembarcan en Iwo Jima, una isla volcánica a unos 1.200 km al sur de Tokio. Estados Unidos quiere sus aeródromos para los cazas P-51 que escoltan a los bombarderos B-29, y como pista de emergencia. Los esperan unos 21.000 japoneses del general Tadamichi Kuribayashi, escondidos en búnkeres y en 18 km de túneles. Al sur, el monte Suribachi domina las playas.",
+    "victoria": "23 de febrero de 1945. Una patrulla de marines al mando de Harold Schrier llega a la cima del Suribachi y levanta una bandera. A primera hora de la tarde ponen otra más grande, y Joe Rosenthal toma su famosa foto. La isla se declara segura recién el 26 de marzo. Mueren 6.821 estadounidenses y unos 18.000 japoneses; solo 216 quedan presos.",
+    "derrota": "En la historia real, los marines llegaron a la cima del Suribachi el 23 de febrero. Esta vez no llegaron. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "El 28.º Regimiento de Marines cruzó la isla por su parte más angosta para dejar aislado el Suribachi." },
+    { "turno": 4, "texto": "Desde el norte de la isla, la artillería japonesa escondida sigue disparando sobre las playas." }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "remagen",
+  "nombre": "El puente de Remagen",
+  "fecha": "7 de marzo de 1945",
+  "fecha_inicio": "1945-03-07",
+  "fecha_fin": "1945-03-07",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 4,
+  "partes_del_dia": ["a las 13:00", "a las 14:00", "a las 15:00", "a las 16:00"],
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F309", "F310"],
+  "nota": "Mapa esquemático del puente Ludendorff, un puente de tren sobre el Rin entre Remagen y Erpel, en Alemania (F310). En la orilla este está el cerro Erpeler Ley, con un túnel de tren, que va como bosque porque el juego no tiene cerros. El jugador es el Comando de Combate B de la 9.ª División Blindada de Estados Unidos. Gana si llega a la orilla este antes de las 16:00, la hora en que los alemanes tenían previsto volar el puente.",
+  "ancho": 14,
+  "alto": 12,
+  "filas": [
+    "..C...LL..BBBB",
+    ".CC...LL..BBBB",
+    "..CC..LL.BBBBB",
+    ".CCC..LL.BBBB.",
+    "..CC..LL.BBB..",
+    "...C.CCCC..B..",
+    "..CC..LL.B....",
+    ".CCC..LL..B...",
+    "..C...LL..B.C.",
+    ".B....LL....C.",
+    "BB....LL......",
+    "BBB...LL......"
+  ],
+  "lugares": [
+    { "nombre": "Puente Ludendorff", "casilla": [8, 5] },
+    { "nombre": "Remagen", "casilla": [1, 7] },
+    { "nombre": "Erpeler Ley", "casilla": [11, 1] },
+    { "nombre": "Rin", "casilla": [6, 10] }
+  ],
+  "jugador": "us",
+  "bandos": [
+    { "id": "us", "nombre": "Estados Unidos", "color": "#2f4a86" },
+    { "id": "de", "nombre": "Alemania", "color": "#5b6b7c" }
+  ],
+  "objetivo": { "casilla": [8, 5], "turnos": 4 },
+  "unidades": [
+    { "tipo": "tanque", "bando": "us", "casilla": [0, 5] },
+    { "tipo": "tanque", "bando": "us", "casilla": [1, 4] },
+    { "tipo": "infanteria", "bando": "us", "casilla": [0, 3] },
+    { "tipo": "infanteria", "bando": "us", "casilla": [1, 6] },
+    { "tipo": "infanteria", "bando": "us", "casilla": [0, 4] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [3, 5] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [8, 5], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [9, 4], "defiende": true },
+    { "tipo": "artilleria", "bando": "de", "casilla": [10, 3], "fija": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [12, 8] }
+  ],
+  "textos": {
+    "inicio": "Cruza el puente de Remagen antes de las 16:00",
+    "juegas_con": "Juegas con {bando}, la 9.ª División Blindada",
+    "objetivo_tarjeta": "Objetivo: tomar el otro lado del {lugar} en {turnos} turnos",
+    "diario_inicio": "7 de marzo de 1945. A las 12:56, exploradores de la 9.ª División Blindada de Estados Unidos llegan a un cerro sobre Remagen y no lo pueden creer: el puente Ludendorff sobre el Rin sigue en pie. Los alemanes volaron todos los demás puentes del río. La compañía del subteniente Karl Timmermann, de 22 años, va hacia el puente con los tanques detrás.",
+    "victoria": "7 de marzo de 1945. El sargento Alexander Drabik es el primer soldado estadounidense en cruzar el Rin, y Timmermann, el primer oficial. Hitler se entera al día siguiente y ordena destruir el puente a cualquier costo. Para la noche del 8 de marzo ya cruzaron más de 8.000 soldados. El 17 de marzo, a las 15:00, el puente se derrumba y mueren 33 ingenieros estadounidenses.",
+    "derrota": "En la historia real, la compañía de Timmermann cruzó el puente de Remagen esa misma tarde. Esta vez no llegaron. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "Hacia las 14:20 los tanques entran en Remagen, detrás de la infantería." },
+    { "turno": 4, "texto": "Los alemanes hacen estallar la carga de un pilar del puente, pero el explosivo es débil y el puente sigue en pie." }
+  ]
+}

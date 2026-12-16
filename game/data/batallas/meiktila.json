@@ -1,0 +1,69 @@
+{
+  "id": "meiktila",
+  "nombre": "La toma de Meiktila",
+  "fecha": "28 de febrero al 3 de marzo de 1945",
+  "fecha_inicio": "1945-02-28",
+  "fecha_fin": "1945-03-03",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 1,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F306", "F307"],
+  "nota": "Mapa esquemático de Meiktila, en el centro de Birmania (F306), con sus lagos al norte y al sur del pueblo, que angostan el frente del atacante. El jugador es la 17.ª División india del general de división David Tennant Cowan, con tanques de la 255.ª Brigada de Tanques india, del XIV Ejército de William Slim. Defienden unos 4.000 japoneses. Gana si toma el pueblo en cuatro días: cayó en menos de cuatro.",
+  "ancho": 14,
+  "alto": 12,
+  "filas": [
+    "..B...LLLL....",
+    ".B...LLLLLL...",
+    "....LLLLLLL..B",
+    "B.....CCC.....",
+    "...C.CCCCC....",
+    "......CCCC.C..",
+    "..B..LLLLLL...",
+    ".....LLLLLL.B.",
+    "B.....LLLL....",
+    "..B..........B",
+    "....B.........",
+    "B......B......"
+  ],
+  "lugares": [
+    { "nombre": "Meiktila", "casilla": [7, 4] },
+    { "nombre": "Lago Meiktila", "casilla": [7, 7] }
+  ],
+  "jugador": "gb",
+  "bandos": [
+    { "id": "gb", "nombre": "Reino Unido e India", "color": "#a8323e" },
+    { "id": "jp", "nombre": "Japón", "color": "#c8b46a" }
+  ],
+  "objetivo": { "casilla": [7, 4], "turnos": 4 },
+  "unidades": [
+    { "tipo": "tanque", "bando": "gb", "casilla": [1, 4] },
+    { "tipo": "tanque", "bando": "gb", "casilla": [1, 5] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [0, 3] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [2, 5] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [12, 3] },
+    { "tipo": "artilleria", "bando": "gb", "casilla": [0, 5] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [7, 4], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [6, 3], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [8, 5], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [9, 4], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [5, 4], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [7, 3], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [6, 5], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [8, 4], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [6, 4], "defiende": true },
+    { "tipo": "artilleria", "bando": "jp", "casilla": [8, 3], "fija": true }
+  ],
+  "textos": {
+    "inicio": "Toma Meiktila en 4 días",
+    "juegas_con": "Juegas con {bando}, la 17.ª División india",
+    "objetivo_tarjeta": "Objetivo: tomar {lugar} en {turnos} días",
+    "diario_inicio": "28 de febrero de 1945, Birmania. El XIV Ejército de William Slim avanza hacia el centro del país. La 17.ª División india del general David «Punch» Cowan, unos 15.000 hombres con cerca de 100 tanques, salió el 20 de febrero de la cabeza de puente de Nyaungu y hoy ataca Meiktila desde todos los lados, con artillería y aviones. Adentro hay unos 4.000 japoneses.",
+    "victoria": "Meiktila cae en menos de cuatro días. Desde el 12 de marzo, los japoneses contraatacan los aeródromos del pueblo, y el 22 de marzo lanzan un gran ataque que fracasa. En Mandalay, el 21 de marzo, abandonan el fuerte Dufferin justo antes del asalto. En todo el centro de Birmania mueren 2.307 aliados y 6.513 japoneses.",
+    "derrota": "En la historia real, la 17.ª División india tomó Meiktila en menos de cuatro días. Esta vez no llegaron. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "Los lagos al norte y al sur del pueblo obligan a atacar por frentes angostos." },
+    { "turno": 3, "texto": "Los japoneses defienden casa por casa." }
+  ]
+}
