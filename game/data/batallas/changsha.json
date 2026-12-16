@@ -1,0 +1,69 @@
+{
+  "id": "changsha",
+  "nombre": "La tercera batalla de Changsha",
+  "fecha": "1 al 4 de enero de 1942",
+  "fecha_inicio": "1942-01-01",
+  "fecha_fin": "1942-01-04",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 1,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F334", "F341"],
+  "nota": "Mapa esquemático de Changsha, capital de Hunan, a orillas del río Xiang, que corre hacia el norte (F341); la ciudad está en la orilla este. La defiende el 10.º Cuerpo de Li Yutang. Atacan la 3.ª División japonesa por el sudeste y la 6.ª por el norte, del XI Ejército de Korechika Anami. Las demás tropas de Xue Yue llegan desde afuera para cerrar el cerco. El jugador gana si no le quitan Changsha hasta el 4 de enero, cuando los japoneses empezaron a retirarse.",
+  "ancho": 14,
+  "alto": 12,
+  "filas": [
+    "LR.B.....BB.BB",
+    "LR........B.BB",
+    "LR....C......B",
+    "LR...CCC....B.",
+    "LR..CCCCC.....",
+    "LR..CCCCC..B..",
+    "LR..CCCCC.....",
+    "LR...CCC....B.",
+    "LR....C.....BB",
+    "LR.........BBB",
+    "LR..B....B..BB",
+    "LR.BB...BB...B"
+  ],
+  "lugares": [
+    { "nombre": "Changsha", "casilla": [6, 5] },
+    { "nombre": "Puerta de Liuyang", "casilla": [9, 7] },
+    { "nombre": "Río Xiang", "casilla": [1, 9] }
+  ],
+  "jugador": "cn",
+  "bandos": [
+    { "id": "cn", "nombre": "China", "color": "#1f3f8c" },
+    { "id": "jp", "nombre": "Japón", "color": "#c8b46a" }
+  ],
+  "objetivo": { "tipo": "resistir", "casilla": [6, 5], "turnos": 4 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "cn", "casilla": [6, 5] },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [5, 4] },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [7, 4] },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [6, 3] },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [7, 3] },
+    { "tipo": "artilleria", "bando": "cn", "casilla": [5, 3] },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [13, 1], "llega": 4 },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [13, 11], "llega": 4 },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [5, 0] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [8, 0] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [12, 7] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [12, 9] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [10, 11] },
+    { "tipo": "artilleria", "bando": "jp", "casilla": [11, 10] }
+  ],
+  "textos": {
+    "inicio": "Resiste en Changsha hasta el 4 de enero",
+    "juegas_con": "Juegas con {bando}, el 10.º Cuerpo de Li Yutang",
+    "objetivo_tarjeta": "Objetivo: que no tomen {lugar} en {turnos} días",
+    "diario_inicio": "1 de enero de 1942, Hunan. El 24 de diciembre, el XI Ejército japonés de Korechika Anami lanzó una ofensiva. El 29 de diciembre, Anami creyó que Changsha estaba mal defendida y decidió tomarla, contra las órdenes del Cuartel General Imperial. Hoy la 3.ª División ataca los altos de Shiziling: en la «loma del cementerio», la posición cambia de manos 11 veces en menos de 72 horas. En la ciudad espera el 10.º Cuerpo de Li Yutang, y afuera las tropas de Xue Yue, el «Tigre de Changsha».",
+    "victoria": "4 de enero de 1942. La 3.ª División japonesa entra en el sudeste de la ciudad, pero no avanza más. Los chinos le cortaron los suministros, y a algunos soldados les quedan de 10 a 15 balas. Los japoneses se retiran perseguidos por unas 20 divisiones chinas. Es la tercera vez que Changsha resiste, y el único lugar donde Japón es derrotado a comienzos de 1942. El 24 de enero, Xue Yue y Li Yutang reciben la Orden del Cielo Azul y el Sol Blanco.",
+    "derrota": "En la historia real, el 10.º Cuerpo aguantó en Changsha hasta que los japoneses se retiraron. Esta vez cayó. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "2 de enero: la artillería china golpea a la 3.ª División japonesa. Se pelea en las murallas." },
+    { "turno": 3, "texto": "3 de enero: la 6.ª División ataca por el norte y la 3.ª en la puerta de Liuyang. A las 17:00 el estado mayor de Anami le pide retirarse; al principio se niega." },
+    { "turno": 4, "texto": "4 de enero: el XI Ejército dice ocupar los puntos importantes de la ciudad, pero las tropas de Xue Yue lo están rodeando." }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "kunlun",
+  "nombre": "La batalla del paso de Kunlun",
+  "fecha": "18 al 31 de diciembre de 1939",
+  "fecha_inicio": "1939-12-18",
+  "fecha_fin": "1939-12-31",
+  "dias_por_turno": 2,
+  "turnos_por_dia": 1,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F329", "F330", "F331", "F332"],
+  "nota": "Mapa esquemático del paso de Kunlun, a 59 km al noreste de Nanning, en Guangxi, a unos 300 metros de altura y rodeado de montañas (F332), que van como bosque. Los japoneses tomaron Nanning en noviembre de 1939 para cortar el camino por el que llegaban armas a China desde la Indochina francesa. El jugador es China: el 5.º Cuerpo de Du Yuming, la única unidad china con tanques. La Nueva 22.ª División de Qiu Qingquan corta a los japoneses por detrás. Un turno = dos días, desde el 18 de diciembre.",
+  "ancho": 14,
+  "alto": 12,
+  "filas": [
+    "BB....B....BBB",
+    "BBB.......BBBB",
+    "BBBB......BBBB",
+    "BBBBB.CC.BBBBB",
+    "BBBBBBCCBBBBBB",
+    "BBBBBBCCBBBBBB",
+    "BBBBB...BBBBBB",
+    "BBBB...BBBBBBB",
+    "BBB...BBBBBBBB",
+    "BB...BBB..BBBB",
+    "B...BBB....BBB",
+    "...BBBB.....BB"
+  ],
+  "lugares": [
+    { "nombre": "Paso de Kunlun", "casilla": [6, 5] },
+    { "nombre": "hacia Binyang", "casilla": [3, 0] },
+    { "nombre": "hacia Nanning", "casilla": [1, 11] }
+  ],
+  "jugador": "cn",
+  "bandos": [
+    { "id": "cn", "nombre": "China", "color": "#1f3f8c" },
+    { "id": "jp", "nombre": "Japón", "color": "#c8b46a" }
+  ],
+  "objetivo": { "casilla": [6, 5], "turnos": 7 },
+  "unidades": [
+    { "tipo": "tanque", "bando": "cn", "casilla": [6, 1] },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [5, 2] },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [7, 2] },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [10, 0] },
+    { "tipo": "artilleria", "bando": "cn", "casilla": [7, 0] },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [9, 10] },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [10, 10] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [6, 5], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [7, 4], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [6, 4], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [6, 3], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [7, 3], "defiende": true },
+    { "tipo": "artilleria", "bando": "jp", "casilla": [5, 3], "fija": true },
+    { "tipo": "artilleria", "bando": "jp", "casilla": [8, 3], "fija": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [4, 8] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [2, 10], "llega": 3 }
+  ],
+  "textos": {
+    "inicio": "Toma el paso de Kunlun en 14 días",
+    "juegas_con": "Juegas con {bando}, el 5.º Cuerpo de Du Yuming",
+    "objetivo_tarjeta": "Objetivo: tomar el {lugar} en {turnos} turnos",
+    "diario_inicio": "18 de diciembre de 1939, Guangxi, al sur de China. Los japoneses tomaron Nanning en noviembre y luego el paso de Kunlun, para cortar el camino por el que llegan armas desde la Indochina francesa. Lo defiende la 21.ª Brigada de la 5.ª División, del general Masao Nakamura. Bai Chongxi pidió refuerzos, y Chiang Kai-shek mandó desde Hunan al 5.º Cuerpo de Du Yuming, la mejor unidad china y la única con tanques: tanques soviéticos T-26 y tanquetas italianas CV-35.",
+    "victoria": "31 de diciembre de 1939. China declara la victoria en el paso de Kunlun. Los japoneses que quedaron atrapados en la zona no se rinden hasta mediados de enero. El 5.º Cuerpo pierde 123 oficiales y 5.560 soldados; según Japón, su 21.º Regimiento y las tropas agregadas tuvieron 376 muertos. Los japoneses no logran cortar el camino de Indochina.",
+    "derrota": "En la historia real, el 5.º Cuerpo tomó el paso de Kunlun. Esta vez no pudo. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 4, "texto": "25 de diciembre: muere el general Masao Nakamura, jefe de la 21.ª Brigada, que quedó destrozada por el ataque de la Nueva 22.ª División por detrás." },
+    { "turno": 5, "texto": "27 de diciembre: el combate en el paso llega a su punto más duro. El piloto chino Wei Yiqing muere derribado sobre el campo de batalla." }
+  ]
+}

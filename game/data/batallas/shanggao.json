@@ -1,0 +1,66 @@
+{
+  "id": "shanggao",
+  "nombre": "La batalla de Shanggao",
+  "fecha": "15 al 24 de marzo de 1941",
+  "fecha_inicio": "1941-03-15",
+  "fecha_fin": "1941-03-24",
+  "dias_por_turno": 2,
+  "turnos_por_dia": 1,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F333", "F339"],
+  "nota": "Mapa esquemático de Shanggao, en el noroeste de la provincia de Jiangxi (F343). Después de perder su base el 15 de marzo, los chinos cavaron tres líneas de defensa; las lomas van como bosque. El jugador es China: el 19.º Grupo de Ejércitos de Luo Zhuoying, con el 74.º Cuerpo de Wang Yaowu. Ataca el XI Ejército japonés de Korechika Anami. Gana si no le quitan Shanggao hasta el 24 de marzo, cuando fracasó el último gran ataque. Un turno = dos días.",
+  "ancho": 14,
+  "alto": 12,
+  "filas": [
+    "BBB...BB...BBB",
+    "BB...B.......B",
+    "B..B......B...",
+    "..BB...B......",
+    "BB...C.....B..",
+    "B...CCC.B.....",
+    ".B...C...B....",
+    "BB....B.......",
+    "B..B.....B....",
+    "BB...BB....B..",
+    "BBB.....BB....",
+    "BBBB..BBB....B"
+  ],
+  "lugares": [
+    { "nombre": "Shanggao", "casilla": [5, 5] },
+    { "nombre": "hacia Gao'an", "casilla": [12, 0] }
+  ],
+  "jugador": "cn",
+  "bandos": [
+    { "id": "cn", "nombre": "China", "color": "#1f3f8c" },
+    { "id": "jp", "nombre": "Japón", "color": "#c8b46a" }
+  ],
+  "objetivo": { "tipo": "resistir", "casilla": [5, 5], "turnos": 5 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "cn", "casilla": [5, 5] },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [6, 4] },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [6, 6] },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [8, 3] },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [8, 7] },
+    { "tipo": "artilleria", "bando": "cn", "casilla": [4, 5] },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [0, 9], "llega": 3 },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [13, 3] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [13, 6] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [12, 9] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [11, 1], "llega": 3 },
+    { "tipo": "tanque", "bando": "jp", "casilla": [12, 5] },
+    { "tipo": "artilleria", "bando": "jp", "casilla": [13, 8] }
+  ],
+  "textos": {
+    "inicio": "Resiste en Shanggao hasta el 24 de marzo",
+    "objetivo_tarjeta": "Objetivo: que no tomen {lugar} en {turnos} turnos",
+    "diario_inicio": "15 de marzo de 1941, Jiangxi. Ayer el XI Ejército japonés de Korechika Anami atacó el cuartel del 19.º Grupo de Ejércitos de Luo Zhuoying, y hoy lo tomó. Pero los aviones chinos destruyeron la comida y las municiones de reserva de los japoneses, y los chinos cavan tres líneas de defensa alrededor de Shanggao, con el 74.º Cuerpo de Wang Yaowu, uno de los mejores del ejército chino.",
+    "victoria": "24 de marzo de 1941. El ataque total japonés, con aviones, tanques e infantería, choca con las líneas chinas y es rechazado. El 1 de abril los japoneses empiezan a retirarse y dejan atrás armas y heridos. En mayo, el 19.º Grupo de Ejércitos recuerda a sus 9.682 muertos, y en junio el 74.º Cuerpo recibe la bandera del Tigre Volador.",
+    "derrota": "En la historia real, las líneas chinas aguantaron en Shanggao. Esta vez cayeron. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "Detrás de una cortina de humo, los japoneses rompen la primera línea china en combate cuerpo a cuerpo." },
+    { "turno": 4, "texto": "22 de marzo: tras un ataque aéreo avanzan tanques y autos blindados japoneses; los chinos destruyen cerca de la mitad. Después llega un ataque con gas venenoso, pero los chinos ya se pasaron a la tercera línea." },
+    { "turno": 5, "texto": "24 de marzo: ataque total japonés con aviones, tanques e infantería." }
+  ]
+}

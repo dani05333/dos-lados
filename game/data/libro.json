@@ -604,6 +604,54 @@
       "oficios": "Industria liviana, madera y alimentos en los años 30.",
       "fuentes": ["F323"],
       "verificado": true
+    },
+    {
+      "id": "de-an",
+      "batalla": "wanjialing",
+      "nombre": "De'an",
+      "pais": "cn",
+      "historia": "Condado del norte de la provincia de Jiangxi, que hoy depende de la ciudad de Jiujiang. La zona de Wanjialing está al norte de De'an y al sur de Jiujiang, junto al ferrocarril de Jiujiang a Nanchang, y la batalla llegó hasta las faldas del monte Lu.",
+      "poblacion": "Sin cifra de la época verificada.",
+      "idioma": "Sin dato verificado.",
+      "oficios": "Sin dato verificado de la época.",
+      "fuentes": ["F344", "F328"],
+      "verificado": true
+    },
+    {
+      "id": "nanning",
+      "batalla": "kunlun",
+      "nombre": "Nanning",
+      "pais": "cn",
+      "historia": "Ciudad del sur de China, en Guangxi, en tierras que fueron de los pueblos baiyue. Desde el año 318 fue cabecera de un condado; en 632 pasó a llamarse Yongzhou, y de ahí viene su nombre corto, Yong. Desde 1318 se llama Nanning, «el Sur pacificado». En 1076 resistió 42 días el sitio de un ejército vietnamita antes de caer. Con los Ming fue el centro del comercio de los ríos Zuo y You, y le decían «la pequeña Nankín». Los japoneses la tomaron en noviembre de 1939.",
+      "poblacion": "Sin cifra de la época verificada.",
+      "idioma": "Chino; en la zona viven también los zhuang.",
+      "oficios": "El comercio.",
+      "fuentes": ["F342", "F329"],
+      "verificado": true
+    },
+    {
+      "id": "shanggao",
+      "batalla": "shanggao",
+      "nombre": "Shanggao",
+      "pais": "cn",
+      "historia": "Condado del noroeste de la provincia de Jiangxi, que hoy depende de la ciudad de Yichun. En marzo de 1941 los chinos ganaron ahí una victoria decisiva y se quedaron con muchas armas y provisiones japonesas.",
+      "poblacion": "Sin cifra de la época verificada.",
+      "idioma": "Sin dato verificado.",
+      "oficios": "Sin dato verificado de la época.",
+      "fuentes": ["F343", "F333"],
+      "verificado": true
+    },
+    {
+      "id": "changsha",
+      "batalla": "changsha",
+      "nombre": "Changsha",
+      "pais": "cn",
+      "historia": "Capital de la provincia de Hunan, a orillas del río Xiang, que la cruza hacia el norte. Los Qin crearon ahí la comandancia de Changsha y los Han, el reino de Changsha. La Academia Yuelu se fundó en 976. Con los Qing fue un gran mercado de arroz y té, y se abrió al comercio extranjero en 1904. En 1938 quedó casi destruida por un incendio que ordenaron los propios mandos chinos por miedo a que la tomaran los japoneses.",
+      "poblacion": "Sin cifra de la época verificada.",
+      "idioma": "El dialecto de Changsha, una variedad del chino xiang.",
+      "oficios": "Sobre todo el comercio. Antes de 1937 tenía poca industria: pequeñas fábricas de tejidos de algodón, vidrio y metales, y artesanía.",
+      "fuentes": ["F341"],
+      "verificado": true
     }
   ],
   "personas": [
@@ -1319,6 +1367,54 @@
       "cargo": "Coronel general, 1.er Ejército de la Bandera Roja",
       "texto": "Nació en 1903 en Akinino, un pueblo de Siberia, en una familia campesina, y solo hizo tres años de escuela. Con 16 años se unió a los partisanos. En 1941, su división peleó en la defensa de Moscú y pasó a ser de la Guardia. En 1944 mandó el 43.º Ejército en la Operación Bagration y en Königsberg. En Manchuria tomó Mudanjiang y Harbin. Fue dos veces Héroe de la Unión Soviética y murió en Moscú en 1990.",
       "fuentes": ["F324", "F321"],
+      "verificado": true
+    },
+    {
+      "id": "xue-yue",
+      "fecha": "1938-10-07",
+      "batalla": "wanjialing",
+      "nombre": "Xue Yue",
+      "pais": "cn",
+      "rol": "militar",
+      "cargo": "General, al mando de la 9.ª Zona Militar",
+      "texto": "Nació en 1896 en Shaoguan, Guangdong. En Wanjialing casi destruyó a la 106.ª División japonesa. Después ganó tres batallas por Changsha, en 1939, 1941 y 1942. Le decían el «Tigre de Changsha», y el aviador estadounidense Claire Chennault lo llamó el «Patton de Asia». Murió en Taiwán en 1998, con 101 años.",
+      "fuentes": ["F337", "F328"],
+      "verificado": true
+    },
+    {
+      "id": "du-yuming",
+      "fecha": "1939-12-18",
+      "batalla": "kunlun",
+      "nombre": "Du Yuming",
+      "pais": "cn",
+      "rol": "militar",
+      "cargo": "Teniente general, 5.º Cuerpo",
+      "texto": "Nació en 1904 en Mizhi, en la región de Yulin. Mandó el 5.º Cuerpo, la única unidad china con tanques, en la primera batalla de Changsha y en el sur de Guangxi. En 1942 llevó a su ejército a Birmania, y la retirada hacia China que ordenó costó unos 50.000 soldados. En 1949, tras la batalla de Huaihai, cayó preso de los comunistas y estuvo preso en Pekín hasta 1959. Murió en Pekín en 1981.",
+      "fuentes": ["F338", "F329"],
+      "verificado": true
+    },
+    {
+      "id": "wang-yaowu",
+      "fecha": "1941-03-15",
+      "batalla": "shanggao",
+      "nombre": "Wang Yaowu",
+      "pais": "cn",
+      "rol": "militar",
+      "cargo": "General, 74.º Cuerpo",
+      "texto": "Nació en 1904 en Tai'an, Shandong. Tomó el mando del 74.º Cuerpo después de la primera batalla de Changsha, en 1939, y lo hizo una de las mejores unidades del ejército chino. Por Shanggao recibió la Orden del Cielo Azul y el Sol Blanco el 4 de junio de 1941. Murió en Pekín en 1968.",
+      "fuentes": ["F339", "F333"],
+      "verificado": true
+    },
+    {
+      "id": "li-yutang",
+      "fecha": "1942-01-01",
+      "batalla": "changsha",
+      "nombre": "Li Yutang",
+      "pais": "cn",
+      "rol": "militar",
+      "cargo": "Jefe del 10.º Cuerpo",
+      "texto": "Nació en 1899 en Shandong. En 1937 mandó la 3.ª División en la batalla de Shanghái. En la tercera batalla de Changsha defendió la ciudad con el 10.º Cuerpo, y el 24 de enero de 1942 recibió la Orden del Cielo Azul y el Sol Blanco. En 1945 peleó en la campaña de Zhijiang, en el oeste de Hunan. Murió en Taipéi en 1951.",
+      "fuentes": ["F340", "F334"],
       "verificado": true
     }
   ]
