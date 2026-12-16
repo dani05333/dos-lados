@@ -1,0 +1,75 @@
+{
+  "id": "el-alamein",
+  "nombre": "Segunda batalla de El Alamein",
+  "fecha": "23 de octubre al 4 de noviembre de 1942",
+  "fecha_inicio": "1942-10-23",
+  "fecha_fin": "1942-11-04",
+  "dias_por_turno": 2,
+  "turnos_por_dia": 1,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F250"],
+  "nota": "Mapa esquemático del desierto al oeste de El Alamein, en Egipto (F250): el mar arriba, la línea del Eje con sus posiciones (C) y, atrás, Tel el Aqqaqir, la base de la defensa. El juego todavía no tiene desierto ni minas, así que el suelo es llano y los campos minados no están. El jugador es el 8.º Ejército británico del general Bernard Montgomery, con soldados de todo el imperio. Gana si toma Tel el Aqqaqir en siete turnos de dos días, hasta el 4 de noviembre. Defiende el Panzerarmee Afrika de Erwin Rommel, con alemanes e italianos. Los aliados tenían unos 195.000 hombres y 1.029 tanques, y el Eje unos 116.000 y 547 tanques.",
+  "ancho": 16,
+  "alto": 12,
+  "filas": [
+    "LLLLLLLLLLLLLLLL",
+    "C..LLLLLLLLLLLLL",
+    "................",
+    "................",
+    "........C.......",
+    "............C...",
+    "......C..C......",
+    "................",
+    "..........C.....",
+    "................",
+    "................",
+    "................"
+  ],
+  "lugares": [
+    { "nombre": "El Alamein", "casilla": [0, 1] },
+    { "nombre": "Riñón", "casilla": [6, 6] },
+    { "nombre": "Tel el Aqqaqir", "casilla": [12, 5] }
+  ],
+  "jugador": "gb",
+  "bandos": [
+    { "id": "gb", "nombre": "Reino Unido", "color": "#a8323e" },
+    { "id": "de", "nombre": "Alemania e Italia", "color": "#5b6b7c" }
+  ],
+  "objetivo": { "casilla": [12, 5], "turnos": 7 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "gb", "casilla": [2, 4] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [2, 6] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [3, 8] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [1, 7] },
+    { "tipo": "tanque", "bando": "gb", "casilla": [3, 5] },
+    { "tipo": "tanque", "bando": "gb", "casilla": [4, 6] },
+    { "tipo": "tanque", "bando": "gb", "casilla": [3, 3] },
+    { "tipo": "tanque", "bando": "gb", "casilla": [4, 8] },
+    { "tipo": "artilleria", "bando": "gb", "casilla": [1, 5] },
+    { "tipo": "artilleria", "bando": "gb", "casilla": [1, 3] },
+    { "tipo": "artilleria", "bando": "gb", "casilla": [2, 9] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [12, 5], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [8, 4], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [9, 6], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [10, 8], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [6, 6], "defiende": true },
+    { "tipo": "tanque", "bando": "de", "casilla": [13, 4] },
+    { "tipo": "tanque", "bando": "de", "casilla": [13, 7] },
+    { "tipo": "tanque", "bando": "de", "casilla": [14, 6] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [14, 5] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [11, 7] }
+  ],
+  "textos": {
+    "inicio": "Rompe la línea y toma Tel el Aqqaqir en 7 turnos",
+    "juegas_con": "Juegas con {bando}, el 8.º Ejército de Montgomery",
+    "diario_inicio": "23 de octubre de 1942. En El Alamein, a 106 km de Alejandría, en Egipto, el 8.º Ejército británico del general Bernard Montgomery ataca la línea de Rommel. A las 21:40 empiezan a disparar unos 1.000 cañones a la vez. Antes, los británicos escondieron su ataque con tanques de mentira y un oleoducto falso.",
+    "victoria": "4 de noviembre de 1942. Sin combustible y con muy pocos tanques, Rommel ordena la retirada, aunque Hitler no le dio permiso. Churchill dice: «Esto no es el fin. Ni siquiera es el principio del fin. Pero es, quizás, el fin del principio».",
+    "derrota": "En la historia real, el 8.º Ejército rompió la línea del Eje y Rommel se retiró el 4 de noviembre. Esta vez no la rompió. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "El 24 de octubre muere el general Georg Stumme, que mandaba las tropas del Eje en la batalla." },
+    { "turno": 3, "texto": "Los campos minados frenan a los tanques. La pelea más dura es alrededor de un punto que los británicos llaman el «Riñón»." },
+    { "turno": 6, "texto": "2 de noviembre: empieza la Operación Supercharge, el ataque final hacia Tel el Aqqaqir." }
+  ]
+}

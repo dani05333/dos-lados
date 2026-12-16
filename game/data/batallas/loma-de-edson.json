@@ -1,0 +1,68 @@
+{
+  "id": "loma-de-edson",
+  "nombre": "La loma de Edson",
+  "fecha": "12 al 14 de septiembre de 1942",
+  "fecha_inicio": "1942-09-12",
+  "fecha_fin": "1942-09-14",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 3,
+  "partes_del_dia": ["al anochecer", "a medianoche", "de madrugada"],
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F244", "F245", "F246"],
+  "nota": "Mapa esquemático de la loma al sur del campo Henderson, en Guadalcanal (F244): una loma angosta de pasto, de unos 1.000 m, paralela al río Lunga y rodeada de selva espesa (B). El juego no tiene cerros, así que la loma es llano. El jugador es Estados Unidos: unos 840 infantes de marina del 1.er Batallón de Asalto y del 1.er Batallón de Paracaidistas, al mando del teniente coronel Merritt Edson, y los obuses de 105 mm del 11.º de Marines. Gana si en seis turnos, en dos noches, los japoneses no llegan al campo de aviación. Ataca la 35.ª Brigada del general Kiyotake Kawaguchi: unos 3.000 soldados en el ataque a la loma.",
+  "ancho": 14,
+  "alto": 12,
+  "filas": [
+    "BRB..........B",
+    "BRB.........BB",
+    "BRBBB.....BBBB",
+    "BRBBBB...BBBBB",
+    "BRBBBB...BBBBB",
+    "BRBBBB...BBBBB",
+    "BRBBBB...BBBBB",
+    "BRBBBBB..BBBBB",
+    "BRBBBBB..BBBBB",
+    "BRBBBB...BBBBB",
+    "BRBBBBBBBBBBBB",
+    "BRBBBBBBBBBBBB"
+  ],
+  "lugares": [
+    { "nombre": "Campo Henderson", "casilla": [7, 1] },
+    { "nombre": "La loma", "casilla": [8, 5] },
+    { "nombre": "Río Lunga", "casilla": [1, 3] }
+  ],
+  "jugador": "us",
+  "bandos": [
+    { "id": "us", "nombre": "Estados Unidos", "color": "#2f4a86" },
+    { "id": "jp", "nombre": "Japón", "color": "#c8b46a" }
+  ],
+  "objetivo": { "tipo": "resistir", "casilla": [7, 1], "turnos": 6 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "us", "casilla": [7, 4] },
+    { "tipo": "infanteria", "bando": "us", "casilla": [7, 7] },
+    { "tipo": "infanteria", "bando": "us", "casilla": [6, 4] },
+    { "tipo": "infanteria", "bando": "us", "casilla": [5, 3] },
+    { "tipo": "artilleria", "bando": "us", "casilla": [6, 1], "fija": true },
+    { "tipo": "artilleria", "bando": "us", "casilla": [10, 2], "fija": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [6, 10] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [8, 11] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [4, 9] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [10, 9] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [3, 11] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [7, 11], "llega": 3 }
+  ],
+  "textos": {
+    "inicio": "Resiste 6 turnos: que no lleguen al campo Henderson",
+    "juegas_con": "Juegas con {bando}, los marines de Edson",
+    "objetivo_tarjeta": "Objetivo: que no lleguen al {lugar} en {turnos} turnos",
+    "diario_inicio": "12 de septiembre de 1942. El 7 de agosto los marines de Estados Unidos desembarcaron en Guadalcanal, en las islas Salomón, y tomaron un aeródromo japonés, que llamaron campo Henderson. Ahora Japón quiere recuperarlo. Al sur de la pista, en una loma de pasto rodeada de selva, esperan los marines del teniente coronel Merritt Edson.",
+    "victoria": "14 de septiembre de 1942. Los marines aguantan dos noches en la loma, con ayuda de los obuses del 11.º de Marines. Murieron o desaparecieron entre 104 y 111 marines; alrededor de la loma contaron unos 500 japoneses muertos. Fue lo más cerca que estuvo Japón de ganar en Guadalcanal, y desde entonces el lugar se llama la loma de Edson.",
+    "derrota": "En la historia real, los marines de Edson aguantaron en la loma y los japoneses no llegaron al campo Henderson. Esta vez llegaron. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "En la selva, los japoneses avanzan de noche junto al río Lunga." },
+    { "turno": 4, "texto": "Segunda noche. A Edson sus hombres lo llaman «Red Mike»." },
+    { "turno": 5, "texto": "Los obuses de 105 mm del 11.º de Marines disparan directo sobre la loma." }
+  ]
+}

@@ -222,6 +222,12 @@ func _armar_mapa() -> void:
 			_mapa.agregar_marcador(b.get("id", ""), b.get("lugar", [0, 0]), b.get("rotulo", ""), b.get("rotulo_a_la_izquierda", false))
 	_estados = Campana.estados(_ids_campana(), Juego.mejores)
 	_mapa.poner_estados(_estados)
+	# Que se vea la batalla que toca, aunque quede lejos del centro del frente.
+	for b: Dictionary in Contenido.campana():
+		var lugar: Array = b.get("lugar", [])
+		if _estados.get(b.get("id", ""), "") == "actual" and lugar.size() == 2 and Contenido.batalla_en_frente(b, _frente):
+			_mapa.mostrar_al_inicio(lugar[1], lugar[0])
+			break
 	_mapa.batalla_elegida.connect(_elegir_batalla)
 	_mapa.foto_mostrada.connect(_poner_fecha_del_mapa)
 	if Contenido.frente(_frente).get("ejercitos", false):

@@ -1,0 +1,70 @@
+{
+  "id": "urano",
+  "nombre": "El puente de Kalach",
+  "fecha": "19 al 22 de noviembre de 1942",
+  "fecha_inicio": "1942-11-19",
+  "fecha_fin": "1942-11-22",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 1,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F252", "F249"],
+  "nota": "Mapa esquemático de la estepa al oeste de Stalingrado (F252, F249): el río Don, con el puente de Kalach, y el pueblo en la otra orilla, a 72 km de Stalingrado. El juego no tiene nieve. El jugador es la Unión Soviética: tanques y tropas del Frente del Sudoeste, entre ellos el 26.º Cuerpo de Tanques. Gana si toma el puente de Kalach en cuatro días, del 19 al 22 de noviembre. Defienden el 3.er Ejército rumano y tropas alemanas.",
+  "ancho": 16,
+  "alto": 12,
+  "filas": [
+    "...........R....",
+    "...........R....",
+    "..B........R....",
+    "...........R.B..",
+    "....B......R....",
+    "...........R....",
+    "...........C.C..",
+    "...........R....",
+    "......B....R....",
+    "...........R....",
+    "...........R..B.",
+    "...........R...."
+  ],
+  "lugares": [
+    { "nombre": "Puente de Kalach", "casilla": [11, 6] },
+    { "nombre": "Kalach", "casilla": [13, 6] },
+    { "nombre": "Hacia Stalingrado", "casilla": [14, 10] }
+  ],
+  "jugador": "su",
+  "bandos": [
+    { "id": "su", "nombre": "Unión Soviética", "color": "#9e1b1b" },
+    { "id": "de", "nombre": "Rumania y Alemania", "color": "#5b6b7c" }
+  ],
+  "objetivo": { "casilla": [11, 6], "turnos": 4 },
+  "unidades": [
+    { "tipo": "tanque", "bando": "su", "casilla": [2, 0] },
+    { "tipo": "tanque", "bando": "su", "casilla": [4, 1] },
+    { "tipo": "tanque", "bando": "su", "casilla": [3, 2] },
+    { "tipo": "tanque", "bando": "su", "casilla": [1, 1] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [0, 3] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [5, 0] },
+    { "tipo": "artilleria", "bando": "su", "casilla": [1, 0] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [4, 4] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [6, 3] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [3, 5] },
+    { "tipo": "tanque", "bando": "de", "casilla": [8, 5] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [11, 6], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [13, 6], "defiende": true },
+    { "tipo": "artilleria", "bando": "de", "casilla": [14, 5] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [9, 2] },
+    { "tipo": "tanque", "bando": "de", "casilla": [9, 4] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [10, 5], "defiende": true }
+  ],
+  "textos": {
+    "inicio": "Toma el puente de Kalach en 4 turnos",
+    "juegas_con": "Juegas con {bando}, en la Operación Urano",
+    "diario_inicio": "19 de noviembre de 1942. En Stalingrado, el 6.º Ejército alemán sigue peleando por las ruinas, y a sus lados lo cuidan ejércitos rumanos. Hoy empieza la Operación Urano: desde el norte y desde el sur, los soviéticos atacan a los ejércitos rumanos 3.º y 4.º para rodear la ciudad.",
+    "victoria": "22 de noviembre de 1942. El 26.º Cuerpo de Tanques toma el puente de Kalach sobre el Don. Al día siguiente, el 23, las puntas de los dos ataques se encuentran cerca de Sovetski: entre 250.000 y 300.000 soldados del Eje, con el 6.º Ejército alemán, quedan rodeados en Stalingrado.",
+    "derrota": "En la historia real, los tanques soviéticos tomaron el puente de Kalach el 22 de noviembre y rodearon Stalingrado al día siguiente. Esta vez no llegaron. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "Los ejércitos rumanos 3.º y 4.º se desarman bajo el ataque." },
+    { "turno": 3, "texto": "Desde el sur ataca también el Frente de Stalingrado del general Andréi Yeriómenko." }
+  ]
+}
