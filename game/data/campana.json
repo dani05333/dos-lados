@@ -31,6 +31,10 @@
     { "id": "yelnya", "frentes": ["este", "europa"], "lugar": [54.58, 33.17], "rotulo": "Yelnya", "dificultad": 2 },
     { "id": "tula", "frentes": ["este"], "lugar": [54.19, 37.62], "rotulo": "Tula", "dificultad": 3 },
     { "id": "ed-duda", "frentes": ["mediterraneo"], "lugar": [31.98, 24.03], "rotulo": "Tobruk", "dificultad": 2 },
-    { "id": "wake", "frentes": ["pacifico"], "lugar": [19.28, 166.65], "rotulo": "Wake", "dificultad": 2 }
+    { "id": "wake", "frentes": ["pacifico"], "lugar": [19.28, 166.65], "rotulo": "Wake", "dificultad": 2 },
+    { "id": "klin", "frentes": ["este"], "lugar": [56.33, 36.73], "rotulo": "Klin", "dificultad": 2 },
+    { "id": "quinauan", "frentes": ["pacifico"], "lugar": [14.45, 120.45], "rotulo": "Bataan", "dificultad": 2 },
+    { "id": "bir-hakeim", "frentes": ["mediterraneo"], "lugar": [31.59, 23.48], "rotulo": "Bir Hakeim", "dificultad": 3 },
+    { "id": "midway", "frentes": ["pacifico"], "lugar": [28.21, 182.63], "rotulo": "Midway", "rotulo_a_la_izquierda": true, "dificultad": 3 }
   ]
 }
