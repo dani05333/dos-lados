@@ -208,6 +208,42 @@
       "oficios": "El ferrocarril y el comercio de la frontera, con muchos negocios de familias judías.",
       "fuentes": ["F193"],
       "verificado": true
+    },
+    {
+      "id": "wanping",
+      "batalla": "marco-polo",
+      "nombre": "Wanping",
+      "pais": "cn",
+      "historia": "Fortaleza amurallada construida entre 1638 y 1640, al final de la dinastía Ming, para cuidar el camino a Pekín. Mide unos 640 por 320 metros. Al oeste pasa el río Yongding, con el puente de Lugou, que en Occidente se llama puente Marco Polo.",
+      "poblacion": "Sin cifra verificada.",
+      "idioma": "Chino mandarín.",
+      "oficios": "Sin dato verificado.",
+      "fuentes": ["F200", "F198"],
+      "verificado": false
+    },
+    {
+      "id": "shanghai",
+      "batalla": "sihang",
+      "nombre": "Shanghái",
+      "pais": "cn",
+      "historia": "El mayor puerto de China. Desde el siglo XIX tenía concesiones extranjeras, barrios gobernados por otros países, como la Concesión Internacional y la francesa. Entre agosto y noviembre de 1937 fue el campo de una de las batallas más grandes de la guerra.",
+      "poblacion": "Sin cifra verificada.",
+      "idioma": "El wu de Shanghái y el mandarín; en las concesiones, también inglés y francés.",
+      "oficios": "El puerto, el comercio, los bancos y las fábricas.",
+      "fuentes": ["F205", "F202"],
+      "verificado": false
+    },
+    {
+      "id": "taierzhuang",
+      "batalla": "taierzhuang",
+      "nombre": "Taierzhuang",
+      "pais": "cn",
+      "historia": "Pueblo amurallado en la orilla del Gran Canal, el canal que une Pekín con Hangzhou. Ahí terminaba un ramal del ferrocarril que venía de Lincheng, y estaba en el camino a Xuzhou, un cruce de ferrocarriles.",
+      "poblacion": "Sin cifra verificada.",
+      "idioma": "Chino mandarín.",
+      "oficios": "El comercio por el canal.",
+      "fuentes": ["F206"],
+      "verificado": false
     }
   ],
   "personas": [
@@ -539,6 +575,66 @@
       "cargo": "Capitán, al mando de la ciudadela",
       "texto": "El 24 de junio tomó el mando de las tropas que lograron unirse en la ciudadela, con el comisario Yefim Fomin. Los capturaron el 26: a Fomin lo fusilaron ahí mismo, y Zubachyov murió en un campo de prisioneros alemán.",
       "fuentes": ["F191"],
+      "verificado": true
+    },
+    {
+      "id": "ji-xingwen",
+      "fecha": "1937-07-08",
+      "batalla": "marco-polo",
+      "nombre": "Ji Xingwen",
+      "pais": "cn",
+      "rol": "militar",
+      "cargo": "Jefe de regimiento en Wanping",
+      "texto": "La noche del 7 de julio no dejó entrar a los japoneses a Wanping a buscar a su soldado perdido. Cuando lo atacaron, defendió el puente con la orden de no retroceder.",
+      "fuentes": ["F199", "F201"],
+      "verificado": true
+    },
+    {
+      "id": "xie-jinyuan",
+      "fecha": "1937-10-27",
+      "batalla": "sihang",
+      "nombre": "Xie Jinyuan",
+      "pais": "cn",
+      "rol": "militar",
+      "cargo": "Teniente coronel, jefe del batallón del almacén",
+      "texto": "Dirigió la defensa del almacén Sihang con unos 400 hombres. Después lo internaron en la Concesión Internacional, donde en 1941 lo mataron soldados de su propio batallón, pagados por el gobierno que colaboraba con Japón.",
+      "fuentes": ["F203"],
+      "verificado": true
+    },
+    {
+      "id": "yang-huimin",
+      "fecha": "1937-10-28",
+      "batalla": "sihang",
+      "nombre": "Yang Huimin",
+      "pais": "cn",
+      "rol": "civil",
+      "cargo": "Guía scout",
+      "texto": "Con 22 años, llevó hasta el almacén una bandera de la República de China para los defensores. La bandera izada a la mañana siguiente se volvió un símbolo para todo el país.",
+      "fuentes": ["F204"],
+      "verificado": true
+    },
+    {
+      "id": "li-zongren",
+      "fecha": "1938-03-22",
+      "batalla": "taierzhuang",
+      "nombre": "Li Zongren",
+      "pais": "cn",
+      "rol": "militar",
+      "cargo": "General, al mando de la zona de guerra de Xuzhou",
+      "texto": "Planeó la batalla: aguantar en Taierzhuang mientras otras tropas rodeaban a los japoneses desde afuera. Fue la primera gran victoria china. En 1949 fue presidente interino de la República de China.",
+      "fuentes": ["F207"],
+      "verificado": true
+    },
+    {
+      "id": "zhukov",
+      "fecha": "1939-08-20",
+      "batalla": "khalkhin-gol",
+      "nombre": "Georgi Zhukov",
+      "pais": "su",
+      "rol": "militar",
+      "cargo": "Comandante de las tropas soviéticas en Mongolia",
+      "texto": "Llegó a Mongolia en junio de 1939 y preparó en secreto el ataque de agosto, con tanques por los dos flancos para rodear a los japoneses. Después fue uno de los generales más importantes de la guerra contra Alemania.",
+      "fuentes": ["F209"],
       "verificado": true
     }
   ]

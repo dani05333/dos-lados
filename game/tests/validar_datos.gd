@@ -266,10 +266,6 @@ func _validar_introduccion() -> void:
 	for clave in ["saltar", "siguiente", "atras", "empezar"]:
 		if str(datos.get(clave, "")) == "":
 			errores.append("introduccion.json: falta «%s»" % clave)
-	var limites: Array = [-180.0, -90.0, 180.0, 90.0]
-	var mapa: Variant = _leer("res://data/mapa_europa.json")
-	if mapa is Dictionary and (mapa.get("limites", []) as Array).size() == 4:
-		limites = mapa.get("limites", [])
 	var tarjetas: Array = datos.get("tarjetas", [])
 	if tarjetas.is_empty():
 		errores.append("introduccion.json: no tiene tarjetas")
@@ -282,7 +278,10 @@ func _validar_introduccion() -> void:
 		if not tarjeta.get("fuentes") is Array or not tarjeta.has("verificado"):
 			errores.append("introduccion.json: a %s le falta «fuentes» o «verificado»" % nombre)
 		var lugar: Variant = tarjeta.get("lugar")
-		if not lugar is Array or (lugar as Array).size() != 2 or not lugar[0] is float or not lugar[1] is float:
+		var limites := _limites_del_frente(str(tarjeta.get("frente", "europa")))
+		if limites.is_empty():
+			errores.append("introduccion.json: el frente de %s no existe en frentes.json" % nombre)
+		elif not lugar is Array or (lugar as Array).size() != 2 or not lugar[0] is float or not lugar[1] is float:
 			errores.append("introduccion.json: «lugar» de %s debe ser [latitud, longitud]" % nombre)
 		elif lugar[1] < limites[0] or lugar[0] < limites[1] or lugar[1] > limites[2] or lugar[0] > limites[3]:
 			errores.append("introduccion.json: «lugar» de %s está fuera del mapa" % nombre)
@@ -353,14 +352,12 @@ func _validar_apoyo_aereo(ruta: String, batalla: Dictionary, turnos: int) -> voi
 			errores.append("%s: la fuente %s del apoyo aéreo no está en docs/historia/fuentes.md" % [ruta, codigo])
 
 
-## Cada batalla de la campaña existe y su marcador está dentro del mapa de Europa.
+## Cada batalla de la campaña existe y su marcador está dentro del mapa de cada frente en que sale.
 func _validar_campana() -> void:
 	var campana: Variant = _leer("res://data/campana.json")
-	var mapa: Variant = _leer("res://data/mapa_europa.json")
-	if not campana is Dictionary or not mapa is Dictionary:
+	if not campana is Dictionary:
 		return
-	var limites: Array = mapa.get("limites", [])
-	if limites.size() != 4 or mapa.get("tierras", []).is_empty():
+	if _limites_del_frente("europa").is_empty():
 		errores.append("mapa_europa.json: faltan «limites» o «tierras»")
 		return
 	for b: Dictionary in campana.get("batallas", []):
@@ -368,8 +365,12 @@ func _validar_campana() -> void:
 		if not FileAccess.file_exists("res://data/batallas/%s.json" % id):
 			errores.append("campana.json: no existe la batalla «%s»" % id)
 		var lugar: Array = b.get("lugar", [])
-		if lugar.size() != 2 or lugar[1] < limites[0] or lugar[0] < limites[1] or lugar[1] > limites[2] or lugar[0] > limites[3]:
-			errores.append("campana.json: el marcador de «%s» está fuera del mapa" % id)
+		for frente: Variant in b.get("frentes", ["europa"]):
+			var limites := _limites_del_frente(str(frente))
+			if limites.is_empty():
+				errores.append("campana.json: «%s» sale en un frente sin mapa: %s" % [id, frente])
+			elif lugar.size() != 2 or lugar[1] < limites[0] or lugar[0] < limites[1] or lugar[1] > limites[2] or lugar[0] > limites[3]:
+				errores.append("campana.json: el marcador de «%s» está fuera del mapa de «%s»" % [id, frente])
 		var dificultad := int(b.get("dificultad", 0))
 		if dificultad < 1 or dificultad > 3:
 			errores.append("campana.json: la dificultad de «%s» tiene que ser de 1 a 3" % id)
@@ -378,6 +379,19 @@ func _validar_campana() -> void:
 			var casilla: Array = batalla.get("objetivo", {}).get("casilla", [])
 			if not batalla.get("lugares", []).any(func(l: Dictionary) -> bool: return l.get("casilla", []) == casilla):
 				errores.append("%s.json: la casilla objetivo no tiene nombre en «lugares» (la tarjeta del inicio lo muestra)" % id)
+
+
+## [oeste, sur, este, norte] del mapa de costas de un frente de frentes.json, o [] si no hay.
+func _limites_del_frente(id: String) -> Array:
+	var frentes: Variant = _leer("res://data/frentes.json")
+	if not frentes is Dictionary:
+		return []
+	for f: Dictionary in frentes.get("frentes", []):
+		if f.get("id", "") == id:
+			var mapa: Variant = _leer("res://data/%s" % f.get("costas", ""))
+			if mapa is Dictionary and (mapa.get("limites", []) as Array).size() == 4 and not mapa.get("tierras", []).is_empty():
+				return mapa["limites"]
+	return []
 
 
 ## El mapa pintado del inicio: las imágenes existen y la grilla de puntos está completa.
@@ -574,9 +588,24 @@ func _fechas_fronteras() -> Array:
 	return (fronteras.get("estados", []) as Array).map(func(f: Dictionary) -> String: return str(f.get("fecha", "")))
 
 
+## Los países de los mapas de todos los frentes (las noticias y el libro hablan de cualquiera).
 func _paises_fronteras() -> Dictionary:
-	var fronteras: Variant = _leer("res://data/fronteras.json")
-	return Ejercitos.paises(fronteras) if fronteras is Dictionary else {}
+	var todos: Dictionary = {}
+	var frentes: Variant = _leer("res://data/frentes.json")
+	var archivos: Array = ["fronteras.json"]
+	if frentes is Dictionary:
+		for f: Variant in frentes.get("frentes", []):
+			if f is Dictionary and not str(f.get("fronteras", "")).is_empty():
+				archivos.append(str(f.get("fronteras", "")))
+	for archivo: String in archivos:
+		var fronteras: Variant = _leer("res://data/" + archivo)
+		if not fronteras is Dictionary:
+			continue
+		var de_este: Dictionary = Ejercitos.paises(fronteras)
+		for id: String in de_este:
+			if not todos.has(id):
+				todos[id] = de_este[id]
+	return todos
 
 
 func _tipos_unidad() -> Array:

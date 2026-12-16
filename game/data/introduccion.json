@@ -1,5 +1,5 @@
 {
-  "nota": "Introducción histórica estilo noticiero. Se ve después de la bienvenida y antes del mapa. «lugar» es [latitud, longitud] al que se acerca el mapa.",
+  "nota": "Introducción histórica estilo noticiero. Se ve después de la bienvenida y antes del mapa. «lugar» es [latitud, longitud] al que se acerca el mapa. «frente»: en qué mapa de data/frentes.json pasa (Europa si no dice). Termina justo antes de la primera batalla de la campaña; lo que pasa después se cuenta en data/hechos.json cuando la campaña llega a su fecha.",
   "saltar": "Saltar introducción",
   "siguiente": "Siguiente",
   "atras": "Atrás",
@@ -20,8 +20,18 @@
       "fecha": "28 de junio de 1919",
       "titulo": "Versalles castiga a Alemania",
       "texto": "Alemania pierde un 13 % de su territorio. Una franja pasa a Polonia, que vuelve a existir, y parte al país en dos. Su ejército queda en 100.000 hombres, sin tanques ni aviones. Pagará reparaciones enormes y el tratado le echa la culpa de la guerra.",
-      "lugar": [48.80, 2.12],
+      "lugar": [48.8, 2.12],
       "fuentes": ["F036", "F037"],
+      "verificado": true
+    },
+    {
+      "id": "intro-1931",
+      "frente": "asia",
+      "fecha": "18 de septiembre de 1931",
+      "titulo": "Japón ocupa Manchuria",
+      "texto": "Cerca de Mukden, oficiales japoneses hacen estallar una carga junto a un ferrocarril japonés y culpan a China. Con esa excusa, su ejército ocupa Manchuria. En 1932 crea ahí Manchukuo, un país que en realidad maneja Japón.",
+      "lugar": [41.8, 123.4],
+      "fuentes": ["F210"],
       "verificado": true
     },
     {
@@ -34,48 +44,22 @@
       "verificado": true
     },
     {
-      "id": "intro-1939-praga",
-      "fecha": "1935–1939",
-      "titulo": "Alemania avanza sin freno",
-      "texto": "Vuelve el servicio militar obligatorio. Tropas entran en Renania y Austria es anexionada. En Múnich, Reino Unido, Francia e Italia aceptan que Alemania tome los Sudetes; Checoslovaquia no fue invitada. El 15 de marzo de 1939 Alemania ocupa el resto del país.",
-      "lugar": [50.09, 14.42],
-      "fuentes": ["F040", "F041", "F046"],
+      "id": "intro-1935",
+      "fecha": "1935–1936",
+      "titulo": "Alemania se rearma",
+      "texto": "En marzo de 1935 Hitler vuelve al servicio militar obligatorio, que Versalles prohibía. En 1936 sus tropas entran en Renania, la zona junto a Francia que debía quedar sin soldados. Francia y Reino Unido no responden con las armas.",
+      "lugar": [50.94, 6.96],
+      "fuentes": ["F040", "F046"],
       "verificado": true
     },
     {
-      "id": "intro-pacto",
-      "fecha": "23 de agosto de 1939",
-      "titulo": "Pacto entre enemigos",
-      "texto": "Alemania y la Unión Soviética firman un pacto. Sus ministros son Ribbentrop y Mólotov. Un protocolo secreto reparte Polonia y el este de Europa entre los dos.",
-      "lugar": [55.75, 37.62],
-      "fuentes": ["F041", "F042", "F046"],
-      "verificado": true
-    },
-    {
-      "id": "intro-invasion",
-      "fecha": "1 de septiembre de 1939",
-      "titulo": "Alemania invade Polonia",
-      "texto": "La noche anterior, las SS fingen un ataque polaco a una emisora en Gleiwitz. Hacia las 4:45, el acorazado Schleswig-Holstein dispara sobre la Westerplatte. Cerca de un millón y medio de soldados alemanes y más de 2.000 tanques entran en Polonia.",
-      "lugar": [54.41, 18.67],
-      "fuentes": ["F043", "F044", "F046"],
-      "verificado": true
-    },
-    {
-      "id": "intro-declaracion",
-      "fecha": "3 y 17 de septiembre de 1939",
-      "titulo": "Una guerra sin ayuda",
-      "texto": "Reino Unido y Francia declaran la guerra a Alemania, pero en el oeste casi no hay combates. El 17, la Unión Soviética invade Polonia por el este.",
-      "lugar": [48.86, 2.35],
-      "fuentes": ["F041", "F045", "F046"],
-      "verificado": true
-    },
-    {
-      "id": "intro-corredor",
-      "fecha": "1 de septiembre de 1939",
-      "titulo": "Tu primera batalla: el corredor",
-      "texto": "Volvamos al primer día. Los tanques de Guderian entran en el corredor polaco, la franja que separa Prusia Oriental del resto de Alemania. Tú llevas el bando alemán. En este juego juegas el bando que ganó, o el que resistió más de lo que nadie esperaba, para entender cómo lo lograron.",
-      "lugar": [53.59, 17.86],
-      "fuentes": ["F036", "F044", "F048"],
+      "id": "intro-marco-polo",
+      "frente": "asia",
+      "fecha": "7 de julio de 1937",
+      "titulo": "Tu primera batalla: el puente Marco Polo",
+      "texto": "Cerca de Pekín, un tiroteo de noche junto al puente Marco Polo empieza una guerra abierta entre Japón y China. Tú llevas el bando chino. En este juego juegas el bando que ganó, o el que resistió más de lo que nadie esperaba, para entender cómo lo lograron.",
+      "lugar": [39.85, 116.21],
+      "fuentes": ["F198", "F201"],
       "verificado": true
     }
   ]

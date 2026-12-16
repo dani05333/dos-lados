@@ -1,0 +1,76 @@
+{
+  "id": "taierzhuang",
+  "nombre": "Batalla de Taierzhuang",
+  "fecha": "22 de marzo al 7 de abril de 1938",
+  "fecha_inicio": "1938-03-22",
+  "fecha_fin": "1938-04-07",
+  "dias_por_turno": 2,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F206", "F207", "F213"],
+  "nota": "Mapa esquemático: Taierzhuang, pueblo amurallado en la orilla norte y este del Gran Canal (F206), al final del ramal de ferrocarril que viene de Lincheng. Los chinos conservaron la Puerta Sur, por donde les llegaban víveres desde el otro lado del canal. El 20.º Cuerpo de Tang Enbo llega por el noreste, a la espalda de los japoneses. Los cañones de 37 mm chinos van como artillería. Un turno = dos días, desde el 22 de marzo. Posiciones de juego.",
+  "ancho": 16,
+  "alto": 12,
+  "filas": [
+    "..B......B....B.",
+    "....B..........B",
+    ".B.......B..B...",
+    "......B.........",
+    "..B..........B..",
+    ".......CCC......",
+    "...B...CCC..B...",
+    "........C.......",
+    ".B.....B....B...",
+    "RRRRRRRR.RRRRRRR",
+    "..B.........B...",
+    "......B........."
+  ],
+  "lugares": [
+    { "nombre": "Taierzhuang", "casilla": [8, 5] },
+    { "nombre": "Puerta Sur", "casilla": [8, 7] },
+    { "nombre": "Gran Canal", "casilla": [13, 9] },
+    { "nombre": "hacia Lincheng", "casilla": [1, 1] },
+    { "nombre": "hacia Yixian", "casilla": [14, 0] },
+    { "nombre": "hacia Xuzhou", "casilla": [2, 11] }
+  ],
+  "jugador": "cn",
+  "bandos": [
+    { "id": "cn", "nombre": "China", "color": "#1f3f8c" },
+    { "id": "jp", "nombre": "Japón", "color": "#c8b46a" }
+  ],
+  "objetivo": { "casilla": [8, 5], "turnos": 8 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "cn", "casilla": [8, 7] },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [7, 6] },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [9, 7] },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [6, 10] },
+    { "tipo": "artilleria", "bando": "cn", "casilla": [9, 10] },
+    { "tipo": "artilleria", "bando": "cn", "casilla": [7, 10], "llega": 4 },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [15, 3], "llega": 4 },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [15, 5], "llega": 4 },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [14, 1], "llega": 6 },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [8, 5], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [9, 5] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [7, 5] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [8, 3] },
+    { "tipo": "artilleria", "bando": "jp", "casilla": [6, 1], "defiende": true },
+    { "tipo": "artilleria", "bando": "jp", "casilla": [10, 1], "defiende": true },
+    { "tipo": "artilleria", "bando": "jp", "casilla": [8, 1], "defiende": true },
+    { "tipo": "tanque", "bando": "jp", "casilla": [7, 0], "llega": 3 },
+    { "tipo": "tanque", "bando": "jp", "casilla": [9, 0], "llega": 3 },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [9, 2], "llega": 3 }
+  ],
+  "textos": {
+    "inicio": "Recupera el centro de Taierzhuang en 8 turnos",
+    "diario_inicio": "22 de marzo de 1938. Japón avanza hacia Xuzhou, un cruce de ferrocarriles. En el camino está Taierzhuang, un pueblo amurallado junto al Gran Canal. Ese día llega la 31.ª División de Chi Fengcheng, y el general Li Zongren ordena una «defensa ofensiva»: aguantar en el pueblo mientras otras tropas rodean a los japoneses.",
+    "victoria": "7 de abril de 1938. Rodeadas desde el norte y el sur, las tropas japonesas se retiraron. Fue la primera gran victoria china de la guerra y rompió la idea de que Japón no podía perder. Las bajas son muy discutidas: los cálculos van de menos de 2.500 a más de 20.000 japoneses, y unos 20.000 chinos.",
+    "derrota": "En la historia real, los chinos aguantaron casa por casa y conservaron la Puerta Sur hasta que el cerco obligó a los japoneses a retirarse. Esta vez no lo lograste. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "La noche del 24, unos 300 japoneses entran por la puerta noreste. Los chinos incendian el templo donde se refugian. La noche siguiente, unos 3.000 chinos salen al contraataque." },
+    { "turno": 3, "texto": "El 26, el 20.º Cuerpo de Tang Enbo ataca Yixian y después cae sobre el flanco japonés." },
+    { "turno": 4, "texto": "El 28 llegan los cañones chinos: dos de 155 mm y diez de 75 mm. La noche del 29, los japoneses abren una brecha en la muralla; un grupo de asalto chino recupera la esquina noroeste." },
+    { "turno": 6, "texto": "El 1 de abril atacan 11 tanques japoneses. Los cañones antitanque chinos de 37 mm destruyen 8 de muy cerca." },
+    { "turno": 8, "texto": "El 5 de abril, siete divisiones chinas cercan a los japoneses por el norte y cuatro por el sur. El 6, el cerco se cierra en Taodun." }
+  ]
+}

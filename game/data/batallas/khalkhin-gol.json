@@ -1,0 +1,74 @@
+{
+  "id": "khalkhin-gol",
+  "nombre": "Batalla de Khalkhin Gol",
+  "fecha": "20 al 31 de agosto de 1939",
+  "fecha_inicio": "1939-08-20",
+  "fecha_fin": "1939-08-31",
+  "dias_por_turno": 2,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F208", "F209"],
+  "nota": "Mapa esquemático: el río Khalkhin Gol corre de norte a sur, y el Holsten llega desde el este; Nomonhan queda al este (F208). Es estepa abierta: las manchas verdes son matorral y lomas bajas. La caballería representa a las dos divisiones de caballería mongolas. Un turno = dos días, desde el 20 de agosto. Posiciones de juego.",
+  "ancho": 16,
+  "alto": 11,
+  "filas": [
+    "...R............",
+    "...R.....B......",
+    "...R...B.....B..",
+    "...R............",
+    "...RP.....B.....",
+    "...RRRRRRRRR....",
+    "...RP...........",
+    "...R....B....B..",
+    "...R............",
+    "...R......B.....",
+    "...R............"
+  ],
+  "lugares": [
+    { "nombre": "Río Khalkhin Gol", "casilla": [1, 8] },
+    { "nombre": "Río Holsten", "casilla": [8, 5] },
+    { "nombre": "Nomonhan", "casilla": [14, 5] },
+    { "nombre": "Bain Tsagan", "casilla": [1, 2] }
+  ],
+  "jugador": "su",
+  "bandos": [
+    { "id": "su", "nombre": "Unión Soviética", "color": "#8a2a22" },
+    { "id": "jp", "nombre": "Japón", "color": "#c8b46a" }
+  ],
+  "objetivo": { "casilla": [14, 5], "turnos": 6 },
+  "apoyo_aereo": { "usos": 2, "desde_turno": 1, "nombre": "aviones soviéticos", "diario": "20 de agosto, 5:45. La artillería soviética y 557 aviones atacan las posiciones japonesas al mismo tiempo.", "fuentes": ["F208"] },
+  "unidades": [
+    { "tipo": "tanque", "bando": "su", "casilla": [4, 1] },
+    { "tipo": "tanque", "bando": "su", "casilla": [5, 0] },
+    { "tipo": "tanque", "bando": "su", "casilla": [4, 9] },
+    { "tipo": "tanque", "bando": "su", "casilla": [5, 10] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [4, 3] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [4, 7] },
+    { "tipo": "artilleria", "bando": "su", "casilla": [2, 4] },
+    { "tipo": "artilleria", "bando": "su", "casilla": [2, 7] },
+    { "tipo": "caballeria", "bando": "su", "casilla": [2, 10] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [7, 3], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [7, 7], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [10, 3] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [10, 7] },
+    { "tipo": "artilleria", "bando": "jp", "casilla": [9, 6], "defiende": true },
+    { "tipo": "artilleria", "bando": "jp", "casilla": [12, 4], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [14, 5], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [13, 5], "defiende": true },
+    { "tipo": "artilleria", "bando": "jp", "casilla": [12, 6], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [12, 3], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [13, 7], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [15, 7], "llega": 2 },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [15, 3], "llega": 4 }
+  ],
+  "textos": {
+    "inicio": "Rodea a los japoneses y toma Nomonhan en 6 turnos",
+    "diario_inicio": "20 de agosto de 1939. Desde mayo, Japón y la Unión Soviética pelean por la frontera entre Mongolia y Manchukuo, a orillas del río Khalkhin Gol. Georgi Zhukov, que llegó en junio, preparó en secreto un golpe con unos 50.000 soviéticos y mongoles y casi 500 tanques. Al frente tiene a la 23.ª División japonesa del general Komatsubara.",
+    "victoria": "31 de agosto de 1939. Las dos alas de tanques se unieron en Nomonhan el 25 de agosto y la 23.ª División quedó rodeada. Al terminar el mes ya no quedaban japoneses del lado mongol de la frontera. Según los datos médicos japoneses, murieron 7.696 de sus soldados.",
+    "derrota": "En la historia real, los tanques soviéticos rodearon a la 23.ª División por el norte y por el sur, y se unieron en Nomonhan el 25 de agosto. Esta vez no lo lograste. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 3, "texto": "Los tanques soviéticos avanzan por los dos lados, al norte y al sur, para rodear a los japoneses." },
+    { "turno": 4, "texto": "El 25 de agosto las dos alas se unen en Nomonhan: la 23.ª División japonesa queda rodeada." }
+  ]
+}

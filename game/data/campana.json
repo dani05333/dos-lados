@@ -1,6 +1,10 @@
 {
-  "nota": "Batallas en el orden en que se juegan. «lugar» es [latitud, longitud] del marcador en el mapa de Europa. «dificultad» (1 a 3) son las estrellas de la tarjeta. El resto (nombre, fecha, bando, objetivo) sale del JSON de cada batalla. La primera lleva el tutorial. «frentes»: en qué mapas de data/frentes.json sale (si no dice, solo en Europa).",
+  "nota": "Batallas en el orden en que se juegan. «lugar» es [latitud, longitud] del marcador en el mapa de su frente. «dificultad» (1 a 3) son las estrellas de la tarjeta. El resto (nombre, fecha, bando, objetivo) sale del JSON de cada batalla. La primera lleva el tutorial. «frentes»: en qué mapas de data/frentes.json sale (si no dice, solo en Europa).",
   "batallas": [
+    { "id": "marco-polo", "frentes": ["asia"], "lugar": [39.85, 116.21], "rotulo": "Marco Polo", "rotulo_a_la_izquierda": true, "dificultad": 1 },
+    { "id": "sihang", "frentes": ["asia"], "lugar": [31.24, 121.47], "rotulo": "Sihang", "rotulo_a_la_izquierda": true, "dificultad": 2 },
+    { "id": "taierzhuang", "frentes": ["asia"], "lugar": [34.56, 117.73], "rotulo": "Taierzhuang", "rotulo_a_la_izquierda": true, "dificultad": 3 },
+    { "id": "khalkhin-gol", "frentes": ["asia"], "lugar": [47.73, 118.62], "rotulo": "Khalkhin Gol", "rotulo_a_la_izquierda": true, "dificultad": 2 },
     { "id": "corredor", "lugar": [53.59, 17.86], "rotulo": "Corredor", "rotulo_a_la_izquierda": true, "dificultad": 1 },
     { "id": "mlawa", "frentes": ["europa", "este"], "lugar": [53.11, 20.38], "rotulo": "Mława", "dificultad": 1 },
     { "id": "westerplatte", "frentes": ["europa", "este"], "lugar": [54.41, 18.67], "rotulo": "Westerplatte", "dificultad": 2 },
