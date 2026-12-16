@@ -5,7 +5,7 @@
     {"id": "este", "nombre": "Frente del Este", "listo": true, "costas": "mapa_este.json", "fondo": "mapa_fondo_este.json", "fronteras": "fronteras_este.json", "centro": [55.0, 36.0]},
     {"id": "mediterraneo", "nombre": "Mediterráneo y África", "listo": true, "costas": "mapa_mediterraneo.json", "fondo": "mapa_fondo_mediterraneo.json", "fronteras": "fronteras_mediterraneo.json", "centro": [33.0, 16.0]},
     {"id": "atlantico", "nombre": "Atlántico", "listo": true, "costas": "mapa_atlantico.json", "fondo": "mapa_fondo_atlantico.json", "fronteras": "fronteras_atlantico.json", "centro": [45.0, -27.0]},
-    {"id": "asia", "nombre": "China y Asia"},
+    {"id": "asia", "nombre": "China y Asia", "listo": true, "costas": "mapa_asia.json", "fondo": "mapa_fondo_asia.json", "fronteras": "fronteras_asia.json", "centro": [35.0, 108.0]},
     {"id": "pacifico", "nombre": "Pacífico", "listo": true, "costas": "mapa_pacifico.json", "fondo": "mapa_fondo_pacifico.json", "fronteras": "fronteras_pacifico.json", "centro": [22.0, 160.0]}
   ]
 }

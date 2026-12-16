@@ -141,6 +141,34 @@ func _jugar() -> void:
 	await _segundos(0.4)
 	_foto("r_mar_negro_y_caucaso")
 
+	# China y Asia: de Siberia a Java, con la India y el Japón.
+	antes = Time.get_ticks_msec()
+	inicio.call("_cambiar_frente", "asia")
+	print("cambiar a Asia tardó %d ms" % (Time.get_ticks_msec() - antes))
+	await _segundos(0.8)
+	_revisar_marcadores(inicio, 0, "Asia")
+	mapa = inicio.get("_mapa")
+	if mapa.get("_textura_fondo") == null:
+		_fallas.append("Asia no cargó su mapa pintado")
+	for lugar: Array in [["Nankín", 118.78, 32.06], ["Singapur", 103.82, 1.35], ["Tokio", 139.7, 35.7], ["Calcuta", 88.36, 22.57]]:
+		var punto: Vector2 = mapa.call("en_el_dibujo", lugar[1], lugar[2])
+		if not Rect2(0, 0, 1512, 2688).has_point(punto):
+			_fallas.append("%s quedó fuera del mapa de Asia: %s" % [lugar[0], punto])
+	var fechas: Array = mapa.call("fechas_de_fotos")
+	if fechas.is_empty() or fechas[0] != "1937-07-07":
+		_fallas.append("Asia no empieza en el puente de Marco Polo: %s" % [fechas])
+	_foto("s_asia")
+	mapa.call("acercar_en", mapa.call("proyectar", 116.0, 34.0), 2.5)
+	await _segundos(0.4)
+	_foto("t_china")
+	mapa.call("mostrar_foto", 0)
+	await _segundos(0.6)
+	_foto("u_china_en_1937")
+	mapa.call("alejar_todo")
+	mapa.call("mover", Vector2(0, -3000))
+	await _segundos(0.4)
+	_foto("v_sudeste_asiatico")
+
 	inicio.call("_cambiar_frente", "europa")
 	await _segundos(0.8)
 	_revisar_marcadores(inicio, en_europa, "Europa otra vez")
