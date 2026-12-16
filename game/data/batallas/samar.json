@@ -1,0 +1,63 @@
+{
+  "id": "samar",
+  "nombre": "La batalla frente a Samar",
+  "fecha": "25 de octubre de 1944",
+  "fecha_inicio": "1944-10-25",
+  "fecha_fin": "1944-10-25",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 4,
+  "partes_del_dia": ["a las 7", "a las 7:45", "a las 8:30", "a las 9:15"],
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F295", "F296"],
+  "nota": "Mapa esquemático del mar al este de la isla de Samar, en Filipinas (F295). El jugador es Taffy 3, del contraalmirante Clifton Sprague: seis portaaviones de escolta, tres destructores y cuatro destructores de escolta. Ataca la Fuerza Central de Takeo Kurita, con el acorazado Yamato. La casilla de los portaaviones es el objetivo: los japoneses ganan si llegan a ella. Gana el jugador si aguanta hasta las 9:20, cuando Kurita se retiró.",
+  "ancho": 14,
+  "alto": 12,
+  "filas": [
+    "..LLLLLLLLLLLL",
+    ".BLLLLLLLLLLLL",
+    "..LLLLLLLLLLLL",
+    "B.LLLLLLLLLLLL",
+    ".BLLLLLLLLLLLL",
+    "..LLLLLLLLLLLL",
+    ".LLLLLLLLLLLLL",
+    "B.LLLLLLLLLLLL",
+    "..LLLLLLLLLLLL",
+    ".BLLLLLLLLLLLL",
+    "..LLLLLLLLLLLL",
+    "B.LLLLLLLLLLLL"
+  ],
+  "lugares": [
+    { "nombre": "Taffy 3", "casilla": [11, 7] },
+    { "nombre": "Samar", "casilla": [0, 6] }
+  ],
+  "jugador": "us",
+  "bandos": [
+    { "id": "us", "nombre": "Estados Unidos", "color": "#2f4a86" },
+    { "id": "jp", "nombre": "Japón", "color": "#c8b46a" }
+  ],
+  "objetivo": { "tipo": "resistir", "casilla": [11, 7], "turnos": 4 },
+  "unidades": [
+    { "tipo": "barco", "bando": "us", "casilla": [11, 7] },
+    { "tipo": "barco", "bando": "us", "casilla": [9, 6] },
+    { "tipo": "barco", "bando": "us", "casilla": [9, 8] },
+    { "tipo": "barco", "bando": "us", "casilla": [10, 5] },
+    { "tipo": "barco", "bando": "jp", "casilla": [2, 0] },
+    { "tipo": "barco", "bando": "jp", "casilla": [2, 2] },
+    { "tipo": "barco", "bando": "jp", "casilla": [2, 4] },
+    { "tipo": "barco", "bando": "jp", "casilla": [3, 0] }
+  ],
+  "apoyo_aereo": { "usos": 2, "desde_turno": 1, "nombre": "Wildcat y Avenger", "diario": "Los portaaviones lanzan sus Wildcat y Avenger. Cuando se quedan sin bombas ni balas, los pilotos siguen pasando sobre los barcos japoneses para distraerlos.", "fuentes": ["F295"] },
+  "textos": {
+    "inicio": "Resiste 4 turnos: que no lleguen a los portaaviones",
+    "juegas_con": "Juegas con {bando}, Taffy 3",
+    "objetivo_tarjeta": "Objetivo: que no lleguen a {lugar} en {turnos} turnos",
+    "diario_inicio": "25 de octubre de 1944, Golfo de Leyte. A las 6:37, frente a Samar, Taffy 3 ve aparecer la Fuerza Central japonesa del almirante Takeo Kurita: cuatro acorazados, entre ellos el Yamato, seis cruceros pesados, dos ligeros y once destructores. El contraalmirante Clifton Sprague tiene seis portaaviones de escolta, chicos y casi sin blindaje, y siete escoltas. Pide humo y huye hacia un chubasco.",
+    "victoria": "25 de octubre de 1944. A las 9:20, Kurita da la orden de retirarse. Taffy 3 perdió el portaaviones Gambier Bay, los destructores Johnston y Hoel y el destructor de escolta Samuel B. Roberts, y poco antes de las 11:00 un kamikaze hunde al St. Lo, en uno de los primeros ataques kamikaze planeados. Japón pierde los cruceros Chōkai, Chikuma y Suzuya.",
+    "derrota": "En la historia real, Taffy 3 aguantó hasta que Kurita se retiró a las 9:20. Esta vez llegaron a los portaaviones. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "Hacia las 7:10, el destructor Johnston, del comandante Ernest Evans, se lanzó solo contra los japoneses y torpedeó al crucero Kumano." },
+    { "turno": 4, "texto": "A las 8:55 se hundió el destructor Hoel, y a las 9:11, el portaaviones Gambier Bay." }
+  ]
+}

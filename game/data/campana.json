@@ -47,6 +47,10 @@
     { "id": "kohima", "frentes": ["asia"], "lugar": [25.67, 94.11], "rotulo": "Kohima", "dificultad": 2 },
     { "id": "monte-cassino", "frentes": ["mediterraneo", "europa"], "lugar": [41.49, 13.81], "rotulo": "Monte Cassino", "dificultad": 2 },
     { "id": "puente-pegaso", "lugar": [49.24, -0.27], "rotulo": "Puente Pegaso", "dificultad": 3 },
-    { "id": "pointe-du-hoc", "lugar": [49.40, -0.99], "rotulo": "Pointe du Hoc", "dificultad": 1 }
+    { "id": "pointe-du-hoc", "lugar": [49.40, -0.99], "rotulo": "Pointe du Hoc", "dificultad": 1 },
+    { "id": "gesiowka", "frentes": ["europa", "este"], "lugar": [52.25, 20.99], "rotulo": "Gęsiówka", "dificultad": 2 },
+    { "id": "puente-arnhem", "lugar": [51.98, 5.91], "rotulo": "Arnhem", "dificultad": 2 },
+    { "id": "samar", "frentes": ["pacifico"], "lugar": [11.70, 126.00], "rotulo": "Samar", "dificultad": 3 },
+    { "id": "bastogne", "lugar": [50.00, 5.72], "rotulo": "Bastogne", "dificultad": 2 }
   ]
 }
