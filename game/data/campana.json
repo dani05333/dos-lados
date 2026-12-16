@@ -1,5 +1,5 @@
 {
-  "nota": "Batallas en el orden en que se juegan. «lugar» es [latitud, longitud] del marcador en el mapa de su frente. «dificultad» (1 a 3) son las estrellas de la tarjeta. El resto (nombre, fecha, bando, objetivo) sale del JSON de cada batalla. La primera lleva el tutorial. «frentes»: en qué mapas de data/frentes.json sale (si no dice, solo en Europa).",
+  "nota": "Batallas en el orden en que se juegan. «lugar» es [latitud, longitud] del marcador en el mapa de su frente. «dificultad» (1 a 3) son las estrellas de la tarjeta. El resto (nombre, fecha, bando, objetivo) sale del JSON de cada batalla. La primera lleva el tutorial. «frentes»: en qué mapas de data/frentes.json sale (si no dice, solo en Europa). El primero de la lista es el mapa que se abre cuando toca esa batalla.",
   "batallas": [
     { "id": "marco-polo", "frentes": ["asia"], "lugar": [39.85, 116.21], "rotulo": "Marco Polo", "rotulo_a_la_izquierda": true, "dificultad": 1 },
     { "id": "sihang", "frentes": ["asia"], "lugar": [31.24, 121.47], "rotulo": "Sihang", "rotulo_a_la_izquierda": true, "dificultad": 2 },
@@ -27,6 +27,10 @@
     { "id": "matapan", "frentes": ["europa", "mediterraneo"], "lugar": [36.38, 22.48], "rotulo": "Matapán", "dificultad": 2 },
     { "id": "rupel", "frentes": ["europa", "mediterraneo"], "lugar": [41.36, 23.33], "rotulo": "Rupel", "dificultad": 2 },
     { "id": "creta", "frentes": ["europa", "mediterraneo"], "lugar": [35.54, 23.78], "rotulo": "Creta", "dificultad": 2 },
-    { "id": "brest", "frentes": ["europa", "este"], "lugar": [52.08, 23.65], "rotulo": "Brest", "dificultad": 2 }
+    { "id": "brest", "frentes": ["europa", "este"], "lugar": [52.08, 23.65], "rotulo": "Brest", "dificultad": 2 },
+    { "id": "yelnya", "frentes": ["este", "europa"], "lugar": [54.58, 33.17], "rotulo": "Yelnya", "dificultad": 2 },
+    { "id": "tula", "frentes": ["este"], "lugar": [54.19, 37.62], "rotulo": "Tula", "dificultad": 3 },
+    { "id": "ed-duda", "frentes": ["mediterraneo"], "lugar": [31.98, 24.03], "rotulo": "Tobruk", "dificultad": 2 },
+    { "id": "wake", "frentes": ["pacifico"], "lugar": [19.28, 166.65], "rotulo": "Wake", "dificultad": 2 }
   ]
 }

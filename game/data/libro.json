@@ -244,6 +244,54 @@
       "oficios": "El comercio por el canal.",
       "fuentes": ["F206"],
       "verificado": false
+    },
+    {
+      "id": "yelnya",
+      "batalla": "yelnya",
+      "nombre": "Yelnya",
+      "pais": "su",
+      "historia": "Pueblo sobre el río Desna, a 82 km de Smolensk, nombrado por primera vez en 1150. En el verano de 1941 quedó en la punta del avance alemán, y ahí hizo la Unión Soviética su primera ofensiva exitosa de la guerra.",
+      "poblacion": "Sin cifra de 1939 verificada.",
+      "idioma": "Ruso.",
+      "oficios": "Hoy, una fábrica de queso, una panadería grande, ladrillos y aserraderos.",
+      "fuentes": ["F216", "F214"],
+      "verificado": true
+    },
+    {
+      "id": "tula",
+      "batalla": "tula",
+      "nombre": "Tula",
+      "pais": "su",
+      "historia": "Se nombra por primera vez en 1146. Su kremlin, de piedra, se construyó entre 1514 y 1521, y desde 1712 tiene una fábrica de armas. También es famosa por sus samovares y por el pryanik, un pan de especias. En 1976 recibió el título de Ciudad Heroica.",
+      "poblacion": "272.224 habitantes en 1939.",
+      "idioma": "Ruso.",
+      "oficios": "Las armas, los samovares y el pan de especias.",
+      "fuentes": ["F218"],
+      "verificado": true
+    },
+    {
+      "id": "tobruk",
+      "batalla": "ed-duda",
+      "nombre": "Tobruk",
+      "pais": "it",
+      "historia": "Puerto de Libia, la antigua Antipyrgos. Es italiana desde 1911 y tiene el mejor puerto natural del norte de África, por eso los dos bandos la querían: estuvo sitiada desde el 10 de abril hasta el 27 de noviembre de 1941.",
+      "poblacion": "Sin cifra verificada.",
+      "idioma": "Árabe e italiano.",
+      "oficios": "El puerto.",
+      "fuentes": ["F221", "F219"],
+      "verificado": false
+    },
+    {
+      "id": "wake",
+      "batalla": "wake",
+      "nombre": "Isla Wake",
+      "pais": "us",
+      "historia": "Atolón en medio del Pacífico: tres islotes, Wake, Wilkes y Peale, con 7,38 km² de tierra y 6,4 m de altura máxima. Es de Estados Unidos desde 1899, y desde 1935 la aerolínea Pan Am tiene un hotel en Peale.",
+      "poblacion": "Sin habitantes fijos. En diciembre de 1941 había 1.221 trabajadores civiles y la guarnición.",
+      "idioma": "Inglés.",
+      "oficios": "Escala de aviones y una base militar en construcción.",
+      "fuentes": ["F223", "F222"],
+      "verificado": true
     }
   ],
   "personas": [
@@ -635,6 +683,42 @@
       "cargo": "Comandante de las tropas soviéticas en Mongolia",
       "texto": "Llegó a Mongolia en junio de 1939 y preparó en secreto el ataque de agosto, con tanques por los dos flancos para rodear a los japoneses. Después fue uno de los generales más importantes de la guerra contra Alemania.",
       "fuentes": ["F209"],
+      "verificado": true
+    },
+    {
+      "id": "rakutin",
+      "fecha": "1941-08-30",
+      "batalla": "yelnya",
+      "nombre": "Konstantin Rakutin",
+      "pais": "su",
+      "rol": "militar",
+      "cargo": "Comandante del 24.º Ejército soviético",
+      "texto": "Nació en 1902 y venía de las tropas de frontera. En Yelnya mandó el ejército que recuperó el pueblo. Murió el 7 de octubre de 1941, rodeado cerca de Viazma, y en 1990 lo nombraron Héroe de la Unión Soviética.",
+      "fuentes": ["F215"],
+      "verificado": true
+    },
+    {
+      "id": "kopanski",
+      "fecha": "1941-11-21",
+      "batalla": "ed-duda",
+      "nombre": "Stanisław Kopański",
+      "pais": "pl",
+      "rol": "militar",
+      "cargo": "Comandante de la Brigada polaca de los Cárpatos",
+      "texto": "General polaco, nacido en 1895. Su brigada llegó a Tobruk en agosto de 1941 para defender la ciudad sitiada, y después peleó en Gazala.",
+      "fuentes": ["F220", "F219"],
+      "verificado": true
+    },
+    {
+      "id": "elrod",
+      "fecha": "1941-12-11",
+      "batalla": "wake",
+      "nombre": "Henry Elrod",
+      "pais": "us",
+      "rol": "militar",
+      "cargo": "Piloto del escuadrón VMF-211 de los marines",
+      "texto": "Nació en 1905. En Wake, con bombas chicas, hundió al destructor japonés Kisaragi. Murió el 23 de diciembre de 1941, el día en que cayó la isla, y fue el primer aviador con la Medalla de Honor en esta guerra.",
+      "fuentes": ["F224"],
       "verificado": true
     }
   ]

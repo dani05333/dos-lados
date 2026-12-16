@@ -1,0 +1,72 @@
+{
+  "id": "tula",
+  "nombre": "Defensa de Tula",
+  "fecha": "30 de octubre al 1 de noviembre de 1941",
+  "fecha_inicio": "1941-10-30",
+  "fecha_fin": "1941-11-01",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 2,
+  "partes_del_dia": ["por la mañana", "por la tarde"],
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F217", "F218"],
+  "nota": "Mapa esquemático del borde sur de Tula (F217): la ciudad (C) con su kremlin y la fábrica de armas, y al suroeste Yásnaya Poliana, por donde llegaron los alemanes. El jugador es la defensa soviética: el Regimiento Obrero de Tula, formado el 23 de octubre con unas 1.500 personas, el 156.º Regimiento de la NKVD, cañones antiaéreos (fijos junto al kremlin) y tanques de la 32.ª Brigada; más tarde llegan tropas del 50.º Ejército. Gana si Tula no cae en tres días, del 30 de octubre al 1 de noviembre, con dos turnos por día. Ataca el 2.º Ejército Panzer de Heinz Guderian, con tanques, infantería y artillería.",
+  "ancho": 16,
+  "alto": 11,
+  "filas": [
+    "..B...........B.",
+    ".....C...C...B..",
+    "B.....CC.C......",
+    "...B..CCC....B..",
+    "..........B.....",
+    ".B..B........B..",
+    "......B..B......",
+    "BB.........B..B.",
+    "B..B...B........",
+    "BBB...........B.",
+    "BB....B....B...."
+  ],
+  "lugares": [
+    { "nombre": "Tula", "casilla": [7, 3] },
+    { "nombre": "Fábrica de armas", "casilla": [5, 1] },
+    { "nombre": "Yásnaya Poliana", "casilla": [1, 9] },
+    { "nombre": "Hacia Oriol", "casilla": [8, 10] }
+  ],
+  "jugador": "su",
+  "bandos": [
+    { "id": "su", "nombre": "Unión Soviética", "color": "#9e1b1b" },
+    { "id": "de", "nombre": "Alemania", "color": "#5b6b7c" }
+  ],
+  "objetivo": { "tipo": "resistir", "casilla": [7, 3], "turnos": 6 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "su", "casilla": [7, 3] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [6, 3] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [8, 3] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [5, 4] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [9, 4] },
+    { "tipo": "artilleria", "bando": "su", "casilla": [7, 2], "fija": true },
+    { "tipo": "artilleria", "bando": "su", "casilla": [9, 2] },
+    { "tipo": "tanque", "bando": "su", "casilla": [8, 1] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [11, 1], "llega": 2 },
+    { "tipo": "infanteria", "bando": "su", "casilla": [3, 1], "llega": 4 },
+    { "tipo": "tanque", "bando": "de", "casilla": [6, 9] },
+    { "tipo": "tanque", "bando": "de", "casilla": [9, 9] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [3, 8] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [10, 8] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [4, 10] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [6, 10] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [10, 10] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [12, 9], "llega": 2 }
+  ],
+  "textos": {
+    "inicio": "Resiste 3 días: que Alemania no tome Tula",
+    "diario_inicio": "30 de octubre de 1941. Alemania avanza sobre Moscú. Por el sur, el 2.º Ejército Panzer de Heinz Guderian llega a Tula, una ciudad que hace armas desde 1712. Casi no hay ejército para defenderla: el 23 de octubre se formó el Regimiento Obrero de Tula con unos 1.500 voluntarios, y lo apoyan un regimiento de la NKVD y los cañones antiaéreos. Hoy llegan los tanques.",
+    "victoria": "1 de noviembre de 1941. Tula resistió. Los alemanes atacaron con tanques cuatro veces el 30 de octubre y dos más hasta el 1 de noviembre; los defensores tuvieron 84 muertos y 212 heridos y dijeron haber destruido 38 tanques. Guderian siguió atacando y a comienzos de diciembre cortó la carretera y el tren hacia Serpujov, pero Tula no cayó, y el 5 de diciembre tuvo que pasar a la defensiva. En 1976 Tula recibió el título de Ciudad Heroica.",
+    "derrota": "En la historia real, Tula nunca cayó y los tanques de Guderian quedaron frenados al sur de Moscú. Esta vez cayó. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "En el primer día, los tanques alemanes atacan cuatro veces por el camino que viene de Oriol." },
+    { "turno": 3, "texto": "31 de octubre. Los alemanes vuelven a atacar, y el Regimiento Obrero y la NKVD siguen en sus posiciones." },
+    { "turno": 5, "texto": "1 de noviembre. Llega el sexto ataque de tanques desde el 30 de octubre." }
+  ]
+}

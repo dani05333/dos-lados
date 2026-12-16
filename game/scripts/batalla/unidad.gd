@@ -26,9 +26,9 @@ const COLOR_ARO_CLARO := Color("#f3eee2")
 const COLOR_CONTORNO := Color("#2b2620")
 
 ## Juego de fichas de cada bando: «de» (gris) o «pl» (oliva). Los que no están usan «pl».
-const JUEGO_DE_FICHAS := {"de": "de", "a": "de", "fi": "de", "pl": "pl", "b": "pl", "su": "pl", "fr": "pl", "no": "pl", "gb": "pl", "be": "pl", "it": "de", "gr": "pl", "cn": "pl", "jp": "pl", "mn": "pl"}
+const JUEGO_DE_FICHAS := {"de": "de", "a": "de", "fi": "de", "pl": "pl", "b": "pl", "su": "pl", "fr": "pl", "no": "pl", "gb": "pl", "be": "pl", "it": "de", "gr": "pl", "cn": "pl", "jp": "pl", "mn": "pl", "us": "pl"}
 ## Bandos cuya base se tiñe con el color del bando (los que no tienen fichas propias).
-const TENIDOS := ["fi", "su", "fr", "no", "gb", "be", "it", "gr", "cn", "jp", "mn"]
+const TENIDOS := ["fi", "su", "fr", "no", "gb", "be", "it", "gr", "cn", "jp", "mn", "us"]
 ## Qué imagen usa cada tipo en cada juego de fichas.
 const IMAGEN := {
 	"de": {"tanque": "de_tanque", "infanteria": "de_infanteria", "artilleria": "de_artilleria", "caballeria": "de_blindado", "barco": "de_barco"},
