@@ -172,6 +172,42 @@
       "oficios": "Un poco de agricultura.",
       "fuentes": ["F178", "F176"],
       "verificado": true
+    },
+    {
+      "id": "sidirokastro",
+      "batalla": "rupel",
+      "nombre": "Sidirokastro",
+      "pais": "gr",
+      "historia": "Pueblo al pie de los montes, cerca del río Estrimón y del paso de Rupel. Lo nombran Homero y Heródoto. Fue otomano desde 1383, con el nombre de Demir Hisar, y es griego desde las guerras balcánicas. En abril de 1941, cuando el fuerte Rupel se entregó, lo ocupó Bulgaria hasta 1944.",
+      "poblacion": "Sin dato del censo de 1940: 5.181 habitantes en el pueblo en 2021.",
+      "idioma": "Griego. Llegaron refugiados de Melnik, de Tracia Oriental y del Ponto, y hay familias valacas.",
+      "oficios": "Las aguas termales, a 45 °C, y el campo del valle del Estrimón.",
+      "fuentes": ["F187"],
+      "verificado": true
+    },
+    {
+      "id": "la-canea",
+      "batalla": "creta",
+      "nombre": "La Canea (Chania)",
+      "pais": "gr",
+      "historia": "Es la antigua Kydonia: de su nombre viene la palabra «membrillo» en inglés. Venecia fundó ahí Canea en 1252 y la amuralló; los otomanos la tomaron tras un sitio de dos meses en el siglo XVII. Fue la capital de Creta desde 1898 hasta 1971. Su comunidad judía fue deportada en 1944, y la mayoría murió cuando un torpedo británico hundió el barco Tanais, que los llevaba presos.",
+      "poblacion": "Sin dato del censo de 1940: 54.559 habitantes en la ciudad en 2021.",
+      "idioma": "Griego.",
+      "oficios": "Los olivos, los cítricos y el vino, y las curtiembres del barrio de Tabakaria.",
+      "fuentes": ["F190"],
+      "verificado": true
+    },
+    {
+      "id": "brest",
+      "batalla": "brest",
+      "nombre": "Brest",
+      "pais": "su",
+      "historia": "Se nombra por primera vez en 1019. En su fortaleza se firmó en 1918 el tratado de Brest-Litovsk. Entre 1919 y 1939 fue polaca, con el nombre de Brześć nad Bugiem, y desde 1939 soviética. Era un cruce de ferrocarril en la frontera. Con la ocupación alemana, en diciembre de 1941 se encerró a unos 20.000 judíos en un gueto, y en octubre de 1942 fueron asesinados.",
+      "poblacion": "En 1931, unos 50.000 habitantes, de ellos unos 21.000 judíos.",
+      "idioma": "Polaco, yidis y hebreo en las escuelas judías, además del bielorruso y el ruso.",
+      "oficios": "El ferrocarril y el comercio de la frontera, con muchos negocios de familias judías.",
+      "fuentes": ["F193"],
+      "verificado": true
     }
   ],
   "personas": [
@@ -443,6 +479,66 @@
       "cargo": "Capitán de corbeta, piloto de un Albacore",
       "texto": "A las 15:09 le dio con un torpedo al acorazado Vittorio Veneto, que tomó unas 4.000 toneladas de agua y tuvo que frenar. Los antiaéreos italianos lo derribaron, y murió con su tripulación.",
       "fuentes": ["F176"],
+      "verificado": true
+    },
+    {
+      "id": "douratsos",
+      "fecha": "1941-04-06",
+      "batalla": "rupel",
+      "nombre": "Georgios Douratsos",
+      "pais": "gr",
+      "rol": "militar",
+      "cargo": "Mayor, comandante del fuerte Rupel",
+      "texto": "Con unos 950 hombres de la 14.ª División frenó a la 5.ª División de Montaña alemana en el paso de Rupel. El fuerte no cayó: lo dejaron solo cuando el ejército griego de Macedonia se rindió.",
+      "fuentes": ["F185", "F186"],
+      "verificado": true
+    },
+    {
+      "id": "leslie-andrew",
+      "fecha": "1941-05-20",
+      "batalla": "creta",
+      "nombre": "Leslie Andrew",
+      "pais": "gb",
+      "rol": "militar",
+      "cargo": "Teniente coronel neozelandés, jefe del 22.º Batallón",
+      "texto": "En 1917 ganó la Cruz Victoria con 20 años. En Creta defendió el cerro 107 sobre el aeródromo de Maleme. Herido y sin noticias de sus compañías, contraatacó con dos tanques y de noche se retiró. La historia oficial de 1953 lo criticó por esa decisión.",
+      "fuentes": ["F189"],
+      "verificado": true
+    },
+    {
+      "id": "civiles-de-creta",
+      "fecha": "1941-05-20",
+      "batalla": "creta",
+      "nombre": "Los civiles de Creta",
+      "pais": "gr",
+      "rol": "civil",
+      "cargo": "Vecinos de los pueblos cretenses",
+      "texto": "Pelearon con lo que tenían: un anciano mató a un paracaidista con su bastón, y un sacerdote y su hijo disparaban con fusiles viejos. Después, los alemanes fusilaron a hombres de pueblos como Kondomari y Alikianos.",
+      "fuentes": ["F188"],
+      "verificado": true
+    },
+    {
+      "id": "gavrilov",
+      "fecha": "1941-06-22",
+      "batalla": "brest",
+      "nombre": "Piotr Gavrilov",
+      "pais": "su",
+      "rol": "militar",
+      "cargo": "Mayor, jefe del 44.º Regimiento",
+      "texto": "Resistió 31 días en la fortaleza y lo capturaron el 23 de julio de 1941. Pasó la guerra como prisionero. Su historia se conoció por un libro de 1956, y en 1957 lo nombraron Héroe de la Unión Soviética.",
+      "fuentes": ["F192"],
+      "verificado": true
+    },
+    {
+      "id": "zubachyov",
+      "fecha": "1941-06-24",
+      "batalla": "brest",
+      "nombre": "Ivan Zubachyov",
+      "pais": "su",
+      "rol": "militar",
+      "cargo": "Capitán, al mando de la ciudadela",
+      "texto": "El 24 de junio tomó el mando de las tropas que lograron unirse en la ciudadela, con el comisario Yefim Fomin. Los capturaron el 26: a Fomin lo fusilaron ahí mismo, y Zubachyov murió en un campo de prisioneros alemán.",
+      "fuentes": ["F191"],
       "verificado": true
     }
   ]

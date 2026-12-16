@@ -1,0 +1,73 @@
+{
+  "id": "rupel",
+  "nombre": "Defensa del fuerte Rupel",
+  "fecha": "6 al 9 de abril de 1941",
+  "fecha_inicio": "1941-04-06",
+  "fecha_fin": "1941-04-09",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 1,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F184", "F185", "F186"],
+  "nota": "Mapa esquemático del paso de Rupel, en la frontera de Grecia con Bulgaria (F186): el río Estrimón baja por el medio entre cerros (B), y el fuerte Rupel (C) domina el paso. Otros dos fuertes de la Línea Metaxas lo flanquean. El jugador es la guarnición griega: unos 950 hombres del mayor Georgios Douratsos en el fuerte (F185) y las tropas de los fuertes vecinos. Gana si el fuerte no cae en cuatro días, del 6 al 9 de abril. Alemania ataca con la 5.ª División de Montaña y el 125.º Regimiento de Infantería, con artillería; la 6.ª División de Montaña cruza los montes nevados y llega por el flanco. Los bombarderos en picado alemanes no están como unidades. Los fuertes son guarniciones que no se mueven.",
+  "ancho": 14,
+  "alto": 10,
+  "filas": [
+    "......R.......",
+    ".B....R...B...",
+    "BB.B..R..B.BB.",
+    "BBB.B.R.BBBBBB",
+    "BBBC.BR.BCBBBB",
+    "BBB.BCRBBBB.BB",
+    "BB.BBBR.BB.BBB",
+    "B.B..BR..B..B.",
+    ".B....R....B..",
+    "......R......."
+  ],
+  "lugares": [
+    {"nombre": "Fuerte Rupel", "casilla": [5, 5]},
+    {"nombre": "Río Estrimón", "casilla": [6, 8]},
+    {"nombre": "Hacia Bulgaria", "casilla": [6, 0]},
+    {"nombre": "Hacia Sidirokastro", "casilla": [9, 9]}
+  ],
+  "jugador": "gr",
+  "bandos": [
+    {"id": "gr", "nombre": "Grecia", "color": "#2c5aa0"},
+    {"id": "de", "nombre": "Alemania", "color": "#5b6b7c"}
+  ],
+  "objetivo": {"tipo": "resistir", "casilla": [5, 5], "turnos": 4},
+  "unidades": [
+    {"tipo": "infanteria", "bando": "gr", "casilla": [5, 5], "defiende": true},
+    {"tipo": "infanteria", "bando": "gr", "casilla": [3, 4], "defiende": true},
+    {"tipo": "infanteria", "bando": "gr", "casilla": [9, 4], "defiende": true},
+    {"tipo": "artilleria", "bando": "gr", "casilla": [4, 6]},
+    {"tipo": "artilleria", "bando": "gr", "casilla": [7, 6]},
+    {"tipo": "infanteria", "bando": "gr", "casilla": [2, 6]},
+    {"tipo": "infanteria", "bando": "gr", "casilla": [10, 6]},
+    {"tipo": "infanteria", "bando": "de", "casilla": [2, 0]},
+    {"tipo": "infanteria", "bando": "de", "casilla": [4, 0]},
+    {"tipo": "infanteria", "bando": "de", "casilla": [8, 0]},
+    {"tipo": "infanteria", "bando": "de", "casilla": [10, 1]},
+    {"tipo": "infanteria", "bando": "de", "casilla": [3, 1]},
+    {"tipo": "artilleria", "bando": "de", "casilla": [5, 0]},
+    {"tipo": "artilleria", "bando": "de", "casilla": [9, 0]},
+    {"tipo": "infanteria", "bando": "de", "casilla": [13, 6], "llega": 2},
+    {"tipo": "infanteria", "bando": "de", "casilla": [13, 7], "llega": 2},
+    {"tipo": "infanteria", "bando": "de", "casilla": [0, 2], "llega": 3},
+    {"tipo": "infanteria", "bando": "de", "casilla": [12, 0]},
+    {"tipo": "infanteria", "bando": "de", "casilla": [13, 8], "llega": 3},
+    {"tipo": "artilleria", "bando": "de", "casilla": [7, 0]},
+    {"tipo": "infanteria", "bando": "de", "casilla": [6, 1]}
+  ],
+  "textos": {
+    "inicio": "Resiste 4 días: que Alemania no tome el fuerte Rupel",
+    "diario_inicio": "6 de abril de 1941. Alemania invade Grecia y Yugoslavia el mismo día. La mayor parte del ejército griego sigue en Albania, peleando contra Italia, y en la Línea Metaxas, hecha para más de 200.000 hombres, hay unos 70.000. En el fuerte Rupel, sobre el paso del río Estrimón, el mayor Georgios Douratsos manda a unos 950 hombres.",
+    "victoria": "9 de abril de 1941. El fuerte Rupel no cayó. El primer día, un informe alemán contó que su 5.ª División de Montaña fue rechazada en el paso «pese al apoyo aéreo más fuerte». De los 24 fuertes de la Línea Metaxas solo cayeron dos. Pero ese día los alemanes, que habían dado la vuelta por Yugoslavia, entraron en Tesalónica, y el 10 de abril el ejército griego de Macedonia Oriental se rindió. Los defensores dejaron el fuerte sin haber sido vencidos, y el general Wilhelm List los dejó irse con sus banderas.",
+    "derrota": "En la historia real, el fuerte Rupel resistió hasta que cayó Tesalónica. Esta vez los alemanes lo tomaron. Vuelve a intentarlo."
+  },
+  "notas": [
+    {"turno": 2, "texto": "Dos batallones alemanes llegaron ayer a unos 180 metros del fuerte y casi desaparecieron. Hoy la 6.ª División de Montaña cruza un paso nevado que los griegos creían imposible."},
+    {"turno": 3, "texto": "La artillería alemana y los bombarderos en picado golpean los fuertes. Los alemanes siguen sin poder pasar por el Estrimón."},
+    {"turno": 4, "texto": "Las tropas alemanas que dieron la vuelta por Yugoslavia llegan a Tesalónica, detrás de la Línea Metaxas."}
+  ]
+}

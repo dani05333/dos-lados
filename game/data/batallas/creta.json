@@ -1,0 +1,75 @@
+{
+  "id": "creta",
+  "nombre": "Batalla de Creta: Maleme",
+  "fecha": "20 y 21 de mayo de 1941",
+  "fecha_inicio": "1941-05-20",
+  "fecha_fin": "1941-05-21",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 2,
+  "partes_del_dia": ["por la mañana", "por la tarde"],
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F188", "F189"],
+  "nota": "Mapa esquemático del oeste de Creta, junto al aeródromo de Maleme (F188): el mar arriba, el río Tavronitis al oeste del aeródromo y el cerro 107 (B), que lo domina. El jugador es la defensa aliada: los batallones neozelandeses 22.º (en el cerro y en el borde del aeródromo, donde una compañía atrincherada no se mueve), 21.º y 23.º, los tanques Matilda (una sola ficha), artillería y soldados griegos, todos en el mismo bando. Gana si el aeródromo sigue en manos aliadas al terminar el 21 de mayo (cuatro turnos: mañana y tarde). Los paracaidistas alemanes empiezan ya en tierra, al oeste y al sur, y llegan más en los turnos siguientes. La aviación alemana, que dominaba el cielo, no está como unidad. Las tropas de montaña que llegaron en aviones Ju 52 solo pudieron aterrizar cuando el aeródromo ya era alemán, así que no están.",
+  "ancho": 15,
+  "alto": 10,
+  "filas": [
+    "LLLLLLLLLLLLLLL",
+    "LLLLLLLLLLLLLLL",
+    "...BR.....B....",
+    "..B.R..BB.B..B.",
+    ".B..R.BBBBB.B..",
+    "B...R.B.BB..BB.",
+    ".B..R..B...B..B",
+    "B.B.R.BBB.BB.B.",
+    "BB..R.BB..BB.BB",
+    "BBB.R.BBBBBBBBB"
+  ],
+  "lugares": [
+    {"nombre": "Aeródromo de Maleme", "casilla": [7, 2]},
+    {"nombre": "Cerro 107", "casilla": [8, 4]},
+    {"nombre": "Río Tavronitis", "casilla": [4, 6]},
+    {"nombre": "Hacia La Canea", "casilla": [14, 3]}
+  ],
+  "jugador": "gb",
+  "bandos": [
+    {"id": "gb", "nombre": "Nueva Zelanda, Reino Unido y Grecia", "color": "#a8323e"},
+    {"id": "de", "nombre": "Alemania", "color": "#5b6b7c"}
+  ],
+  "objetivo": {"tipo": "resistir", "casilla": [7, 2], "turnos": 4},
+  "unidades": [
+    {"tipo": "infanteria", "bando": "gb", "casilla": [8, 4]},
+    {"tipo": "infanteria", "bando": "gb", "casilla": [7, 2], "fija": true},
+    {"tipo": "infanteria", "bando": "gb", "casilla": [6, 4]},
+    {"tipo": "infanteria", "bando": "gb", "casilla": [10, 5]},
+    {"tipo": "infanteria", "bando": "gb", "casilla": [11, 3]},
+    {"tipo": "tanque", "bando": "gb", "casilla": [9, 3]},
+    {"tipo": "artilleria", "bando": "gb", "casilla": [12, 2]},
+    {"tipo": "infanteria", "bando": "gb", "casilla": [12, 6]},
+    {"tipo": "infanteria", "bando": "de", "casilla": [2, 3]},
+    {"tipo": "infanteria", "bando": "de", "casilla": [4, 3]},
+    {"tipo": "infanteria", "bando": "de", "casilla": [3, 5]},
+    {"tipo": "infanteria", "bando": "de", "casilla": [1, 7]},
+    {"tipo": "infanteria", "bando": "de", "casilla": [6, 8]},
+    {"tipo": "infanteria", "bando": "de", "casilla": [10, 8]},
+    {"tipo": "infanteria", "bando": "de", "casilla": [1, 4], "llega": 2},
+    {"tipo": "infanteria", "bando": "de", "casilla": [3, 8], "llega": 2},
+    {"tipo": "infanteria", "bando": "de", "casilla": [0, 3], "llega": 3},
+    {"tipo": "infanteria", "bando": "de", "casilla": [2, 7], "llega": 3},
+    {"tipo": "infanteria", "bando": "de", "casilla": [5, 9], "llega": 3},
+    {"tipo": "infanteria", "bando": "de", "casilla": [5, 7], "llega": 2},
+    {"tipo": "infanteria", "bando": "de", "casilla": [2, 5], "llega": 2},
+    {"tipo": "infanteria", "bando": "de", "casilla": [8, 9], "llega": 3}
+  ],
+  "textos": {
+    "inicio": "Resiste hasta el anochecer del 21: que Alemania no tome el Aeródromo de Maleme",
+    "diario_inicio": "20 de mayo de 1941. Grecia cayó en abril, y unos 32.000 soldados británicos, australianos y neozelandeses que salieron del continente están en Creta, junto a soldados griegos. A las 8:00, los paracaidistas alemanes saltan de los aviones Ju 52 sobre el aeródromo de Maleme y La Canea, y los planeadores bajan en el lecho del río Tavronitis. En el cerro 107, el teniente coronel Leslie Andrew manda al 22.º Batallón neozelandés.",
+    "victoria": "21 de mayo de 1941. Esta vez el aeródromo de Maleme resistió. En la historia real, en la noche del 20 al 21 el 22.º Batallón dejó el cerro 107 sin saber cómo estaban sus compañías, los alemanes tomaron el aeródromo y los aviones Ju 52 trajeron tropas de montaña. El contraataque de la noche del 21 al 22 fracasó. Creta cayó el 1 de junio; unos 18.600 de los 32.000 soldados británicos fueron evacuados. Alemania perdió tantos paracaidistas que Hitler no volvió a hacer una gran operación aerotransportada.",
+    "derrota": "En la historia real, los alemanes tomaron el aeródromo de Maleme el 21 de mayo y desde ahí ganaron la isla. Esta vez también. Vuelve a intentarlo."
+  },
+  "notas": [
+    {"turno": 2, "texto": "Los neozelandeses y los griegos casi acaban con los que bajaron en planeadores. Una compañía alemana perdió 112 de sus 126 hombres. Por la tarde, Andrew contraataca con dos tanques Matilda."},
+    {"turno": 3, "texto": "De noche, sin noticias de sus compañías, el 22.º Batallón deja el cerro 107. El general alemán Kurt Student decide jugarlo todo en Maleme."},
+    {"turno": 4, "texto": "Los civiles cretenses pelean con lo que tienen: un sacerdote y su hijo disparan con fusiles viejos. De noche, la Marina Real hace volver a más de la mitad de los barcos que traen refuerzos alemanes."}
+  ]
+}

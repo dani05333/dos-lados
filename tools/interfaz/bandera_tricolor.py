@@ -69,3 +69,37 @@ grecia[...] = np.array([13, 94, 175], float)
 cruz_gr = (np.abs(u - 0.5) * ancho < 0.1 * alto) | (np.abs(v - 0.5) < 0.1)
 grecia[cruz_gr] = BLANCO
 guardar(grecia, "bandera_gr.png")
+
+# Unión Soviética (bandera de 1936): rojo, con la hoz y el martillo dorados y una estrella de borde
+# dorado en la esquina de arriba, junto al asta. Se dibujan grandes y se achican a la tela.
+from PIL import ImageDraw
+import math
+ESCALA = 8
+lienzo = Image.new("L", (ancho * ESCALA, alto * ESCALA), 0)
+dibujo = ImageDraw.Draw(lienzo)
+A, H = ancho * ESCALA, alto * ESCALA
+# Estrella: cinco puntas, solo el borde.
+cx, cy, r = 0.2 * A, 0.17 * H, 0.085 * H
+puntas = []
+for i in range(10):
+    ang = -math.pi / 2 + i * math.pi / 5
+    rr = r if i % 2 == 0 else r * 0.42
+    puntas.append((cx + rr * math.cos(ang), cy + rr * math.sin(ang)))
+dibujo.polygon(puntas, outline=255, width=max(2, int(0.018 * H)))
+# Hoz: un arco grueso abierto hacia arriba a la derecha, con su mango.
+hx, hy, hr = 0.2 * A, 0.46 * H, 0.16 * H
+dibujo.arc([hx - hr, hy - hr, hx + hr, hy + hr], start=-60, end=200, fill=255, width=int(0.055 * H))
+dibujo.line([(hx - 0.1 * H, hy + 0.11 * H), (hx - 0.2 * H, hy + 0.21 * H)], fill=255, width=int(0.05 * H))
+# Martillo: mango en diagonal y cabeza cruzada.
+dibujo.line([(hx - 0.12 * H, hy - 0.1 * H), (hx + 0.16 * H, hy + 0.2 * H)], fill=255, width=int(0.05 * H))
+cabeza = [(-0.17, -0.06), (-0.05, -0.18), (-0.01, -0.14), (-0.13, -0.02)]
+dibujo.polygon([(hx + a * H, hy + b * H) for a, b in cabeza], fill=255)
+mascara = np.asarray(lienzo.resize((ancho, alto), Image.LANCZOS)).astype(float) / 255.0
+rojo_su = np.array([204, 0, 0], float)
+dorado = np.array([250, 205, 40], float)
+union = np.empty(rgb.shape, float)
+union[...] = rojo_su
+m = np.zeros(lum.shape)
+m[y0:y1 + 1, x0:x1 + 1] = mascara
+union = union * (1 - m[..., None]) + dorado * m[..., None]
+guardar(union, "bandera_su.png")
