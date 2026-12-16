@@ -136,6 +136,42 @@
       "idioma": "Francés.",
       "oficios": "El turismo y los limones.",
       "fuentes": ["F139", "F140"], "verificado": true
+    },
+    {
+      "id": "mers-el-kebir",
+      "batalla": "mers-el-kebir",
+      "nombre": "Mers-el-Kébir",
+      "pais": "fr",
+      "historia": "Puerto en la bahía de Orán, en Argelia. Su nombre en árabe quiere decir «el gran puerto». Los romanos lo llamaban Portus Divinus y en el siglo XII fue un arsenal naval almohade. España lo tuvo, con el nombre de Mazalquivir, de 1505 a 1708 y de 1732 a 1792. Francia lo ocupó en 1830 y lo llamó Saint-André de Mers-el-Kébir.",
+      "poblacion": "Sin dato del censo de 1936: 996 habitantes en 1848 y 16.950 en 2006.",
+      "idioma": "Árabe y, en la Argelia francesa, también francés.",
+      "oficios": "El puerto y la base naval.",
+      "fuentes": ["F169", "F170"],
+      "verificado": true
+    },
+    {
+      "id": "ioannina",
+      "batalla": "elaia-kalamas",
+      "nombre": "Ioánina",
+      "pais": "gr",
+      "historia": "Ciudad del Epiro, junto al lago Pamvotis. La tradición dice que la fundó el emperador Justiniano en el siglo VI. Fue otomana desde 1430 y, desde 1788, la capital de Alí Pachá, que dominaba la región. Pasó a Grecia el 21 de febrero de 1913. En 1940, tomarla era uno de los grandes objetivos de Italia.",
+      "poblacion": "21.887 habitantes en el censo de 1940. Unos 1.950 eran judíos romaniotas: en 1944 los nazis deportaron a casi todos a Auschwitz.",
+      "idioma": "Griego.",
+      "oficios": "La platería.",
+      "fuentes": ["F175"],
+      "verificado": true
+    },
+    {
+      "id": "gavdos",
+      "batalla": "matapan",
+      "nombre": "Gavdos",
+      "pais": "gr",
+      "historia": "Isla al sur de Creta, el punto más al sur de Grecia y de Europa. Algunos creen que es la Ogigia donde la ninfa Calipso retuvo a Odiseo, y aparece como Cauda en los Hechos de los Apóstoles. En los años treinta fue lugar de destierro para más de 250 comunistas. El 28 de marzo de 1941, el primer combate de Matapán fue al sur de la isla.",
+      "poblacion": "Unos 500 habitantes en 1882; 142 en 2021.",
+      "idioma": "Griego.",
+      "oficios": "Un poco de agricultura.",
+      "fuentes": ["F178", "F176"],
+      "verificado": true
     }
   ],
   "personas": [
@@ -336,6 +372,78 @@
       "cargo": "General, jefe del Ejército de los Alpes",
       "texto": "Con unos 190.000 hombres en la frontera de los Alpes, frenó el ataque italiano. Citó al puesto de Pont Saint-Louis y a sus hombres en la orden del ejército.",
       "fuentes": ["F141", "F136"], "verificado": true
+    },
+    {
+      "id": "gensoul",
+      "fecha": "1940-07-03",
+      "batalla": "mers-el-kebir",
+      "nombre": "Marcel-Bruno Gensoul",
+      "pais": "fr",
+      "rol": "militar",
+      "cargo": "Vicealmirante, jefe de la flota en Mers-el-Kébir",
+      "texto": "Recibió al capitán británico Cedric Holland y rechazó las propuestas para que sus barcos no cayeran en manos alemanas: dijo que a la fuerza respondería con la fuerza. Su buque quedó varado. Murió en 1973, a los 93 años.",
+      "fuentes": ["F167"],
+      "verificado": true
+    },
+    {
+      "id": "somerville",
+      "fecha": "1940-07-03",
+      "batalla": "mers-el-kebir",
+      "nombre": "James Somerville",
+      "pais": "gb",
+      "rol": "militar",
+      "cargo": "Vicealmirante, jefe de la Fuerza H",
+      "texto": "En privado creía que atacar a la flota francesa era un error, pero cumplió la orden desde el Hood. Después lo llamó el mayor error político de los tiempos modernos.",
+      "fuentes": ["F168", "F166"],
+      "verificado": true
+    },
+    {
+      "id": "katsimitros",
+      "fecha": "1940-11-02",
+      "batalla": "elaia-kalamas",
+      "nombre": "Charalambos Katsimitros",
+      "pais": "gr",
+      "rol": "militar",
+      "cargo": "General, 8.ª División",
+      "texto": "Contra las instrucciones del Estado Mayor, plantó su división en los cerros de Elaia y frenó a Italia, lo que dio tiempo a que llegaran refuerzos. En 1941 fue ministro del gobierno que colaboró con los ocupantes alemanes; después de la guerra lo condenaron a cinco años de prisión.",
+      "fuentes": ["F172", "F171"],
+      "verificado": true
+    },
+    {
+      "id": "mujeres-del-pindo",
+      "fecha": "1940-11-13",
+      "batalla": "elaia-kalamas",
+      "nombre": "Las mujeres del Pindo",
+      "pais": "gr",
+      "rol": "civil",
+      "cargo": "Vecinas de las aldeas de montaña",
+      "texto": "Donde los camiones no llegaban, por el mal tiempo y los caminos de montaña, ellas cargaron armas, comida y ropa hasta el frente del Pindo, donde los griegos frenaron a la división alpina Julia.",
+      "fuentes": ["F173"],
+      "verificado": true
+    },
+    {
+      "id": "mavis-batey",
+      "fecha": "1941-03-28",
+      "batalla": "matapan",
+      "nombre": "Mavis Batey",
+      "pais": "gb",
+      "rol": "civil",
+      "cargo": "Descifradora en Bletchley Park",
+      "texto": "Tenía 19 años. Con su equipo pasó tres días y tres noches con los mensajes de la marina italiana hasta descifrar su plan, que llegó directo a Cunningham. Él fue después a Bletchley Park a darles las gracias. Más tarde fue historiadora de jardines.",
+      "fuentes": ["F177", "F176"],
+      "verificado": true
+    },
+    {
+      "id": "dalyell-stead",
+      "fecha": "1941-03-28",
+      "batalla": "matapan",
+      "nombre": "John Dalyell-Stead",
+      "pais": "gb",
+      "rol": "militar",
+      "cargo": "Capitán de corbeta, piloto de un Albacore",
+      "texto": "A las 15:09 le dio con un torpedo al acorazado Vittorio Veneto, que tomó unas 4.000 toneladas de agua y tuvo que frenar. Los antiaéreos italianos lo derribaron, y murió con su tripulación.",
+      "fuentes": ["F176"],
+      "verificado": true
     }
   ]
 }

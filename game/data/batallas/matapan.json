@@ -1,0 +1,76 @@
+{
+  "id": "matapan",
+  "nombre": "Batalla del cabo Matapán",
+  "fecha": "28 de marzo de 1941",
+  "fecha_inicio": "1941-03-28",
+  "fecha_fin": "1941-03-28",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 5,
+  "partes_del_dia": ["al anochecer", "a las 21:00", "a las 22:00", "a las 22:30", "a las 23:30"],
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F176", "F177"],
+  "nota": "Mapa esquemático del mar al suroeste del cabo Matapán, la punta sur del Peloponeso, en Grecia (F176). Todo es agua «L» salvo la punta del cabo, arriba a la derecha. El jugador es la flota británica de Cunningham, que de noche y con radar encuentra a los italianos, que no tenían radar. Gana si llega hasta el crucero Pola, que quedó detenido sin máquinas (barco fijo), o si hunde a todos. Seis barcos británicos: los acorazados Warspite, Barham y Valiant y tres destructores. Seis italianos: el Pola, los cruceros Zara y Fiume y los destructores Alfieri, Carducci y Oriani. El acorazado Vittorio Veneto y el resto de la flota italiana, que se alejaron, y los cruceros de Pridham-Wippell no están. Los aviones son los Albacore y Swordfish del portaaviones Formidable, que al anochecer dejaron al Pola sin máquinas: se pueden llamar una vez, en el primer turno. El Pola empieza ya detenido.",
+  "ancho": 14,
+  "alto": 11,
+  "filas": [
+    "LLLLLLLLLLLBBB",
+    "LLLLLLLLLLLLBB",
+    "LLLLLLLLLLLLLB",
+    "LLLLLLLLLLLLLL",
+    "LLLLLLLLLLLLLL",
+    "LLLLLLLLLLLLLL",
+    "LLLLLLLLLLLLLL",
+    "LLLLLLLLLLLLLL",
+    "LLLLLLLLLLLLLL",
+    "LLLLLLLLLLLLLL",
+    "LLLLLLLLLLLLLL"
+  ],
+  "lugares": [
+    {"nombre": "Cabo Matapán", "casilla": [12, 0]},
+    {"nombre": "Crucero Pola", "casilla": [4, 4]},
+    {"nombre": "Hacia el oeste", "casilla": [0, 3]},
+    {"nombre": "Hacia Creta", "casilla": [10, 10]}
+  ],
+  "jugador": "gb",
+  "bandos": [
+    {"id": "gb", "nombre": "Reino Unido y Australia", "color": "#a8323e"},
+    {"id": "it", "nombre": "Italia", "color": "#3d7a4f"}
+  ],
+  "objetivo": {"casilla": [4, 4], "turnos": 5},
+  "apoyo_aereo": {
+    "nombre": "Albacore",
+    "usos": 1,
+    "desde_turno": 1,
+    "hasta_turno": 1,
+    "diario": "Al anochecer, Albacore y Swordfish del portaaviones Formidable atacan con torpedos y dejan al crucero Pola sin máquinas. El almirante Angelo Iachino manda a los cruceros Zara y Fiume a socorrerlo, sin saber que la flota británica está cerca ni que tiene radar.",
+    "fuentes": ["F176"]
+  },
+  "unidades": [
+    {"tipo": "barco", "bando": "gb", "casilla": [11, 9]},
+    {"tipo": "barco", "bando": "gb", "casilla": [12, 8]},
+    {"tipo": "barco", "bando": "gb", "casilla": [13, 9]},
+    {"tipo": "barco", "bando": "gb", "casilla": [10, 10]},
+    {"tipo": "barco", "bando": "gb", "casilla": [12, 10]},
+    {"tipo": "barco", "bando": "gb", "casilla": [13, 7]},
+    {"tipo": "barco", "bando": "it", "casilla": [4, 4], "fija": true},
+    {"tipo": "barco", "bando": "it", "casilla": [2, 3]},
+    {"tipo": "barco", "bando": "it", "casilla": [3, 2]},
+    {"tipo": "barco", "bando": "it", "casilla": [1, 4]},
+    {"tipo": "barco", "bando": "it", "casilla": [5, 2]},
+    {"tipo": "barco", "bando": "it", "casilla": [0, 2]}
+  ],
+  "textos": {
+    "inicio": "Llega hasta el Crucero Pola antes de la medianoche, o hunde a toda la escuadra italiana",
+    "diario_inicio": "28 de marzo de 1941. En Bletchley Park, una joven de 19 años, Mavis Batey, y su equipo descifraron los mensajes de la marina italiana: su flota sale a atacar un convoy británico que lleva suministros de Egipto a Grecia. El almirante Andrew Cunningham salió de Alejandría a escondidas. Esta tarde, el capitán de corbeta John Dalyell-Stead torpedeó al acorazado italiano Vittorio Veneto y murió con su tripulación. Ahora anochece, y los aviones del portaaviones Formidable pueden atacar una vez más.",
+    "victoria": "28 de marzo de 1941. Con el radar, los acorazados británicos se acercaron hasta unos 3.500 metros y abrieron fuego con los reflectores encendidos: los italianos creyeron al principio que eran barcos propios. Se hundieron los cruceros Zara, Fiume y Pola y los destructores Alfieri y Carducci; murieron unos 2.300 italianos, y los británicos rescataron a más de mil. Los británicos perdieron un avión y sus tres tripulantes. El Vittorio Veneto escapó.",
+    "derrota": "En la historia real, la flota británica hundió tres cruceros y dos destructores italianos esa noche. Esta vez la escuadra italiana se salvó. Vuelve a intentarlo.",
+    "objetivo_tarjeta": "Objetivo: llegar al {lugar} o hundir a la escuadra en {turnos} turnos"
+  },
+  "notas": [
+    {"turno": 2, "texto": "Hacia las 20:15, el radar del crucero Orion encuentra al Pola detenido. Iachino ya mandó a los cruceros Zara y Fiume, con cuatro destructores, a socorrerlo."},
+    {"turno": 3, "texto": "El radar británico detecta a la escuadra que vuelve a buscar al Pola. Los italianos no tienen radar. Los acorazados Warspite, Barham y Valiant se acercan sin ser vistos."},
+    {"turno": 4, "texto": "Los reflectores se encienden y los acorazados disparan casi a quemarropa. En los primeros cinco minutos se hunden los destructores Alfieri y Carducci; el Oriani escapa tras una cortina de humo."},
+    {"turno": 5, "texto": "A las 23:30 se hunde el Fiume. Al Zara lo remata el destructor Jervis a las 2:40, y al Pola, poco después de las 4:00, el Jervis y el Nubian."}
+  ]
+}

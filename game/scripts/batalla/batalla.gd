@@ -1088,6 +1088,11 @@ func _dar_recompensa() -> void:
 		var tipo: String = u.tipo.get("id", "")
 		vivas[tipo] = int(vivas.get(tipo, 0)) + 1
 	var resultado := Recompensas.calcular(turnos_maximos - turno, _perdidas, _destruidas_por_tipo, vivas)
+	# Los barcos no se mejoran en el Laboratorio: su experiencia no se guarda (el botín sí cuenta).
+	var tipos := Contenido.tipos_de_unidad()
+	for tipo: String in (resultado["experiencia"] as Dictionary).keys():
+		if tipos.get(tipo, {}).get("navega", false):
+			(resultado["experiencia"] as Dictionary).erase(tipo)
 	Juego.cargar()
 	recompensa = Juego.registrar_victoria(id_batalla, jugador, resultado)
 	var usado := Juego.ejercito(jugador)
