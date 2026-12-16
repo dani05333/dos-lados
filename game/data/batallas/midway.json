@@ -35,21 +35,21 @@
     { "id": "jp", "nombre": "Japón", "color": "#c8b46a" }
   ],
   "objetivo": { "tipo": "resistir", "casilla": [14, 7], "turnos": 5 },
-  "apoyo_aereo": { "usos": 3, "desde_turno": 3, "nombre": "Bombarderos en picada", "diario": "4 de junio, poco después de las 10:20. Los bombarderos en picada del Enterprise, guiados por Wade McClusky, y los del Yorktown caen sobre los portaaviones japoneses.", "fuentes": ["F239", "F241"] },
+  "apoyo_aereo": { "usos": 3, "desde_turno": 3, "nombre": "Bombarderos en picada", "avion": "dauntless", "diario": "4 de junio, poco después de las 10:20. Los bombarderos en picada del Enterprise, guiados por Wade McClusky, y los del Yorktown caen sobre los portaaviones japoneses.", "fuentes": ["F239", "F241"] },
   "unidades": [
-    { "tipo": "barco", "bando": "us", "casilla": [11, 3] },
-    { "tipo": "barco", "bando": "us", "casilla": [12, 4] },
-    { "tipo": "barco", "bando": "us", "casilla": [10, 2] },
+    { "tipo": "barco", "bando": "us", "casilla": [11, 3], "figura": "portaaviones" },
+    { "tipo": "barco", "bando": "us", "casilla": [12, 4], "figura": "portaaviones" },
+    { "tipo": "barco", "bando": "us", "casilla": [10, 2], "figura": "portaaviones" },
     { "tipo": "artilleria", "bando": "us", "casilla": [12, 5], "fija": true },
     { "tipo": "artilleria", "bando": "us", "casilla": [13, 5], "fija": true },
     { "tipo": "artilleria", "bando": "us", "casilla": [12, 6], "fija": true },
     { "tipo": "artilleria", "bando": "us", "casilla": [13, 6], "fija": true },
     { "tipo": "artilleria", "bando": "us", "casilla": [14, 6], "fija": true },
     { "tipo": "artilleria", "bando": "us", "casilla": [16, 6], "fija": true },
-    { "tipo": "barco", "bando": "jp", "casilla": [0, 0] },
-    { "tipo": "barco", "bando": "jp", "casilla": [1, 0] },
-    { "tipo": "barco", "bando": "jp", "casilla": [0, 1] },
-    { "tipo": "barco", "bando": "jp", "casilla": [2, 0] }
+    { "tipo": "barco", "bando": "jp", "casilla": [0, 0], "figura": "portaaviones" },
+    { "tipo": "barco", "bando": "jp", "casilla": [1, 0], "figura": "portaaviones" },
+    { "tipo": "barco", "bando": "jp", "casilla": [0, 1], "figura": "portaaviones" },
+    { "tipo": "barco", "bando": "jp", "casilla": [2, 0], "figura": "portaaviones" }
   ],
   "textos": {
     "inicio": "Resiste 5 turnos: que la flota japonesa no llegue a Midway",

@@ -38,16 +38,16 @@
   ],
   "objetivo": { "tipo": "resistir", "casilla": [11, 7], "turnos": 4 },
   "unidades": [
-    { "tipo": "barco", "bando": "us", "casilla": [11, 7] },
-    { "tipo": "barco", "bando": "us", "casilla": [9, 6] },
-    { "tipo": "barco", "bando": "us", "casilla": [9, 8] },
-    { "tipo": "barco", "bando": "us", "casilla": [10, 5] },
+    { "tipo": "barco", "bando": "us", "casilla": [11, 7], "figura": "portaaviones" },
+    { "tipo": "barco", "bando": "us", "casilla": [9, 6], "figura": "destructor" },
+    { "tipo": "barco", "bando": "us", "casilla": [9, 8], "figura": "destructor" },
+    { "tipo": "barco", "bando": "us", "casilla": [10, 5], "figura": "portaaviones" },
     { "tipo": "barco", "bando": "jp", "casilla": [2, 0] },
-    { "tipo": "barco", "bando": "jp", "casilla": [2, 2] },
-    { "tipo": "barco", "bando": "jp", "casilla": [2, 4] },
+    { "tipo": "barco", "bando": "jp", "casilla": [2, 2], "figura": "destructor" },
+    { "tipo": "barco", "bando": "jp", "casilla": [2, 4], "figura": "destructor" },
     { "tipo": "barco", "bando": "jp", "casilla": [3, 0] }
   ],
-  "apoyo_aereo": { "usos": 2, "desde_turno": 1, "nombre": "Wildcat y Avenger", "diario": "Los portaaviones lanzan sus Wildcat y Avenger. Cuando se quedan sin bombas ni balas, los pilotos siguen pasando sobre los barcos japoneses para distraerlos.", "fuentes": ["F295"] },
+  "apoyo_aereo": { "usos": 2, "desde_turno": 1, "nombre": "Wildcat y Avenger", "avion": "wildcat", "diario": "Los portaaviones lanzan sus Wildcat y Avenger. Cuando se quedan sin bombas ni balas, los pilotos siguen pasando sobre los barcos japoneses para distraerlos.", "fuentes": ["F295"] },
   "textos": {
     "inicio": "Resiste 4 turnos: que no lleguen a los portaaviones",
     "juegas_con": "Juegas con {bando}, Taffy 3",

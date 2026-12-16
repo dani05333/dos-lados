@@ -15,6 +15,10 @@ const HASTA := Vector2(900, 520)
 const GRIS := Color("#7d8580")
 ## Tamaño de los aviones: bien grandes, como si pasaran cerca de la cámara.
 const ESCALA := 2.6
+## Tamaño de los dibujos de aviones (assets/batalla/avion_<nombre>.png, 240 px de lado).
+const ESCALA_DIBUJO := 0.6
+## En los dibujos la nariz apunta arriba a la derecha (-45°).
+const NARIZ_DEL_DIBUJO := -PI / 4.0
 
 
 ## Un avión: la silueta y, más abajo, su sombra en el suelo.
@@ -22,8 +26,18 @@ class Avion extends Node2D:
 	var color: Color = GRIS
 	## Qué tan alto vuela: la sombra queda así de lejos, hacia abajo.
 	var altura: float = 160.0
+	## El dibujo del avión, si la batalla lo nombra; si no, la silueta.
+	var dibujo: Texture2D = null
 
 	func _draw() -> void:
+		if dibujo != null:
+			var giro := (HASTA - DESDE).angle() - NARIZ_DEL_DIBUJO
+			var medio := -dibujo.get_size() / 2.0
+			draw_set_transform(Vector2(0, altura), giro, Vector2.ONE * ESCALA_DIBUJO * 0.85)
+			draw_texture(dibujo, medio, Color(0, 0, 0, 0.22))
+			draw_set_transform(Vector2.ZERO, giro, Vector2.ONE * ESCALA_DIBUJO)
+			draw_texture(dibujo, medio)
+			return
 		var angulo := (HASTA - DESDE).angle() + PI / 2.0
 		for parte in Iconos.silueta_avion(ESCALA):
 			var sombra := PackedVector2Array()
@@ -35,11 +49,14 @@ class Avion extends Node2D:
 
 ## Los tres aviones cruzan sobre «centro» y bombardean «blancos» (puntos del mapa) al pasar.
 ## Se puede esperar con await hasta que cae la última bomba.
-static func atacar(padre: Node, centro: Vector2, blancos: Array[Vector2]) -> void:
+## «modelo» es el avión de la batalla («stuka», «dauntless»...); vacío o desconocido, la silueta.
+static func atacar(padre: Node, centro: Vector2, blancos: Array[Vector2], modelo: String = "") -> void:
 	Sonido.efecto("aviones", -2.0, 0.0)
+	var dibujo := dibujo_de(modelo)
 	var formacion := [Vector2.ZERO, Vector2(-110, 80), Vector2(95, -95)]
 	for i in formacion.size():
 		var avion := Avion.new()
+		avion.dibujo = dibujo
 		avion.z_index = Z_AVIONES
 		avion.position = centro + DESDE + formacion[i]
 		padre.add_child(avion)
@@ -58,3 +75,11 @@ static func atacar(padre: Node, centro: Vector2, blancos: Array[Vector2]) -> voi
 		Efectos.explosion(padre, lugar + Vector2(randf_range(-8, 8), randf_range(-6, 6)), true)
 		await padre.get_tree().create_timer(0.09).timeout
 	await padre.get_tree().create_timer(0.35).timeout
+
+
+## El dibujo de un avión (assets/batalla/avion_<modelo>.png), o null si no hay.
+static func dibujo_de(modelo: String) -> Texture2D:
+	var ruta := "res://assets/batalla/avion_%s.png" % modelo
+	if modelo.is_empty() or not ResourceLoader.exists(ruta):
+		return null
+	return load(ruta)

@@ -47,7 +47,7 @@ const EMBLEMA_MEDIO := Color("#f2c14e")
 const EMBLEMA_OSCURO := Color("#8a5a14")
 const EMBLEMA_TINTA := Color("#2b1a06")
 const FIGURAS := "res://assets/batalla/figura_%s_%s.png"
-## Si un país no tiene figura de ese tipo, se usa la de otro (por ahora solo hay alemanas y polacas).
+## Si un país no tiene figura de ese tipo, se usa la de otro.
 const FIGURA_DE_RESERVA := {"infanteria": "de", "tanque": "de", "artilleria": "de", "caballeria": "pl", "barco": "de"}
 
 static var _recortes: Dictionary = {}
@@ -143,6 +143,9 @@ static func figura(id_pais: String, id_tipo: String) -> Texture2D:
 	if _recortes.has(clave):
 		return _recortes[clave]
 	var ruta := FIGURAS % [id_pais, id_tipo]
+	# Los barcos propios de un país se llaman por su clase («figura_us_acorazado»).
+	if not ResourceLoader.exists(ruta) and id_tipo == "barco":
+		ruta = FIGURAS % [id_pais, "acorazado"]
 	if not ResourceLoader.exists(ruta):
 		ruta = FIGURAS % [FIGURA_DE_RESERVA.get(id_tipo, "de"), id_tipo]
 	if not ResourceLoader.exists(ruta):

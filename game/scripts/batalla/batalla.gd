@@ -113,6 +113,7 @@ func _ready() -> void:
 	if not Juego.batalla.is_empty():
 		id_batalla = Juego.batalla
 	_datos = Contenido.batalla(id_batalla)
+	Unidad.fecha_batalla = str(_datos.get("fecha_inicio", ""))
 	_textos = _datos.get("textos", {})
 	# Cada país puede tener su música (assets/sonido/musica/batalla_de.ogg...); si no, la general.
 	Sonido.musica("batalla_" + str(_datos.get("jugador", "")), "batalla")
@@ -806,7 +807,7 @@ func _animar_aviones(_centro: Vector2i, casillas: Array[Vector2i], heridas: Arra
 		blancos.append(u.position + Vector2(0, -8))
 	if heridas.is_empty() or not heridas.any(func(u) -> bool: return u.casilla == casillas[0]):
 		blancos.append(mapa.centro_de(casillas[0]))
-	await Aviones2D.atacar(_capa_unidades, mapa.centro_de(casillas[0]), blancos)
+	await Aviones2D.atacar(_capa_unidades, mapa.centro_de(casillas[0]), blancos, str(_apoyo.get("avion", "")))
 
 
 # --- Combate ----------------------------------------------------------------

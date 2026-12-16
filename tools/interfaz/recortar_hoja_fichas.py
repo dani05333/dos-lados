@@ -2,10 +2,13 @@
 
 Uso:  python tools/interfaz/recortar_hoja_fichas.py soldados <hoja.jpeg>
       python tools/interfaz/recortar_hoja_fichas.py barcos <hoja.jpeg>
+      python tools/interfaz/recortar_hoja_fichas.py ejercitos <hoja.png>        (EE. UU., Japón, URSS y China, en filas por país)
+      python tools/interfaz/recortar_hoja_fichas.py barcos_pacifico <hoja.png>  (barcos de EE. UU. y Japón; tanque y cañón de Francia)
 Escribe en game/assets/batalla/ «figura_<nombre>.png» (238 × 259, como las demás fichas) y su
 máscara «figura_<nombre>_base.png» vacía (estas figuras traen sus propios colores y no se
 tiñen). Para el laboratorio escribe además «figura_<país>_<tipo>.png» en game/assets/interfaz/.
-Las cajas son las de las hojas del 2026-12-16 (2048 × 2048 px). Cada caja se recorta solo con
+Las cajas son las de las hojas del 2026-12-16 (2048 × 2048 px; «ejercitos» 2304 × 1728 y
+«barcos_pacifico» 2816 × 1408). Cada caja se recorta solo con
 la figura que la toca más (los barcos van en diagonal y se cruzan con los vecinos).
 Necesita Pillow y numpy.
 """
@@ -22,7 +25,7 @@ BATALLA = Path(__file__).resolve().parents[2] / "game" / "assets" / "batalla"
 ANCHO, ALTO = 238, 259
 PIE = 222        # donde apoya la figura (la base hexagonal va debajo)
 CENTRO_X = 119
-MAXIMO = {"soldados": (176, 146), "barcos": (214, 120)}
+MAXIMO = {"soldados": (176, 146), "barcos": (214, 120), "ejercitos": (176, 146), "barcos_pacifico": (214, 120)}
 
 # nombre: (x0, y0, x1, y1). Todas miran a la derecha salvo el submarino.
 HOJAS = {
@@ -48,7 +51,37 @@ HOJAS = {
         "de_acorazado": (640, 1384, 1416, 1856),
         "de_submarino": (1328, 1504, 1944, 1824),
     },
+    "ejercitos": {
+        "us_infanteria": (280, 72, 560, 488),
+        "us_tanque": (840, 32, 1464, 504),
+        "us_artilleria": (1568, 144, 2208, 480),
+        "jp_infanteria": (280, 488, 584, 896),
+        "jp_tanque": (840, 496, 1472, 912),
+        "jp_artilleria": (1584, 552, 2208, 904),
+        "su_infanteria": (272, 896, 536, 1312),
+        "su_tanque": (824, 920, 1480, 1328),
+        "su_artilleria": (1552, 968, 2272, 1312),
+        "cn_infanteria": (280, 1304, 560, 1712),
+        "cn_artilleria": (888, 1368, 1408, 1704),
+    },
+    "barcos_pacifico": {
+        "us_portaaviones": (24, 168, 688, 568),
+        "us_acorazado": (736, 144, 1376, 568),
+        "us_destructor": (1456, 192, 2064, 568),
+        "jp_portaaviones": (2136, 176, 2800, 568),
+        "jp_acorazado": (24, 824, 672, 1280),
+        "jp_destructor": (744, 904, 1360, 1264),
+        "fr_tanque": (1488, 824, 2040, 1272),
+        "fr_artilleria": (2184, 896, 2744, 1248),
+    },
 }
+# Fichas de una hoja que van con otra medida máxima (los tanques de la hoja de barcos).
+MAXIMO_DE = {"fr_tanque": MAXIMO["soldados"], "fr_artilleria": MAXIMO["soldados"]}
+# Las que en la hoja miran a la izquierda: se dan vuelta para que miren a la derecha, como las demás.
+DAR_VUELTA = ["fr_tanque", "fr_artilleria"]
+# Banderitas que Gemini puso en un mástil (las fichas van sin marcas nacionales): esa caja de
+# la hoja, justo al lado del mástil, pasa a fondo.
+BORRAR = {"barcos_pacifico": [(1163, 186, 1186, 216), (2433, 232, 2466, 280)]}
 # Las que también reemplazan la figura de su tipo en el laboratorio (países que se juegan).
 LABORATORIO = ["gb_infanteria", "gb_tanque", "gb_artilleria", "gr_infanteria", "gr_artilleria", "fr_infanteria"]
 
@@ -113,10 +146,14 @@ def ficha(img: Image.Image, maximo) -> Image.Image:
 def main():
     cual, ruta = sys.argv[1], sys.argv[2]
     hoja = np.array(Image.open(ruta).convert("RGB"))
+    for x0, y0, x1, y1 in BORRAR.get(cual, []):
+        hoja[y0:y1, x0:x1] = MAGENTA.astype(hoja.dtype)
     etiquetas = figuras(hoja)
     for nombre, caja in HOJAS[cual].items():
         img = sombra(recortar(sola(hoja, etiquetas, caja), caja, 1.0))
-        f = ficha(img, MAXIMO[cual])
+        if nombre in DAR_VUELTA:
+            img = img.transpose(Image.FLIP_LEFT_RIGHT)
+        f = ficha(img, MAXIMO_DE.get(nombre, MAXIMO.get(cual, MAXIMO["soldados"])))
         f.save(BATALLA / f"figura_{nombre}.png")
         Image.new("L", (ANCHO, ALTO), 0).save(BATALLA / f"figura_{nombre}_base.png")
         print(nombre, img.size)

@@ -12,6 +12,7 @@
   "nota": "Mapa esquemático de la loma de Kohima, en el noreste de la India (F276): Garrison Hill, el bungalow del comisionado con su pista de tenis y el camino que va de Dimapur, al norte, a Imphal, al sur. El juego no tiene cerros, así que la loma es bosque y los puestos cavados son ciudad. El jugador es la guarnición del coronel Hugh Richards, unos 2.500 hombres (unos 1.000 sin armas de combate), con la artillería de la 161.ª Brigada India desde Jotsoma, a unos 3 km. Gana si en seis turnos de dos días la 31.ª División japonesa de Kōtoku Satō no toma Garrison Hill. Por el oeste llega el relevo.",
   "ancho": 14,
   "alto": 12,
+  "vista": {"objetos": [{"casilla": [7, 2], "objeto": "trinchera"}, {"casilla": [9, 3], "objeto": "trinchera"}, {"casilla": [8, 4], "objeto": "trinchera"}, {"casilla": [8, 6], "objeto": "trinchera"}]},
   "filas": [
     "B..BBBBBBBBBBB",
     "B.C.BBBBBBBBBB",

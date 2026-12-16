@@ -12,6 +12,7 @@
   "nota": "Mapa esquemático del desierto al oeste de El Alamein, en Egipto (F250): el mar arriba, la línea del Eje con sus posiciones (C) y, atrás, Tel el Aqqaqir, la base de la defensa. El juego todavía no tiene desierto ni minas, así que el suelo es llano y los campos minados no están. El jugador es el 8.º Ejército británico del general Bernard Montgomery, con soldados de todo el imperio. Gana si toma Tel el Aqqaqir en siete turnos de dos días, hasta el 4 de noviembre. Defiende el Panzerarmee Afrika de Erwin Rommel, con alemanes e italianos. Los aliados tenían unos 195.000 hombres y 1.029 tanques, y el Eje unos 116.000 y 547 tanques.",
   "ancho": 16,
   "alto": 12,
+  "vista": {"suelo": "desierto", "objetos": [{"casilla": [8, 4], "objeto": "posicion"}, {"casilla": [6, 6], "objeto": "posicion"}, {"casilla": [9, 6], "objeto": "posicion"}, {"casilla": [10, 8], "objeto": "posicion"}, {"casilla": [12, 5], "objeto": "loma_rocosa"}]},
   "filas": [
     "LLLLLLLLLLLLLLLL",
     "C..LLLLLLLLLLLLL",

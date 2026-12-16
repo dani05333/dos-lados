@@ -41,8 +41,26 @@ const FIGURAS_PROPIAS := {
 	"it": {"infanteria": "it_infanteria", "tanque": "it_tanque", "artilleria": "it_artilleria", "barco": "it_crucero"},
 	"gb": {"infanteria": "gb_infanteria", "tanque": "gb_tanque", "artilleria": "gb_artilleria", "barco": "gb_acorazado"},
 	"gr": {"infanteria": "gr_infanteria", "artilleria": "gr_artilleria"},
-	"fr": {"infanteria": "fr_infanteria", "barco": "fr_acorazado"},
+	"fr": {"infanteria": "fr_infanteria", "tanque": "fr_tanque", "artilleria": "fr_artilleria", "barco": "fr_acorazado"},
+	# Hojas de Gemini del 2026-12-16 (segunda tanda).
+	"us": {"infanteria": "us_infanteria", "tanque": "us_tanque", "artilleria": "us_artilleria", "barco": "us_acorazado"},
+	"jp": {"infanteria": "jp_infanteria", "tanque": "jp_tanque", "artilleria": "jp_artilleria", "barco": "jp_acorazado"},
+	"su": {"infanteria": "su_infanteria", "tanque": "su_tanque", "artilleria": "su_artilleria"},
+	"cn": {"infanteria": "cn_infanteria", "artilleria": "cn_artilleria"},
 }
+## Desde qué fecha existe lo que muestra una figura propia. En batallas anteriores la unidad usa
+## el juego de fichas, como antes. El soldado soviético lleva el casco SSh-40 y el subfusil PPSh-41,
+## el tanque es un T-34 y el cañón un ZiS-3: se ven desde la invasión alemana (Jaljin Gol y la
+## guerra de Invierno siguen con las fichas de antes). El tanque japonés es un Tipo 97 Chi-Ha,
+## que no estaba en Marco Polo (1937) ni en Taierzhuang (1938).
+const FIGURAS_DESDE := {
+	"su_infanteria": "1941-06-22",
+	"su_tanque": "1941-06-22",
+	"su_artilleria": "1941-06-22",
+	"jp_tanque": "1939-01-01",
+}
+## La fecha de la batalla que se está jugando («1939-09-01»), para FIGURAS_DESDE. La pone batalla.gd.
+static var fecha_batalla: String = ""
 ## Imágenes que en el arte miran a la izquierda (las demás miran a la derecha).
 const MIRAN_A_LA_IZQUIERDA := ["de_blindado", "pl_tanqueta", "pl_infanteria", "pl_artilleria", "pl_caballeria"]
 
@@ -142,7 +160,10 @@ static func imagen_de(id_bando: String, id_tipo: String, variante: String = "") 
 		return "%s_%s" % [id_bando, variante]
 	var propias: Dictionary = FIGURAS_PROPIAS.get(id_bando, {})
 	if propias.has(id_tipo):
-		return propias[id_tipo]
+		var propia: String = propias[id_tipo]
+		var desde: String = FIGURAS_DESDE.get(propia, "")
+		if desde == "" or fecha_batalla == "" or fecha_batalla >= desde:
+			return propia
 	var juego: String = JUEGO_DE_FICHAS.get(id_bando, "pl")
 	return IMAGEN[juego].get(id_tipo, IMAGEN[juego]["infanteria"])
 

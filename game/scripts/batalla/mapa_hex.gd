@@ -48,6 +48,39 @@ const OBJETO_IGLESIA := preload("res://assets/batalla/objeto_iglesia.png")
 const OBJETO_BANDERA := preload("res://assets/batalla/objeto_bandera.png")
 ## Punto de cada imagen de objeto que va sobre el centro de la casilla (todas iguales).
 const ANCLA_OBJETO := Vector2(105, 160)
+## Casillas y objetos de las hojas de Gemini del 2026-12-16 (tools/batalla/recortar_terreno.py).
+## Solo cambian cómo se ve la batalla, no las reglas: una loma sigue siendo «llano» o «bosque».
+const SUELOS := {
+	"arena": preload("res://assets/batalla/suelo_arena.png"),
+	"huellas": preload("res://assets/batalla/suelo_huellas.png"),
+	"pedregoso": preload("res://assets/batalla/suelo_pedregoso.png"),
+	"duna": preload("res://assets/batalla/suelo_duna.png"),
+	"matorral": preload("res://assets/batalla/suelo_matorral.png"),
+}
+## Para cada suelo de batalla («vista»: {"suelo": ...}), qué casillas salen en un llano, con
+## cuántas de cada 100. El llano de siempre es pasto (con algo de trigo).
+const LLANOS := {
+	"desierto": [["arena", 45], ["huellas", 15], ["matorral", 15], ["pedregoso", 15], ["duna", 10]],
+	"arido": [["matorral", 45], ["pedregoso", 40], ["arena", 15]],
+}
+const OBJETOS := {
+	"posicion": preload("res://assets/batalla/objeto_posicion.png"),
+	"rocas": preload("res://assets/batalla/objeto_rocas.png"),
+	"palmeras": preload("res://assets/batalla/objeto_palmeras.png"),
+	"carpa": preload("res://assets/batalla/objeto_carpa.png"),
+	"bunker": preload("res://assets/batalla/objeto_bunker.png"),
+	"casamata": preload("res://assets/batalla/objeto_casamata.png"),
+	"trinchera": preload("res://assets/batalla/objeto_trinchera.png"),
+	"loma": preload("res://assets/batalla/objeto_loma.png"),
+	"loma_rocosa": preload("res://assets/batalla/objeto_loma_rocosa.png"),
+	"crateres": preload("res://assets/batalla/objeto_crateres.png"),
+	"alambre": preload("res://assets/batalla/objeto_alambre.png"),
+	"ruinas": preload("res://assets/batalla/objeto_ruinas.png"),
+}
+## El borde de tierra del frente del mapa en el desierto (arena en vez de pasto).
+const COLOR_ARENA := Color("#a8845a")
+const COLOR_ARENA_OSCURA := Color("#86683f")
+const COLOR_FRANJA_ARENA := Color("#e0c28a")
 
 var ancho: int = 0
 var alto: int = 0
@@ -56,6 +89,12 @@ var filas: Array = []
 var terrenos: Dictionary = {}
 ## Nombres de lugares para escribir en el mapa: [{"nombre": "Kutno", "casilla": [x, y]}].
 var lugares: Array = []
+## Cómo se ve la batalla (campo «vista», opcional): «suelo» («desierto» o «arido»), «ciudad»
+## («ruinas») y «objetos» ([{"casilla": [x, y], "objeto": "bunker"}], ver OBJETOS). Un objeto
+## de la lista reemplaza lo que la casilla tendría (casas, bosque) o se pone sobre un llano.
+var suelo: String = ""
+var ciudad: String = ""
+var objetos_puestos: Dictionary = {}
 var _fuente: Font
 var _caja_cartel: StyleBoxTexture
 var _rotulos: Node2D
@@ -103,6 +142,13 @@ func cargar(batalla: Dictionary, tipos_de_terreno: Dictionary) -> void:
 	filas = batalla.get("filas", [])
 	terrenos = tipos_de_terreno
 	lugares = batalla.get("lugares", [])
+	var vista: Dictionary = batalla.get("vista", {})
+	suelo = str(vista.get("suelo", ""))
+	ciudad = str(vista.get("ciudad", ""))
+	objetos_puestos = {}
+	for o: Dictionary in vista.get("objetos", []):
+		var c: Array = o.get("casilla", [0, 0])
+		objetos_puestos[Vector2i(int(c[0]), int(c[1]))] = str(o.get("objeto", ""))
 	_fuente = Tema.fuente(Tema.FUENTE_TEXTO, 700)
 	# Los nombres van en una capa propia, debajo de las unidades. Para que una unidad parada
 	# en el lugar no tape su nombre, el nombre baja hasta debajo de ella (ver _process).
@@ -220,9 +266,10 @@ func _dibujar_muros(casilla: Vector2i) -> void:
 		var b := esquinas[lado[1]]
 		var abajo := Vector2(0, ALTO_MURO)
 		var cara := PackedVector2Array([a, b, b + abajo, a + abajo])
-		var tierra := COLOR_TIERRA if lado[0] != 0 else COLOR_TIERRA_OSCURA
+		var seco := LLANOS.has(suelo)
+		var tierra := (COLOR_ARENA if seco else COLOR_TIERRA) if lado[0] != 0 else (COLOR_ARENA_OSCURA if seco else COLOR_TIERRA_OSCURA)
 		draw_colored_polygon(cara, tierra)
-		draw_colored_polygon(PackedVector2Array([a, b, b + Vector2(0, 4), a + Vector2(0, 4)]), COLOR_FRANJA)
+		draw_colored_polygon(PackedVector2Array([a, b, b + Vector2(0, 4), a + Vector2(0, 4)]), COLOR_FRANJA_ARENA if seco else COLOR_FRANJA)
 		cara.append(cara[0])
 		draw_polyline(cara, COLOR_TINTA, 2.0, true)
 
@@ -240,7 +287,9 @@ func _dibujar_suelo(casilla: Vector2i) -> void:
 		_:
 			var textura := SUELO_PASTO
 			var tinte := Color.WHITE
-			if id == "llano":
+			if LLANOS.has(suelo) and id != "pantano":
+				textura = _suelo_seco(casilla, id)
+			elif id == "llano":
 				# Algunos llanos son campos de trigo, solo para que el campo se vea vivo.
 				var n := _azar(casilla)
 				if n < 12:
@@ -259,6 +308,21 @@ func _dibujar_suelo(casilla: Vector2i) -> void:
 			draw_polygon(esquinas, PackedColorArray([tinte]), uvs, textura)
 			if id == "pantano":
 				_dibujar_pantano(c)
+
+
+## La casilla de un suelo seco: los llanos varían (ver LLANOS); bajo las rocas, lomas y casas,
+## suelo pedregoso o arena.
+func _suelo_seco(casilla: Vector2i, id: String) -> Texture2D:
+	if id == "bosque":
+		return SUELOS["pedregoso"] if suelo == "desierto" else SUELOS["matorral"]
+	if id != "llano":
+		return SUELOS["arena"]
+	var n := _azar(casilla)
+	for opcion: Array in LLANOS[suelo]:
+		n -= int(opcion[1])
+		if n < 0:
+			return SUELOS[opcion[0]]
+	return SUELOS["arena"]
 
 
 func _dibujar_olas(c: Vector2) -> void:
@@ -439,7 +503,20 @@ func poner_objetos(capa: Node2D) -> void:
 	for y in alto:
 		for x in ancho:
 			var c := Vector2i(x, y)
+			if objetos_puestos.has(c) and OBJETOS.has(objetos_puestos[c]):
+				_objeto(capa, c, OBJETOS[objetos_puestos[c]], Vector2.ZERO, 1.0, _azar(c, 3) < 50)
+				continue
 			match _id_terreno(c):
+				"bosque" when suelo == "desierto":
+					_objeto(capa, c, OBJETOS["rocas"], Vector2.ZERO, 0.9, _azar(c, 3) < 50)
+				"bosque" when suelo == "arido":
+					var cual: String = "loma" if _azar(c, 6) < 50 else "loma_rocosa"
+					_objeto(capa, c, OBJETOS[cual], Vector2.ZERO, 1.0, _azar(c, 3) < 50)
+				"ciudad" when ciudad == "ruinas":
+					var espejo := _azar(c, 4) < 50
+					var lado := -1.0 if espejo else 1.0
+					_objeto(capa, c, OBJETOS["ruinas"], Vector2(-12 * lado, -6), 0.8, espejo)
+					_objeto(capa, c, OBJETOS["ruinas"], Vector2(16 * lado, 8), 0.62, not espejo)
 				"bosque":
 					_objeto(capa, c, OBJETO_BOSQUE, Vector2.ZERO, 1.0, _azar(c, 3) < 50)
 				"ciudad":
