@@ -75,8 +75,12 @@ def main():
     for rasgo in datos["features"]:
         geometria = rasgo["geometry"]
         poligonos = [geometria["coordinates"]] if geometria["type"] == "Polygon" else geometria["coordinates"]
-        for poligono in poligonos:
-            anillo = [tuple(p[:2]) for p in poligono[0]]  # solo el borde de afuera
+        anillos = [poligono[0] for poligono in poligonos]  # solo el borde de afuera
+        if frente.get("huecos"):
+            # Los huecos (el Caspio) van como anillos aparte: así sus costas sirven para calzar el mapa.
+            anillos += [hueco for poligono in poligonos for hueco in poligono[1:]]
+        for anillo in anillos:
+            anillo = [tuple(p[:2]) for p in anillo]
             if anillo and anillo[0] == anillo[-1]:
                 anillo = anillo[:-1]
             if este > 180 and anillo and max(p[0] for p in anillo) <= 0:
