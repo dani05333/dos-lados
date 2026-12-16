@@ -18,6 +18,8 @@ REFRESCOS = {"refresco-bueno": "pase-2"}
 USUARIOS = {"u1": "dani@ejemplo.cl"}
 filas = []       # {"id", "usuario", "nombre", "partida", "creado", "actualizado"}
 reloj = [0]
+# Las próximas escrituras que deben fallar, para probar que el juego muestra el error.
+fallas = []      # [{"codigo", "cuerpo", "despues": hace el cambio igual y responde el error}]
 
 
 def ahora() -> str:
@@ -30,6 +32,9 @@ class Manejador(BaseHTTPRequestHandler):
         pass
 
     def _responder(self, codigo, datos=None):
+        if getattr(self, "falla_despues", None):
+            codigo, datos = self.falla_despues["codigo"], self.falla_despues["cuerpo"]
+            self.falla_despues = None
         cuerpo = b"" if datos is None else json.dumps(datos).encode()
         self.send_response(codigo)
         self.send_header("Content-Type", "application/json")
@@ -57,9 +62,13 @@ class Manejador(BaseHTTPRequestHandler):
             return self._responder(200, {})
         if url.path == "/__prueba/vaciar" and metodo == "POST":
             filas.clear()
+            fallas.clear()
             return self._responder(200, {})
         if url.path == "/__prueba/filas":
             return self._responder(200, filas)
+        if url.path == "/__prueba/fallar" and metodo == "POST":
+            fallas.append(self._cuerpo())
+            return self._responder(200, {})
         if self.headers.get("apikey") != CLAVE:
             return self._responder(401, {"message": "falta apikey"})
         if url.path == "/auth/v1/token" and metodo == "POST":
@@ -76,17 +85,38 @@ class Manejador(BaseHTTPRequestHandler):
             return self._responder(204)
         if url.path != "/rest/v1/perfiles":
             return self._responder(404, {})
+        if metodo != "GET" and fallas:
+            falla = fallas.pop(0)
+            if falla.get("despues"):
+                self.falla_despues = falla   # la nube lo guarda, pero la respuesta no llega bien
+            else:
+                return self._responder(falla["codigo"], falla["cuerpo"])
         mias = [f for f in filas if f["usuario"] == usuario]
+        columnas = consulta.get("select", [""])[0].split(",") if "select" in consulta else None
+
+        def recortar(f):
+            return {k: f[k] for k in columnas} if columnas else f
         id_buscado = consulta.get("id", [""])[0].removeprefix("eq.")
         if metodo == "GET":
             return self._responder(200, [{k: f[k] for k in ("id", "nombre", "partida", "actualizado")} for f in mias])
         if metodo == "POST":
             datos = self._cuerpo()
-            fila = {"id": str(uuid.uuid4()), "usuario": usuario, "nombre": datos["nombre"],
+            id_fila = datos.get("id") or str(uuid.uuid4())
+            existente = next((f for f in filas if f["id"] == id_fila), None)
+            if existente is not None:
+                juntar = "merge-duplicates" in self.headers.get("Prefer", "") and consulta.get("on_conflict") == ["id"]
+                if not juntar:
+                    return self._responder(409, {"code": "23505", "message": "duplicate key value violates unique constraint"})
+                if existente["usuario"] != usuario:
+                    return self._responder(403, {"code": "42501", "message": "new row violates row-level security policy"})
+                existente.update({k: v for k, v in datos.items() if k != "id"})
+                existente["actualizado"] = ahora()
+                return self._responder(200, [recortar(existente)])
+            fila = {"id": id_fila, "usuario": usuario, "nombre": datos["nombre"],
                     "partida": datos.get("partida", {}), "creado": ahora()}
             fila["actualizado"] = fila["creado"]
             filas.append(fila)
-            return self._responder(201, [fila])
+            return self._responder(201, [recortar(fila)])
         if metodo == "PATCH":
             cambiadas = []
             for f in mias:
@@ -94,7 +124,7 @@ class Manejador(BaseHTTPRequestHandler):
                     f.update(self._cuerpo())
                     f["actualizado"] = ahora()
                     cambiadas.append(f)
-            return self._responder(200, cambiadas)
+            return self._responder(200, [recortar(f) for f in cambiadas])
         if metodo == "DELETE":
             filas[:] = [f for f in filas if not (f["usuario"] == usuario and f["id"] == id_buscado)]
             return self._responder(204)

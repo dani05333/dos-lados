@@ -55,9 +55,37 @@ func _probar() -> void:
 	_igual(await cuenta.crear_perfil("   "), "", "no se crea un perfil sin nombre")
 
 	# 3. Al entrar por primera vez, los perfiles de este aparato suben a la cuenta.
+	#    Si la nube rechaza uno, se ve el porqué en vez de decir «Todo guardado».
 	cuenta.sesion = {"access_token": "pase-1", "refresh_token": "refresco-bueno",
 			"expira": int(Time.get_unix_time_from_system()) + 3600}
+	await _fallar(403, {"code": "42501", "message": "new row violates row-level security policy"})
 	await cuenta.sincronizar()
+	_igual(cuenta.estado, CuentaScript.Estado.ERROR_NUBE, "si la nube rechaza un perfil, queda el error a la vista")
+	_igual(str(cuenta.ultimo_error).contains("403") and str(cuenta.ultimo_error).contains("row-level security"), true,
+			"con lo que dijo la nube: " + str(cuenta.ultimo_error))
+	_igual((await _filas()).size(), 1, "el otro perfil sí subió")
+	var id_ana_local := ""
+	for p: Dictionary in cuenta.perfiles:
+		if not p["nube"]:
+			id_ana_local = p["id"]
+	# La nube lo guarda pero la respuesta se pierde: el segundo intento no lo duplica.
+	await _fallar(502, {"message": "Bad gateway"}, true)
+	_igual(await cuenta.subir_a_la_cuenta(id_ana_local), false, "si la respuesta se pierde, avisa que falló")
+	_igual(str(cuenta.ultimo_error).contains("502"), true, "y dice por qué")
+	_igual(await cuenta.subir_a_la_cuenta(id_ana_local), true, "«Subir a mi cuenta» de nuevo funciona")
+	_igual((await _filas()).size(), 2, "sin quedar repetido en la nube")
+	_igual(cuenta.estado, CuentaScript.Estado.AL_DIA, "y vuelve a decir que está todo guardado")
+	_igual(cuenta.ultimo_error, "", "sin error a la vista")
+	# Un perfil nuevo cuya respuesta se perdió: al sincronizar se reconoce, no queda doble.
+	await _fallar(502, {"message": "Bad gateway"}, true)
+	var id_perdido: String = await cuenta.crear_perfil("Primo")
+	_igual(bool(cuenta._buscar(id_perdido).get("nube")), false, "si la nube no contesta, el perfil nuevo queda aquí")
+	await cuenta.sincronizar()
+	var primos: Array = cuenta.perfiles.filter(func(p: Dictionary) -> bool: return p["nombre"] == "Primo")
+	_igual(primos.size(), 1, "al sincronizar no aparece repetido")
+	_igual(primos[0]["nube"], true, "y queda como perfil de la cuenta")
+	_igual(primos[0]["pendiente"], false, "con lo de este aparato ya subido")
+	_igual(await cuenta.borrar_perfil(primos[0]["id"]), true, "(se borra para seguir como antes)")
 	_igual(cuenta.perfiles.filter(func(p: Dictionary) -> bool: return p["nube"]).size(), 2, "los dos perfiles quedan en la cuenta")
 	var filas: Array = await _filas()
 	_igual(filas.size(), 2, "la nube tiene dos perfiles")
@@ -133,6 +161,16 @@ func _probar_retorno() -> void:
 	d = CuentaScript.leer_retorno("https://x.github.io/dos-lados/?error=access_denied&error_description=No+quiso")
 	_igual(d.get("error_description"), "No quiso", "lee un error de Google")
 	_igual(CuentaScript.leer_retorno("https://x.github.io/dos-lados/").is_empty(), true, "sin nada en la dirección no hay sesión")
+
+
+## Hace que la próxima escritura en la nube de mentira falle con ese código.
+func _fallar(codigo: int, cuerpo: Dictionary, despues: bool = false) -> void:
+	var http := HTTPRequest.new()
+	root.add_child(http)
+	http.request(_url + "/__prueba/fallar", ["Content-Type: application/json"], HTTPClient.METHOD_POST,
+			JSON.stringify({"codigo": codigo, "cuerpo": cuerpo, "despues": despues}))
+	await http.request_completed
+	http.queue_free()
 
 
 ## Deja la nube de mentira sin perfiles, para empezar siempre igual.

@@ -21,7 +21,7 @@ const MAX_PERFILES := 8
 const ESPERA_SUBIDA := 2.0
 
 ## Qué está pasando con la nube. Los textos para cada uno están en textos_inicio.json.
-enum Estado { SOLO_AQUI, CONECTANDO, AL_DIA, SUBIENDO, SIN_CONEXION, SESION_VENCIDA, ERROR_GOOGLE }
+enum Estado { SOLO_AQUI, CONECTANDO, AL_DIA, SUBIENDO, SIN_CONEXION, SESION_VENCIDA, ERROR_GOOGLE, ERROR_NUBE }
 
 ## Carpeta base. Las pruebas la cambian para no tocar tus perfiles de verdad.
 var base: String = "user://"
@@ -29,11 +29,15 @@ var base: String = "user://"
 var ruta_vieja: String = "user://partida.json"
 var config: Dictionary = {}
 ## Lista de perfiles: {"id", "nombre", "nube": bool, "ganadas": int, "pendiente": bool, "actualizado": String}
+## Un perfil de este aparato que ya intentó subir guarda también "nube_id": el id con que se sube,
+## así un segundo intento no lo duplica en la nube.
 var perfiles: Array = []
 var activo: String = ""
 ## {"access_token", "refresh_token", "expira" (unix), "email", "usuario"}
 var sesion: Dictionary = {}
 var estado: Estado = Estado.SOLO_AQUI
+## Qué dijo la nube la última vez que algo falló (se muestra en la hoja de perfiles).
+var ultimo_error: String = ""
 ## Solo para las capturas de prueba: muestra «Entrar con Google» aunque no sea la versión web.
 var como_en_la_web: bool = false
 
@@ -112,13 +116,17 @@ func crear_perfil(nombre: String) -> String:
 	var partida := {"version": JuegoScript.VERSION, "nombre": nombre}
 	var perfil := {"id": _id_local(), "nombre": nombre, "nube": false, "ganadas": 0, "pendiente": false, "actualizado": ""}
 	if conectado():
-		var r := await _pedir(HTTPClient.METHOD_POST, "/rest/v1/perfiles",
-				{"nombre": nombre, "partida": partida}, ["Prefer: return=representation"])
-		if r["ok"] and r["datos"] is Array and not (r["datos"] as Array).is_empty():
-			var fila: Dictionary = r["datos"][0]
-			perfil["id"] = str(fila["id"])
+		var id_nube := nuevo_uuid()
+		var r := await _pedir(HTTPClient.METHOD_POST, "/rest/v1/perfiles?select=id,actualizado",
+				{"id": id_nube, "nombre": nombre, "partida": partida}, ["Prefer: return=representation"])
+		if _fila_de(r).is_empty():
+			perfil["nube_id"] = id_nube   # queda aquí; «Subir a mi cuenta» lo intenta de nuevo
+			_anotar_error(r)
+		else:
+			perfil["id"] = str(_fila_de(r)["id"])
 			perfil["nube"] = true
-			perfil["actualizado"] = str(fila.get("actualizado", ""))
+			perfil["actualizado"] = str(_fila_de(r).get("actualizado", ""))
+			_anotar_bien()
 	_escribir_json(ruta_de(perfil["id"]), partida)
 	perfiles.append(perfil)
 	_guardar_indice()
@@ -147,6 +155,7 @@ func borrar_perfil(id: String) -> bool:
 			return false
 		var r := await _pedir(HTTPClient.METHOD_DELETE, "/rest/v1/perfiles?id=eq." + id.uri_encode())
 		if not r["ok"]:
+			_anotar_error(r)
 			return false
 	_borrar_archivo(ruta_de(id))
 	perfiles.erase(perfil)
@@ -160,15 +169,23 @@ func subir_a_la_cuenta(id: String) -> bool:
 	var perfil := _buscar(id)
 	if perfil.is_empty() or perfil.get("nube", false) or not conectado():
 		return false
-	var r := await _pedir(HTTPClient.METHOD_POST, "/rest/v1/perfiles",
-			{"nombre": perfil["nombre"], "partida": _leer_json(ruta_de(id))}, ["Prefer: return=representation"])
-	if not r["ok"] or not r["datos"] is Array or (r["datos"] as Array).is_empty():
+	# El id en la nube se elige aquí y se guarda antes de pedir: si la respuesta se pierde pero la
+	# nube sí lo guardó, el segundo intento cambia esa misma fila en vez de crear otra.
+	if str(perfil.get("nube_id", "")).is_empty():
+		perfil["nube_id"] = nuevo_uuid()
+		_guardar_indice()
+	var r := await _pedir(HTTPClient.METHOD_POST, "/rest/v1/perfiles?on_conflict=id&select=id,actualizado",
+			{"id": perfil["nube_id"], "nombre": perfil["nombre"], "partida": _leer_json(ruta_de(id))},
+			["Prefer: return=representation,resolution=merge-duplicates"])
+	var fila := _fila_de(r)
+	if fila.is_empty():
+		_anotar_error(r)
 		return false
-	var fila: Dictionary = r["datos"][0]
 	var nuevo := str(fila["id"])
 	_escribir_json(ruta_de(nuevo), _leer_json(ruta_de(id)))
 	_borrar_archivo(ruta_de(id))
 	perfil["id"] = nuevo
+	perfil.erase("nube_id")
 	perfil["nube"] = true
 	perfil["pendiente"] = false
 	perfil["actualizado"] = str(fila.get("actualizado", ""))
@@ -176,7 +193,7 @@ func subir_a_la_cuenta(id: String) -> bool:
 		activo = nuevo
 		juego.ruta_guardado = ruta_de(nuevo)
 	_guardar_indice()
-	cambio.emit()
+	_anotar_bien()
 	return true
 
 
@@ -234,16 +251,23 @@ func sincronizar() -> void:
 	var r := await _pedir(HTTPClient.METHOD_GET, "/rest/v1/perfiles?select=id,nombre,partida,actualizado&order=creado.asc")
 	if not r["ok"] or not r["datos"] is Array:
 		if conectado():
-			estado = Estado.SIN_CONEXION
-		cambio.emit()
+			_anotar_error(r)
 		return
 	var filas: Array = r["datos"]
 	if filas.is_empty():
+		# Si uno no sube, ese error queda a la vista aunque los siguientes sí suban.
+		var primer_error := ""
+		var estado_error := estado
 		for perfil: Dictionary in perfiles.duplicate():
-			if not perfil.get("nube", false):
-				await subir_a_la_cuenta(perfil["id"])
-		estado = Estado.AL_DIA
-		cambio.emit()
+			if not perfil.get("nube", false) and not await subir_a_la_cuenta(perfil["id"]) and primer_error.is_empty():
+				primer_error = ultimo_error
+				estado_error = estado
+		if primer_error.is_empty():
+			_anotar_bien()
+		else:
+			ultimo_error = primer_error
+			estado = estado_error
+			cambio.emit()
 		return
 	var en_nube: Dictionary = {}
 	var recargar := false
@@ -251,6 +275,8 @@ func sincronizar() -> void:
 		var id := str(fila["id"])
 		en_nube[id] = true
 		var perfil := _buscar(id)
+		if perfil.is_empty():
+			perfil = _adoptar(id)
 		if perfil.is_empty():
 			perfil = {"id": id, "nube": true, "pendiente": false, "actualizado": ""}
 			perfiles.append(perfil)
@@ -271,6 +297,7 @@ func sincronizar() -> void:
 			perfiles.erase(perfil)
 	_guardar_indice()
 	estado = Estado.AL_DIA
+	ultimo_error = ""
 	if recargar:
 		_usar(activo)
 		partida_recargada.emit()
@@ -354,13 +381,14 @@ func _subir(id: String) -> bool:
 	_subiendo = true
 	estado = Estado.SUBIENDO
 	cambio.emit()
-	var r := await _pedir(HTTPClient.METHOD_PATCH, "/rest/v1/perfiles?id=eq." + id.uri_encode(),
+	var r := await _pedir(HTTPClient.METHOD_PATCH, "/rest/v1/perfiles?id=eq." + id.uri_encode() + "&select=id,actualizado",
 			{"nombre": perfil["nombre"], "partida": _leer_json(ruta_de(id))}, ["Prefer: return=representation"])
 	_subiendo = false
-	if not r["ok"]:
+	if not r["ok"] or not r["datos"] is Array:
 		if conectado():
-			estado = Estado.SIN_CONEXION
-		cambio.emit()
+			_anotar_error(r)
+		else:
+			cambio.emit()
 		return false
 	if r["datos"] is Array and (r["datos"] as Array).is_empty():
 		# Ya no está en la nube (se borró desde otro aparato): queda como perfil de este aparato.
@@ -370,8 +398,7 @@ func _subir(id: String) -> bool:
 		perfil["actualizado"] = str(r["datos"][0].get("actualizado", ""))
 	perfil["pendiente"] = false
 	_guardar_indice()
-	estado = Estado.AL_DIA
-	cambio.emit()
+	_anotar_bien()
 	return true
 
 
@@ -379,7 +406,7 @@ func _subir(id: String) -> bool:
 ## Si la sesión venció, la renueva una vez y vuelve a intentar.
 func _pedir(metodo: int, camino: String, cuerpo: Variant = null, extra: Array = [], reintento: bool = false) -> Dictionary:
 	if not configurado():
-		return {"ok": false, "codigo": 0, "datos": null}
+		return {"ok": false, "codigo": 0, "datos": null, "resultado": -1}
 	if conectado() and not reintento and int(sesion.get("expira", 0)) - 60 < int(Time.get_unix_time_from_system()) \
 			and not camino.begins_with("/auth/v1/token"):
 		await _renovar()
@@ -390,11 +417,14 @@ func _pedir(metodo: int, camino: String, cuerpo: Variant = null, extra: Array = 
 		cabeceras.append(c)
 	var http := HTTPRequest.new()
 	http.timeout = 15.0
+	# En la web el navegador ya descomprime la respuesta: si Godot también lo intenta, la rompe.
+	http.accept_gzip = false
 	add_child(http)
 	var texto := "" if cuerpo == null else JSON.stringify(cuerpo)
-	if http.request(_url() + camino, cabeceras, metodo, texto) != OK:
+	var pedido := http.request(_url() + camino, cabeceras, metodo, texto)
+	if pedido != OK:
 		http.queue_free()
-		return {"ok": false, "codigo": 0, "datos": null}
+		return {"ok": false, "codigo": 0, "datos": null, "resultado": -pedido}
 	var respuesta: Array = await http.request_completed
 	http.queue_free()
 	var codigo: int = respuesta[1]
@@ -405,7 +435,58 @@ func _pedir(metodo: int, camino: String, cuerpo: Variant = null, extra: Array = 
 	if codigo == 401 and conectado() and not reintento and not camino.begins_with("/auth/v1/"):
 		if await _renovar():
 			return await _pedir(metodo, camino, cuerpo, extra, true)
-	return {"ok": respuesta[0] == HTTPRequest.RESULT_SUCCESS and codigo >= 200 and codigo < 300, "codigo": codigo, "datos": datos}
+	return {"ok": respuesta[0] == HTTPRequest.RESULT_SUCCESS and codigo >= 200 and codigo < 300,
+			"codigo": codigo, "datos": datos, "resultado": respuesta[0]}
+
+
+## La primera fila que devolvió la nube al crear o cambiar algo ({} si no vino ninguna).
+static func _fila_de(r: Dictionary) -> Dictionary:
+	if not r.get("ok", false) or not r.get("datos") is Array or (r["datos"] as Array).is_empty():
+		return {}
+	return r["datos"][0] if r["datos"][0] is Dictionary else {}
+
+
+## Explica en una línea por qué falló un pedido a la nube, con lo que dijo Supabase.
+static func detalle_de(r: Dictionary) -> String:
+	var codigo := int(r.get("codigo", 0))
+	if codigo == 0:
+		return "No hubo respuesta de la nube (error %d)." % int(r.get("resultado", -1))
+	var datos: Variant = r.get("datos")
+	var mensaje := ""
+	if datos is Dictionary:
+		for clave in ["message", "msg", "error_description", "error"]:
+			if not str(datos.get(clave, "")).is_empty():
+				mensaje = str(datos[clave])
+				break
+		if not str(datos.get("code", "")).is_empty():
+			mensaje = "%s (%s)" % [mensaje, datos["code"]]
+	if mensaje.is_empty():
+		mensaje = "respuesta inesperada" if r.get("ok", false) else "sin más detalle"
+	return "La nube respondió %d: %s" % [codigo, mensaje.left(160)]
+
+
+func _anotar_error(r: Dictionary) -> void:
+	ultimo_error = detalle_de(r)
+	push_warning("Cuenta: " + ultimo_error)
+	if conectado():
+		estado = Estado.SIN_CONEXION if int(r.get("codigo", 0)) == 0 else Estado.ERROR_NUBE
+	cambio.emit()
+
+
+func _anotar_bien() -> void:
+	ultimo_error = ""
+	if conectado():
+		estado = Estado.AL_DIA
+	cambio.emit()
+
+
+## Un id nuevo para una fila de la nube (uuid versión 4).
+static func nuevo_uuid() -> String:
+	var b := Crypto.new().generate_random_bytes(16)
+	b[6] = (b[6] & 0x0f) | 0x40
+	b[8] = (b[8] & 0x3f) | 0x80
+	var h := b.hex_encode()
+	return "%s-%s-%s-%s-%s" % [h.substr(0, 8), h.substr(8, 4), h.substr(12, 4), h.substr(16, 4), h.substr(20, 12)]
 
 
 ## Pide un pase nuevo con el refresh_token. Si Supabase lo rechaza, la sesión se cierra aquí.
@@ -416,6 +497,8 @@ func _renovar() -> bool:
 		return false
 	var http := HTTPRequest.new()
 	http.timeout = 15.0
+	# En la web el navegador ya descomprime la respuesta: si Godot también lo intenta, la rompe.
+	http.accept_gzip = false
 	add_child(http)
 	var cabeceras := PackedStringArray(["apikey: " + str(config["clave_publica"]), "Content-Type: application/json"])
 	http.request(_url() + "/auth/v1/token?grant_type=refresh_token", cabeceras, HTTPClient.METHOD_POST,
@@ -468,6 +551,26 @@ func _usar(id: String) -> void:
 	juego.ruta_guardado = ruta_de(id)
 	juego.reiniciar()
 	juego.cargar()
+
+
+## Un perfil de este aparato que sí llegó a la nube aunque la respuesta se perdió: pasa a ser
+## ese perfil de la cuenta, y lo de este aparato se vuelve a subir. {} si no hay ninguno.
+func _adoptar(id_nube: String) -> Dictionary:
+	for perfil: Dictionary in perfiles:
+		if perfil.get("nube", false) or str(perfil.get("nube_id", "")) != id_nube:
+			continue
+		var viejo := str(perfil["id"])
+		_escribir_json(ruta_de(id_nube), _leer_json(ruta_de(viejo)))
+		_borrar_archivo(ruta_de(viejo))
+		perfil["id"] = id_nube
+		perfil.erase("nube_id")
+		perfil["nube"] = true
+		perfil["pendiente"] = true
+		if activo == viejo:
+			activo = id_nube
+			juego.ruta_guardado = ruta_de(id_nube)
+		return perfil
+	return {}
 
 
 func _buscar(id: String) -> Dictionary:

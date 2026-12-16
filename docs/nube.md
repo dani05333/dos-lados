@@ -45,3 +45,10 @@ Los nombres de los menús pueden cambiar un poco.
 - El plan gratis de Supabase pausa el proyecto si pasa una semana sin uso; se reactiva desde su página.
 - Probar sin internet: `python3 tools/nube/supabase_falso.py 8765` y después
   `godot --headless --path game --script res://tests/probar_nube.gd -- http://127.0.0.1:8765`.
+- Si la nube rechaza algo, la hoja «Perfiles» lo dice debajo de «Conectado como», con el código y el
+  mensaje de Supabase (por ejemplo «La nube respondió 403: new row violates row-level security policy»).
+  Con eso se sabe si falta algo en Supabase (tabla, reglas) o si es otra cosa.
+- Cada perfil que sube a la nube lleva un id elegido por el juego antes de pedir. Si la respuesta se
+  pierde, el segundo intento cambia esa misma fila (no la repite).
+- En la web, el nombre del perfil nuevo se pide con la ventanita del navegador: en el iPhone el teclado
+  tapaba el campo y el botón de crear.
