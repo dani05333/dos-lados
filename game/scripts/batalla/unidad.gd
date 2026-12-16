@@ -34,6 +34,15 @@ const IMAGEN := {
 	"de": {"tanque": "de_tanque", "infanteria": "de_infanteria", "artilleria": "de_artilleria", "caballeria": "de_blindado", "barco": "de_barco"},
 	"pl": {"tanque": "pl_tanqueta", "infanteria": "pl_infanteria", "artilleria": "pl_artilleria", "caballeria": "pl_caballeria", "barco": "de_barco"},
 }
+## Figuras propias de algunos países (hojas de Gemini del 2026-12-16): traen sus colores y
+## uniformes, así que no se tiñen. Los tipos que no están usan el juego de fichas de arriba.
+const FIGURAS_PROPIAS := {
+	"de": {"barco": "de_acorazado"},
+	"it": {"infanteria": "it_infanteria", "tanque": "it_tanque", "artilleria": "it_artilleria", "barco": "it_crucero"},
+	"gb": {"infanteria": "gb_infanteria", "tanque": "gb_tanque", "artilleria": "gb_artilleria", "barco": "gb_acorazado"},
+	"gr": {"infanteria": "gr_infanteria", "artilleria": "gr_artilleria"},
+	"fr": {"infanteria": "fr_infanteria", "barco": "fr_acorazado"},
+}
 ## Imágenes que en el arte miran a la izquierda (las demás miran a la derecha).
 const MIRAN_A_LA_IZQUIERDA := ["de_blindado", "pl_tanqueta", "pl_infanteria", "pl_artilleria", "pl_caballeria"]
 
@@ -108,6 +117,8 @@ var figura: Texture2D
 var _material: ShaderMaterial
 var _barra: Node2D
 var _imagen: String = ""
+## Variante de la figura pedida en la batalla (campo «figura»: «crucero», «destructor»...).
+var clase: String = ""
 
 
 func preparar(datos_tipo: Dictionary, id_bando: String, color_bando: Color, donde: Vector2i, _radio: float = 0.0) -> void:
@@ -125,9 +136,20 @@ func preparar(datos_tipo: Dictionary, id_bando: String, color_bando: Color, dond
 	_armar_dibujo()
 
 
+## Qué imagen le toca: la variante pedida, la propia del país o la del juego de fichas.
+static func imagen_de(id_bando: String, id_tipo: String, variante: String = "") -> String:
+	if variante != "" and ResourceLoader.exists("res://assets/batalla/figura_%s_%s.png" % [id_bando, variante]):
+		return "%s_%s" % [id_bando, variante]
+	var propias: Dictionary = FIGURAS_PROPIAS.get(id_bando, {})
+	if propias.has(id_tipo):
+		return propias[id_tipo]
+	var juego: String = JUEGO_DE_FICHAS.get(id_bando, "pl")
+	return IMAGEN[juego].get(id_tipo, IMAGEN[juego]["infanteria"])
+
+
 func _armar_dibujo() -> void:
 	var juego: String = JUEGO_DE_FICHAS.get(bando, "pl")
-	_imagen = IMAGEN[juego].get(str(tipo.get("id", "")), IMAGEN[juego]["infanteria"])
+	_imagen = imagen_de(bando, str(tipo.get("id", "")), clase)
 	if _shader == null:
 		_shader = Shader.new()
 		_shader.code = SHADER
@@ -158,6 +180,18 @@ func _armar_dibujo() -> void:
 	_barra = Node2D.new()
 	_barra.draw.connect(_dibujar_barra)
 	add_child(_barra)
+
+
+## Cambia la figura por una variante (campo «figura» de la unidad en la batalla).
+func usar_figura(variante: String) -> void:
+	clase = variante
+	if _dibujo == null or variante == "":
+		return
+	_imagen = imagen_de(bando, str(tipo.get("id", "")), clase)
+	figura = load("res://assets/batalla/figura_%s.png" % _imagen)
+	_dibujo.texture = figura
+	_material.set_shader_parameter("mascara", load("res://assets/batalla/figura_%s_base.png" % _imagen))
+	_mirar(not _dibujo.flip_h or _imagen in MIRAN_A_LA_IZQUIERDA)
 
 
 ## Da vuelta el dibujo para que mire a la derecha (true) o a la izquierda (false).

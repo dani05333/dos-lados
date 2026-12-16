@@ -175,6 +175,9 @@ func _validar_unidades() -> void:
 					errores.append("%s: un barco está en tierra: %s" % [ruta, c])
 				if int(u.get("llega", 1)) > 1:
 					errores.append("%s: los barcos no pueden llegar de refuerzo: %s" % [ruta, c])
+			# «figura» pide una variante del dibujo (por ejemplo «destructor»): tiene que existir.
+			if u.has("figura") and not FileAccess.file_exists("res://assets/batalla/figura_%s_%s.png" % [u.get("bando", ""), u["figura"]]):
+				errores.append("%s: no hay dibujo «%s» para el bando «%s»" % [ruta, u["figura"], u.get("bando", "")])
 			var llega := int(u.get("llega", 1))
 			if llega < 1 or (batalla.has("objetivo") and llega > int(batalla["objetivo"].get("turnos", 0))):
 				errores.append("%s: una unidad llega en un turno que no existe: %s" % [ruta, llega])

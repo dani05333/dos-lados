@@ -1,6 +1,6 @@
 # Láminas del laboratorio que faltan
 
-Las 24 armas nuevas del laboratorio (diciembre de 2026) todavía no tienen lámina propia: muestran la figura de su tipo de unidad. Cuando lleguen las hojas de Gemini, se recortan con `tools/interfaz/recortar_hoja_laboratorio.py` (hay que sumar las cajas de cada hoja nueva) y cada lámina se llama `mejora_<id>`.
+Las armas de las hojas 3 y 4 todavía no tienen lámina propia: muestran la figura de su tipo de unidad. Cuando lleguen las hojas de Gemini, se recortan con `tools/interfaz/recortar_hoja_laboratorio.py` (hay que sumar las cajas de cada hoja nueva) y cada lámina se llama `mejora_<id>`.
 
 Mismo pedido que las hojas anteriores, para que combinen:
 
@@ -28,10 +28,5 @@ Mismo pedido que las hojas anteriores, para que combinen:
 8. `gb_boys`: fusil antitanque Boys
 9. `gb_2_libras`: cañón antitanque británico de 2 libras
 
-## Hoja 5: Reino Unido y Francia
-1. `gb_25_libras`: cañón de 25 libras
-2. `gb_matilda_ii`: tanque Matilda II, color arena y verde
-3. `fr_fm2429`: ametralladora ligera francesa FM 24/29
-4. `fr_75`: cañón francés de 75 mm de 1897
-5. `fr_somua`: tanque SOMUA S35
-6. `fr_char_b1`: tanque pesado Char B1 bis, con el cañón en el casco y la torre
+## Hoja 5: Reino Unido, Francia y Grecia (lista)
+Llegó el 2026-12-16 y está recortada (tanda «5»): `gb_25_libras`, `gb_matilda_ii`, `fr_fm2429`, `fr_75`, `fr_somua`, `fr_char_b1`, `gr_mannlicher` y `gr_danglis`.
