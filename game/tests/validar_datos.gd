@@ -36,6 +36,7 @@ func _init() -> void:
 	_validar_lugares_y_notas()
 	_validar_campana()
 	_validar_mapa_fondo()
+	_validar_frentes()
 	_validar_mejoras()
 
 	if errores.is_empty():
@@ -392,6 +393,23 @@ func _validar_mapa_fondo() -> void:
 	var esperados := int(grilla.get("columnas", 0)) * int(grilla.get("filas", 0)) * 2
 	if esperados == 0 or datos.get("nudos", []).size() != esperados:
 		errores.append("mapa_fondo.json: la grilla tiene %d números y debería tener %d" % [datos.get("nudos", []).size(), esperados])
+
+
+## Frentes: ids sin repetir, con nombre, y Europa (el mapa que ya existe) lista.
+func _validar_frentes() -> void:
+	var datos: Variant = _leer("res://data/frentes.json")
+	if not datos is Dictionary:
+		return
+	var vistos := {}
+	for f: Dictionary in datos.get("frentes", []):
+		var id := str(f.get("id", ""))
+		if id.is_empty() or str(f.get("nombre", "")).is_empty():
+			errores.append("frentes.json: a %s le falta id o nombre" % f)
+		if vistos.has(id):
+			errores.append("frentes.json: «%s» está repetido" % id)
+		vistos[id] = bool(f.get("listo", false))
+	if not vistos.get("europa", false):
+		errores.append("frentes.json: Europa tiene que estar lista (es el mapa que se abre)")
 
 
 ## Mejoras y refuerzos: campos completos y tipos de unidad que existan.

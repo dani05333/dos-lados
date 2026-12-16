@@ -50,7 +50,7 @@ var _mira: Texture2D = MIRA
 
 func _ready() -> void:
 	size = Vector2(TAMANO, TAMANO)
-	mouse_filter = Control.MOUSE_FILTER_STOP
+	mouse_filter = Control.MOUSE_FILTER_PASS
 	_fuente = Tema.fuente(Tema.FUENTE_TITULO, 800)
 
 
@@ -85,11 +85,22 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 
+## El toque sube también al mapa (por si es un arrastre). Se elige al soltar, si el dedo no
+## arrastró el mapa.
 func _gui_input(evento: InputEvent) -> void:
 	var boton := evento as InputEventMouseButton
-	if boton != null and boton.pressed and boton.button_index == MOUSE_BUTTON_LEFT:
+	if boton != null and not boton.pressed and boton.button_index == MOUSE_BUTTON_LEFT:
+		if _mapa_arrastrando():
+			return
 		tocado.emit(id)
 		accept_event()
+
+
+func _mapa_arrastrando() -> bool:
+	var nodo := get_parent()
+	while nodo != null and not ("arrastrando" in nodo):
+		nodo = nodo.get_parent()
+	return nodo != null and bool(nodo.get("arrastrando"))
 
 
 func _draw() -> void:

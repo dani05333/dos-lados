@@ -1,0 +1,10 @@
+{
+  "frentes": [
+    {"id": "europa", "nombre": "Europa", "listo": true},
+    {"id": "este", "nombre": "Frente del Este"},
+    {"id": "mediterraneo", "nombre": "Mediterráneo y África"},
+    {"id": "atlantico", "nombre": "Atlántico"},
+    {"id": "asia", "nombre": "China y Asia"},
+    {"id": "pacifico", "nombre": "Pacífico"}
+  ]
+}
