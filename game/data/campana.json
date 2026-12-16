@@ -39,6 +39,10 @@
     { "id": "loma-de-edson", "frentes": ["pacifico"], "lugar": [-9.45, 160.0], "rotulo": "Guadalcanal", "dificultad": 2 },
     { "id": "casa-de-pavlov", "frentes": ["este"], "lugar": [48.71, 44.51], "rotulo": "Stalingrado", "rotulo_a_la_izquierda": true, "dificultad": 3 },
     { "id": "el-alamein", "frentes": ["mediterraneo"], "lugar": [30.83, 28.95], "rotulo": "El Alamein", "rotulo_a_la_izquierda": true, "dificultad": 2 },
-    { "id": "urano", "frentes": ["este"], "lugar": [48.69, 43.53], "rotulo": "Kalach", "rotulo_a_la_izquierda": true, "dificultad": 2 }
+    { "id": "urano", "frentes": ["este"], "lugar": [48.69, 43.53], "rotulo": "Kalach", "rotulo_a_la_izquierda": true, "dificultad": 2 },
+    { "id": "iskra", "frentes": ["este"], "lugar": [59.94, 31.03], "rotulo": "Schlüsselburg", "dificultad": 2 },
+    { "id": "thala", "frentes": ["mediterraneo"], "lugar": [35.57, 8.67], "rotulo": "Thala", "dificultad": 2 },
+    { "id": "prokhorovka", "frentes": ["este"], "lugar": [51.04, 36.73], "rotulo": "Prokhorovka", "dificultad": 2 },
+    { "id": "tarawa", "frentes": ["pacifico"], "lugar": [1.35, 172.93], "rotulo": "Tarawa", "dificultad": 2 }
   ]
 }

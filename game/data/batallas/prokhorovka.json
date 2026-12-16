@@ -1,0 +1,73 @@
+{
+  "id": "prokhorovka",
+  "nombre": "Kursk: Prokhorovka",
+  "fecha": "12 de julio de 1943",
+  "fecha_inicio": "1943-07-12",
+  "fecha_fin": "1943-07-12",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 4,
+  "partes_del_dia": ["de madrugada", "de mañana", "al mediodía", "de tarde"],
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F266", "F267"],
+  "nota": "Mapa esquemático del campo al suroeste de Prokhorovka, a unos 87 km de Kursk (F266): el río Psel arriba, el sovjós Octubre en el medio, la cota 252,2 y el pueblo con su estación al noreste. El terraplén del tren, de unos 9 m de alto, no está, porque el juego no tiene cerros. El jugador es la Unión Soviética: el 5.º Ejército Blindado de Guardias del general Pável Rotmístrov, con unos 500 tanques al ataque. Gana si en cuatro turnos el II Cuerpo Panzer SS de Paul Hausser, con unos 294 tanques y cañones de asalto, no llega a Prokhorovka.",
+  "ancho": 14,
+  "alto": 12,
+  "filas": [
+    "RRRR..........",
+    "...RRR........",
+    "......RRR.....",
+    "..B......RR..C",
+    "...........RRC",
+    "..........C...",
+    "......C.......",
+    "..............",
+    "..B...........",
+    "..........B...",
+    ".........BB...",
+    ".............."
+  ],
+  "lugares": [
+    { "nombre": "Prokhorovka", "casilla": [13, 4] },
+    { "nombre": "Sovjós Octubre", "casilla": [6, 6] },
+    { "nombre": "Cota 252,2", "casilla": [4, 9] },
+    { "nombre": "Río Psel", "casilla": [4, 1] }
+  ],
+  "jugador": "su",
+  "bandos": [
+    { "id": "su", "nombre": "Unión Soviética", "color": "#9e1b1b" },
+    { "id": "de", "nombre": "Alemania", "color": "#5b6b7c" }
+  ],
+  "objetivo": { "tipo": "resistir", "casilla": [13, 4], "turnos": 4 },
+  "unidades": [
+    { "tipo": "tanque", "bando": "su", "casilla": [9, 4] },
+    { "tipo": "tanque", "bando": "su", "casilla": [10, 6] },
+    { "tipo": "tanque", "bando": "su", "casilla": [8, 7] },
+    { "tipo": "tanque", "bando": "su", "casilla": [11, 8] },
+    { "tipo": "tanque", "bando": "su", "casilla": [9, 9] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [11, 6] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [7, 5] },
+    { "tipo": "artilleria", "bando": "su", "casilla": [12, 2] },
+    { "tipo": "tanque", "bando": "de", "casilla": [2, 9] },
+    { "tipo": "tanque", "bando": "de", "casilla": [6, 11] },
+    { "tipo": "tanque", "bando": "de", "casilla": [2, 7] },
+    { "tipo": "tanque", "bando": "de", "casilla": [4, 11] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [3, 8] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [5, 8] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [1, 3] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [1, 10] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [0, 8] }
+  ],
+  "textos": {
+    "inicio": "Resiste 4 turnos: que no lleguen a Prokhorovka",
+    "juegas_con": "Juegas con {bando}, los tanques de Rotmístrov",
+    "objetivo_tarjeta": "Objetivo: que no lleguen a {lugar} en {turnos} turnos",
+    "diario_inicio": "12 de julio de 1943. En Kursk, Alemania está atacando en la Operación Ciudadela. Por el sur, el II Cuerpo Panzer SS avanza hacia Prokhorovka: ayer tomó el sovjós Octubre y la cota 252,2. Hoy ataca el 5.º Ejército Blindado de Guardias del general Pável Rotmístrov, con la orden «¡Stal! ¡Stal! ¡Stal!» («¡Acero!»).",
+    "victoria": "12 de julio de 1943. Los alemanes no toman Prokhorovka ni salen a campo abierto. Los soviéticos pierden muchos más tanques, unos 340 dañados o destruidos ese día, pero frenan el avance. Hitler suspende la Operación Ciudadela: es la primera vez en la guerra que una gran ofensiva alemana se detiene antes de romper el frente. Desde entonces, la Unión Soviética lleva la iniciativa.",
+    "derrota": "En la historia real, los alemanes no llegaron a Prokhorovka, y Hitler suspendió la Operación Ciudadela. Esta vez llegaron. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "Unos 500 tanques soviéticos atacan en dos oleadas, de unos 430 y unos 70." },
+    { "turno": 4, "texto": "Bajo la presión soviética, los alemanes retroceden cerca de 1 km desde el sovjós Octubre." }
+  ]
+}

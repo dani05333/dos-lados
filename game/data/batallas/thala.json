@@ -1,0 +1,68 @@
+{
+  "id": "thala",
+  "nombre": "Thala",
+  "fecha": "21 y 22 de febrero de 1943",
+  "fecha_inicio": "1943-02-21",
+  "fecha_fin": "1943-02-22",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 2,
+  "partes_del_dia": ["de día", "de noche"],
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F263", "F265"],
+  "nota": "Mapa esquemático del camino que sube hacia Thala, en Túnez (F263): el pueblo arriba, a más de 1.000 m de altura, y las lomas a los lados del camino. El juego no tiene cerros, así que las lomas son bosque y los puestos cavados son ciudad. El jugador es el bando aliado: la 26.ª Brigada Blindada británica, lo que quedaba del 26.º Regimiento de Infantería de Estados Unidos y, desde la noche del 21, los 48 cañones de la 9.ª División de Estados Unidos, que habían viajado unos 1.300 km desde Marruecos. Gana si en cuatro turnos, dos días con sus noches, la 10.ª División Panzer de Rommel no entra en Thala.",
+  "ancho": 14,
+  "alto": 12,
+  "filas": [
+    "BB....C.....BB",
+    "B....C.C.....B",
+    "BB..........BB",
+    "BBB...C....BBB",
+    "BBB........BBB",
+    "BB..C....C..BB",
+    "BBB........BBB",
+    "BBBB......BBBB",
+    "BBB........BBB",
+    "BB..........BB",
+    "B............B",
+    ".............."
+  ],
+  "lugares": [
+    { "nombre": "Thala", "casilla": [6, 0] },
+    { "nombre": "Hacia Kasserine", "casilla": [11, 11] }
+  ],
+  "jugador": "gb",
+  "bandos": [
+    { "id": "gb", "nombre": "Reino Unido y Estados Unidos", "color": "#a8323e" },
+    { "id": "de", "nombre": "Alemania", "color": "#5b6b7c" }
+  ],
+  "objetivo": { "tipo": "resistir", "casilla": [6, 0], "turnos": 4 },
+  "unidades": [
+    { "tipo": "tanque", "bando": "gb", "casilla": [6, 5] },
+    { "tipo": "tanque", "bando": "gb", "casilla": [8, 5] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [4, 5] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [9, 5] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [6, 3] },
+    { "tipo": "artilleria", "bando": "gb", "casilla": [5, 1], "llega": 2 },
+    { "tipo": "artilleria", "bando": "gb", "casilla": [7, 1], "llega": 2 },
+    { "tipo": "tanque", "bando": "de", "casilla": [6, 10] },
+    { "tipo": "tanque", "bando": "de", "casilla": [8, 10] },
+    { "tipo": "tanque", "bando": "de", "casilla": [5, 11] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [4, 10] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [9, 11] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [7, 11] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [6, 11] }
+  ],
+  "textos": {
+    "inicio": "Resiste 4 turnos: que no entren en Thala",
+    "juegas_con": "Juegas con {bando}, en el camino a Thala",
+    "objetivo_tarjeta": "Objetivo: que no entren en {lugar} en {turnos} turnos",
+    "diario_inicio": "21 de febrero de 1943. En Túnez, Rommel atacó a las tropas de Estados Unidos, en su primera gran batalla contra el Eje en África, y el 20 de febrero cruzó el paso de Kasserine. Ahora él mismo lleva a la 10.ª División Panzer hacia Thala. Si toma el pueblo, corta el camino a Tébessa. La 26.ª Brigada Blindada británica retrocede de loma en loma.",
+    "victoria": "22 de febrero de 1943. Al atardecer del 21 los alemanes quedan frenados justo al sur de Thala. En la noche llegan los cañones de la 9.ª División de Estados Unidos, y el 22 en la mañana un bombardeo de artillería para el nuevo ataque. Rommel, corto de combustible y municiones, se retira, y el 24 los aliados recuperan el paso. Estados Unidos aprendió mucho: cambió a sus jefes y su forma de pelear.",
+    "derrota": "En la historia real, británicos y estadounidenses frenaron a Rommel justo al sur de Thala y el 22 de febrero él se retiró. Esta vez entró. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "El general Anderson había mandado a la 9.ª División a Le Kef, pero el general Ernest Harmon le dijo al general Irwin, jefe de su artillería: «Irwin, ¡tú te quedas aquí!»." },
+    { "turno": 3, "texto": "22 de febrero. Al frente quedan sobre todo soldados de infantería británicos, con 36 cañones británicos y los de la 9.ª División." }
+  ]
+}
