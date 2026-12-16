@@ -1,0 +1,68 @@
+{
+  "id": "puente-pegaso",
+  "nombre": "El puente Pegaso",
+  "fecha": "6 de junio de 1944",
+  "fecha_inicio": "1944-06-06",
+  "fecha_fin": "1944-06-06",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 4,
+  "partes_del_dia": ["de madrugada", "al amanecer", "de mañana", "al mediodía"],
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F278", "F282"],
+  "nota": "Mapa esquemático de los dos puentes al norte de Caen, en Normandía (F278): el del canal de Caen, junto a Bénouville (hoy puente Pegaso), y el del río Orne, junto a Ranville (hoy puente Horsa), a unos 400 m. El jugador es el Reino Unido: la compañía D del 2.º Batallón de Oxfordshire y Buckinghamshire del mayor John Howard, que llegó en seis planeadores, y el 7.º Batallón Paracaidista, que llega a la 01:10. Gana si los alemanes no recuperan el puente del canal hasta que lleguen los comandos de lord Lovat, a las 13:30.",
+  "ancho": 14,
+  "alto": 12,
+  "filas": [
+    ".....L....R...",
+    "..B..L....R...",
+    ".....L....R...",
+    ".....L....R.B.",
+    ".....L....R.C.",
+    ".....L....R..C",
+    "....CCC...C...",
+    "..C..L....R...",
+    "...C.L....R...",
+    ".....L....R...",
+    "..B..L....R.B.",
+    ".....L....R..."
+  ],
+  "lugares": [
+    { "nombre": "Puente Pegaso", "casilla": [5, 6] },
+    { "nombre": "Puente Horsa", "casilla": [10, 6] },
+    { "nombre": "Bénouville", "casilla": [2, 7] },
+    { "nombre": "Ranville", "casilla": [12, 4] }
+  ],
+  "jugador": "gb",
+  "bandos": [
+    { "id": "gb", "nombre": "Reino Unido", "color": "#a8323e" },
+    { "id": "de", "nombre": "Alemania", "color": "#5b6b7c" }
+  ],
+  "objetivo": { "tipo": "resistir", "casilla": [5, 6], "turnos": 4 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "gb", "casilla": [5, 6] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [4, 6] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [6, 6] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [10, 6] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [2, 7] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [3, 0], "llega": 4 },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [4, 0], "llega": 4 },
+    { "tipo": "tanque", "bando": "de", "casilla": [0, 11] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [1, 11] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [7, 11] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [12, 11] },
+    { "tipo": "barco", "bando": "de", "casilla": [5, 11] }
+  ],
+  "textos": {
+    "inicio": "Resiste 4 turnos: que no recuperen el puente",
+    "juegas_con": "Juegas con {bando}, la compañía D del mayor Howard",
+    "objetivo_tarjeta": "Objetivo: que no recuperen el {lugar} en {turnos} turnos",
+    "diario_inicio": "6 de junio de 1944, pasada la medianoche. Empieza la invasión de Normandía. Seis planeadores Horsa con unos 180 hombres del mayor John Howard bajan junto a dos puentes: el del canal de Caen, en Bénouville, y el del río Orne, en Ranville. El primero toca tierra a las 00:16 y poco después de las 00:20 los dos puentes son suyos: «Ham» y «Jam». Ahora hay que aguantar hasta que llegue el relevo.",
+    "victoria": "6 de junio de 1944. Los puentes aguantan. A las 9:00 dos lanchas alemanas atacan el puente del canal y una se hunde; los alemanes pierden catorce tanques. A las 13:30 llegan los comandos de lord Lovat, con el gaitero Bill Millin tocando, y en la noche los releva otro batallón. Los ingenieros llamaron al puente Pegaso, por el caballo con alas de las tropas aerotransportadas.",
+    "derrota": "En la historia real, los hombres de Howard y los paracaidistas aguantaron los dos puentes hasta que llegaron los comandos. Esta vez los alemanes los recuperaron. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "El teniente Den Brotheridge, herido en el ataque, muere: es el primer soldado aliado muerto por el enemigo en la invasión." },
+    { "turno": 3, "texto": "Junto al puente, el señor Gondrée, del café, brinda con los soldados con un champán que tenía escondido." }
+  ]
+}

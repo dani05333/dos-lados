@@ -1,0 +1,69 @@
+{
+  "id": "kohima",
+  "nombre": "El asedio de Kohima",
+  "fecha": "6 al 18 de abril de 1944",
+  "fecha_inicio": "1944-04-06",
+  "fecha_fin": "1944-04-18",
+  "dias_por_turno": 2,
+  "turnos_por_dia": 1,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F276", "F280"],
+  "nota": "Mapa esquemático de la loma de Kohima, en el noreste de la India (F276): Garrison Hill, el bungalow del comisionado con su pista de tenis y el camino que va de Dimapur, al norte, a Imphal, al sur. El juego no tiene cerros, así que la loma es bosque y los puestos cavados son ciudad. El jugador es la guarnición del coronel Hugh Richards, unos 2.500 hombres (unos 1.000 sin armas de combate), con la artillería de la 161.ª Brigada India desde Jotsoma, a unos 3 km. Gana si en seis turnos de dos días la 31.ª División japonesa de Kōtoku Satō no toma Garrison Hill. Por el oeste llega el relevo.",
+  "ancho": 14,
+  "alto": 12,
+  "filas": [
+    "B..BBBBBBBBBBB",
+    "B.C.BBBBBBBBBB",
+    "BBB...BC.BBBBB",
+    "BBBBB..B.CBBBB",
+    "BBBBBB..C.BBBB",
+    "BBBBBBB...BBBB",
+    "BBBBBBB.C.BBBB",
+    "BBBBBB...BBBBB",
+    "BBBBBB.B..BBBB",
+    "BBBBB..BBB.BBB",
+    "BBBB..BBBBB.BB",
+    "BBB..BBBBBBB.B"
+  ],
+  "lugares": [
+    { "nombre": "Garrison Hill", "casilla": [7, 2] },
+    { "nombre": "Pista de tenis", "casilla": [9, 3] },
+    { "nombre": "Jotsoma", "casilla": [2, 1] },
+    { "nombre": "Camino a Imphal", "casilla": [4, 11] }
+  ],
+  "jugador": "gb",
+  "bandos": [
+    { "id": "gb", "nombre": "Reino Unido e India", "color": "#a8323e" },
+    { "id": "jp", "nombre": "Japón", "color": "#c8b46a" }
+  ],
+  "objetivo": { "tipo": "resistir", "casilla": [7, 2], "turnos": 6 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "gb", "casilla": [7, 2] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [6, 3] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [10, 2] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [7, 7] },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [8, 8] },
+    { "tipo": "artilleria", "bando": "gb", "casilla": [2, 1], "fija": true },
+    { "tipo": "tanque", "bando": "gb", "casilla": [1, 0], "llega": 5 },
+    { "tipo": "infanteria", "bando": "gb", "casilla": [3, 0], "llega": 5 },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [6, 9] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [8, 10] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [10, 9] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [11, 7] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [5, 10] },
+    { "tipo": "artilleria", "bando": "jp", "casilla": [7, 11] }
+  ],
+  "textos": {
+    "inicio": "Resiste 6 turnos: que no tomen Garrison Hill",
+    "juegas_con": "Juegas con {bando}, la guarnición de Kohima",
+    "objetivo_tarjeta": "Objetivo: que no tomen {lugar} en {turnos} turnos",
+    "diario_inicio": "6 de abril de 1944. Japón ataca en el noreste de la India: quiere tomar Imphal y quizás invadir el país. Su 31.ª División, del general Kōtoku Satō, llega por el sur a Kohima, la loma que domina el camino de Dimapur a Imphal. Ahí quedan unos 2.500 hombres del coronel Hugh Richards, con el 4.º Batallón del regimiento de West Kent, soldados de la India y de Nepal y el nuevo Regimiento de Assam. Falta el agua.",
+    "victoria": "18 de abril de 1944. En la madrugada, la 161.ª Brigada India rompe el cerco con tanques, y el 20 termina el relevo. Los defensores habían quedado apretados en Garrison Hill, y en la pista de tenis del comisionado las trincheras estaban tan cerca que se tiraban granadas. En el monumento de la 2.ª División británica dice: «Cuando vuelvan a casa, háblenles de nosotros y díganles: por su mañana, dimos nuestro hoy».",
+    "derrota": "En la historia real, la guarnición aguantó en Garrison Hill hasta que llegó el relevo el 18 de abril. Esta vez cayó. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "8 y 9 de abril. El cabo John Harman, del West Kent, destruye una ametralladora japonesa con una granada y al día siguiente carga solo con su fusil. Lo hieren al volver y muere." },
+    { "turno": 5, "texto": "15 de abril. La 5.ª Brigada India llega a Jotsoma. El relevo está cerca." }
+  ]
+}

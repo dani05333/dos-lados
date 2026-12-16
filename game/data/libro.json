@@ -436,6 +436,54 @@
       "oficios": "Hoy, el puerto principal del país.",
       "fuentes": ["F269", "F268"],
       "verificado": true
+    },
+    {
+      "id": "kohima",
+      "batalla": "kohima",
+      "nombre": "Kohima",
+      "pais": "india",
+      "historia": "Ciudad de la región de los nagas, en el noreste de la India, a más de 1.200 m de altura. Era una aldea de los nagas angami llamada Kewhira. Los británicos la hicieron capital del distrito de las colinas Naga en 1878, cuando era parte de la provincia de Assam. Hoy es la capital del estado de Nagaland y tiene un cementerio de guerra de la batalla.",
+      "poblacion": "2.423 habitantes en 1910, la cifra más antigua verificada.",
+      "idioma": "Angami, ao, chakhesang, lotha y sümi, entre otras lenguas naga; el inglés es oficial.",
+      "oficios": "Sin dato verificado de la época.",
+      "fuentes": ["F280"],
+      "verificado": true
+    },
+    {
+      "id": "cassino",
+      "batalla": "monte-cassino",
+      "nombre": "Cassino",
+      "pais": "it",
+      "historia": "Pueblo del Lacio, al sur de Roma, al pie del monte Cairo, donde se juntan los ríos Gari y Liri. Los romanos la llamaban Casinum. Arriba está la abadía de Montecassino, que fundó san Benito en el año 529. El 15 de febrero de 1944 los bombardeos destruyeron la abadía, y el 15 de marzo el pueblo quedó casi arrasado. Murieron 2.026 civiles en los bombardeos y combates.",
+      "poblacion": "Unos 20.000 habitantes en la época de las batallas.",
+      "idioma": "Italiano.",
+      "oficios": "Sin dato verificado de la época.",
+      "fuentes": ["F281", "F277"],
+      "verificado": true
+    },
+    {
+      "id": "benouville",
+      "batalla": "puente-pegaso",
+      "nombre": "Bénouville",
+      "pais": "fr",
+      "historia": "Pueblo de Normandía junto al canal de Caen al mar, cerca de Caen y Ouistreham. Tiene un castillo que terminó el arquitecto Claude Nicolas Ledoux en 1777. Durante la guerra, la familia Gondrée, del café junto al puente, pasaba información a la resistencia. Su hija Arlette mantuvo el café, que todavía funciona.",
+      "poblacion": "Sin cifra de 1939 verificada (739 habitantes en 1968).",
+      "idioma": "Francés.",
+      "oficios": "Sin dato verificado de la época.",
+      "fuentes": ["F282"],
+      "verificado": true
+    },
+    {
+      "id": "cricqueville",
+      "batalla": "pointe-du-hoc",
+      "nombre": "Cricqueville-en-Bessin",
+      "pais": "fr",
+      "historia": "Pueblo de Normandía, en Calvados, cerca de la punta du Hoc. Su nombre viene de una caleta honda que sirve de puerto natural. El 9 de junio de 1944, los aviones de Estados Unidos abrieron una pista al lado del pueblo, una de las primeras en Normandía; en septiembre la desarmaron y la tierra volvió a ser de cultivo.",
+      "poblacion": "Sin cifra de 1939 verificada (200 habitantes en 1968).",
+      "idioma": "Francés.",
+      "oficios": "Sin dato verificado de la época.",
+      "fuentes": ["F283", "F279"],
+      "verificado": true
     }
   ],
   "personas": [
@@ -983,6 +1031,54 @@
       "cargo": "Comandante de la 2.ª División de Marines",
       "texto": "Nació en 1885 en Elkton, Maryland. Antes de la guerra sirvió en Veracruz y en Nicaragua. Tomó el mando de la 2.ª División de Marines en mayo de 1943 y la llevó al asalto de Tarawa. Se retiró como teniente general en 1946 y murió en 1975.",
       "fuentes": ["F273", "F268"],
+      "verificado": true
+    },
+    {
+      "id": "john-harman",
+      "fecha": "1944-04-09",
+      "batalla": "kohima",
+      "nombre": "John Harman",
+      "pais": "gb",
+      "rol": "militar",
+      "cargo": "Cabo del 4.º Batallón del regimiento de West Kent",
+      "texto": "Nació en 1914 en Beckenham. En Kohima, el 8 de abril destruyó una ametralladora japonesa con una granada y se trajo el arma, y el 9 cargó solo con su fusil y bayoneta. Lo hirieron al volver y murió poco después, a los 29 años. Recibió la Cruz Victoria después de muerto.",
+      "fuentes": ["F284", "F276"],
+      "verificado": true
+    },
+    {
+      "id": "anders",
+      "fecha": "1944-05-18",
+      "batalla": "monte-cassino",
+      "nombre": "Władysław Anders",
+      "pais": "pl",
+      "rol": "militar",
+      "cargo": "Comandante del II Cuerpo polaco",
+      "texto": "Nació en 1892, cerca de Krośniewice. En 1939 mandó una brigada de caballería, lo hirieron dos veces y los soviéticos lo tomaron preso; estuvo en la cárcel de la Lubianka, en Moscú. Liberado en 1941, formó un ejército polaco que salió de la Unión Soviética por Irán. Con el II Cuerpo tomó Monte Cassino. Murió en Londres en 1970 y, como quería, lo enterraron en Monte Cassino, junto a sus soldados.",
+      "fuentes": ["F285", "F277"],
+      "verificado": true
+    },
+    {
+      "id": "john-howard",
+      "fecha": "1944-06-06",
+      "batalla": "puente-pegaso",
+      "nombre": "John Howard",
+      "pais": "gb",
+      "rol": "militar",
+      "cargo": "Mayor, compañía D de Oxfordshire y Buckinghamshire",
+      "texto": "Nació en 1912 en Londres. Fue soldado de 1932 a 1938 y después policía en Oxford. El 6 de junio de 1944 tomó con planeadores los puentes del canal de Caen y del río Orne, y recibió la Orden del Servicio Distinguido. Un accidente de auto en noviembre de 1944 terminó con su guerra. Murió en 1999.",
+      "fuentes": ["F286", "F278"],
+      "verificado": true
+    },
+    {
+      "id": "rudder",
+      "fecha": "1944-06-06",
+      "batalla": "pointe-du-hoc",
+      "nombre": "James Earl Rudder",
+      "pais": "us",
+      "rol": "militar",
+      "cargo": "Teniente coronel, 2.º Batallón de Rangers",
+      "texto": "Nació en 1910 en Eden, Texas. Antes de la guerra fue profesor y entrenador de fútbol americano. En Pointe du Hoc mandó a los rangers y lo hirieron dos veces. Después fue comisionado de tierras de Texas y, desde 1959, presidente de la Universidad Texas A&M. Murió en 1970.",
+      "fuentes": ["F287", "F279"],
       "verificado": true
     }
   ]

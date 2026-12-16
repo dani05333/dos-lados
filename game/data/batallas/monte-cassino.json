@@ -1,0 +1,68 @@
+{
+  "id": "monte-cassino",
+  "nombre": "Monte Cassino",
+  "fecha": "17 y 18 de mayo de 1944",
+  "fecha_inicio": "1944-05-17",
+  "fecha_fin": "1944-05-18",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 3,
+  "partes_del_dia": ["de madrugada", "de día", "de noche"],
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F277", "F281"],
+  "nota": "Mapa esquemático de las alturas detrás de Cassino, en Italia (F277): la cota 593 y las ruinas del monasterio arriba, el pueblo abajo. El juego no tiene cerros: las lomas son bosque y las ruinas, ciudad. El jugador es Polonia: el II Cuerpo del general Władysław Anders, en su segundo ataque. Gana si llega al monasterio en seis turnos. Defienden los paracaidistas alemanes de la 1.ª División, con el 4.º Regimiento del coronel Ludwig Heilmann.",
+  "ancho": 14,
+  "alto": 12,
+  "filas": [
+    "BBBBBBBBBBBBBB",
+    "BBB..BBB..BBBB",
+    "BB...BB..C.BBB",
+    "B..B..B..BBBBB",
+    "B..BB.C..BBBBB",
+    "...BBB...BBBBB",
+    "....BBB..BBBBB",
+    "......BB......",
+    "..............",
+    "C.C...........",
+    "..............",
+    ".............."
+  ],
+  "lugares": [
+    { "nombre": "Monasterio", "casilla": [9, 2] },
+    { "nombre": "Cota 593", "casilla": [6, 4] },
+    { "nombre": "Cassino", "casilla": [1, 9] }
+  ],
+  "jugador": "pl",
+  "bandos": [
+    { "id": "pl", "nombre": "Polonia", "color": "#9b2437" },
+    { "id": "de", "nombre": "Alemania", "color": "#5b6b7c" }
+  ],
+  "objetivo": { "casilla": [9, 2], "turnos": 6 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "pl", "casilla": [2, 7] },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [3, 6] },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [4, 8] },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [1, 5] },
+    { "tipo": "infanteria", "bando": "pl", "casilla": [5, 7] },
+    { "tipo": "artilleria", "bando": "pl", "casilla": [3, 10] },
+    { "tipo": "artilleria", "bando": "pl", "casilla": [5, 10] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [6, 4], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [9, 2], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [8, 1], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [4, 2] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [11, 3] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [7, 3], "defiende": true },
+    { "tipo": "artilleria", "bando": "de", "casilla": [11, 1], "fija": true }
+  ],
+  "textos": {
+    "inicio": "Toma el monasterio de Monte Cassino en 6 turnos",
+    "juegas_con": "Juegas con {bando}, el II Cuerpo de Anders",
+    "diario_inicio": "17 de mayo de 1944. Los aliados ya atacaron Cassino tres veces sin pasar. El 15 de febrero, los bombardeos destruyeron la abadía que fundó san Benito en el año 529. El 11 de mayo, a las 23:00, empezó la cuarta batalla con más de 1.600 cañones. El II Cuerpo polaco tomó la cota 593, pero los paracaidistas alemanes la recuperaron. Hoy el general Anders ataca otra vez.",
+    "victoria": "18 de mayo de 1944. A las 10:20, una patrulla del 12.º Regimiento de Ulanos de Podolia llega a las ruinas del monasterio y levanta la bandera de Polonia; poco después sube la británica. Solo quedan unos treinta alemanes heridos que no se pueden mover. El trompeta Emil Czech toca el Hejnał de Cracovia. En los ataques, el II Cuerpo perdió 281 oficiales y 3.503 soldados.",
+    "derrota": "En la historia real, los polacos llegaron al monasterio el 18 de mayo y levantaron su bandera. Esta vez no llegaron. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "Del monasterio solo quedan ruinas, y los paracaidistas del coronel Heilmann se cubren en ellas." },
+    { "turno": 4, "texto": "Durante el 17, los alemanes empiezan a dejar las alturas de Cassino." }
+  ]
+}
