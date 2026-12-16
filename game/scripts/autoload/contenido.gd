@@ -1,6 +1,8 @@
 extends Node
 ## Carga el contenido del juego desde res://data/ (JSON) y lo guarda en memoria.
 
+const Ejercitos = preload("res://scripts/reglas/ejercitos.gd")
+
 var _cache: Dictionary = {}
 
 
@@ -158,6 +160,32 @@ func batalla_en_frente(batalla: Dictionary, frente_id: String) -> bool:
 func fronteras() -> Dictionary:
 	var datos: Variant = leer("fronteras.json")
 	return datos if datos is Dictionary else {}
+
+
+## Nombre y color de cada país que sale en el mapa de algún frente (Europa primero: si un
+## país está en varios, vale el de Europa). Lo usan las noticias y el libro, que hablan de
+## países de cualquier frente (Japón y China no están en el mapa de Europa).
+func paises_de_la_guerra() -> Dictionary:
+	var todos: Dictionary = {}
+	for f: Dictionary in frentes():
+		var archivo := str(f.get("fronteras", ""))
+		var datos: Variant = leer(archivo) if not archivo.is_empty() else null
+		if not datos is Dictionary:
+			continue
+		var de_este: Dictionary = Ejercitos.paises(datos)
+		for id: String in de_este:
+			if not todos.has(id):
+				todos[id] = de_este[id]
+	return todos
+
+
+## El frente donde se ve primero una batalla de la campaña (el primero de sus «frentes»).
+func frente_de_batalla(id: String) -> String:
+	for b: Dictionary in campana():
+		if b.get("id", "") == id:
+			var lista: Array = b.get("frentes", ["europa"])
+			return str(lista[0]) if not lista.is_empty() else "europa"
+	return "europa"
 
 
 ## Dónde estaba cada ejército en la fecha de cada foto del mapa (data/ejercitos.json).

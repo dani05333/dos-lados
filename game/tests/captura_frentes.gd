@@ -4,6 +4,8 @@ extends SceneTree
 ## godot --path game --script res://tests/captura_frentes.gd -- <carpeta>   (necesita ventana)
 ## Dice «Frentes: todo bien» si todo cuadra.
 
+const Campana = preload("res://scripts/reglas/campana.gd")
+
 var _carpeta: String = ""
 var _fallas: Array[String] = []
 
@@ -30,12 +32,21 @@ func _jugar() -> void:
 	var en_atlantico := 0
 	var en_pacifico := 0
 	var en_este := 0
+	var en_asia := 0
 	for b: Dictionary in contenido.call("campana"):
 		en_europa += 1 if contenido.call("batalla_en_frente", b, "europa") else 0
 		en_mediterraneo += 1 if contenido.call("batalla_en_frente", b, "mediterraneo") else 0
 		en_atlantico += 1 if contenido.call("batalla_en_frente", b, "atlantico") else 0
 		en_pacifico += 1 if contenido.call("batalla_en_frente", b, "pacifico") else 0
 		en_este += 1 if contenido.call("batalla_en_frente", b, "este") else 0
+		en_asia += 1 if contenido.call("batalla_en_frente", b, "asia") else 0
+	# El inicio abre en el frente de la batalla que toca (la campaña empieza en China, en 1937).
+	var toca: String = contenido.call("frente_de_batalla", Campana.la_que_toca(
+		(contenido.call("campana") as Array).map(func(b: Dictionary) -> String: return b["id"]), juego.get("mejores")))
+	if inicio.get("_frente") != toca:
+		_fallas.append("el inicio abrió en «%s» y la batalla que toca es de «%s»" % [inicio.get("_frente"), toca])
+	inicio.call("_cambiar_frente", "europa")
+	await _segundos(0.8)
 	_revisar_marcadores(inicio, en_europa, "Europa")
 
 	var antes := Time.get_ticks_msec()
@@ -146,7 +157,7 @@ func _jugar() -> void:
 	inicio.call("_cambiar_frente", "asia")
 	print("cambiar a Asia tardó %d ms" % (Time.get_ticks_msec() - antes))
 	await _segundos(0.8)
-	_revisar_marcadores(inicio, 0, "Asia")
+	_revisar_marcadores(inicio, en_asia, "Asia")
 	mapa = inicio.get("_mapa")
 	if mapa.get("_textura_fondo") == null:
 		_fallas.append("Asia no cargó su mapa pintado")

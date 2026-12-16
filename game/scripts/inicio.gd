@@ -82,6 +82,10 @@ func _ready() -> void:
 	fondo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(fondo)
 
+	# El mapa abre en el frente de la batalla que toca (la campaña empieza en China en 1937).
+	var ids_al_entrar := _ids_campana()
+	if not ids_al_entrar.is_empty():
+		_frente = Contenido.frente_de_batalla(Campana.la_que_toca(ids_al_entrar, Juego.mejores))
 	_armar_mapa()
 	_armar_titulo()
 	_armar_iconos()
@@ -282,7 +286,7 @@ func _contar_noticias() -> void:
 	var noticias := Noticias.new()
 	noticias.hechos = nuevos
 	noticias.fecha = _fecha_guerra
-	noticias.paises = Ejercitos.paises(Contenido.fronteras())
+	noticias.paises = Contenido.paises_de_la_guerra()
 	noticias.arriba = ALTO_TITULO
 	noticias.terminada.connect(_marcar_noticias_vistas)
 	_capa_hojas.add_child(noticias)
@@ -298,7 +302,7 @@ func _marcar_noticias_vistas() -> void:
 func _abrir_libro(seccion: String = "batallas") -> void:
 	_cerrar_hojas()
 	var libro := LibroDeLaGuerra.new()
-	libro.paises = Ejercitos.paises(Contenido.fronteras())
+	libro.paises = Contenido.paises_de_la_guerra()
 	libro.seccion = seccion
 	_capa_hojas.add_child(libro)
 
@@ -731,6 +735,8 @@ func _abrir_introduccion() -> void:
 	_mostrar_interfaz(false)
 	var intro := Introduccion.new()
 	intro.mapa = _mapa
+	intro.frente_actual = _frente
+	intro.cambiar_frente = _frente_para_introduccion
 	intro.terminada.connect(_al_terminar_introduccion)
 	add_child(intro)
 
@@ -739,11 +745,22 @@ func _abrir_introduccion() -> void:
 func _al_terminar_introduccion(empezar: bool) -> void:
 	var ids := _ids_campana()
 	if empezar and not ids.is_empty():
+		var frente := Contenido.frente_de_batalla(ids[0])
+		if frente != _frente:
+			_cambiar_frente(frente)
 		_mapa.mostrar_marcadores(true)
 		_elegir_batalla(ids[0])
 		_jugar()
 	else:
 		_mostrar_interfaz(true)
+
+
+## Cuando una tarjeta de la introducción es de otro frente (Asia o Europa), cambia el mapa
+## y se lo devuelve, sin marcadores (la introducción los esconde).
+func _frente_para_introduccion(id: String) -> MapaEuropa:
+	_cambiar_frente(id)
+	_mapa.mostrar_marcadores(false)
+	return _mapa
 
 
 func _mostrar_interfaz(mostrar: bool) -> void:

@@ -55,6 +55,13 @@
       "lema": "Resistir el primer golpe en la frontera",
       "indicadores": ["Ejército"],
       "colores": {"fondo": "#5a1212", "fondo2": "#7a1c1c", "acento": "#e8b923", "sobre_acento": "#5a1212", "suave": "#f2dede"}
+    },
+    {
+      "id": "cn",
+      "nombre": "China",
+      "lema": "Resistir a un invasor más fuerte",
+      "indicadores": ["Ejército"],
+      "colores": {"fondo": "#12235a", "fondo2": "#1f3a80", "acento": "#d8282f", "sobre_acento": "#ffffff", "suave": "#dde4f3"}
     }
 
   ]

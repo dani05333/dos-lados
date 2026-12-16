@@ -1,0 +1,67 @@
+{
+  "id": "marco-polo",
+  "nombre": "Batalla del puente Marco Polo",
+  "fecha": "8 y 9 de julio de 1937",
+  "fecha_inicio": "1937-07-08",
+  "fecha_fin": "1937-07-09",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 4,
+  "partes_del_dia": ["de madrugada", "por la mañana", "por la tarde", "de noche"],
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F198", "F199", "F200", "F201"],
+  "nota": "Mapa esquemático: el río Yongding corre de norte a sur, con el puente de Lugou (Marco Polo) y, más al norte, el del ferrocarril; la fortaleza de Wanping queda en la orilla este, como dice F200. Los japoneses llegan desde Fengtai, al este. Un turno = unas seis horas, desde la madrugada del 8 de julio. Los blindados japoneses de F201 van como un tanque. La posición de las unidades es de juego, no un orden de batalla exacto.",
+  "ancho": 14,
+  "alto": 10,
+  "filas": [
+    "..B.R.........",
+    ".........B....",
+    "..B.R.........",
+    "....R...B.....",
+    ".B..R......B..",
+    "......CC......",
+    "..B.R.C....B..",
+    "....R.........",
+    ".B..R....B....",
+    "....R........."
+  ],
+  "lugares": [
+    { "nombre": "Puente de Lugou", "casilla": [4, 5] },
+    { "nombre": "Puente del ferrocarril", "casilla": [4, 1] },
+    { "nombre": "Wanping", "casilla": [6, 5] },
+    { "nombre": "Río Yongding", "casilla": [4, 8] },
+    { "nombre": "hacia Fengtai", "casilla": [13, 8] },
+    { "nombre": "hacia Pekín", "casilla": [13, 0] }
+  ],
+  "jugador": "cn",
+  "bandos": [
+    { "id": "cn", "nombre": "China", "color": "#1f3f8c" },
+    { "id": "jp", "nombre": "Japón", "color": "#c8b46a" }
+  ],
+  "objetivo": { "casilla": [4, 5], "turnos": 6 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "cn", "casilla": [6, 5] },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [7, 5] },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [6, 6] },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [2, 4] },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [1, 6], "llega": 3 },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [0, 5], "llega": 3 },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [4, 5], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [5, 4] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [5, 6] },
+    { "tipo": "tanque", "bando": "jp", "casilla": [9, 3] },
+    { "tipo": "artilleria", "bando": "jp", "casilla": [11, 5], "defiende": true }
+  ],
+  "textos": {
+    "inicio": "Recupera el puente de Lugou en 6 turnos",
+    "diario_inicio": "8 de julio de 1937, de madrugada. Cerca de Pekín, unas tropas japonesas hacían maniobras de noche. Sonaron disparos y faltó un soldado japonés; el coronel chino Ji Xingwen no los dejó entrar a buscarlo en Wanping, aunque el soldado ya había vuelto. Ahora los obuses japoneses caen sobre la fortaleza y el puente, y Ji tiene orden de defenderlo a toda costa.",
+    "victoria": "9 de julio de 1937, por la mañana. Con los refuerzos que llegaron, los soldados de Ji Xingwen recuperaron el puente. El 11 de julio se firmó un alto el fuego en Pekín, pero Japón siguió mandando tropas.",
+    "derrota": "En la historia real, los japoneses tomaron una punta del puente el 8 de julio, pero a la mañana siguiente los chinos lo recuperaron con refuerzos. Esta vez no lo lograste. Vuelve a intentarlo.",
+    "juegas_con": "Juegas con {bando}, el bando que recuperó el puente"
+  },
+  "notas": [
+    { "turno": 2, "texto": "Hacia las 5:30, la artillería japonesa bombardea el puente y Wanping. Ji Xingwen defiende el puente con unos 100 hombres." },
+    { "turno": 3, "texto": "Por la tarde, los japoneses ocupan una punta del puente. Desde la orilla oeste vienen refuerzos chinos." },
+    { "turno": 5, "texto": "Llegan los refuerzos chinos y se preparan para atacar el puente al amanecer." }
+  ]
+}

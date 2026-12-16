@@ -1,7 +1,7 @@
 extends Control
 ## La introducción histórica, estilo noticiero: unas tarjetas (de 1918 a la primera batalla)
-## que se pasan con «Siguiente» y «Atrás». En cada una, el mapa de Europa se acerca al lugar
-## y marca el punto con un pulso. Los textos vienen de data/introduccion.json.
+## que se pasan con «Siguiente» y «Atrás». En cada una, el mapa (de Europa o de Asia, según
+## la tarjeta) se acerca al lugar y marca el punto con un pulso. Los textos vienen de data/introduccion.json.
 ## Al terminar o saltar, el mapa vuelve a su vista normal, se marca Juego.vio_introduccion
 ## y avisa con «terminada» (empezar = true si tocó «Empezar la batalla» en la última tarjeta).
 ##
@@ -21,6 +21,11 @@ const PULSO := 1.4            ## segundos que dura cada latido del punto en el m
 
 ## El mapa de la pantalla de inicio (hay que ponerlo antes de add_child).
 var mapa: MapaEuropa
+## El frente que muestra «mapa». Cada tarjeta dice su frente («frente», Europa si no dice).
+var frente_actual: String = "europa"
+## (id del frente) -> MapaEuropa: cambia el mapa de la pantalla por el de ese frente y lo
+## devuelve. Sin esto, el mapa no cambia de frente.
+var cambiar_frente: Callable
 
 var _datos: Dictionary = {}
 var _tarjetas: Array = []
@@ -40,6 +45,7 @@ var _escala_original := Vector2.ONE
 var _tween_mapa: Tween
 var _tiempo: float = 0.0
 var _terminando: bool = false
+var _cambiando_frente: bool = false
 
 
 func _ready() -> void:
@@ -60,6 +66,7 @@ func _ready() -> void:
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.3)
 	await get_tree().process_frame
+	await _ir_al_frente(_frente_de_tarjeta())
 	_enfocar(_tarjeta_actual().get("lugar", []))
 
 
@@ -132,7 +139,7 @@ func _tarjeta_actual() -> Dictionary:
 
 ## Avanza (+1) o retrocede (-1). Pasada la última tarjeta, termina y pide empezar la batalla.
 func _ir_a(paso: int) -> void:
-	if _terminando:
+	if _terminando or _cambiando_frente:
 		return
 	var nueva := _numero + paso
 	if nueva >= _tarjetas.size():
@@ -141,6 +148,7 @@ func _ir_a(paso: int) -> void:
 	if nueva < 0:
 		return
 	_numero = nueva
+	await _ir_al_frente(_frente_de_tarjeta())
 	_enfocar(_tarjeta_actual().get("lugar", []))
 	var salida := create_tween()
 	salida.tween_property(_contenido, "modulate:a", 0.0, 0.12)
@@ -160,6 +168,29 @@ func _mostrar_tarjeta() -> void:
 	_siguiente.text = str(_datos.get("empezar" if ultima else "siguiente", "")).to_upper()
 	Pantallas.marcar_punto(_puntos, _numero)
 	_tiempo = 0.0
+
+
+func _frente_de_tarjeta() -> String:
+	return str(_tarjeta_actual().get("frente", "europa"))
+
+
+## Si la tarjeta es de otro frente, pone el mapa de ese frente (aparece con un fundido).
+func _ir_al_frente(id: String) -> void:
+	if id == frente_actual or not cambiar_frente.is_valid():
+		return
+	_cambiando_frente = true
+	if _tween_mapa != null and _tween_mapa.is_valid():
+		_tween_mapa.kill()
+	mapa = cambiar_frente.call(id)
+	frente_actual = id
+	mapa.pivot_offset = Vector2.ZERO
+	mapa.modulate.a = 0.0
+	# El mapa nuevo toma su lugar en la pantalla en el cuadro siguiente.
+	await get_tree().process_frame
+	_posicion_original = mapa.position
+	_escala_original = mapa.scale
+	mapa.create_tween().tween_property(mapa, "modulate:a", 1.0, 0.35)
+	_cambiando_frente = false
 
 
 ## Mueve y agranda el mapa (con un tween suave) para que el lugar quede arriba del panel.
