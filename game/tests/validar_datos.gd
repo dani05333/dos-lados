@@ -517,7 +517,10 @@ func _validar_fronteras(archivo: String = "fronteras.json") -> void:
 			var id: String = r.get("id", "")
 			if not Color.html_is_valid(str(r.get("color", ""))) or r.get("rotulo", []).size() != 2:
 				errores.append("%s (%s): a «%s» le falta «color» o «rotulo»" % [archivo, fecha, id])
-			for plano: Array in r.get("poligonos", []):
+			var forma := str(r.get("forma", ""))
+			if not r.has("poligonos") and not datos.get("formas", {}).has(forma):
+				errores.append("%s (%s): «%s» no trae «poligonos» ni una «forma» que exista" % [archivo, fecha, id])
+			for plano: Array in r.get("poligonos", datos.get("formas", {}).get(forma, [])):
 				var puntos := PackedVector2Array()
 				for k in range(0, plano.size() - 1, 2):
 					puntos.append(Vector2(plano[k], plano[k + 1]))
