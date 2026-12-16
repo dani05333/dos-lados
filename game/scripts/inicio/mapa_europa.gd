@@ -445,7 +445,12 @@ func en_el_dibujo(lon: float, lat: float) -> Vector2:
 	var columnas: int = int(_grilla.get("columnas", 1))
 	var filas: int = int(_grilla.get("filas", 1))
 	var paso: float = float(_grilla.get("paso", 1.0))
-	var fx := clampf((lon - float(_grilla.get("oeste", 0.0))) / paso, 0.0, columnas - 1.001)
+	var oeste: float = float(_grilla.get("oeste", 0.0))
+	# El Pacífico cruza la línea de cambio de fecha: su grilla va en longitudes de 0 a 360, y
+	# un lugar dado de -180 a 180 (Pearl Harbor, -158) se corre una vuelta si así cae adentro.
+	if lon < oeste and lon + 360.0 <= oeste + (columnas - 1) * paso:
+		lon += 360.0
+	var fx := clampf((lon - oeste) / paso, 0.0, columnas - 1.001)
 	var fy := clampf((lat - float(_grilla.get("sur", 0.0))) / paso, 0.0, filas - 1.001)
 	var i := int(fx)
 	var j := int(fy)
@@ -839,14 +844,19 @@ func _dibujar_grilla(lienzo: CanvasItem) -> void:
 	var sur := int(ceil(float(limites[1]) / 5.0)) * 5
 	var este := float(limites[2])
 	var norte := float(limites[3])
+	var ultimo_numero := -INF
 	for lon in range(oeste, int(este) + 1, 5):
 		var linea := PackedVector2Array()
 		for k in range(0, int((norte - float(limites[1])) * 2.0) + 9):
 			linea.append(proyectar(lon, float(limites[1]) - 2.0 + k * 0.5))
 		lienzo.draw_polyline(linea, GRILLA, 1.0, true)
 		var arriba := _corte_horizontal(linea, 4.0)
-		if arriba.x > 20.0 and arriba.x < size.x - 20.0:
-			lienzo.draw_string(fuente, arriba + Vector2(-10, 16), "%d°" % lon, HORIZONTAL_ALIGNMENT_CENTER, 20, 13, NUMERO_GRILLA)
+		# Como en los mapas de papel: sin signo, y pasado el meridiano 180 se cuenta de vuelta.
+		var texto := "%d°" % absi(lon - 360 if lon > 180 else lon)
+		var ancho := fuente.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
+		if arriba.x > 20.0 and arriba.x < size.x - 20.0 and arriba.x - ultimo_numero > ancho + 8.0:
+			lienzo.draw_string(fuente, arriba + Vector2(-ancho / 2.0, 16), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, NUMERO_GRILLA)
+			ultimo_numero = arriba.x
 	for lat in range(sur, int(norte) + 1, 5):
 		var linea := PackedVector2Array()
 		for k in range(0, int((este - float(limites[0])) * 2.0) + 9):

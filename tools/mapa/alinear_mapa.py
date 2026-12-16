@@ -154,6 +154,8 @@ def main():
     print(f"final: distancia mediana {np.median(d):.1f} px, p90 {np.percentile(d, 90):.1f} px")
     error_anclas = np.hypot(*(placa(anclas) - destinos).T)
     print(f"puntos de control: error medio {error_anclas.mean():.1f} px, máximo {error_anclas.max():.1f} px")
+    for k in np.argsort(-error_anclas)[:5]:
+        print(f"  ({anclas[k][0]:.2f}, {anclas[k][1]:.2f}) quedó a {error_anclas[k]:.0f} px de ({destinos[k][0]:.0f}, {destinos[k][1]:.0f})")
 
     # La deformación se guarda como grilla: el juego interpola entre sus nudos.
     lons = np.arange(GRILLA[0], GRILLA[2] + 1e-6, GRILLA[4])

@@ -1,0 +1,348 @@
+"""Las fronteras del frente del Pacífico: game/data/fronteras_pacifico.json.
+
+Salen de los países de Natural Earth (admin 0, 1:50m, dominio público), agrupados en los estados,
+colonias y mandatos de 1939. Lo que no coincide con un país de hoy va recortado con polígonos
+convexos, aproximado: Manchukuo y la China ocupada por Japón (que en 1939 era más bien una red de
+ciudades y vías de tren), y el sur de Sajalín (Karafuto). Las Kuriles eran de Japón.
+
+El dibujo cruza la línea de cambio de fecha, así que las longitudes van de 0 a 360 (Hawái en 204):
+lo que en Natural Earth está al oeste de Greenwich se corre una vuelta. Las fotos tienen las mismas
+fechas que las de Europa (fronteras.json), para que el mapa cambie igual al pasar de un frente a
+otro; en el Pacífico casi nada cambia entre septiembre de 1939 y julio de 1940.
+
+Uso:  python tools/fronteras/frente_pacifico.py <ne_50m_admin_0_countries.geojson>
+Necesita solo Python.
+"""
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import frente_mediterraneo as med  # noqa: E402
+from frente_atlantico import se_cruza  # noqa: E402
+
+DATOS = med.DATOS
+# Dentro de la grilla del mapa (tools/mapa/frentes_mapa.py, frente «pacifico»).
+CAJA = [(94.55, -32.95), (220.45, -32.95), (220.45, 73.45), (94.55, 73.45)]
+PASO_MINIMO = 0.15
+AREA_MINIMA = 0.004  # las islas del Pacífico son chicas, pero varias importan (Guam, Wake, Tarawa)
+MARGEN_DIBUJO = 20   # pixeles: una tierra que cae entera fuera del dibujo (más este margen) se bota
+
+# id, nombre, color, rótulo [lat, lon] (None: al medio de la tierra más grande), países de Natural Earth.
+ESTADOS = [
+    ("jp", "Japón", "#d29380", [36.6, 138.6], ["JPN"]),
+    ("cn", "China", "#dbb862", [28.5, 117.2], ["CHN"]),
+    ("su", "Unión Soviética", "#c08f6e", [58.0, 128.0], ["RUS"]),
+    ("mn", "Mongolia", "#d3c592", [47.5, 116.0], ["MNG"]),
+    ("au", "Australia", "#aab0c8", [-21.0, 135.5], ["AUS"]),
+    ("th", "Tailandia", "#d6c7a0", None, ["THA"]),
+    ("nz", "Nueva Zelanda", "#b3b7cf", None, ["NZL"]),
+]
+# (id, nombre, manda, rótulo, países): del color de su metrópoli aclarado.
+COLONIAS = [
+    ("corea", "Corea", "jp", [38.6, 127.4], ["KOR", "PRK"]),
+    ("formosa", "Formosa", "jp", None, ["TWN"]),
+    ("mandato_jp", "Mandato del Pacífico Sur", "jp", [9.0, 147.0], ["PLW", "FSM", "MHL", "MNP"]),
+    ("filipinas", "Filipinas", "us", None, ["PHL"]),
+    ("guam", "Guam", "us", None, ["GUM"]),
+    ("samoa_us", "Samoa estadounidense", "us", None, ["ASM"]),
+    ("indias_nl", "Indias Orientales Neerlandesas", "nl", [-2.0, 121.0], ["IDN"]),
+    ("timor_pt", "Timor portugués", "pt", None, ["TLS"]),
+    ("macao", "Macao", "pt", None, ["MAC"]),
+    ("hong_kong", "Hong Kong", "gb", None, ["HKG"]),
+    ("salomon", "Islas Salomón", "gb", None, ["SLB"]),
+    ("hebridas", "Nuevas Hébridas", "gb", None, ["VUT"]),
+    ("fiyi", "Fiyi", "gb", None, ["FJI"]),
+    ("tonga", "Tonga", "gb", None, ["TON"]),
+    ("gilbert", "Islas Gilbert y Ellice", "gb", None, ["KIR", "TUV"]),
+    ("papua", "Papúa y Nueva Guinea", "au", None, ["PNG"]),
+    ("nauru", "Nauru", "au", None, ["NRU"]),
+    ("samoa_nz", "Samoa Occidental", "nz", None, ["WSM"]),
+    ("cook", "Islas Cook", "nz", None, ["COK", "NIU"]),
+    ("caledonia", "Nueva Caledonia", "fr", None, ["NCL"]),
+    ("polinesia", "Polinesia francesa", "fr", None, ["PYF", "WLF"]),
+    ("indochina", "Indochina francesa", "fr", None, ["VNM", "LAO", "KHM"]),
+]
+# Pedazos de un país de hoy: (id, nombre, manda, rótulo, país, prueba de cada isla o tierra con su centro).
+PEDAZOS = [
+    ("alaska", "Alaska", "us", None, "USA", lambda lon, lat: lat > 50),
+    ("hawai", "Hawái", "us", [20.6, 202.8], "USA", lambda lon, lat: lat < 30 and lon > 180),
+    ("borneo_gb", "Borneo británico", "gb", None, "MYS", lambda lon, lat: lon > 108),
+    ("borneo_gb", "Borneo británico", "gb", None, "BRN", lambda lon, lat: True),
+    ("malaya", "Malaya británica", "gb", None, "MYS", lambda lon, lat: lon <= 108),
+]
+# Las Kuriles (islas de la Unión Soviética de hoy entre Hokkaido y Kamchatka) eran de Japón.
+def es_kuril(lon, lat):
+    return 145.4 < lon < 157.0 and 43.0 < lat < 51.0
+
+
+# Recortes convexos (antihorarios) dibujados encima del país del que salen.
+MANCHUKUO = [
+    [(119.8, 40.0), (121.0, 38.3), (126.0, 39.5), (135.5, 48.0), (127.5, 54.0), (119.8, 54.0)],
+    [(115.3, 44.0), (115.6, 42.2), (117.2, 40.4), (119.8, 40.0), (119.8, 54.0), (115.3, 48.0)],
+]
+CHINA_OCUPADA = [
+    # El norte (Pekín, Tianjin, Shandong, Shanxi) y Mengjiang; lo que pasa de la Gran Muralla queda bajo Manchukuo.
+    [(110.3, 34.6), (116.5, 33.8), (120.3, 34.3), (123.0, 37.5), (119.8, 40.0), (115.6, 42.2), (111.0, 41.5)],
+    # El Yangtsé: Shanghái, Nankín, Hangzhou y Wuhan.
+    [(114.0, 29.8), (118.5, 29.6), (120.8, 29.6), (122.3, 30.6), (121.9, 32.0), (120.3, 34.3), (116.5, 33.8), (114.0, 31.5)],
+]
+KARAFUTO = [(140.5, 45.6), (146.0, 45.6), (146.0, 50.0), (140.5, 50.0)]  # Sajalín al sur del paralelo 50
+
+# Las de Europa, salvo Holanda: su beige casi no se ve sobre el papel, y aquí sus Indias son medio mapa.
+COLORES_METROPOLIS = {"us": "#a9b98e", "gb": "#b8a3c4", "nl": "#dba66a", "fr": "#93ad84", "pt": "#d6c9a4"}
+# Cuánto se aclaran las colonias: menos que en África, porque aquí son casi todo lo que se ve.
+ACLARE_COLONIA = 0.25
+
+
+def a_360(anillo):
+    """Lo que está al oeste de Greenwich pasa a longitudes de 180 a 360 (Natural Earth ya corta en 180)."""
+    if anillo and max(p[0] for p in anillo) <= 0:
+        return [(p[0] + 360.0, p[1]) for p in anillo]
+    return anillo
+
+
+def coser_meridiano(anillos, lon=180.0):
+    """Natural Earth corta las tierras en el meridiano 180, y los dos lados no tienen los mismos
+    puntos sobre el corte. Se agregan a cada lado los puntos del otro, para que disolver() pueda
+    borrar el corte entero (si no, quedan lados encimados que el juego no sabe rellenar)."""
+    sobre = sorted({p[1] for a in anillos for p in a if p[0] == lon})
+    if not sobre:
+        return anillos
+    cosidos = []
+    for anillo in anillos:
+        nuevo = []
+        for a, b in zip(anillo, anillo[1:] + anillo[:1]):
+            nuevo.append(a)
+            if a[0] == lon and b[0] == lon:
+                medio = [y for y in sobre if min(a[1], b[1]) < y < max(a[1], b[1])]
+                nuevo += [(lon, y) for y in sorted(medio, reverse=b[1] < a[1])]
+        cosidos.append(nuevo)
+    return cosidos
+
+
+def partir_pellizcos(anillo):
+    """Un anillo que pasa dos veces por el mismo punto (lo deja disolver() en las costuras del
+    meridiano 180) se parte ahí en dos anillos."""
+    vistos = {}
+    for i, p in enumerate(anillo):
+        if p in vistos:
+            j = vistos[p]
+            return partir_pellizcos(anillo[j:i]) + partir_pellizcos(anillo[:j] + anillo[i:])
+        vistos[p] = i
+    return [anillo] if len(anillo) >= 3 else []
+
+
+def simplificar(anillo):
+    """Saltea puntos a menos de PASO_MINIMO del anterior; si así el anillo se cruza, más juntos."""
+    for escala in (1.0, 0.5, 0.25):
+        paso = PASO_MINIMO * escala
+        resultado = []
+        for p in anillo:
+            if not resultado or ((p[0] - resultado[-1][0]) ** 2 + (p[1] - resultado[-1][1]) ** 2) ** 0.5 >= paso:
+                resultado.append(p)
+        if not se_cruza(resultado):
+            return resultado
+    return anillo
+
+
+class Dibujo:
+    """Lleva (lon, lat) al pixel del mapa pintado con la grilla de mapa_fondo_pacifico.json, como el juego."""
+
+    def __init__(self):
+        datos = json.loads((DATOS / "mapa_fondo_pacifico.json").read_text())
+        g = datos["grilla"]
+        self.oeste, self.sur, self.paso = g["oeste"], g["sur"], g["paso"]
+        self.columnas, self.filas = g["columnas"], g["filas"]
+        self.nudos = datos["nudos"]
+        x0, y0, x1, y1 = datos["marco"]
+        self.marco = (x0 - MARGEN_DIBUJO, y0 - MARGEN_DIBUJO, x1 + MARGEN_DIBUJO, y1 + MARGEN_DIBUJO)
+
+    def nudo(self, i, j):
+        k = (j * self.columnas + i) * 2
+        return self.nudos[k], self.nudos[k + 1]
+
+    def pixel(self, lon, lat):
+        fx = min(max((lon - self.oeste) / self.paso, 0.0), self.columnas - 1.001)
+        fy = min(max((lat - self.sur) / self.paso, 0.0), self.filas - 1.001)
+        i, j = int(fx), int(fy)
+        tx, ty = fx - i, fy - j
+        a, b = self.nudo(i, j), self.nudo(i + 1, j)
+        c, d = self.nudo(i, j + 1), self.nudo(i + 1, j + 1)
+        ab = (a[0] + (b[0] - a[0]) * tx, a[1] + (b[1] - a[1]) * tx)
+        cd = (c[0] + (d[0] - c[0]) * tx, c[1] + (d[1] - c[1]) * tx)
+        return ab[0] + (cd[0] - ab[0]) * ty, ab[1] + (cd[1] - ab[1]) * ty
+
+    def se_ve(self, anillo):
+        x0, y0, x1, y1 = self.marco
+        for lon, lat in anillo:
+            x, y = self.pixel(lon, lat)
+            if x0 <= x <= x1 and y0 <= y <= y1:
+                return True
+        return False
+
+
+DIBUJO = None
+
+
+def recortar_semiplano(anillo, n, k):
+    """Lo de «anillo» (antihorario) con n·p >= k, en tantos anillos como haga falta.
+
+    El recorte de Sutherland-Hodgman deja un solo anillo con «puentes» sobre la recta de corte
+    cuando la tierra sale y vuelve a entrar, y el juego no sabe rellenar eso. Aquí cada tramo de
+    adentro se une con el siguiente que empieza más adelante sobre la recta, así salen anillos
+    separados y simples."""
+    d = [p[0] * n[0] + p[1] * n[1] - k for p in anillo]
+    if all(v >= 0 for v in d):
+        return [anillo]
+    if all(v < 0 for v in d):
+        return []
+    u = (n[1], -n[0])  # se recorre la recta con lo que queda a la izquierda, como el anillo
+
+    def cruce(a, b, da, db):
+        t = da / (da - db)
+        return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+
+    inicio = next(i for i, v in enumerate(d) if v < 0)
+    n_puntos = len(anillo)
+    tramos = []
+    actual = None
+    for paso in range(n_puntos):
+        i = (inicio + paso) % n_puntos
+        j = (i + 1) % n_puntos
+        a, b, da, db = anillo[i], anillo[j], d[i], d[j]
+        if da < 0 <= db:
+            actual = [cruce(a, b, da, db) if da != db else b]
+            if b != actual[0]:
+                actual.append(b)
+        elif da >= 0 and db >= 0:
+            actual.append(b)
+        elif da >= 0 > db:
+            actual.append(cruce(a, b, da, db))
+            tramos.append(actual)
+            actual = None
+
+    def t(p):
+        return p[0] * u[0] + p[1] * u[1]
+
+    salida = []
+    libres = list(range(len(tramos)))
+    while libres:
+        primero = libres.pop(0)
+        anillo_nuevo = list(tramos[primero])
+        while True:
+            fin = t(anillo_nuevo[-1])
+            candidatos = [c for c in libres + [primero] if t(tramos[c][0]) >= fin - 1e-9]
+            if not candidatos:
+                break
+            siguiente = min(candidatos, key=lambda c: t(tramos[c][0]))
+            if siguiente == primero:
+                break
+            libres.remove(siguiente)
+            anillo_nuevo += tramos[siguiente]
+        if len(anillo_nuevo) >= 3:
+            salida.append(anillo_nuevo)
+    return salida
+
+
+def recortar(anillo, convexo):
+    """Lo de «anillo» dentro del polígono convexo, en anillos simples (ver recortar_semiplano)."""
+    if med.area(anillo) < 0:
+        anillo = list(reversed(anillo))
+    if med.area(convexo) < 0:
+        convexo = list(reversed(convexo))
+    anillos = [anillo]
+    for c1, c2 in zip(convexo, convexo[1:] + convexo[:1]):
+        normal = (-(c2[1] - c1[1]), c2[0] - c1[0])
+        k = c1[0] * normal[0] + c1[1] * normal[1]
+        anillos = [r for a in anillos for r in recortar_semiplano(a, normal, k)]
+    return anillos
+
+
+def planos(anillos):
+    """A la forma de fronteras.json, recortado en la grilla y sin lo que cae fuera del dibujo."""
+    salida = []
+    for anillo in (parte for a in anillos for parte in partir_pellizcos(a)):
+        for recortado in recortar(anillo, CAJA):
+            if len(recortado) < 3 or not DIBUJO.se_ve(recortado):
+                continue
+            simple = simplificar(recortado)
+            if len(simple) >= 3 and abs(med.area(simple)) >= AREA_MINIMA:
+                salida.append([round(v, 2) for p in simple for v in p])
+    return salida
+
+
+def main():
+    global DIBUJO
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    DIBUJO = Dibujo()
+    paises = {f["properties"]["ADM0_A3"]: f["geometry"] for f in json.loads(Path(sys.argv[1]).read_text())["features"]}
+
+    def anillos(codigo):
+        return coser_meridiano([a_360(a) for a in med.anillos_de(paises, codigo)])
+
+    def medio(anillo):
+        return sum(p[0] for p in anillo) / len(anillo), sum(p[1] for p in anillo) / len(anillo)
+
+    colores = dict(COLORES_METROPOLIS)
+    colores.update({id_: color for id_, _, color, _, _ in ESTADOS})
+
+    def region(id_, nombre, manda, rotulo, poligonos, color, ocupado):
+        return {"id": id_, "nombre": nombre, "manda": manda, "ocupado": ocupado, "color": color,
+                "rotulo": rotulo or med.centro(poligonos), "poligonos": poligonos}
+
+    rusia = anillos("RUS")
+    kuriles = [a for a in rusia if es_kuril(*medio(a)) and abs(med.area(a)) < 3.0]
+    rusia = [a for a in rusia if not (es_kuril(*medio(a)) and abs(med.area(a)) < 3.0)]
+
+    regiones = []
+    for id_, nombre, color, rotulo, codigos in ESTADOS:
+        if id_ == "su":
+            poligonos = planos(med.disolver(rusia))
+        elif id_ == "jp":
+            poligonos = planos(med.disolver(anillos("JPN")) + kuriles)
+        else:
+            poligonos = planos(med.disolver([a for c in codigos for a in anillos(c)]))
+        if poligonos:
+            regiones.append(region(id_, nombre, id_, rotulo, poligonos, color, False))
+    for id_, nombre, manda, rotulo, codigos in COLONIAS:
+        poligonos = planos(med.disolver([a for c in codigos for a in anillos(c)]))
+        if poligonos:
+            regiones.append(region(id_, nombre, manda, rotulo, poligonos, med.aclarar(colores[manda], ACLARE_COLONIA), True))
+    pedazos = {}
+    for id_, nombre, manda, rotulo, codigo, prueba in PEDAZOS:
+        elegidos = [a for a in anillos(codigo) if prueba(*medio(a))]
+        if id_ in pedazos:
+            pedazos[id_]["anillos"] += elegidos
+        else:
+            pedazos[id_] = {"nombre": nombre, "manda": manda, "rotulo": rotulo, "anillos": elegidos}
+    for id_, p in pedazos.items():
+        poligonos = planos(p["anillos"])
+        if poligonos:
+            regiones.append(region(id_, p["nombre"], p["manda"], p["rotulo"], poligonos, med.aclarar(colores[p["manda"]], ACLARE_COLONIA), True))
+    # Los recortes van al final para quedar encima de China y de la Unión Soviética.
+    china = anillos("CHN")
+    ocupada = planos(r for c in CHINA_OCUPADA for a in china for r in recortar(a, c))
+    regiones.append(region("china_ocupada", "China ocupada", "jp", [35.5, 116.8], ocupada, med.aclarar(colores["jp"], 0.15), True))
+    manchukuo = planos(r for c in MANCHUKUO for a in china for r in recortar(a, c))
+    regiones.append(region("manchukuo", "Manchukuo", "jp", [45.5, 126.0], manchukuo, med.aclarar(colores["jp"], 0.4), True))
+    karafuto = planos(r for a in rusia for r in recortar(a, KARAFUTO))
+    regiones.append(region("karafuto", "Karafuto", "jp", None, karafuto, med.aclarar(colores["jp"], ACLARE_COLONIA), True))
+
+    europa = json.loads((DATOS / "fronteras.json").read_text())
+    estados = [{"fecha": foto["fecha"], "nombre": foto["nombre"], "regiones": regiones} for foto in europa["estados"]]
+    salida = {
+        "fuente": "Natural Earth admin 0, 1:50m (dominio público), agrupado en los estados, colonias y mandatos de 1939.",
+        "nota": "Generado con tools/fronteras/frente_pacifico.py: no editar a mano. Las longitudes van de 0 a 360 (el mapa cruza la "
+                "línea de cambio de fecha). Manchukuo, la China ocupada y Karafuto se recortan con rectas, aproximado. Las fotos tienen "
+                "las fechas de fronteras.json. «rotulo» es [latitud, longitud].",
+        "estados": estados,
+    }
+    (DATOS / "fronteras_pacifico.json").write_text(json.dumps(salida, ensure_ascii=False, separators=(",", ":")))
+    print(f"Listo: {len(estados)} fotos, {len(regiones)} regiones, "
+          f"{(DATOS / 'fronteras_pacifico.json').stat().st_size // 1024} KB")
+
+
+if __name__ == "__main__":
+    main()

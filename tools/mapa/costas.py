@@ -79,6 +79,10 @@ def main():
             anillo = [tuple(p[:2]) for p in poligono[0]]  # solo el borde de afuera
             if anillo and anillo[0] == anillo[-1]:
                 anillo = anillo[:-1]
+            if este > 180 and anillo and max(p[0] for p in anillo) <= 0:
+                # Frente que cruza la línea de cambio de fecha (Pacífico): lo que está al oeste de
+                # Greenwich pasa a longitudes de 180 a 360. Natural Earth ya corta las tierras en 180.
+                anillo = [(p[0] + 360, p[1]) for p in anillo]
             simple = simplificar(recortar(anillo, oeste, sur, este, norte))
             if len(simple) < 3 or abs(area(simple)) < AREA_MINIMA:
                 continue

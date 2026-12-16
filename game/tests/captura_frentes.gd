@@ -28,10 +28,12 @@ func _jugar() -> void:
 	var en_europa := 0
 	var en_mediterraneo := 0
 	var en_atlantico := 0
+	var en_pacifico := 0
 	for b: Dictionary in contenido.call("campana"):
 		en_europa += 1 if contenido.call("batalla_en_frente", b, "europa") else 0
 		en_mediterraneo += 1 if contenido.call("batalla_en_frente", b, "mediterraneo") else 0
 		en_atlantico += 1 if contenido.call("batalla_en_frente", b, "atlantico") else 0
+		en_pacifico += 1 if contenido.call("batalla_en_frente", b, "pacifico") else 0
 	_revisar_marcadores(inicio, en_europa, "Europa")
 
 	var antes := Time.get_ticks_msec()
@@ -82,6 +84,34 @@ func _jugar() -> void:
 	mapa.call("acercar_en", mapa.call("proyectar", -5.0, 55.0), 2.5)
 	await _segundos(0.4)
 	_foto("j_islas_britanicas")
+
+	# El Pacífico: de Kamchatka a Nueva Caledonia, cruzando la línea de cambio de fecha.
+	antes = Time.get_ticks_msec()
+	inicio.call("_cambiar_frente", "pacifico")
+	print("cambiar al Pacífico tardó %d ms" % (Time.get_ticks_msec() - antes))
+	await _segundos(0.8)
+	_revisar_marcadores(inicio, en_pacifico, "Pacífico")
+	mapa = inicio.get("_mapa")
+	if mapa.get("_textura_fondo") == null:
+		_fallas.append("el Pacífico no cargó su mapa pintado")
+	# Pearl Harbor dado con longitud oeste (-158) cae donde mismo que dado de 0 a 360 (202).
+	var oeste: Vector2 = mapa.call("proyectar", -157.95, 21.35)
+	var vuelta: Vector2 = mapa.call("proyectar", 202.05, 21.35)
+	if oeste.distance_to(vuelta) > 1.0:
+		_fallas.append("Pearl Harbor cae en dos lugares: %s y %s" % [oeste, vuelta])
+	_foto("k_pacifico")
+	mapa.call("acercar_en", mapa.call("proyectar", 135.0, 36.0), 2.5)
+	await _segundos(0.4)
+	_foto("l_japon")
+	mapa.call("alejar_todo")
+	await _segundos(0.2)
+	mapa.call("acercar_en", mapa.call("proyectar", -157.95, 21.35), 2.5)
+	await _segundos(0.4)
+	_foto("m_hawai")
+	mapa.call("alejar_todo")
+	mapa.call("mover", Vector2(0, -3000))
+	await _segundos(0.4)
+	_foto("n_salomon_y_australia")
 
 	inicio.call("_cambiar_frente", "europa")
 	await _segundos(0.8)
