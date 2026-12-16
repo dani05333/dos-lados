@@ -1,0 +1,74 @@
+{
+  "id": "klin",
+  "nombre": "Contraofensiva de Moscú: Klin",
+  "fecha": "7 al 15 de diciembre de 1941",
+  "fecha_inicio": "1941-12-07",
+  "fecha_fin": "1941-12-15",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 1,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F227", "F232"],
+  "nota": "Mapa esquemático de Klin, a 85 km al noroeste de Moscú (F232), con bosques alrededor. El juego no tiene nieve, así que el campo se ve como en verano. El jugador es la Unión Soviética: tropas de los frentes de Kalinin y del Oeste que atacan desde el norte y el sur, y otro ejército que llega desde el este. Gana si toma Klin en nueve días, del 7 al 15 de diciembre (F227). Alemania defiende con el 3.er Grupo Panzer; su cuartel del LVI Cuerpo Panzer está afuera del pueblo. La aviación no está.",
+  "ancho": 16,
+  "alto": 12,
+  "filas": [
+    "...B......B..B..",
+    ".B....B.........",
+    "....B......B..B.",
+    "B.........B.....",
+    "..B..B..........",
+    ".......B.CC..B..",
+    "...B.....C......",
+    ".B.....B....B...",
+    "....B.......B..B",
+    "B.........B.....",
+    "..B...B.....B...",
+    "B.......B......."
+  ],
+  "lugares": [
+    { "nombre": "Klin", "casilla": [9, 5] },
+    { "nombre": "Cuartel alemán", "casilla": [12, 3] },
+    { "nombre": "Hacia Moscú", "casilla": [14, 11] }
+  ],
+  "jugador": "su",
+  "bandos": [
+    { "id": "su", "nombre": "Unión Soviética", "color": "#9e1b1b" },
+    { "id": "de", "nombre": "Alemania", "color": "#5b6b7c" }
+  ],
+  "objetivo": { "casilla": [9, 5], "turnos": 9 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "su", "casilla": [2, 1] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [4, 0] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [3, 9] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [5, 10] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [7, 11] },
+    { "tipo": "tanque", "bando": "su", "casilla": [6, 10] },
+    { "tipo": "tanque", "bando": "su", "casilla": [4, 9] },
+    { "tipo": "artilleria", "bando": "su", "casilla": [2, 10] },
+    { "tipo": "artilleria", "bando": "su", "casilla": [3, 0] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [15, 8], "llega": 4 },
+    { "tipo": "infanteria", "bando": "su", "casilla": [15, 7], "llega": 4 },
+    { "tipo": "infanteria", "bando": "de", "casilla": [9, 5], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [10, 5], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [8, 5], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [12, 3] },
+    { "tipo": "tanque", "bando": "de", "casilla": [7, 4] },
+    { "tipo": "tanque", "bando": "de", "casilla": [11, 7] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [10, 4] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [10, 3], "defiende": true },
+    { "tipo": "artilleria", "bando": "de", "casilla": [11, 5] }
+  ],
+  "textos": {
+    "inicio": "Toma Klin en 9 turnos",
+    "juegas_con": "Juegas con {bando}, en la contraofensiva frente a Moscú",
+    "diario_inicio": "7 de diciembre de 1941. El 2 de diciembre los alemanes llegaron a unos 30 km del Kremlin, pero el 5 empezó la contraofensiva soviética. Klin, a 85 km al noroeste de Moscú, está ocupado desde el 23 de noviembre. Hoy las tropas soviéticas llegan hasta el pueblo y caen sobre el cuartel del LVI Cuerpo Panzer, que estaba afuera.",
+    "victoria": "15 de diciembre de 1941. Las tropas soviéticas recuperan Klin. El general Iván Kónev quiso rodear al 3.er Ejército Panzer, pero los alemanes se retiraron a tiempo. Hasta el 7 de enero de 1942, la contraofensiva los empujó entre 100 y 250 km lejos de Moscú.",
+    "derrota": "En la historia real, las tropas soviéticas recuperaron Klin el 15 de diciembre. Esta vez no lo lograron. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "En diciembre, los registros soviéticos marcan mínimas de hasta 28,8 grados bajo cero." },
+    { "turno": 4, "texto": "Desde el este llega otro ejército soviético para cerrar el paso a los alemanes." },
+    { "turno": 7, "texto": "Más al sur, el 12 de diciembre, los soviéticos recuperaron Solnechnogorsk." }
+  ]
+}

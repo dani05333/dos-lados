@@ -1,0 +1,68 @@
+{
+  "id": "bir-hakeim",
+  "nombre": "Bir Hakeim",
+  "fecha": "26 de mayo al 10 de junio de 1942",
+  "fecha_inicio": "1942-05-26",
+  "fecha_fin": "1942-06-10",
+  "dias_por_turno": 3,
+  "turnos_por_dia": 1,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F237", "F238"],
+  "nota": "Mapa esquemático de Bir Hakeim, un fuerte otomano viejo junto a un oasis en el desierto de Libia, al suroeste de Tobruk (F237). El juego todavía no tiene desierto ni campos minados: el fuerte y las posiciones son «C», y las unas 50.000 minas que lo rodeaban no están. El jugador es la 1.ª Brigada de la Francia Libre del general Marie-Pierre Kœnig, unos 3.700 hombres: legionarios de la 13.ª Media Brigada, batallones coloniales del Pacífico y de Ubangui, infantes de marina y artilleros de Senegal, África Ecuatorial y Madagascar. Gana si aguanta cinco turnos de tres días, hasta el 10 de junio. Atacan el Panzerarmee Afrika de Erwin Rommel con las divisiones italianas Ariete y Trieste y la 90.ª División Ligera alemana; después llegan tanques de la 15.ª División Panzer. La aviación británica del desierto es el apoyo aéreo.",
+  "ancho": 16,
+  "alto": 12,
+  "filas": [
+    "................",
+    "................",
+    "................",
+    "................",
+    "......C..C......",
+    ".......CC.......",
+    "......C.CC......",
+    ".......C........",
+    "................",
+    "................",
+    "................",
+    "................"
+  ],
+  "lugares": [
+    { "nombre": "Bir Hakeim", "casilla": [8, 6] },
+    { "nombre": "Hacia Tobruk", "casilla": [14, 0] }
+  ],
+  "jugador": "fr",
+  "bandos": [
+    { "id": "fr", "nombre": "Francia Libre", "color": "#2c4f9e" },
+    { "id": "de", "nombre": "Alemania e Italia", "color": "#5b6b7c" }
+  ],
+  "objetivo": { "tipo": "resistir", "casilla": [8, 6], "turnos": 5 },
+  "apoyo_aereo": { "usos": 2, "desde_turno": 2, "nombre": "Aviación del desierto", "diario": "Los aviones británicos de la Desert Air Force atacan a las columnas del Eje alrededor de Bir Hakeim.", "fuentes": ["F237"] },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "fr", "casilla": [8, 6] },
+    { "tipo": "infanteria", "bando": "fr", "casilla": [7, 5] },
+    { "tipo": "infanteria", "bando": "fr", "casilla": [8, 5] },
+    { "tipo": "infanteria", "bando": "fr", "casilla": [9, 6] },
+    { "tipo": "infanteria", "bando": "fr", "casilla": [10, 5] },
+    { "tipo": "infanteria", "bando": "fr", "casilla": [6, 6] },
+    { "tipo": "artilleria", "bando": "fr", "casilla": [9, 4], "fija": true },
+    { "tipo": "artilleria", "bando": "fr", "casilla": [6, 4], "fija": true },
+    { "tipo": "tanque", "bando": "de", "casilla": [4, 11] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [11, 10] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [13, 9] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [12, 11] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [0, 4], "llega": 2 },
+    { "tipo": "tanque", "bando": "de", "casilla": [15, 6], "llega": 4 }
+  ],
+  "textos": {
+    "inicio": "Resiste 5 turnos en el fuerte de Bir Hakeim",
+    "juegas_con": "Juegas con {bando}, la brigada del general Kœnig",
+    "diario_inicio": "26 de mayo de 1942. En el desierto de Libia, Rommel empieza la batalla de Gazala. En el extremo sur de la línea británica, en el fuerte viejo de Bir Hakeim, espera la 1.ª Brigada de la Francia Libre, los franceses que siguieron peleando después de la derrota de 1940. La rodean unas 50.000 minas y unas 1.200 trincheras y refugios.",
+    "victoria": "10 de junio de 1942. Después de quince días, Kœnig ordena salir de noche. Los zapadores solo alcanzan a abrir un paso angosto entre las minas, pero unos 2.700 de los 3.600 hombres escapan, con 200 heridos, y a las 7 de la mañana del 11 llegan a Gasr-el-Arid. Alrededor del fuerte, el Eje tuvo unas 3.300 bajas.",
+    "derrota": "En la historia real, la brigada de Kœnig aguantó quince días en Bir Hakeim y después escapó de noche. Esta vez no aguantó. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "Atacan las divisiones italianas Ariete y Trieste y la 90.ª División Ligera alemana." },
+    { "turno": 4, "texto": "El Eje tiene entre 37.000 y 45.000 hombres. En el fuerte hay unos 3.700." },
+    { "turno": 5, "texto": "Llegan también tanques de la 15.ª División Panzer alemana." }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "quinauan",
+  "nombre": "Punta Quinauan",
+  "fecha": "22 de enero al 8 de febrero de 1942",
+  "fecha_inicio": "1942-01-22",
+  "fecha_fin": "1942-02-08",
+  "dias_por_turno": 2,
+  "turnos_por_dia": 1,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F233", "F234", "F235"],
+  "nota": "Mapa esquemático de la costa oeste del sur de Bataan, en Filipinas (F233, F235): el mar a la izquierda, la selva (B) y la punta Quinauan, donde desembarcaron unos 600 japoneses del 2.º Batallón del 20.º Regimiento la noche del 22 de enero. El jugador es la defensa de Estados Unidos y Filipinas: los Philippine Scouts de los regimientos 45.º y 57.º, la Policía filipina, aviadores de escuadrones de caza que pelean a pie, tanques del 192.º Batallón y la artillería. Gana si recupera la punta en nueve turnos de dos días, hasta el 8 de febrero. El 2 de febrero desembarca el 1.er Batallón japonés, unos 500 hombres. Los otros desembarcos, en Longoskawayan y Silalim-Anyasan, no están.",
+  "ancho": 14,
+  "alto": 11,
+  "filas": [
+    "LLLL.BB..B.B..",
+    "LLL.B..B.B..B.",
+    "LLL..B..B..B..",
+    "LLLL.BB.B.B..B",
+    "LLL..B..B....B",
+    "LL..B.B..B.B..",
+    "LLL..B..B..B..",
+    "LLLL.B.B.BB..B",
+    "LLL..B..B..B..",
+    "LLLL.BB..B..B.",
+    "LLLLL..B..B..."
+  ],
+  "lugares": [
+    { "nombre": "Quinauan", "casilla": [2, 5] },
+    { "nombre": "Hacia el monte Mariveles", "casilla": [11, 10] }
+  ],
+  "jugador": "us",
+  "bandos": [
+    { "id": "us", "nombre": "Estados Unidos y Filipinas", "color": "#2f4a86" },
+    { "id": "jp", "nombre": "Japón", "color": "#c8b46a" }
+  ],
+  "objetivo": { "casilla": [2, 5], "turnos": 9 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "us", "casilla": [7, 3] },
+    { "tipo": "infanteria", "bando": "us", "casilla": [8, 5] },
+    { "tipo": "infanteria", "bando": "us", "casilla": [7, 7] },
+    { "tipo": "infanteria", "bando": "us", "casilla": [9, 6] },
+    { "tipo": "artilleria", "bando": "us", "casilla": [10, 5] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [2, 5], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [3, 4], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [4, 3], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [4, 5], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [5, 4] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [4, 7] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [3, 2], "llega": 6 },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [3, 8], "llega": 6 },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [4, 1], "llega": 6 }
+  ],
+  "textos": {
+    "inicio": "Recupera la punta Quinauan en 9 turnos",
+    "juegas_con": "Juegas con {bando}, la defensa de Bataan",
+    "diario_inicio": "22 de enero de 1942. Japón invadió Filipinas en diciembre, y el ejército de Estados Unidos y Filipinas se encerró en la península de Bataan, al lado de la bahía de Manila. Esta noche, unos 900 soldados japoneses bajan en botes por la costa oeste, detrás de la línea: unos 300 en Longoskawayan y unos 600 en la punta Quinauan.",
+    "victoria": "8 de febrero de 1942. Se acaba la pelea en la punta Quinauan. Los dos batallones japoneses que desembarcaron en los «Puntos» quedan destruidos, y sus intentos de escapar por mar fallan. Ese mismo día, el general Masaharu Homma, que solo tiene tres batallones de infantería en condiciones, detiene los ataques en Bataan y espera refuerzos.",
+    "derrota": "En la historia real, los Philippine Scouts y sus compañeros destruyeron a los japoneses que desembarcaron en los «Puntos». Esta vez no lo lograron. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "Al norte, en Longoskawayan, pelea el Batallón Naval: unos 600 marinos e infantes de marina." },
+    { "turno": 4, "texto": "La lancha torpedera PT-34 hunde dos barcazas japonesas que traían más soldados." },
+    { "turno": 6, "texto": "2 de febrero. Desembarca el 1.er Batallón del 20.º Regimiento japonés, unos 500 hombres, para tomar el monte Mariveles." }
+  ]
+}

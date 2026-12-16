@@ -292,6 +292,54 @@
       "oficios": "Escala de aviones y una base militar en construcción.",
       "fuentes": ["F223", "F222"],
       "verificado": true
+    },
+    {
+      "id": "klin",
+      "batalla": "klin",
+      "nombre": "Klin",
+      "pais": "su",
+      "historia": "Pueblo a 85 km al noroeste de Moscú. Los alemanes lo ocuparon del 23 de noviembre al 15 de diciembre de 1941, en su avance hacia la capital.",
+      "poblacion": "Sin cifra de 1939 verificada.",
+      "idioma": "Ruso.",
+      "oficios": "Sin dato verificado.",
+      "fuentes": ["F232", "F227"],
+      "verificado": true
+    },
+    {
+      "id": "bataan",
+      "batalla": "quinauan",
+      "nombre": "Bataan",
+      "pais": "us",
+      "historia": "Península entre la bahía de Manila y el mar de la China Meridional, en Filipinas, con dos grupos de volcanes: el monte Natib al norte y el Mariveles al sur. Los misioneros españoles encontraron ahí pueblos de pescadores y agricultores en la década de 1570, y la iglesia de Abucay es de 1587. Es provincia desde el 11 de enero de 1757. En 1942 Filipinas era una mancomunidad de Estados Unidos.",
+      "poblacion": "Sin cifra de 1939 verificada.",
+      "idioma": "Tagalo, y también inglés.",
+      "oficios": "La pesca y el campo: arroz, maíz, cocos, mangos y plátanos.",
+      "fuentes": ["F235", "F234"],
+      "verificado": true
+    },
+    {
+      "id": "bir-hakeim",
+      "batalla": "bir-hakeim",
+      "nombre": "Bir Hakeim",
+      "pais": "it",
+      "historia": "Un fuerte otomano viejo junto a un oasis en el desierto de Libia, al suroeste de Tobruk. En 1942 era el extremo sur de la línea británica de Gazala.",
+      "poblacion": "No es un pueblo: un fuerte en el desierto.",
+      "idioma": "Árabe e italiano, en la Libia italiana.",
+      "oficios": "Sin dato verificado.",
+      "fuentes": ["F237"],
+      "verificado": true
+    },
+    {
+      "id": "midway",
+      "batalla": "midway",
+      "nombre": "Midway",
+      "pais": "us",
+      "historia": "Atolón del Pacífico, a unos 2.110 km al noroeste de Honolulu, con tres islas, Sand, Eastern y Spit, que suman unas 627 hectáreas. Es de Estados Unidos desde 1867. Desde 1903 tuvo una estación del cable de telégrafo que cruzaba el Pacífico, desde 1935 fue escala de los hidroaviones de Pan Am y en 1941 la Marina hizo ahí una base aérea.",
+      "poblacion": "Sin cifra verificada.",
+      "idioma": "Inglés.",
+      "oficios": "El cable, la escala de aviones y la base. Hoy viven ahí cerca del 70 % de los albatros de Laysan del mundo.",
+      "fuentes": ["F240", "F239"],
+      "verificado": true
     }
   ],
   "personas": [
@@ -719,6 +767,42 @@
       "cargo": "Piloto del escuadrón VMF-211 de los marines",
       "texto": "Nació en 1905. En Wake, con bombas chicas, hundió al destructor japonés Kisaragi. Murió el 23 de diciembre de 1941, el día en que cayó la isla, y fue el primer aviador con la Medalla de Honor en esta guerra.",
       "fuentes": ["F224"],
+      "verificado": true
+    },
+    {
+      "id": "wainwright",
+      "fecha": "1942-01-22",
+      "batalla": "quinauan",
+      "nombre": "Jonathan Wainwright",
+      "pais": "us",
+      "rol": "militar",
+      "cargo": "General del Ejército de Estados Unidos en Filipinas",
+      "texto": "Nació en 1883 en Walla Walla. Defendió el norte de Luzón y, cuando MacArthur se fue a Australia, quedó a cargo. El 6 de mayo de 1942 rindió Corregidor y pasó tres años prisionero. En 1945 recibió la Medalla de Honor y estuvo en la rendición de Japón, en el acorazado Missouri.",
+      "fuentes": ["F236"],
+      "verificado": true
+    },
+    {
+      "id": "koenig",
+      "fecha": "1942-05-26",
+      "batalla": "bir-hakeim",
+      "nombre": "Marie-Pierre Kœnig",
+      "pais": "fr",
+      "rol": "militar",
+      "cargo": "Comandante de la 1.ª Brigada de la Francia Libre",
+      "texto": "Nació en Caen en 1898. Su brigada aguantó unas dos semanas en Bir Hakeim contra fuerzas mucho más grandes. Después fue ministro de Defensa, y en 1984, después de su muerte, lo nombraron mariscal de Francia: el último hasta hoy.",
+      "fuentes": ["F238", "F237"],
+      "verificado": true
+    },
+    {
+      "id": "mcclusky",
+      "fecha": "1942-06-04",
+      "batalla": "midway",
+      "nombre": "Wade McClusky",
+      "pais": "us",
+      "rol": "militar",
+      "cargo": "Jefe del grupo aéreo del portaaviones Enterprise",
+      "texto": "Nació en 1902. En Midway, con poco combustible, siguió buscando, vio la estela de un destructor japonés y llevó a sus bombarderos hasta los portaaviones. Nimitz dijo que esa decisión decidió la suerte de la flota en Midway. Recibió la Cruz de la Armada.",
+      "fuentes": ["F241", "F239"],
       "verificado": true
     }
   ]
