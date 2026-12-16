@@ -219,6 +219,71 @@ PUNTOS_ATLANTICO = [
     ((14.9, 55.1), (1366, 677)),     # Bornholm
 ]
 
+# Pacífico: el dibujo cruza la línea de cambio de fecha, así que aquí las longitudes van de 0 a 360
+# (Hawái, -155.5, queda en 204.5).
+PUNTOS_PACIFICO = [
+    ((156.7, 50.87), (820, 505)),    # cabo Lopatka, sur de Kamchatka
+    ((164.0, 58.9), (950, 220)),     # isla Karaginski
+    ((166.2, 55.0), (992, 365)),     # isla de Bering
+    ((167.8, 54.7), (1018, 380)),    # isla Medni
+    ((173.0, 52.9), (1100, 440)),    # isla Attu, Aleutianas
+    ((179.1, 62.2), (1230, 72)),     # cabo Navarin
+    ((190.2, 63.4), (1377, 30)),     # isla San Lorenzo
+    ((187.3, 60.4), (1340, 152)),    # isla San Mateo
+    ((189.7, 57.2), (1375, 272)),    # isla San Pablo, Pribilof
+    ((142.8, 54.4), (560, 385)),     # cabo Elizaveta, norte de Sajalín
+    ((144.4, 48.9), (600, 585)),     # cabo Terpenia, Sajalín
+    ((143.4, 46.0), (577, 662)),     # cabo Aniva, sur de Sajalín
+    ((132.4, 45.0), (352, 705)),     # lago Khanka
+    ((141.9, 45.5), (547, 690)),     # cabo Soya, norte de Hokkaido
+    ((145.3, 44.35), (618, 712)),    # península de Shiretoko
+    ((143.25, 41.9), (578, 790)),    # cabo Erimo
+    ((137.3, 37.5), (452, 945)),     # punta de Noto
+    ((138.4, 38.05), (477, 925)),    # isla de Sado
+    ((139.85, 34.9), (510, 1015)),   # península de Boso
+    ((135.77, 33.43), (420, 1063)),  # cabo Shionomisaki, Kii
+    ((130.9, 37.5), (327, 943)),     # isla Ulleung
+    ((129.0, 35.1), (297, 1003)),    # Busan
+    ((129.3, 34.4), (298, 1032)),    # isla Tsushima
+    ((126.5, 33.4), (240, 1065)),    # isla Jeju
+    ((122.7, 37.4), (162, 952)),     # cabo Chengshan, Shandong
+    ((121.2, 38.8), (134, 901)),     # Port Arthur, Liaodong
+    ((122.2, 30.0), (166, 1150)),    # islas Zhoushan
+    ((121.5, 25.3), (138, 1297)),    # norte de Formosa
+    ((120.85, 21.9), (124, 1368)),   # sur de Formosa
+    ((120.6, 18.5), (115, 1473)),    # cabo Bojeador, Luzón
+    ((122.15, 18.6), (147, 1471)),   # cabo Engaño, Luzón
+    ((142.2, 27.0), (556, 1240)),    # islas Bonin
+    ((144.75, 13.45), (600, 1603)),  # Guam
+    ((138.1, 9.5), (477, 1702)),     # Yap
+    ((134.55, 7.45), (404, 1755)),   # Palaos
+    ((125.2, 1.5), (212, 1905)),     # punta norte de Célebes
+    ((183.4, 51.8), (1265, 470)),    # isla Adak, Aleutianas
+    ((195.8, 54.8), (1420, 407)),    # isla Unimak
+    ((200.5, 22.05), (1235, 1333)),  # Kauai
+    ((202.0, 21.45), (1297, 1357)),  # Oahu
+    ((203.3, 20.95), (1357, 1389)),  # Molokai y Maui
+    ((204.1, 20.27), (1375, 1407)),  # punta norte de la isla de Hawái
+    ((205.2, 19.5), (1422, 1445)),   # cabo Kumukahi, este de la isla de Hawái
+    ((204.4, 18.9), (1400, 1472)),   # Ka Lae, sur de la isla de Hawái
+    ((127.3, -8.4), (253, 2145)),    # punta este de Timor
+    ((123.6, -10.3), (178, 2190)),   # punta oeste de Timor
+    ((130.9, -11.55), (333, 2237)),  # isla Melville
+    ((142.5, -10.7), (568, 2203)),   # cabo York
+    ((140.8, -17.5), (505, 2378)),   # fondo del golfo de Carpentaria
+    ((150.7, -10.65), (738, 2192)),  # punta este de Nueva Guinea
+    ((148.4, -5.6), (687, 2067)),    # oeste de Nueva Bretaña
+    ((155.3, -6.2), (823, 2087)),    # Bougainville
+    ((160.1, -9.6), (922, 2168)),    # Guadalcanal
+    ((161.0, -9.0), (938, 2143)),    # Malaita
+    ((166.8, -15.4), (1053, 2307)),  # Espíritu Santo
+    ((168.3, -17.7), (1087, 2370)),  # Efate
+    ((164.0, -20.1), (1000, 2432)),  # punta noroeste de Nueva Caledonia
+    ((167.0, -22.4), (1058, 2490)),  # punta sureste de Nueva Caledonia
+    ((178.0, -17.8), (1250, 2362)),  # Viti Levu
+    ((184.8, -21.2), (1395, 2455)),  # Tongatapu
+]
+
 FRENTES = {
     "europa": {
         "imagen": "res://assets/mapa/fondo.jpg",
@@ -252,5 +317,16 @@ FRENTES = {
         "limites": (-100.0, -62.0, 30.0, 84.0),
         "grilla": (-100.5, -63.0, 31.5, 85.5, 1.5),
         "centro": (-35.0, 65.0, 12.0, 72.0),
+    },
+    "pacifico": {
+        "carpeta": "pacifico",
+        "datos": "mapa_fondo_pacifico.json",
+        "costas": "mapa_pacifico.json",
+        "marco": (2, 2, 1447, 2574),
+        "vista": (2, 2, 1445, 2572),  # x, y, ancho, alto: lo que se ve con el zoom al mínimo
+        "puntos": PUNTOS_PACIFICO,
+        "limites": (95.0, -32.0, 220.0, 72.0),  # longitudes de 0 a 360
+        "grilla": (94.5, -33.0, 220.5, 73.5, 1.5),
+        "centro": (160.0, 60.0, 20.0, 50.0),
     },
 }

@@ -6,6 +6,6 @@
     {"id": "mediterraneo", "nombre": "Mediterráneo y África", "listo": true, "costas": "mapa_mediterraneo.json", "fondo": "mapa_fondo_mediterraneo.json", "fronteras": "fronteras_mediterraneo.json", "centro": [33.0, 16.0]},
     {"id": "atlantico", "nombre": "Atlántico", "listo": true, "costas": "mapa_atlantico.json", "fondo": "mapa_fondo_atlantico.json", "fronteras": "fronteras_atlantico.json", "centro": [45.0, -27.0]},
     {"id": "asia", "nombre": "China y Asia"},
-    {"id": "pacifico", "nombre": "Pacífico"}
+    {"id": "pacifico", "nombre": "Pacífico", "listo": true, "costas": "mapa_pacifico.json", "fondo": "mapa_fondo_pacifico.json", "fronteras": "fronteras_pacifico.json", "centro": [22.0, 160.0]}
   ]
 }
