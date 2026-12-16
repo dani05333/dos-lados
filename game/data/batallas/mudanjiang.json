@@ -1,0 +1,72 @@
+{
+  "id": "mudanjiang",
+  "nombre": "La batalla de Mudanjiang",
+  "fecha": "12 al 16 de agosto de 1945",
+  "fecha_inicio": "1945-08-12",
+  "fecha_fin": "1945-08-16",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 1,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F321", "F322"],
+  "nota": "Mapa esquemático de Mudanjiang (en la época, Mutanchiang), en Manchuria (F321). El río Mudan corre al este de la ciudad, y los japoneses defienden lomas como el monte Shozu, que van como bosque porque el juego no tiene cerros. El jugador es la Unión Soviética: el 1.er Ejército de la Bandera Roja de Afanasi Beloborodov y el 5.º Ejército de Nikolái Krylov. Gana si toma la ciudad en cinco días: cayó al final del 16 de agosto.",
+  "ancho": 14,
+  "alto": 12,
+  "filas": [
+    "B..B.....R..BB",
+    "..B......R.BBB",
+    "B........R..B.",
+    "...C.C...R.BB.",
+    "..CCCC...RBB..",
+    ".CCCCCC..R.B..",
+    "..CCCC...R.BB.",
+    "...C.C...R....",
+    "B........R..BB",
+    ".B.......R.BBB",
+    "BB.B.....R..BB",
+    "BBB......R...B"
+  ],
+  "lugares": [
+    { "nombre": "Mudanjiang", "casilla": [4, 5] },
+    { "nombre": "Río Mudan", "casilla": [9, 9] }
+  ],
+  "jugador": "su",
+  "bandos": [
+    { "id": "su", "nombre": "Unión Soviética", "color": "#9e1b1b" },
+    { "id": "jp", "nombre": "Japón", "color": "#c8b46a" }
+  ],
+  "objetivo": { "casilla": [4, 5], "turnos": 5 },
+  "unidades": [
+    { "tipo": "tanque", "bando": "su", "casilla": [12, 4] },
+    { "tipo": "tanque", "bando": "su", "casilla": [12, 6] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [13, 5] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [11, 8] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [4, 0] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [7, 0] },
+    { "tipo": "tanque", "bando": "su", "casilla": [8, 1] },
+    { "tipo": "artilleria", "bando": "su", "casilla": [13, 3] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [4, 5], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [5, 4], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [3, 4], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [6, 5], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [4, 4], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [10, 4] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [11, 6] },
+    { "tipo": "artilleria", "bando": "jp", "casilla": [5, 3], "fija": true },
+    { "tipo": "artilleria", "bando": "jp", "casilla": [3, 3], "fija": true }
+  ],
+  "textos": {
+    "inicio": "Toma Mudanjiang en 5 días",
+    "juegas_con": "Juegas con {bando}, el 1.er Frente del Lejano Oriente",
+    "objetivo_tarjeta": "Objetivo: tomar {lugar} en {turnos} días",
+    "diario_inicio": "12 de agosto de 1945, Manchuria. El 8 de agosto, la Unión Soviética le declaró la guerra a Japón, y pasada la medianoche atacó Manchuria por tres frentes, con cerca de 1,6 millones de hombres. El 1.er Frente del Lejano Oriente del mariscal Kiril Meretskov avanza hacia Mudanjiang con el 1.er Ejército de la Bandera Roja de Afanasi Beloborodov y el 5.º Ejército de Nikolái Krylov. Lo espera el V Ejército japonés del general Shimizu. Llueve a cántaros.",
+    "victoria": "16 de agosto de 1945. Al final del día, Mudanjiang es soviética, diez días antes de lo previsto. Pero la mayor parte del V Ejército japonés alcanzó a retirarse. Mueren 9.391 japoneses, y los soviéticos tienen unas 12.000 bajas, según una estimación. Ese mismo día, el Ejército de Kwantung se rinde oficialmente, aunque en Manchuria se sigue peleando.",
+    "derrota": "En la historia real, los soviéticos tomaron Mudanjiang el 16 de agosto. Esta vez no llegaron. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "13 de agosto. Tanques soviéticos emboscan un tren con tropas japonesas: mueren unos 900 soldados." },
+    { "turno": 3, "texto": "14 de agosto. Cerca de Ssutaoling, los japoneses destruyen 16 tanques soviéticos con cañones y 5 más con soldados que se lanzan con explosivos." },
+    { "turno": 4, "texto": "15 de agosto. Shimizu ordena a su ejército retirarse, y deja una retaguardia." },
+    { "turno": 5, "texto": "16 de agosto, a las 7. Empieza el último asalto. Los japoneses volaron los puentes del río, así que la 22.ª División de Fusileros cruza más al norte y ataca por detrás." }
+  ]
+}

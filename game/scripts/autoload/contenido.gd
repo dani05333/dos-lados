@@ -89,6 +89,13 @@ func campana() -> Array:
 	return datos.get("batallas", []) if datos is Dictionary else []
 
 
+## El día en que terminó la guerra («fin_de_la_guerra» en campana.json): la crónica llega
+## hasta ahí cuando el jugador ganó todas las batallas.
+func fin_de_la_guerra() -> String:
+	var datos: Variant = leer("campana.json")
+	return str(datos.get("fin_de_la_guerra", "")) if datos is Dictionary else ""
+
+
 func textos_inicio() -> Dictionary:
 	var datos: Variant = leer("textos_inicio.json")
 	return datos if datos is Dictionary else {}

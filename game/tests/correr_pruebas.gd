@@ -415,6 +415,10 @@ func _probar_fronteras() -> void:
 	batallas[1]["fecha_fin"] = "1940-01-07"
 	_igual(Fronteras.fecha_de_la_guerra(batallas, {"corredor": {}, "suomussalmi": {}}), "1940-01-07",
 			"si ganaste todas, el día en que terminó la última (no más allá)")
+	_igual(Fronteras.fecha_de_la_guerra(batallas, {"corredor": {}, "suomussalmi": {}}, "1945-09-02"), "1945-09-02",
+			"si ganaste todas y la guerra terminó después, el día en que terminó la guerra")
+	_igual(Fronteras.fecha_de_la_guerra(batallas, {"corredor": {}}, "1945-09-02"), "1939-12-08",
+			"el fin de la guerra no adelanta nada mientras falten batallas")
 	var fotos := ["1939-09-01", "1939-10-31", "1940-04-30"]
 	_igual(Fronteras.foto_para(fotos, "1939-09-09"), 0, "el Bzura usa la foto de septiembre")
 	_igual(Fronteras.foto_para(fotos, "1939-12-08"), 1, "Suomussalmi usa la de octubre")
