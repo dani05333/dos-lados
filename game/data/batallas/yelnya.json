@@ -1,0 +1,77 @@
+{
+  "id": "yelnya",
+  "nombre": "Ofensiva de Yelnya",
+  "fecha": "30 de agosto al 8 de septiembre de 1941",
+  "fecha_inicio": "1941-08-30",
+  "fecha_fin": "1941-09-08",
+  "dias_por_turno": 2,
+  "turnos_por_dia": 1,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F214", "F215", "F216"],
+  "nota": "Mapa esquemático del saliente de Yelnya, a 82 km de Smolensk (F214, F216): el pueblo (C) sobre el río Desna, con un puente hacia Smolensk. El jugador es la Unión Soviética: el 24.º Ejército del general Konstantin Rakutin y otras tropas del Frente de Reserva de Georgi Zhukov, que atacan desde el norte, el este y el sur. Gana si toma Yelnya en cinco turnos de dos días, del 30 de agosto al 8 de septiembre. El XX Cuerpo alemán defiende el saliente con infantería, artillería y cañones de asalto StuG III (la ficha de tanque). La aviación no está.",
+  "ancho": 16,
+  "alto": 12,
+  "filas": [
+    "B...R..B....B...",
+    ".B..R....B......",
+    "....R.B.....B.B.",
+    ".B..R...B.......",
+    "....R......B..B.",
+    "B...R..B........",
+    "......C.........",
+    "..B.R..B...B....",
+    "....R.....B....B",
+    ".B..R..B........",
+    "....R.B....B.B..",
+    "B...R.....B....."
+  ],
+  "lugares": [
+    { "nombre": "Yelnya", "casilla": [6, 6] },
+    { "nombre": "Río Desna", "casilla": [4, 10] },
+    { "nombre": "Hacia Smolensk", "casilla": [0, 6] }
+  ],
+  "jugador": "su",
+  "bandos": [
+    { "id": "su", "nombre": "Unión Soviética", "color": "#9e1b1b" },
+    { "id": "de", "nombre": "Alemania", "color": "#5b6b7c" }
+  ],
+  "objetivo": { "casilla": [6, 6], "turnos": 5 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "su", "casilla": [14, 3] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [15, 5] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [14, 7] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [13, 9] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [9, 0] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [11, 1] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [8, 11] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [10, 11] },
+    { "tipo": "artilleria", "bando": "su", "casilla": [15, 4] },
+    { "tipo": "artilleria", "bando": "su", "casilla": [15, 8] },
+    { "tipo": "artilleria", "bando": "su", "casilla": [12, 0] },
+    { "tipo": "tanque", "bando": "su", "casilla": [15, 6] },
+    { "tipo": "infanteria", "bando": "su", "casilla": [15, 2], "llega": 2 },
+    { "tipo": "infanteria", "bando": "de", "casilla": [6, 6], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [8, 4], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [9, 6] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [8, 8], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [6, 3] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [6, 9] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [5, 5] },
+    { "tipo": "artilleria", "bando": "de", "casilla": [5, 7] },
+    { "tipo": "tanque", "bando": "de", "casilla": [7, 7] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [7, 5], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [10, 9] }
+  ],
+  "textos": {
+    "inicio": "Recupera Yelnya en 5 turnos",
+    "diario_inicio": "30 de agosto de 1941. Hace dos meses que Alemania invadió la Unión Soviética. Al este de Smolensk, los alemanes tienen un saliente alrededor del pueblo de Yelnya, sobre el río Desna, con unos 70.000 soldados y unos 500 cañones. Desde el 8 de agosto los soviéticos lo atacan sin romperlo. Hoy Georgi Zhukov lanza una nueva ofensiva con el 24.º Ejército del general Konstantin Rakutin.",
+    "victoria": "6 de septiembre de 1941. Las tropas soviéticas entran en Yelnya. Los alemanes empezaron a retirarse el 3 de septiembre y el 8 el saliente quedó vacío. Fue el primer revés del ejército alemán desde la invasión y la primera ofensiva soviética exitosa de la guerra, pero costó caro: 31.853 soviéticos muertos, desaparecidos o heridos en diez días. El 26 de septiembre, varias de estas divisiones pasaron a llamarse «de la Guardia», un título nuevo para las mejores unidades.",
+    "derrota": "En la historia real, los soviéticos recuperaron Yelnya el 6 de septiembre: fue la primera vez que el ejército alemán tuvo que retroceder desde la invasión. Esta vez no lo lograste. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "Los alemanes defienden el saliente desde trincheras, con cañones de asalto StuG III. Entre el 8 de agosto y el 8 de septiembre, su XX Cuerpo perderá unos 23.000 hombres." },
+    { "turno": 3, "texto": "3 de septiembre. Para no quedar rodeados, los alemanes empiezan a salir del saliente por el oeste." },
+    { "turno": 5, "texto": "La ofensiva se detiene el 8 de septiembre. Del 15 al 22 de septiembre, corresponsales extranjeros visitan Yelnya, la primera ciudad que la Unión Soviética recuperó." }
+  ]
+}

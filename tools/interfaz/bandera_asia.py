@@ -1,5 +1,6 @@
 """Hace assets/interfaz/bandera_cn.png (República de China: cielo azul, sol blanco y tierra roja) y
-bandera_jp.png (Japón: el sol rojo sobre blanco) a partir del banderín polaco (bandera_pl.png):
+bandera_jp.png (Japón: el sol rojo sobre blanco) y bandera_us.png (Estados Unidos en 1941:
+13 franjas y 48 estrellas) a partir del banderín polaco (bandera_pl.png):
 mismo marco de bronce y textura de tela.
 Uso: python3 tools/interfaz/bandera_asia.py"""
 from pathlib import Path
@@ -90,3 +91,27 @@ japon[...] = BLANCO
 rj = H * 0.22
 japon = pintar(japon, [188, 0, 45], mascara_de(lambda d: d.ellipse([A / 2 - rj, H / 2 - rj, A / 2 + rj, H / 2 + rj], fill=255)))
 guardar(japon, "bandera_jp.png")
+
+# Estados Unidos (1912–1959): 13 franjas rojas y blancas, y el cantón azul con 48 estrellas
+# (6 filas de 8). A este tamaño las estrellas son puntos blancos.
+eeuu = np.empty(rgb.shape, float)
+eeuu[...] = BLANCO
+franja = H / 13
+for i in range(0, 13, 2):
+    eeuu = pintar(eeuu, [178, 34, 52], mascara_de(lambda d, i=i: d.rectangle([0, i * franja, A, (i + 1) * franja - 1], fill=255)))
+alto_canton = franja * 7
+ancho_canton = A * 0.4
+eeuu = pintar(eeuu, [38, 44, 112], mascara_de(lambda d: d.rectangle([0, 0, ancho_canton, alto_canton], fill=255)))
+
+
+def estrellas(d):
+    re = alto_canton * 0.028
+    for fila in range(6):
+        for col in range(8):
+            x = ancho_canton * (col + 0.5) / 8
+            y = alto_canton * (fila + 0.5) / 6
+            d.ellipse([x - re, y - re, x + re, y + re], fill=255)
+
+
+eeuu = pintar(eeuu, BLANCO, mascara_de(estrellas))
+guardar(eeuu, "bandera_us.png")
