@@ -64,6 +64,8 @@ var _textura_fondo: Texture2D
 var _vista := VISTA
 ## Punto del dibujo que queda al medio cuando el mapa se ve entero (el medio de la vista si no se dijo otro).
 var _centro_inicial := Vector2.INF
+## Un punto (en el dibujo) que tiene que verse al abrir el mapa: la batalla que toca jugar.
+var _punto_a_mostrar := Vector2.INF
 var _tamano_fondo := Vector2.ZERO
 var _nudos := PackedFloat32Array()
 var _grilla := {}
@@ -408,7 +410,8 @@ func _acomodar_rotulos() -> void:
 	for m in _marcadores:
 		if not m in orden:
 			orden.append(m)
-	var puestas: Array[Rect2] = []
+	# La franja de los botones redondos, a la derecha: ningún nombre debe quedar debajo.
+	var puestas: Array[Rect2] = [Rect2(size.x - ANCHO_BOTONES, 0.0, ANCHO_BOTONES, size.y)]
 	for m in orden:
 		var puesto := false
 		for izquierda: bool in [m.rotulo_a_la_izquierda, not m.rotulo_a_la_izquierda]:
@@ -424,8 +427,8 @@ func _acomodar_rotulos() -> void:
 				puestas.append(zona)
 				puesto = true
 				break
-		# El elegido siempre muestra su nombre, aunque tape un punto vecino.
-		if not puesto and m.elegido and m.zona_rotulo(m.rotulo_a_la_izquierda).size != Vector2.ZERO:
+		# El elegido y la batalla que toca siempre muestran su nombre, aunque tapen un punto vecino.
+		if not puesto and (m.elegido or m.estado == "actual") and m.zona_rotulo(m.rotulo_a_la_izquierda).size != Vector2.ZERO:
 			m.lado_izquierdo = m.rotulo_a_la_izquierda
 			puestas.append(m.zona_rotulo(m.lado_izquierdo))
 			puesto = true
@@ -487,7 +490,7 @@ func _recalcular() -> void:
 		_escala_base = maxf(size.x / _vista.size.x, size.y / _vista.size.y)
 		_escala = _escala_base * zoom
 		if not _centro_puesto:
-			_centro = _centro_de_inicio()
+			_centro = _correr_para_mostrar(_centro_de_inicio())
 			_centro_puesto = true
 		_centro = _limitar_centro(_centro)
 		_origen = size / 2.0 - _centro * _escala
@@ -553,6 +556,45 @@ func centrar_al_inicio_en(lon: float, lat: float) -> void:
 	_centro_inicial = en_el_dibujo(lon, lat)
 	_centro_puesto = false
 	_recalcular()
+
+
+## Que al abrir el mapa se vea este lugar (la batalla que toca), sin perder el centro del frente
+## si ya se ve: corre el centro lo justo para que el punto quede adentro, lejos de los botones.
+func mostrar_al_inicio(lon: float, lat: float) -> void:
+	if _nudos.is_empty():
+		return
+	_punto_a_mostrar = en_el_dibujo(lon, lat)
+	_centro_puesto = false
+	_recalcular()
+
+
+## Ancho de la franja de los botones redondos, a la derecha del mapa.
+const ANCHO_BOTONES := 120.0
+
+## Márgenes en pantalla: a la izquierda el borde, a la derecha los botones redondos, arriba el
+## selector del frente y abajo la fecha.
+const MARGEN_IZQUIERDO := 60.0
+const MARGEN_DERECHO := 150.0
+const MARGEN_ARRIBA := 90.0
+const MARGEN_ABAJO := 130.0
+
+
+func _correr_para_mostrar(c: Vector2) -> Vector2:
+	if _punto_a_mostrar == Vector2.INF:
+		return c
+	var mitad := size / (2.0 * _escala)
+	var minimo := c - mitad + Vector2(MARGEN_IZQUIERDO, MARGEN_ARRIBA) / _escala
+	var maximo := c + mitad - Vector2(MARGEN_DERECHO, MARGEN_ABAJO) / _escala
+	var p := _punto_a_mostrar
+	var resultado := c
+	for eje in 2:
+		if minimo[eje] > maximo[eje]:
+			continue
+		if p[eje] < minimo[eje]:
+			resultado[eje] -= minimo[eje] - p[eje]
+		elif p[eje] > maximo[eje]:
+			resultado[eje] += p[eje] - maximo[eje]
+	return resultado
 
 
 func _centro_de_inicio() -> Vector2:
