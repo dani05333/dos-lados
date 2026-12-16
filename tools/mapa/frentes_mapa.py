@@ -284,6 +284,57 @@ PUNTOS_PACIFICO = [
     ((184.8, -21.2), (1395, 2455)),  # Tongatapu
 ]
 
+PUNTOS_ESTE = [
+    ((25.78, 71.17), (400, 122)),    # cabo Norte
+    ((31.1, 70.37), (553, 188)),     # Vardø
+    ((32.0, 69.9), (588, 224)),      # península de Rybachi
+    ((33.4, 69.2), (625, 282)),      # boca del fiordo de Kola (Múrmansk)
+    ((39.8, 68.15), (845, 400)),     # Sviatói Nos
+    ((43.3, 68.65), (912, 320)),     # cabo Kanin
+    ((49.1, 69.25), (1053, 270)),    # isla Kolguev
+    ((44.2, 65.85), (1014, 461)),    # Mezén
+    ((54.0, 68.15), (1195, 300)),    # delta del Pechora
+    ((59.5, 70.1), (1307, 125)),     # isla Vaigach
+    ((57.6, 70.5), (1250, 113)),     # Nueva Zembla, puerta de Kara
+    ((40.5, 64.55), (850, 645)),     # Arcángel
+    ((35.7, 65.05), (702, 622)),     # islas Solovetski
+    ((38.1, 63.9), (775, 690)),      # Onega
+    ((32.4, 67.15), (591, 467)),     # Kandalaksha
+    ((27.6, 69.05), (452, 312)),     # lago Inari
+    ((24.15, 65.85), (290, 560)),    # Tornio, fondo del golfo de Botnia
+    ((20.0, 60.2), (148, 968)),      # Åland
+    ((22.95, 59.82), (250, 1000)),   # Hanko
+    ((28.75, 60.7), (462, 958)),     # Víborg
+    ((30.3, 59.93), (502, 1003)),    # Leningrado, boca del Nevá
+    ((24.75, 59.44), (318, 1030)),   # Tallin
+    ((28.05, 59.47), (440, 1050)),   # Narva
+    ((31.6, 60.85), (556, 975)),     # lago Ládoga
+    ((35.4, 61.7), (690, 860)),      # lago Onega
+    ((27.5, 58.65), (408, 1130)),    # lago Peipus
+    ((31.3, 58.25), (545, 1140)),    # lago Ilmen
+    ((18.5, 57.45), (65, 1218)),     # Gotland
+    ((24.1, 56.95), (272, 1215)),    # Riga
+    ((21.13, 55.7), (152, 1354)),    # Memel
+    ((44.5, 48.7), (1105, 1845)),    # Stalingrado, recodo del Volga
+    ((50.15, 53.2), (1265, 1475)),   # Samara, recodo del Volga
+    ((47.9, 45.9), (1300, 2030)),    # delta del Volga
+    ((29.65, 45.15), (410, 2150)),   # delta del Danubio
+    ((32.5, 45.35), (565, 2115)),    # cabo Tarjankut, Crimea
+    ((33.4, 44.4), (620, 2190)),     # cabo Sarych, Crimea
+    ((36.5, 45.3), (740, 2125)),     # estrecho de Kerch
+    ((38.9, 47.2), (870, 1975)),     # Taganrog
+    ((27.5, 42.5), (332, 2310)),     # Burgas
+    ((29.05, 41.15), (395, 2408)),   # Bósforo
+    ((29.9, 40.75), (432, 2445)),    # Izmit
+    ((41.63, 41.65), (990, 2348)),   # Batumi
+    ((33.4, 38.75), (592, 2595)),    # lago Tuz
+    ((43.0, 38.65), (1080, 2590)),   # lago Van
+    ((45.3, 40.35), (1188, 2456)),   # lago Seván
+    ((45.5, 37.7), (1200, 2645)),    # lago Urmía
+    ((50.37, 40.47), (1455, 2420)),  # península de Absherón (Bakú)
+    ((48.3, 42.05), (1328, 2328)),   # Derbent
+]
+
 FRENTES = {
     "europa": {
         "imagen": "res://assets/mapa/fondo.jpg",
@@ -317,6 +368,18 @@ FRENTES = {
         "limites": (-100.0, -62.0, 30.0, 84.0),
         "grilla": (-100.5, -63.0, 31.5, 85.5, 1.5),
         "centro": (-35.0, 65.0, 12.0, 72.0),
+    },
+    "este": {
+        "carpeta": "este",
+        "datos": "mapa_fondo_este.json",
+        "costas": "mapa_este.json",
+        "marco": (2, 2, 1510, 2686),
+        "vista": (2, 2, 1508, 2684),  # x, y, ancho, alto: lo que se ve con el zoom al mínimo
+        "puntos": PUNTOS_ESTE,
+        "limites": (8.0, 33.0, 70.0, 75.0),
+        "grilla": (7.5, 33.0, 70.5, 75.0, 1.5),
+        "centro": (38.0, 20.0, 55.0, 12.0),
+        "huecos": True,  # el Caspio es un hueco de la tierra de Natural Earth: sus costas también cuentan
     },
     "pacifico": {
         "carpeta": "pacifico",

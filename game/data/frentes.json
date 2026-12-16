@@ -2,7 +2,7 @@
   "nota": "Los frentes de la guerra, cada uno con su mapa. «listo»: ya tiene mapa y se puede elegir. «costas», «fondo» y «fronteras» son sus archivos de data/ (ver tools/mapa y tools/fronteras). Una batalla sale en los frentes que dice su «frentes» de campana.json (si no dice, en Europa). «ejercitos»: si muestra los ejércitos de data/ejercitos.json. «centro»: [latitud, longitud] que se ve al medio al abrirlo.",
   "frentes": [
     {"id": "europa", "nombre": "Europa", "listo": true, "costas": "mapa_europa.json", "fondo": "mapa_fondo.json", "fronteras": "fronteras.json", "ejercitos": true},
-    {"id": "este", "nombre": "Frente del Este"},
+    {"id": "este", "nombre": "Frente del Este", "listo": true, "costas": "mapa_este.json", "fondo": "mapa_fondo_este.json", "fronteras": "fronteras_este.json", "centro": [55.0, 36.0]},
     {"id": "mediterraneo", "nombre": "Mediterráneo y África", "listo": true, "costas": "mapa_mediterraneo.json", "fondo": "mapa_fondo_mediterraneo.json", "fronteras": "fronteras_mediterraneo.json", "centro": [33.0, 16.0]},
     {"id": "atlantico", "nombre": "Atlántico", "listo": true, "costas": "mapa_atlantico.json", "fondo": "mapa_fondo_atlantico.json", "fronteras": "fronteras_atlantico.json", "centro": [45.0, -27.0]},
     {"id": "asia", "nombre": "China y Asia"},

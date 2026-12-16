@@ -2,13 +2,13 @@
   "nota": "Batallas en el orden en que se juegan. «lugar» es [latitud, longitud] del marcador en el mapa de Europa. «dificultad» (1 a 3) son las estrellas de la tarjeta. El resto (nombre, fecha, bando, objetivo) sale del JSON de cada batalla. La primera lleva el tutorial. «frentes»: en qué mapas de data/frentes.json sale (si no dice, solo en Europa).",
   "batallas": [
     { "id": "corredor", "lugar": [53.59, 17.86], "rotulo": "Corredor", "rotulo_a_la_izquierda": true, "dificultad": 1 },
-    { "id": "mlawa", "lugar": [53.11, 20.38], "rotulo": "Mława", "dificultad": 1 },
-    { "id": "westerplatte", "lugar": [54.41, 18.67], "rotulo": "Westerplatte", "dificultad": 2 },
-    { "id": "varsovia", "lugar": [52.23, 21.01], "rotulo": "Varsovia", "dificultad": 3 },
-    { "id": "bzura", "lugar": [52.15, 19.85], "rotulo": "Bzura", "dificultad": 2 },
-    { "id": "kock", "lugar": [51.64, 22.45], "rotulo": "Kock", "dificultad": 2 },
-    { "id": "suomussalmi", "lugar": [64.89, 28.89], "rotulo": "Suomussalmi", "rotulo_a_la_izquierda": true, "dificultad": 2 },
-    { "id": "tolvajarvi", "lugar": [62.27, 31.48], "rotulo": "Tolvajärvi", "rotulo_a_la_izquierda": true, "dificultad": 2 },
+    { "id": "mlawa", "frentes": ["europa", "este"], "lugar": [53.11, 20.38], "rotulo": "Mława", "dificultad": 1 },
+    { "id": "westerplatte", "frentes": ["europa", "este"], "lugar": [54.41, 18.67], "rotulo": "Westerplatte", "dificultad": 2 },
+    { "id": "varsovia", "frentes": ["europa", "este"], "lugar": [52.23, 21.01], "rotulo": "Varsovia", "dificultad": 3 },
+    { "id": "bzura", "frentes": ["europa", "este"], "lugar": [52.15, 19.85], "rotulo": "Bzura", "dificultad": 2 },
+    { "id": "kock", "frentes": ["europa", "este"], "lugar": [51.64, 22.45], "rotulo": "Kock", "dificultad": 2 },
+    { "id": "suomussalmi", "frentes": ["europa", "este"], "lugar": [64.89, 28.89], "rotulo": "Suomussalmi", "rotulo_a_la_izquierda": true, "dificultad": 2 },
+    { "id": "tolvajarvi", "frentes": ["europa", "este"], "lugar": [62.27, 31.48], "rotulo": "Tolvajärvi", "rotulo_a_la_izquierda": true, "dificultad": 2 },
     { "id": "drobak", "frentes": ["europa", "atlantico"], "lugar": [59.66, 10.63], "rotulo": "Drøbak", "rotulo_a_la_izquierda": true, "dificultad": 2 },
     { "id": "eben-emael", "lugar": [50.80, 5.68], "rotulo": "Eben-Emael", "dificultad": 2 },
     { "id": "sedan", "lugar": [49.70, 4.94], "rotulo": "Sedán", "dificultad": 3 },
@@ -23,6 +23,6 @@
     { "id": "matapan", "frentes": ["europa", "mediterraneo"], "lugar": [36.38, 22.48], "rotulo": "Matapán", "dificultad": 2 },
     { "id": "rupel", "frentes": ["europa", "mediterraneo"], "lugar": [41.36, 23.33], "rotulo": "Rupel", "dificultad": 2 },
     { "id": "creta", "frentes": ["europa", "mediterraneo"], "lugar": [35.54, 23.78], "rotulo": "Creta", "dificultad": 2 },
-    { "id": "brest", "lugar": [52.08, 23.65], "rotulo": "Brest", "dificultad": 2 }
+    { "id": "brest", "frentes": ["europa", "este"], "lugar": [52.08, 23.65], "rotulo": "Brest", "dificultad": 2 }
   ]
 }

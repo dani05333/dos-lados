@@ -29,11 +29,13 @@ func _jugar() -> void:
 	var en_mediterraneo := 0
 	var en_atlantico := 0
 	var en_pacifico := 0
+	var en_este := 0
 	for b: Dictionary in contenido.call("campana"):
 		en_europa += 1 if contenido.call("batalla_en_frente", b, "europa") else 0
 		en_mediterraneo += 1 if contenido.call("batalla_en_frente", b, "mediterraneo") else 0
 		en_atlantico += 1 if contenido.call("batalla_en_frente", b, "atlantico") else 0
 		en_pacifico += 1 if contenido.call("batalla_en_frente", b, "pacifico") else 0
+		en_este += 1 if contenido.call("batalla_en_frente", b, "este") else 0
 	_revisar_marcadores(inicio, en_europa, "Europa")
 
 	var antes := Time.get_ticks_msec()
@@ -112,6 +114,32 @@ func _jugar() -> void:
 	mapa.call("mover", Vector2(0, -3000))
 	await _segundos(0.4)
 	_foto("n_salomon_y_australia")
+
+	# El frente del Este: del mar de Barents al Cáucaso.
+	antes = Time.get_ticks_msec()
+	inicio.call("_cambiar_frente", "este")
+	print("cambiar al Este tardó %d ms" % (Time.get_ticks_msec() - antes))
+	await _segundos(0.8)
+	_revisar_marcadores(inicio, en_este, "Este")
+	mapa = inicio.get("_mapa")
+	if mapa.get("_textura_fondo") == null:
+		_fallas.append("el Este no cargó su mapa pintado")
+	var suomussalmi: Vector2 = mapa.call("en_el_dibujo", 28.89, 64.89)
+	if not Rect2(0, 0, 1512, 2688).has_point(suomussalmi):
+		_fallas.append("Suomussalmi quedó fuera del mapa del Este: %s" % suomussalmi)
+	_foto("o_este")
+	mapa.call("acercar_en", mapa.call("proyectar", 30.0, 61.0), 2.5)
+	await _segundos(0.4)
+	_foto("p_finlandia")
+	mapa.call("alejar_todo")
+	await _segundos(0.2)
+	mapa.call("acercar_en", mapa.call("proyectar", 22.0, 52.5), 2.5)
+	await _segundos(0.4)
+	_foto("q_polonia")
+	mapa.call("alejar_todo")
+	mapa.call("mover", Vector2(0, -3000))
+	await _segundos(0.4)
+	_foto("r_mar_negro_y_caucaso")
 
 	inicio.call("_cambiar_frente", "europa")
 	await _segundos(0.8)
