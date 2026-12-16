@@ -1,0 +1,70 @@
+{
+  "id": "wanjialing",
+  "nombre": "La batalla de Wanjialing",
+  "fecha": "7 al 10 de octubre de 1938",
+  "fecha_inicio": "1938-10-07",
+  "fecha_fin": "1938-10-10",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 1,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F328", "F337"],
+  "nota": "Mapa esquemático de Wanjialing, al norte de De'an y al sur de Jiujiang, junto al ferrocarril de Jiujiang a Nanchang (F328). Los cerros van como bosque porque el juego no tiene cerros. Es el final de una batalla que empezó en agosto, cuando la 106.ª División japonesa quedó rodeada en la zona. El jugador es China: las tropas de Xue Yue, con Wu Qiwei al frente. Gana si toma Wanjialing antes del 10 de octubre, cuando terminaron los combates.",
+  "ancho": 14,
+  "alto": 12,
+  "filas": [
+    "BBB..BB..BBBBB",
+    "BB...B...BBBB.",
+    "B..B....B..BB.",
+    "..BB.......B..",
+    "BB....CC...BB.",
+    "B....CCC....B.",
+    ".B..BCBCBB....",
+    "BB..BBBBB..BBB",
+    "B..B.....B..BB",
+    "BB...BB....BBB",
+    "BBB.....BB.BBB",
+    "BBBB..BBB..BBB"
+  ],
+  "lugares": [
+    { "nombre": "Wanjialing", "casilla": [6, 5] },
+    { "nombre": "hacia Jiujiang", "casilla": [4, 0] },
+    { "nombre": "hacia De'an", "casilla": [10, 11] }
+  ],
+  "jugador": "cn",
+  "bandos": [
+    { "id": "cn", "nombre": "China", "color": "#1f3f8c" },
+    { "id": "jp", "nombre": "Japón", "color": "#c8b46a" }
+  ],
+  "objetivo": { "casilla": [6, 5], "turnos": 4 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "cn", "casilla": [1, 2] },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [12, 3] },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [2, 10] },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [12, 9] },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [7, 0] },
+    { "tipo": "infanteria", "bando": "cn", "casilla": [6, 11] },
+    { "tipo": "artilleria", "bando": "cn", "casilla": [0, 6] },
+    { "tipo": "artilleria", "bando": "cn", "casilla": [13, 6] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [6, 5], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [5, 4], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [7, 4], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [6, 4], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [6, 3] },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [8, 4], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [5, 3], "defiende": true },
+    { "tipo": "infanteria", "bando": "jp", "casilla": [4, 4], "defiende": true },
+    { "tipo": "artilleria", "bando": "jp", "casilla": [7, 3], "fija": true }
+  ],
+  "textos": {
+    "inicio": "Toma Wanjialing en 4 días",
+    "objetivo_tarjeta": "Objetivo: tomar {lugar} en {turnos} días",
+    "diario_inicio": "7 de octubre de 1938, al sur de Jiujiang. Japón avanza hacia Wuhan por la orilla sur del Yangtsé. Desde agosto, su 106.ª División, del teniente general Junrokurō Matsuura, quedó rodeada en los cerros de Wanjialing. Las tropas de Xue Yue la cercaron otra vez el 24 de septiembre, y los aviones japoneses lanzaron bombas incendiarias para abrirle una salida. Hoy los chinos atacan desde todos lados a la vez.",
+    "victoria": "10 de octubre de 1938, el día nacional de China. Los combates terminan y los restos de la 106.ª División escapan a toda prisa. Según los chinos, las divisiones 101.ª y 106.ª perdieron más de 30.000 hombres. Wanjialing frena el avance japonés hacia Wuhan por la orilla sur del Yangtsé y da tiempo para llevar civiles e industrias hacia Chongqing. Las tropas chinas dejan el campo el 13 de octubre.",
+    "derrota": "En la historia real, los chinos destrozaron a la 106.ª División en Wanjialing. Esta vez se les escapó. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "Se cuenta que Japón tuvo que lanzar desde aviones a unos 300 oficiales para reemplazar a los que cayeron." },
+    { "turno": 4, "texto": "10 de octubre: el Doble Diez, día nacional de la República de China." }
+  ]
+}
