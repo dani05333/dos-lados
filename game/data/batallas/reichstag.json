@@ -13,6 +13,7 @@
   "nota": "Mapa esquemático de la Königsplatz de Berlín (F313): unos 400 metros abiertos entre el Ministerio del Interior, al norte, y el Reichstag, al este, con un foso de agua donde se hundió un túnel. La Ópera Kroll queda al oeste y el Tiergarten al sur. El jugador es la 150.ª División de Fusileros soviética del general de división Shatilov. Gana si toma el Reichstag antes de la noche.",
   "ancho": 14,
   "alto": 12,
+  "vista": {"ciudad": "ruinas"},
   "filas": [
     "CC.CCLLLLLLLLL",
     "CCCCC.CLLLLLLL",

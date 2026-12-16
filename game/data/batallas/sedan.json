@@ -71,7 +71,7 @@
     { "tipo": "tanque",     "bando": "fr", "casilla": [8, 10], "llega": 4 },
     { "tipo": "tanque",     "bando": "fr", "casilla": [11, 10], "llega": 5 }
   ],
-  "apoyo_aereo": {"usos": 2, "desde_turno": 1, "hasta_turno": 2, "nombre": "Stukas", "diario": "Desde las 7:00, los aviones alemanes bombardean la orilla francesa del Mosa, y los Stukas atacan en picada durante unas ocho horas. Hacia las 15:00 cruzan los primeros soldados alemanes.", "fuentes": ["F027"]},
+  "apoyo_aereo": {"usos": 2, "desde_turno": 1, "hasta_turno": 2, "nombre": "Stukas", "avion": "stuka", "diario": "Desde las 7:00, los aviones alemanes bombardean la orilla francesa del Mosa, y los Stukas atacan en picada durante unas ocho horas. Hacia las 15:00 cruzan los primeros soldados alemanes.", "fuentes": ["F027"]},
   "textos": {
     "inicio": "Cruza el Mosa y toma Stonne en 9 turnos",
     "diario_inicio": "El 10 de mayo de 1940, Alemania atacó Francia, Bélgica y los Países Bajos. Las divisiones Panzer de Guderian cruzaron el bosque de las Ardenas y llegaron al río Mosa, en Sedán. Hoy, 13 de mayo, desde las 7 de la mañana, los aviones alemanes bombardean la orilla francesa durante unas ocho horas.",

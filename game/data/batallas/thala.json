@@ -13,6 +13,7 @@
   "nota": "Mapa esquemático del camino que sube hacia Thala, en Túnez (F263): el pueblo arriba, a más de 1.000 m de altura, y las lomas a los lados del camino. El juego no tiene cerros, así que las lomas son bosque y los puestos cavados son ciudad. El jugador es el bando aliado: la 26.ª Brigada Blindada británica, lo que quedaba del 26.º Regimiento de Infantería de Estados Unidos y, desde la noche del 21, los 48 cañones de la 9.ª División de Estados Unidos, que habían viajado unos 1.300 km desde Marruecos. Gana si en cuatro turnos, dos días con sus noches, la 10.ª División Panzer de Rommel no entra en Thala.",
   "ancho": 14,
   "alto": 12,
+  "vista": {"suelo": "arido", "objetos": [{"casilla": [5, 1], "objeto": "trinchera"}, {"casilla": [7, 1], "objeto": "trinchera"}, {"casilla": [6, 3], "objeto": "trinchera"}, {"casilla": [4, 5], "objeto": "trinchera"}, {"casilla": [9, 5], "objeto": "trinchera"}]},
   "filas": [
     "BB....C.....BB",
     "B....C.C.....B",

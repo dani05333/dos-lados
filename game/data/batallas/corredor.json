@@ -61,7 +61,7 @@
     { "tipo": "infanteria", "bando": "pl", "casilla": [8, 8] },
     { "tipo": "infanteria", "bando": "pl", "casilla": [11, 9], "defiende": true }
   ],
-  "apoyo_aereo": {"usos": 2, "desde_turno": 6, "nombre": "aviones alemanes", "diario": "3 de septiembre, hacia el mediodía. La Luftwaffe empieza a atacar a las columnas polacas que se retiran por el corredor y les causa muchas pérdidas, entre ellas casi toda la artillería de la 9.ª División polaca.", "fuentes": ["F165"]},
+  "apoyo_aereo": {"usos": 2, "desde_turno": 6, "nombre": "aviones alemanes", "avion": "stuka", "diario": "3 de septiembre, hacia el mediodía. La Luftwaffe empieza a atacar a las columnas polacas que se retiran por el corredor y les causa muchas pérdidas, entre ellas casi toda la artillería de la 9.ª División polaca.", "fuentes": ["F165"]},
   "textos": {
     "inicio": "Cruza el corredor y llega a Świecie, junto al Vístula, en 8 turnos",
     "diario_inicio": "Hacia las 4:45, el acorazado Schleswig-Holstein dispara sobre la Westerplatte, en Dánzig: empieza la guerra. Aquí, en el oeste, los tanques de Guderian entran en el corredor polaco, la franja que separa Prusia Oriental del resto de Alemania. Tienen que cruzarlo hasta el Vístula.",

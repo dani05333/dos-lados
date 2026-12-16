@@ -12,6 +12,7 @@
   "nota": "Mapa esquemático del centro de Stalingrado junto al Volga (F247): la plaza 9 de Enero, edificios en ruinas (C) y, a la derecha, el río. El jugador es la Unión Soviética: el pelotón del 42.º Regimiento de Guardias que tomó el edificio, primero con el sargento Yákov Pávlov y después al mando del teniente Iván Afanásiev, con ametralladoras en las ventanas, un fusil antitanque en el techo y morteros (la artillería fija). Gana si aguanta seis turnos de unos diez días, hasta el 25 de noviembre. Eran entre 25 y 50 soldados, así que cada ficha es un grupo chico. Las minas que rodeaban la plaza no están.",
   "ancho": 12,
   "alto": 11,
+  "vista": {"ciudad": "ruinas"},
   "filas": [
     "CC.C..CC..LL",
     "C..C...C..LL",

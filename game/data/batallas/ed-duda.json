@@ -12,6 +12,7 @@
   "nota": "Mapa esquemático del sureste de Tobruk, en Libia (F219): el puerto arriba a la izquierda, el mar arriba, el punto fuerte «Tiger» y otras posiciones del Eje, y al sureste la cresta de Ed Duda. El juego todavía no tiene desierto ni cerros, así que las posiciones fortificadas y la cresta son «C». El jugador es la guarnición: la 70.ª División británica del general Ronald Scobie, con tanques; la Brigada polaca de los Cárpatos y el batallón checoslovaco se quedaron en el perímetro y no están. Gana si toma Ed Duda en siete días, del 21 al 27 de noviembre. Los neozelandeses que venían del sur llegan como refuerzo.",
   "ancho": 16,
   "alto": 11,
+  "vista": {"suelo": "desierto", "objetos": [{"casilla": [7, 5], "objeto": "posicion"}, {"casilla": [10, 6], "objeto": "posicion"}, {"casilla": [11, 8], "objeto": "posicion"}, {"casilla": [13, 8], "objeto": "loma_rocosa"}]},
   "filas": [
     "LLLLLLLLLLLLLLLL",
     "LCLLLLLLLLLLLLLL",

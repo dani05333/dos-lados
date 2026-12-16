@@ -13,6 +13,7 @@
   "nota": "Mapa esquemático del norte de Varsovia en el levantamiento (F289): la cárcel de la calle Gęsia, que los alemanes hicieron campo de concentración en 1943 (KL Warschau), cerca de la calle Okopowa y del cementerio judío, en las ruinas del gueto. Los muros del campo y las ruinas son ciudad. El jugador es Polonia: el batallón Zośka del Ejército Nacional, con el Panther capturado Magda. El día real no tiene horas en la fuente, así que los turnos van numerados. Gana si llega al patio del campo en cuatro turnos.",
   "ancho": 14,
   "alto": 12,
+  "vista": {"ciudad": "ruinas"},
   "filas": [
     "BBBB..C.C.C.C.",
     "BBBB.......C..",

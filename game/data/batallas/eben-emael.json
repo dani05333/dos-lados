@@ -13,6 +13,7 @@
   "nota": "Mapa aproximado: el fuerte, el canal Alberto al este, el río Jeker al oeste, el pueblo de Eben-Emael, Kanne y Lanaye van por su posición relativa (F115, F116). Los bloques del fuerte que se ven (Maastricht 2, las cúpulas Norte, Sur y de 120 mm, y la entrada) van donde caen en el juego, no en su lugar exacto; los demás, como Maastricht 1 y Visé 1, se dan por inutilizados al empezar. Cada hexágono mide unos 150 m. Tres turnos por día (al amanecer, a mediodía y de noche), desde el 10 de mayo. Los cañones del fuerte están fijos: disparan pero no se mueven. Los puentes de Veldwezelt y Vroenhoven quedan fuera del mapa y aparecen en el diario.",
   "ancho": 13,
   "alto": 12,
+  "vista": {"objetos": [{"casilla": [8, 2], "objeto": "bunker"}, {"casilla": [4, 9], "objeto": "bunker"}, {"casilla": [6, 3], "objeto": "casamata"}, {"casilla": [5, 5], "objeto": "casamata"}, {"casilla": [7, 7], "objeto": "casamata"}]},
   "filas": [
     "..B...B.C.R..",
     ".R.B......R..",
@@ -65,7 +66,7 @@
     { "tipo": "infanteria", "bando": "be", "casilla": [3, 10], "llega": 2 },
     { "tipo": "infanteria", "bando": "be", "casilla": [0, 9], "llega": 3 }
   ],
-  "apoyo_aereo": {"usos": 2, "desde_turno": 1, "hasta_turno": 2, "nombre": "Stukas", "diario": "A las 5:40, Wenzel avisa a Koch y pide Stukas. Los cañones del fuerte disparan rápido, y una escuadrilla de bombarderos en picada ataca una de sus cúpulas.", "fuentes": ["F114", "F124"]},
+  "apoyo_aereo": {"usos": 2, "desde_turno": 1, "hasta_turno": 2, "nombre": "Stukas", "avion": "stuka", "diario": "A las 5:40, Wenzel avisa a Koch y pide Stukas. Los cañones del fuerte disparan rápido, y una escuadrilla de bombarderos en picada ataca una de sus cúpulas.", "fuentes": ["F114", "F124"]},
   "textos": {
     "inicio": "Toma la entrada del fuerte en 5 turnos",
     "diario_inicio": "10 de mayo de 1940. Alemania ataca Bélgica, los Países Bajos, Luxemburgo y Francia. Al amanecer, once planeadores bajan en silencio sobre el techo del fuerte Eben-Emael, que vigila el canal Alberto cerca de Maastricht. Son unos 85 hombres del grupo Granito, con cargas explosivas para inutilizar los cañones. Adentro hay unos 750 soldados belgas del mayor Jean Jottrand. El planeador del jefe del grupo, el teniente Rudolf Witzig, bajó en Alemania: por ahora manda el sargento Helmut Wenzel.",

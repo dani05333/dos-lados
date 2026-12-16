@@ -12,6 +12,7 @@
   "nota": "Mapa esquemático de Bir Hakeim, un fuerte otomano viejo junto a un oasis en el desierto de Libia, al suroeste de Tobruk (F237). El juego todavía no tiene desierto ni campos minados: el fuerte y las posiciones son «C», y las unas 50.000 minas que lo rodeaban no están. El jugador es la 1.ª Brigada de la Francia Libre del general Marie-Pierre Kœnig, unos 3.700 hombres: legionarios de la 13.ª Media Brigada, batallones coloniales del Pacífico y de Ubangui, infantes de marina y artilleros de Senegal, África Ecuatorial y Madagascar. Gana si aguanta cinco turnos de tres días, hasta el 10 de junio. Atacan el Panzerarmee Afrika de Erwin Rommel con las divisiones italianas Ariete y Trieste y la 90.ª División Ligera alemana; después llegan tanques de la 15.ª División Panzer. La aviación británica del desierto es el apoyo aéreo.",
   "ancho": 16,
   "alto": 12,
+  "vista": {"suelo": "desierto", "objetos": [{"casilla": [6, 4], "objeto": "posicion"}, {"casilla": [9, 4], "objeto": "posicion"}, {"casilla": [7, 5], "objeto": "posicion"}, {"casilla": [8, 5], "objeto": "posicion"}, {"casilla": [6, 6], "objeto": "posicion"}, {"casilla": [8, 6], "objeto": "posicion"}, {"casilla": [9, 6], "objeto": "posicion"}, {"casilla": [7, 7], "objeto": "posicion"}]},
   "filas": [
     "................",
     "................",
@@ -36,7 +37,7 @@
     { "id": "de", "nombre": "Alemania e Italia", "color": "#5b6b7c" }
   ],
   "objetivo": { "tipo": "resistir", "casilla": [8, 6], "turnos": 5 },
-  "apoyo_aereo": { "usos": 2, "desde_turno": 2, "nombre": "Aviación del desierto", "diario": "Los aviones británicos de la Desert Air Force atacan a las columnas del Eje alrededor de Bir Hakeim.", "fuentes": ["F237"] },
+  "apoyo_aereo": { "usos": 2, "desde_turno": 2, "nombre": "Aviación del desierto", "avion": "hurricane", "diario": "Los aviones británicos de la Desert Air Force atacan a las columnas del Eje alrededor de Bir Hakeim.", "fuentes": ["F237"] },
   "unidades": [
     { "tipo": "infanteria", "bando": "fr", "casilla": [8, 6] },
     { "tipo": "infanteria", "bando": "fr", "casilla": [7, 5] },

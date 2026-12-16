@@ -68,7 +68,7 @@
     { "tipo": "infanteria", "bando": "pl", "casilla": [11, 5], "llega": 3 },
     { "tipo": "infanteria", "bando": "pl", "casilla": [12, 5], "llega": 4 }
   ],
-  "apoyo_aereo": {"usos": 1, "desde_turno": 8, "nombre": "aviones alemanes", "diario": "16 de septiembre. Empieza el ataque final desde todos los lados, y unos 820 aviones alemanes apoyan a la infantería.", "fuentes": ["F002", "F004"]},
+  "apoyo_aereo": {"usos": 1, "desde_turno": 8, "nombre": "aviones alemanes", "avion": "stuka", "diario": "16 de septiembre. Empieza el ataque final desde todos los lados, y unos 820 aviones alemanes apoyan a la infantería.", "fuentes": ["F002", "F004"]},
   "textos": {
     "inicio": "Toma Sochaczew en 8 turnos y cierra la salida hacia Varsovia",
     "diario_inicio": "Alemania invadió Polonia el 1 de septiembre de 1939. Ahora, el 9, dos ejércitos polacos atacan por sorpresa el flanco del 8.º Ejército, junto al río Bzura. Hay que contenerlos y cercarlos.",

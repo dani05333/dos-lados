@@ -13,6 +13,7 @@
   "nota": "Mapa esquemático de la loma al sur del campo Henderson, en Guadalcanal (F244): una loma angosta de pasto, de unos 1.000 m, paralela al río Lunga y rodeada de selva espesa (B). El juego no tiene cerros, así que la loma es llano. El jugador es Estados Unidos: unos 840 infantes de marina del 1.er Batallón de Asalto y del 1.er Batallón de Paracaidistas, al mando del teniente coronel Merritt Edson, y los obuses de 105 mm del 11.º de Marines. Gana si en seis turnos, en dos noches, los japoneses no llegan al campo de aviación. Ataca la 35.ª Brigada del general Kiyotake Kawaguchi: unos 3.000 soldados en el ataque a la loma.",
   "ancho": 14,
   "alto": 12,
+  "vista": {"objetos": [{"casilla": [8, 3], "objeto": "loma"}, {"casilla": [8, 5], "objeto": "loma"}, {"casilla": [7, 8], "objeto": "loma"}]},
   "filas": [
     "BRB..........B",
     "BRB.........BB",

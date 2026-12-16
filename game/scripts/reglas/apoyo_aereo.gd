@@ -5,6 +5,8 @@ extends RefCounted
 ## La batalla lo trae en su JSON, en «apoyo_aereo»:
 ##   "apoyo_aereo": { "usos": 2, "desde_turno": 1, "hasta_turno": 2, "nombre": "Stukas",
 ##                    "diario": "Lo que pasó de verdad...", "fuentes": ["F027"] }
+## - «avion» (opcional): el dibujo de assets/batalla/avion_<avion>.png. Solo si es el avión
+##   que de verdad atacó; si no se dice, se ve la silueta.
 ## - «usos»: cuántas veces en toda la batalla. Una vez por turno como máximo.
 ## - «desde_turno» y «hasta_turno»: los turnos en que hubo aviones (si no se dice, todos).
 ## - El jugador toca el botón del avión y después una casilla: los aviones atacan esa casilla

@@ -7,6 +7,7 @@ const Ejercitos = preload("res://scripts/reglas/ejercitos.gd")
 const Hechos = preload("res://scripts/reglas/hechos.gd")
 const Libro = preload("res://scripts/reglas/libro.gd")
 const Laboratorio = preload("res://scripts/reglas/laboratorio.gd")
+const MapaHex = preload("res://scripts/batalla/mapa_hex.gd")
 const TIPOS: Array[String] = ["escena", "repartir", "tanque", "enigma", "batalla", "fin"]
 
 var errores: Array[String] = []
@@ -321,6 +322,7 @@ func _validar_lugares_y_notas() -> void:
 		if batalla.get("historica", false) and fecha_fin.is_empty():
 			errores.append("%s: una batalla histórica necesita «fecha_fin» (hasta ahí avanza el mapa)" % ruta)
 		_validar_apoyo_aereo(ruta, batalla, turnos)
+		_validar_vista(ruta, batalla)
 
 
 ## El apoyo aéreo (si la batalla lo trae): usos, turnos dentro de la batalla, nombre, texto
@@ -341,6 +343,9 @@ func _validar_apoyo_aereo(ruta: String, batalla: Dictionary, turnos: int) -> voi
 	for campo in ["nombre", "diario"]:
 		if str(apoyo.get(campo, "")).is_empty():
 			errores.append("%s: a «apoyo_aereo» le falta «%s»" % [ruta, campo])
+	var modelo := str(apoyo.get("avion", ""))
+	if not modelo.is_empty() and not ResourceLoader.exists("res://assets/batalla/avion_%s.png" % modelo):
+		errores.append("%s: no hay dibujo para el avión «%s» del apoyo aéreo" % [ruta, modelo])
 	var de_la_batalla: Array = batalla.get("fuentes", [])
 	var todas := FileAccess.get_file_as_string(ProjectSettings.globalize_path("res://").path_join("../docs/historia/fuentes.md"))
 	if apoyo.get("fuentes", []).is_empty():
@@ -350,6 +355,31 @@ func _validar_apoyo_aereo(ruta: String, batalla: Dictionary, turnos: int) -> voi
 			errores.append("%s: la fuente %s del apoyo aéreo no está en las «fuentes» de la batalla" % [ruta, codigo])
 		if not todas.contains("- %s " % codigo):
 			errores.append("%s: la fuente %s del apoyo aéreo no está en docs/historia/fuentes.md" % [ruta, codigo])
+
+
+## La «vista» de una batalla (solo cómo se ve): suelo y ciudad conocidos, objetos que existen
+## y en casillas de llano, bosque o ciudad dentro del mapa.
+func _validar_vista(ruta: String, batalla: Dictionary) -> void:
+	if not batalla.has("vista"):
+		return
+	var vista: Variant = batalla["vista"]
+	if not vista is Dictionary:
+		errores.append("%s: «vista» debe ser un objeto" % ruta)
+		return
+	if not str(vista.get("suelo", "")) in ["", "desierto", "arido"]:
+		errores.append("%s: «vista.suelo» debe ser «desierto» o «arido»" % ruta)
+	if not str(vista.get("ciudad", "")) in ["", "ruinas"]:
+		errores.append("%s: «vista.ciudad» solo puede ser «ruinas»" % ruta)
+	var filas: Array = batalla.get("filas", [])
+	for o: Variant in vista.get("objetos", []):
+		var c: Array = o.get("casilla", []) if o is Dictionary else []
+		var nombre := str(o.get("objeto", "")) if o is Dictionary else ""
+		if not MapaHex.OBJETOS.has(nombre):
+			errores.append("%s: «vista» nombra un objeto que no existe: «%s»" % [ruta, nombre])
+		if c.size() != 2 or int(c[1]) < 0 or int(c[1]) >= filas.size() or int(c[0]) < 0 or int(c[0]) >= str(filas[int(c[1])]).length():
+			errores.append("%s: un objeto de «vista» está fuera del mapa: %s" % [ruta, c])
+		elif not str(filas[int(c[1])])[int(c[0])] in [".", "B", "C"]:
+			errores.append("%s: un objeto de «vista» está sobre agua, pantano o hielo: %s" % [ruta, c])
 
 
 ## Cada batalla de la campaña existe y su marcador está dentro del mapa de cada frente en que sale.

@@ -13,6 +13,7 @@
   "nota": "Mapa esquemático de la punta du Hoc, en Normandía, a 6,5 km al oeste del centro de la playa Omaha (F279): acantilados de 35 m (el juego no tiene cerros), las casamatas arriba (ciudad) y, tierra adentro, el lugar donde los alemanes habían escondido los cañones. El jugador es Estados Unidos: las compañías D, E y F del 2.º Batallón de Rangers del teniente coronel James Earl Rudder, unos 225 hombres, que empiezan al pie del acantilado. Gana si llega a los cañones en cuatro turnos; en la historia real los inutilizaron antes de las 9:00.",
   "ancho": 14,
   "alto": 12,
+  "vista": {"objetos": [{"casilla": [5, 3], "objeto": "casamata"}, {"casilla": [6, 3], "objeto": "casamata"}, {"casilla": [7, 3], "objeto": "casamata"}, {"casilla": [5, 4], "objeto": "bunker"}, {"casilla": [8, 4], "objeto": "bunker"}, {"casilla": [7, 5], "objeto": "bunker"}, {"casilla": [6, 7], "objeto": "bunker"}, {"casilla": [4, 4], "objeto": "crateres"}, {"casilla": [6, 4], "objeto": "crateres"}, {"casilla": [7, 4], "objeto": "crateres"}, {"casilla": [8, 3], "objeto": "crateres"}, {"casilla": [6, 5], "objeto": "crateres"}]},
   "filas": [
     "LLLLLLLLLLLLLL",
     "LLLLLLLLLLLLLL",

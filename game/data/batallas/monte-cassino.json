@@ -13,6 +13,7 @@
   "nota": "Mapa esquemático de las alturas detrás de Cassino, en Italia (F277): la cota 593 y las ruinas del monasterio arriba, el pueblo abajo. El juego no tiene cerros: las lomas son bosque y las ruinas, ciudad. El jugador es Polonia: el II Cuerpo del general Władysław Anders, en su segundo ataque. Gana si llega al monasterio en seis turnos. Defienden los paracaidistas alemanes de la 1.ª División, con el 4.º Regimiento del coronel Ludwig Heilmann.",
   "ancho": 14,
   "alto": 12,
+  "vista": {"ciudad": "ruinas"},
   "filas": [
     "BBBBBBBBBBBBBB",
     "BBB..BBB..BBBB",

@@ -37,7 +37,7 @@
     { "id": "jp", "nombre": "Japón", "color": "#c8b46a" }
   ],
   "objetivo": { "tipo": "resistir", "casilla": [15, 9], "turnos": 4 },
-  "apoyo_aereo": { "usos": 2, "desde_turno": 2, "nombre": "Wildcat", "diario": "11 de diciembre. Los cuatro aviones Wildcat que le quedan al escuadrón VMF-211 atacan a los barcos, y el capitán Henry Elrod hunde al destructor Kisaragi con bombas chicas.", "fuentes": ["F222", "F224"] },
+  "apoyo_aereo": { "usos": 2, "desde_turno": 2, "nombre": "Wildcat", "avion": "wildcat", "diario": "11 de diciembre. Los cuatro aviones Wildcat que le quedan al escuadrón VMF-211 atacan a los barcos, y el capitán Henry Elrod hunde al destructor Kisaragi con bombas chicas.", "fuentes": ["F222", "F224"] },
   "unidades": [
     { "tipo": "artilleria", "bando": "us", "casilla": [5, 8], "fija": true },
     { "tipo": "artilleria", "bando": "us", "casilla": [6, 8], "fija": true },
@@ -47,9 +47,9 @@
     { "tipo": "artilleria", "bando": "us", "casilla": [14, 7], "fija": true },
     { "tipo": "infanteria", "bando": "us", "casilla": [9, 8], "defiende": true },
     { "tipo": "infanteria", "bando": "us", "casilla": [11, 8], "defiende": true },
-    { "tipo": "barco", "bando": "jp", "casilla": [3, 10] },
-    { "tipo": "barco", "bando": "jp", "casilla": [1, 9] },
-    { "tipo": "barco", "bando": "jp", "casilla": [0, 10] }
+    { "tipo": "barco", "bando": "jp", "casilla": [3, 10], "figura": "destructor" },
+    { "tipo": "barco", "bando": "jp", "casilla": [1, 9], "figura": "destructor" },
+    { "tipo": "barco", "bando": "jp", "casilla": [0, 10], "figura": "destructor" }
   ],
   "textos": {
     "inicio": "Resiste 4 turnos: que la flota japonesa no llegue al fondeadero",
