@@ -19,7 +19,7 @@ const Combate = preload("res://scripts/reglas/combate.gd")
 const Enemigo = preload("res://scripts/reglas/enemigo.gd")
 
 const PARTIDAS := 300
-const BATALLAS := ["marco-polo", "sihang", "taierzhuang", "khalkhin-gol", "corredor", "mlawa", "westerplatte", "varsovia", "bzura", "kock", "suomussalmi", "tolvajarvi", "drobak", "eben-emael", "sedan", "arras", "dunkerque", "narvik", "saint-valery", "saumur", "pont-saint-louis", "mers-el-kebir", "elaia-kalamas", "matapan", "rupel", "creta", "brest", "yelnya", "tula", "ed-duda", "wake", "klin", "quinauan", "bir-hakeim", "midway", "loma-de-edson", "casa-de-pavlov", "el-alamein", "urano", "iskra", "thala", "prokhorovka", "tarawa"]
+const BATALLAS := ["marco-polo", "sihang", "taierzhuang", "khalkhin-gol", "corredor", "mlawa", "westerplatte", "varsovia", "bzura", "kock", "suomussalmi", "tolvajarvi", "drobak", "eben-emael", "sedan", "arras", "dunkerque", "narvik", "saint-valery", "saumur", "pont-saint-louis", "mers-el-kebir", "elaia-kalamas", "matapan", "rupel", "creta", "brest", "yelnya", "tula", "ed-duda", "wake", "klin", "quinauan", "bir-hakeim", "midway", "loma-de-edson", "casa-de-pavlov", "el-alamein", "urano", "iskra", "thala", "prokhorovka", "tarawa", "kohima", "monte-cassino", "puente-pegaso", "pointe-du-hoc"]
 
 var _tipos: Dictionary = {}
 var _terrenos: Dictionary = {}  # letra -> terreno

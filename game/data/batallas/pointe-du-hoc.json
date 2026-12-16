@@ -1,0 +1,63 @@
+{
+  "id": "pointe-du-hoc",
+  "nombre": "Pointe du Hoc",
+  "fecha": "6 de junio de 1944",
+  "fecha_inicio": "1944-06-06",
+  "fecha_fin": "1944-06-06",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 4,
+  "partes_del_dia": ["a las 7", "a las 8", "a las 9", "a las 10"],
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F279", "F283"],
+  "nota": "Mapa esquemático de la punta du Hoc, en Normandía, a 6,5 km al oeste del centro de la playa Omaha (F279): acantilados de 35 m (el juego no tiene cerros), las casamatas arriba (ciudad) y, tierra adentro, el lugar donde los alemanes habían escondido los cañones. El jugador es Estados Unidos: las compañías D, E y F del 2.º Batallón de Rangers del teniente coronel James Earl Rudder, unos 225 hombres, que empiezan al pie del acantilado. Gana si llega a los cañones en cuatro turnos; en la historia real los inutilizaron antes de las 9:00.",
+  "ancho": 14,
+  "alto": 12,
+  "filas": [
+    "LLLLLLLLLLLLLL",
+    "LLLLLLLLLLLLLL",
+    "LLLLL....LLLLL",
+    "LLLL.CCC..LLLL",
+    "LLL..C..C..LLL",
+    "LL.....C.....L",
+    "..............",
+    "......C.......",
+    "..............",
+    "..BB.....BB...",
+    ".BBB.....BBB..",
+    ".............."
+  ],
+  "lugares": [
+    { "nombre": "Pointe du Hoc", "casilla": [4, 4] },
+    { "nombre": "Cañones", "casilla": [8, 7] }
+  ],
+  "jugador": "us",
+  "bandos": [
+    { "id": "us", "nombre": "Estados Unidos", "color": "#2f4a86" },
+    { "id": "de", "nombre": "Alemania", "color": "#5b6b7c" }
+  ],
+  "objetivo": { "casilla": [8, 7], "turnos": 4 },
+  "unidades": [
+    { "tipo": "infanteria", "bando": "us", "casilla": [5, 2] },
+    { "tipo": "infanteria", "bando": "us", "casilla": [6, 2] },
+    { "tipo": "infanteria", "bando": "us", "casilla": [7, 2] },
+    { "tipo": "infanteria", "bando": "us", "casilla": [8, 2] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [6, 3], "defiende": true },
+    { "tipo": "infanteria", "bando": "de", "casilla": [2, 7] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [10, 9] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [12, 6] },
+    { "tipo": "infanteria", "bando": "de", "casilla": [7, 8], "defiende": true }
+  ],
+  "textos": {
+    "inicio": "Llega a los cañones escondidos en 4 turnos",
+    "juegas_con": "Juegas con {bando}, los rangers de Rudder",
+    "objetivo_tarjeta": "Objetivo: llegar a los {lugar} en {turnos} turnos",
+    "diario_inicio": "6 de junio de 1944. Arriba de la punta du Hoc, los alemanes tienen casamatas para seis cañones de 155 mm, que podrían disparar a las playas Omaha y Utah. Los rangers del teniente coronel James Earl Rudder llegan con 40 minutos de retraso: a las 7:10 están al pie del acantilado de 35 m y suben con cuerdas, escaleras y garfios lanzados con cohetes. Las escaleras no alcanzan.",
+    "victoria": "6 de junio de 1944. A las 7:30 los rangers están arriba, pero las casamatas están vacías: los alemanes se habían llevado los cañones. A las 8:15 cortan el camino, y dos patrullas encuentran cinco de los seis cañones cerca; antes de las 9:00 los inutilizan con granadas incendiarias. Aguantan varios contraataques hasta el 8 de junio, cuando llega el relevo. De más de 225 rangers, quedan unos 90 en pie.",
+    "derrota": "En la historia real, los rangers subieron el acantilado y encontraron los cañones antes de las 9:00. Esta vez no llegaron. Vuelve a intentarlo."
+  },
+  "notas": [
+    { "turno": 2, "texto": "Unos 35 rangers llegan al camino y lo cortan." },
+    { "turno": 3, "texto": "En estos combates hieren dos veces al teniente coronel Rudder." }
+  ]
+}

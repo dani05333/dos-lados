@@ -397,7 +397,8 @@ func elegir(id: String) -> void:
 
 ## Que los nombres de los marcadores no se pisen: primero el elegido, después el que toca jugar y
 ## después los demás en orden. Cada nombre va a su lado preferido; si choca con un nombre ya
-## puesto o con otro punto, prueba el otro lado; si también choca, no se muestra (se ve al tocarlo).
+## puesto, con otro punto o con el borde de la pantalla, prueba el otro lado; si también choca, no
+## se muestra (se ve al tocarlo).
 ## El elegido se muestra siempre.
 func _acomodar_rotulos() -> void:
 	var orden: Array[Marcador] = []
@@ -418,7 +419,8 @@ func _acomodar_rotulos() -> void:
 			var zona := m.zona_rotulo(izquierda)
 			if zona.size == Vector2.ZERO:
 				break
-			var choca := puestas.any(func(r: Rect2) -> bool: return r.intersects(zona))
+			# Un nombre que se sale de la pantalla tampoco sirve: no se lee.
+			var choca := not Rect2(Vector2.ZERO, size).encloses(zona) or puestas.any(func(r: Rect2) -> bool: return r.intersects(zona))
 			for otro in _marcadores:
 				if otro != m and otro.zona_punto().intersects(zona):
 					choca = true
