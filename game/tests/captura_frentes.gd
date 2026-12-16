@@ -1,0 +1,84 @@
+extends SceneTree
+## Capturas del mapa de cada frente listo: el selector cambia el mapa, sus fronteras y sus
+## batallas, y se puede acercar y mover como el de Europa.
+## godot --path game --script res://tests/captura_frentes.gd -- <carpeta>   (necesita ventana)
+## Dice «Frentes: todo bien» si todo cuadra.
+
+var _carpeta: String = ""
+var _fallas: Array[String] = []
+
+
+func _init() -> void:
+	_jugar.call_deferred()
+
+
+func _jugar() -> void:
+	var argumentos := OS.get_cmdline_user_args()
+	_carpeta = argumentos[0] if argumentos.size() > 0 else OS.get_user_data_dir()
+	root.size = Vector2i(720, 1280)
+	var juego: Node = root.get_node("Juego")
+	juego.call("cargar")
+	for visto in ["vio_bienvenida", "vio_introduccion", "vio_tutorial"]:
+		juego.set(visto, true)
+	juego.call("guardar")
+	change_scene_to_file("res://scenes/inicio.tscn")
+	await _segundos(1.2)
+	var inicio: Node = current_scene
+	var contenido: Node = root.get_node("Contenido")
+	var en_europa := 0
+	var en_mediterraneo := 0
+	for b: Dictionary in contenido.call("campana"):
+		en_europa += 1 if contenido.call("batalla_en_frente", b, "europa") else 0
+		en_mediterraneo += 1 if contenido.call("batalla_en_frente", b, "mediterraneo") else 0
+	_revisar_marcadores(inicio, en_europa, "Europa")
+
+	var antes := Time.get_ticks_msec()
+	inicio.call("_cambiar_frente", "mediterraneo")
+	print("cambiar de frente tardó %d ms" % (Time.get_ticks_msec() - antes))
+	await _segundos(0.8)
+	_revisar_marcadores(inicio, en_mediterraneo, "Mediterráneo")
+	var mapa: Control = inicio.get("_mapa")
+	if mapa.get("_textura_fondo") == null:
+		_fallas.append("el Mediterráneo no cargó su mapa pintado")
+	_foto("a_mediterraneo")
+
+	# Acercado sobre el norte de África y moviéndose al sur.
+	mapa.call("acercar_en", mapa.call("proyectar", 18.0, 31.0), 2.5)
+	await _segundos(0.4)
+	_foto("b_norte_de_africa")
+	mapa.call("mover", Vector2(0, -900))
+	await _segundos(0.4)
+	_foto("c_mas_al_sur")
+	mapa.call("alejar_todo")
+	mapa.call("mover", Vector2(0, -3000))
+	await _segundos(0.4)
+	_foto("d_sur_de_africa")
+
+	inicio.call("_abrir_frentes")
+	await _segundos(0.8)
+	_foto("e_hoja")
+	inicio.call("_cerrar_hojas")
+
+	inicio.call("_cambiar_frente", "europa")
+	await _segundos(0.8)
+	_revisar_marcadores(inicio, en_europa, "Europa otra vez")
+	_foto("f_europa_otra_vez")
+
+	print("Frentes: todo bien" if _fallas.is_empty() else "Frentes: fallas " + str(_fallas))
+	quit()
+
+
+func _revisar_marcadores(inicio: Node, esperados: int, frente: String) -> void:
+	var mapa: Control = inicio.get("_mapa")
+	var cuantos: int = (mapa.get("_marcadores") as Array).size()
+	if cuantos != esperados:
+		_fallas.append("%s: %d marcadores y deberían ser %d" % [frente, cuantos, esperados])
+
+
+func _segundos(cuanto: float) -> void:
+	await create_timer(cuanto).timeout
+	await RenderingServer.frame_post_draw
+
+
+func _foto(nombre: String) -> void:
+	root.get_texture().get_image().save_png("%s/frentes_%s.png" % [_carpeta, nombre])

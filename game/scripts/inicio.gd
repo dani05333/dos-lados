@@ -61,6 +61,8 @@ var _saludo: Label
 var _fila_saludo: HBoxContainer
 var _boton_frente: Button
 var _frente: String = "europa"
+## Zonas del mapa que tapan los botones (los ejércitos no se ponen ahí).
+var _zonas_mapa: Array[Rect2] = []
 ## La fecha de la campaña (la de la próxima batalla, o el final de la última si ganó todas).
 var _fecha_guerra: String = ""
 ## Si al entrar el mapa pasa de la foto vieja a la nueva (las noticias esperan a que termine).
@@ -86,10 +88,9 @@ func _ready() -> void:
 	_armar_tarjeta()
 	_armar_boton_frente()
 	# Los ejércitos del mapa no se ponen debajo de los botones redondos ni del de frentes.
-	var zonas: Array[Rect2] = []
 	for icono: Control in _iconos + [_boton_frente]:
-		zonas.append(Rect2(icono.position - Vector2(_mapa.offset_left, _mapa.offset_top), icono.size))
-	_mapa.obstaculos_extra = zonas
+		_zonas_mapa.append(Rect2(icono.position - Vector2(_mapa.offset_left, _mapa.offset_top), icono.size))
+	_mapa.obstaculos_extra = _zonas_mapa
 
 	_capa_hojas = Control.new()
 	_capa_hojas.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -198,24 +199,49 @@ func _estrella_saludo() -> TextureRect:
 	return estrella
 
 
+## El mapa del frente que se está mirando, con sus batallas.
 func _armar_mapa() -> void:
+	var datos := Contenido.mapa_del_frente(_frente)
 	_mapa = MapaEuropa.new()
 	_mapa.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_mapa.offset_top = ALTO_TITULO - 30
 	_mapa.offset_bottom = -ALTO_PANEL + 26
 	add_child(_mapa)
-	_mapa.cargar(Contenido.mapa_europa())
-	_mapa.cargar_fondo(Contenido.mapa_fondo())
-	_mapa.cargar_fronteras(Contenido.fronteras())
+	_mapa.cargar(datos["costas"])
+	_mapa.cargar_fondo(datos["fondo"])
+	_mapa.cargar_fronteras(datos["fronteras"])
+	var centro: Array = Contenido.frente(_frente).get("centro", [])
+	if centro.size() == 2:
+		_mapa.centrar_al_inicio_en(centro[1], centro[0])
 	for b: Dictionary in Contenido.campana():
-		_mapa.agregar_marcador(b.get("id", ""), b.get("lugar", [0, 0]), b.get("rotulo", ""), b.get("rotulo_a_la_izquierda", false))
+		if Contenido.batalla_en_frente(b, _frente):
+			_mapa.agregar_marcador(b.get("id", ""), b.get("lugar", [0, 0]), b.get("rotulo", ""), b.get("rotulo_a_la_izquierda", false))
 	_estados = Campana.estados(_ids_campana(), Juego.mejores)
 	_mapa.poner_estados(_estados)
 	_mapa.batalla_elegida.connect(_elegir_batalla)
 	_mapa.foto_mostrada.connect(_poner_fecha_del_mapa)
-	_mapa.cargar_ejercitos(Contenido.ejercitos())
+	if Contenido.frente(_frente).get("ejercitos", false):
+		_mapa.cargar_ejercitos(Contenido.ejercitos())
 	_mapa.ejercito_elegido.connect(_abrir_ficha_ejercito)
 	_mostrar_foto_de_la_guerra()
+
+
+## Cambia el mapa por el de otro frente, en el mismo lugar (debajo de todo lo demás).
+func _cambiar_frente(id: String) -> void:
+	if id == _frente:
+		_mapa.alejar_todo()
+		return
+	_frente = id
+	_boton_frente.text = _nombre_frente(id).to_upper()
+	_boton_frente.reset_size()
+	var viejo := _mapa
+	var lugar := viejo.get_index()
+	remove_child(viejo)
+	viejo.queue_free()
+	_armar_mapa()
+	move_child(_mapa, lugar)
+	_mapa.obstaculos_extra = _zonas_mapa
+	_mapa.elegir(_elegida)
 
 
 ## El mapa muestra Europa en la fecha de la próxima batalla. Si desde la última visita la
@@ -352,10 +378,7 @@ func _abrir_frentes() -> void:
 		boton.disabled = not listo
 		boton.pressed.connect(func() -> void:
 			_cerrar_hojas()
-			_frente = id
-			_boton_frente.text = nombre.to_upper()
-			_boton_frente.reset_size()
-			_mapa.alejar_todo())
+			_cambiar_frente(id))
 		contenido.add_child(boton)
 	_abrir_hoja(textos.get("titulo", ""), contenido)
 
