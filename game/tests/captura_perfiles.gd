@@ -66,7 +66,21 @@ func _jugar() -> void:
 	await _segundos(0.8)
 	_igual(_hay_boton("Salir de la cuenta"), true, "con cuenta se ve «Salir de la cuenta»")
 	_igual(_hay_boton("Subir a mi cuenta"), true, "el perfil de este aparato se puede subir")
+	_igual(_hay_boton("Crear perfil nuevo"), true, "en la web el perfil nuevo se pide con un botón (el teclado ya no lo tapa)")
 	_foto("c_con_cuenta")
+
+	# Si la nube rechaza la subida, la hoja dice qué respondió en vez de quedarse callada.
+	var fallar := HTTPRequest.new()
+	root.add_child(fallar)
+	fallar.request(url + "/__prueba/fallar", ["Content-Type: application/json"], HTTPClient.METHOD_POST,
+			JSON.stringify({"codigo": 403, "cuerpo": {"code": "42501", "message": "new row violates row-level security policy for table \"perfiles\""}}))
+	await fallar.request_completed
+	fallar.queue_free()
+	_buscar_boton("Subir a mi cuenta").emit_signal("pressed")
+	await _segundos(1.5)
+	_igual(_hay_texto("La nube respondió 403"), true, "el error de la nube se ve en la hoja")
+	_igual(_hay_texto("No se pudo. Arriba dice qué respondió la nube."), true, "y un aviso arriba")
+	_foto("e_error_nube")
 
 	# Un perfil nuevo: empieza con la bienvenida y su nombre ya puesto.
 	var id: String = await cuenta.call("crear_perfil", "Usuario 2")
@@ -80,6 +94,29 @@ func _jugar() -> void:
 	_borrar_carpeta(BASE)
 	print("Perfiles: %s" % ("todo bien" if _fallos == 0 else "%d fallaron" % _fallos))
 	quit(0 if _fallos == 0 else 1)
+
+
+func _buscar_boton(texto: String, nodo: Node = null) -> Button:
+	if nodo == null:
+		nodo = current_scene
+	if nodo is Button and (nodo as Button).text == texto:
+		return nodo
+	for hijo in nodo.get_children():
+		var hallado := _buscar_boton(texto, hijo)
+		if hallado != null:
+			return hallado
+	return null
+
+
+func _hay_texto(texto: String, nodo: Node = null) -> bool:
+	if nodo == null:
+		nodo = current_scene
+	if nodo is Label and (nodo as Label).text.contains(texto) and (nodo as Label).is_visible_in_tree():
+		return true
+	for hijo in nodo.get_children():
+		if _hay_texto(texto, hijo):
+			return true
+	return false
 
 
 func _hay_boton(texto: String, nodo: Node = null) -> bool:

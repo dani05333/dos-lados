@@ -12,7 +12,8 @@ const ANCHO := 624.0
 
 var _t: Dictionary = {}
 var _columna: VBoxContainer
-var _aviso: Label
+## Lo último que salió mal en esta hoja (se muestra arriba, debajo de la cuenta).
+var _aviso_texto: String = ""
 ## Id del perfil que pidió borrar (el segundo toque lo borra de verdad).
 var _por_borrar: String = ""
 var _ocupado: bool = false
@@ -34,14 +35,13 @@ func _armar() -> void:
 	for hijo in _columna.get_children():
 		hijo.queue_free()
 	_armar_cuenta()
+	if not _aviso_texto.is_empty():
+		_columna.add_child(_texto(_aviso_texto, 26, Color("#e8a36a"), true))
 	_columna.add_child(HSeparator.new())
 	for perfil: Dictionary in Cuenta.perfiles:
 		_columna.add_child(_fila(perfil))
 	_columna.add_child(HSeparator.new())
 	_armar_nuevo()
-	_aviso = _texto("", 26, Color("#e8a36a"))
-	_aviso.visible = false
-	_columna.add_child(_aviso)
 
 
 # --- La cuenta ----------------------------------------------------------------
@@ -49,7 +49,10 @@ func _armar() -> void:
 func _armar_cuenta() -> void:
 	if Cuenta.conectado():
 		_columna.add_child(_texto(str(_t.get("conectado_como", "")).format({"email": Cuenta.email()}), 28, Marcos.TEXTO_CLARO, true))
-		_columna.add_child(_texto(_estado(), 26, Marcos.TEXTO_SUAVE))
+		var con_error: bool = Cuenta.estado in [CuentaScript.Estado.ERROR_NUBE, CuentaScript.Estado.SIN_CONEXION]
+		_columna.add_child(_texto(_estado(), 26, Color("#e8a36a") if con_error else Marcos.TEXTO_SUAVE))
+		if con_error and not Cuenta.ultimo_error.is_empty():
+			_columna.add_child(_texto(Cuenta.ultimo_error, 22, Marcos.TEXTO_SUAVE))
 		var salir := _boton(_t.get("salir", ""), true)
 		salir.pressed.connect(func() -> void:
 			if _ocupado:
@@ -89,6 +92,8 @@ func _estado() -> String:
 			return estados.get("error_google", "")
 		CuentaScript.Estado.CONECTANDO:
 			return estados.get("conectando", "")
+		CuentaScript.Estado.ERROR_NUBE:
+			return estados.get("error_nube", "")
 	return ""
 
 
@@ -132,10 +137,15 @@ func _fila(perfil: Dictionary) -> Control:
 			if _ocupado:
 				return
 			_ocupado = true
+			_aviso_texto = ""
+			subir.text = _t.get("subiendo_perfil", "")
+			subir.disabled = true
 			var bien: bool = await Cuenta.subir_a_la_cuenta(id)
 			_ocupado = false
 			if not bien:
-				_avisar(_t.get("no_se_pudo", "")))
+				_avisar(_t.get("no_se_pudo", ""))
+			else:
+				_armar())
 		botones.add_child(subir)
 	if not es_activo:
 		var borrar := _boton(_t.get("seguro" if _por_borrar == id else "borrar", ""), true)
@@ -158,7 +168,6 @@ func _borrar(id: String) -> void:
 	var bien: bool = await Cuenta.borrar_perfil(id)
 	_ocupado = false
 	if not bien:
-		_armar()
 		_avisar(_t.get("no_se_pudo", ""))
 
 
@@ -178,6 +187,18 @@ func _armar_nuevo() -> void:
 		_columna.add_child(_texto(str(_t.get("maximo", "")).format({"n": CuentaScript.MAX_PERFILES}), 26, Marcos.TEXTO_SUAVE))
 		return
 	_columna.add_child(_texto(_t.get("nuevo_texto", ""), 26, Marcos.TEXTO_SUAVE))
+	if _en_la_web():
+		# En el iPhone el teclado tapaba el campo y el botón de crear quedaba fuera de la hoja:
+		# en la web el nombre se pide con la ventanita del propio navegador.
+		var nuevo := _boton(_t.get("crear_nuevo", ""), false)
+		nuevo.pressed.connect(func() -> void:
+			var pregunta := JSON.stringify(str(_t.get("pregunta_nombre", "")))
+			var nombre: Variant = JavaScriptBridge.eval("window.prompt(%s, '')" % pregunta, true)
+			if nombre == null:
+				return   # tocó Cancelar
+			_crear(str(nombre), nuevo))
+		_columna.add_child(nuevo)
+		return
 	var campo := LineEdit.new()
 	campo.placeholder_text = _t.get("pista_nombre", "")
 	campo.max_length = 20
@@ -185,23 +206,32 @@ func _armar_nuevo() -> void:
 	campo.add_theme_font_size_override("font_size", 32)
 	_columna.add_child(campo)
 	var crear := _boton(_t.get("crear", ""), false)
-	crear.disabled = true
-	campo.text_changed.connect(func(texto: String) -> void: crear.disabled = texto.strip_edges().is_empty())
-	var al_crear := func() -> void:
-		if _ocupado or campo.text.strip_edges().is_empty():
-			return
-		_ocupado = true
-		crear.disabled = true
-		var id: String = await Cuenta.crear_perfil(campo.text)
-		_ocupado = false
-		if id.is_empty():
-			_avisar(_t.get("no_se_pudo", ""))
-			return
-		Cuenta.elegir(id)
-		get_tree().reload_current_scene()
-	crear.pressed.connect(al_crear)
-	campo.text_submitted.connect(func(_texto: String) -> void: al_crear.call())
+	crear.pressed.connect(func() -> void: _crear(campo.text, crear))
+	campo.text_submitted.connect(func(texto: String) -> void: _crear(texto, crear))
 	_columna.add_child(crear)
+
+
+func _crear(nombre: String, boton: Button) -> void:
+	if _ocupado:
+		return
+	if nombre.strip_edges().is_empty():
+		_avisar(_t.get("falta_nombre", ""))
+		return
+	_ocupado = true
+	_aviso_texto = ""
+	boton.text = _t.get("creando", "")
+	boton.disabled = true
+	var id: String = await Cuenta.crear_perfil(nombre)
+	_ocupado = false
+	if id.is_empty():
+		_avisar(_t.get("no_se_pudo", ""))
+		return
+	Cuenta.elegir(id)
+	get_tree().reload_current_scene()
+
+
+func _en_la_web() -> bool:
+	return OS.has_feature("web") or Cuenta.como_en_la_web
 
 
 # --- Piezas -------------------------------------------------------------------
@@ -230,11 +260,12 @@ func _boton(texto: String, secundario: bool) -> Button:
 	return boton
 
 
+## Muestra arriba qué salió mal y sube la hoja para verlo.
 func _avisar(texto: String) -> void:
-	if _aviso == null or not is_instance_valid(_aviso):
-		return
-	_aviso.text = texto
-	_aviso.visible = true
+	_aviso_texto = texto   # el porqué (lo que dijo la nube) queda debajo de «Conectado como»
+	_armar()
+	await get_tree().process_frame
+	scroll_vertical = 0
 
 
 ## La «G» de Google en cuatro colores, dibujada (no hay imagen en el juego).
