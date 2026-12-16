@@ -1,0 +1,75 @@
+{
+  "id": "elaia-kalamas",
+  "nombre": "Batalla de Elaia–Kalamas",
+  "fecha": "2 al 8 de noviembre de 1940",
+  "fecha_inicio": "1940-11-02",
+  "fecha_fin": "1940-11-08",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 1,
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F171", "F172", "F174"],
+  "nota": "Mapa esquemático de la línea griega en el Epiro, unos 25 km al sur de la frontera con Albania (F171): el río Kalamas al oeste, los cerros de Elaia, Grabala y Kleftis, y detrás el cruce de Kalpaki, en el camino a Ioánina. Los cerros son «B» (dan defensa) y los barrizales del valle son «P» (frenan a los tanques, como pasó el 3 de noviembre). El jugador es la 8.ª División griega de Katsimitros y gana si Kalpaki no cae en siete días, uno por turno. Italia ataca con infantería de las divisiones Ferrara y Siena, tanques de la Centauro y artillería; los de la Siena llegan después. Las minas, la aviación italiana y el Grupo del Litoral, que cruzó el Kalamas cerca del mar, no están.",
+  "ancho": 16,
+  "alto": 10,
+  "filas": [
+    "..B.....BB...B..",
+    "....B.......B...",
+    "RR....PP.....B..",
+    ".R.PPPPPPP......",
+    ".RBB.BBB.BBB.BBB",
+    "..R.B.C......BB.",
+    "B.RR...C........",
+    "B..R.......B....",
+    "BB.R............",
+    "BB..R..C......BB"
+  ],
+  "lugares": [
+    {"nombre": "Hacia Albania", "casilla": [8, 0]},
+    {"nombre": "Río Kalamas", "casilla": [1, 4]},
+    {"nombre": "Elaia", "casilla": [6, 4]},
+    {"nombre": "Grabala", "casilla": [10, 4]},
+    {"nombre": "Cerro Kleftis", "casilla": [14, 4]},
+    {"nombre": "Kalpaki", "casilla": [7, 6]},
+    {"nombre": "Hacia Ioánina", "casilla": [7, 9]}
+  ],
+  "jugador": "gr",
+  "bandos": [
+    {"id": "gr", "nombre": "Grecia", "color": "#2c5aa0"},
+    {"id": "it", "nombre": "Italia", "color": "#3d7a4f"}
+  ],
+  "objetivo": {"tipo": "resistir", "casilla": [7, 6], "turnos": 7},
+  "unidades": [
+    {"tipo": "infanteria", "bando": "gr", "casilla": [2, 4]},
+    {"tipo": "infanteria", "bando": "gr", "casilla": [5, 4]},
+    {"tipo": "infanteria", "bando": "gr", "casilla": [7, 4]},
+    {"tipo": "infanteria", "bando": "gr", "casilla": [10, 4]},
+    {"tipo": "infanteria", "bando": "gr", "casilla": [13, 4]},
+    {"tipo": "artilleria", "bando": "gr", "casilla": [6, 5]},
+    {"tipo": "artilleria", "bando": "gr", "casilla": [9, 5]},
+    {"tipo": "artilleria", "bando": "gr", "casilla": [4, 5]},
+    {"tipo": "infanteria", "bando": "gr", "casilla": [8, 6]},
+    {"tipo": "infanteria", "bando": "gr", "casilla": [7, 8], "llega": 3},
+    {"tipo": "infanteria", "bando": "it", "casilla": [3, 1]},
+    {"tipo": "infanteria", "bando": "it", "casilla": [6, 1]},
+    {"tipo": "infanteria", "bando": "it", "casilla": [9, 1]},
+    {"tipo": "tanque", "bando": "it", "casilla": [7, 0]},
+    {"tipo": "tanque", "bando": "it", "casilla": [5, 0]},
+    {"tipo": "artilleria", "bando": "it", "casilla": [4, 0]},
+    {"tipo": "infanteria", "bando": "it", "casilla": [12, 2]},
+    {"tipo": "infanteria", "bando": "it", "casilla": [1, 0], "llega": 3},
+    {"tipo": "infanteria", "bando": "it", "casilla": [14, 0], "llega": 3}
+  ],
+  "textos": {
+    "inicio": "Resiste 7 días: que Italia no tome Kalpaki, el camino a Ioánina",
+    "diario_inicio": "2 de noviembre de 1940. El 28 de octubre, Italia le exigió a Grecia dejar pasar a sus tropas, y el primer ministro Metaxas respondió: «Entonces es la guerra». Desde Albania avanzan unos 42.000 italianos con 170 tanques ligeros. En el Epiro, el general Charalambos Katsimitros no sigue las instrucciones del Estado Mayor y planta su 8.ª División en los cerros de Elaia y en el río Kalamas, delante de Kalpaki.",
+    "victoria": "8 de noviembre de 1940. Italia suspende el ataque: la línea de Elaia–Kalamas aguantó. Los tanques de la Centauro se hundieron en el barro de los cerros, y al este, en los montes del Pindo, los griegos frenaron a la división alpina Julia. Al día siguiente, Italia destituyó a su comandante, Sebastiano Visconti Prasca. El 14 de noviembre Grecia pasó al ataque y entró en Albania: el 22 tomó Korçë.",
+    "derrota": "En la historia real, la línea de Elaia–Kalamas aguantó y la invasión italiana fracasó. Esta vez Kalpaki cayó. Vuelve a intentarlo."
+  },
+  "notas": [
+    {"turno": 2, "texto": "Los tanques ligeros L3/35 y los M13/40 de la Centauro no pueden con los cerros ni con el barro. La línea griega aguanta."},
+    {"turno": 3, "texto": "Italia manda más tropas a la línea. Al este, en los montes del Pindo, el coronel Konstantinos Davakis cayó gravemente herido el 2 de noviembre, pero sus hombres siguen frenando a la división alpina Julia."},
+    {"turno": 4, "texto": "La resistencia en Elaia da tiempo para que lleguen refuerzos griegos. Por el lado del mar, un grupo italiano logra cruzar el río Kalamas."},
+    {"turno": 6, "texto": "Por esos días, en el Pindo, las mujeres de las aldeas cargan armas, comida y ropa hasta el frente, donde los camiones no llegan."}
+  ]
+}

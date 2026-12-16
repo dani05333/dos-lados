@@ -1,0 +1,73 @@
+{
+  "id": "mers-el-kebir",
+  "nombre": "Ataque a Mers-el-Kébir",
+  "fecha": "3 de julio de 1940",
+  "fecha_inicio": "1940-07-03",
+  "fecha_fin": "1940-07-03",
+  "dias_por_turno": 1,
+  "turnos_por_dia": 4,
+  "partes_del_dia": ["a las 17:55", "a las 18:10", "a las 18:45", "al anochecer"],
+  "historica": true,
+  "verificado": true,
+  "fuentes": ["F166", "F167", "F168"],
+  "nota": "Mapa esquemático del puerto de Mers-el-Kébir, en Argelia, entonces francesa, unos 7 km al oeste de Orán (F166, F169): el muelle donde la flota estaba amarrada con la popa hacia el mar, el fuerte y el pueblo, la costa del cabo hacia el oeste y la bahía de Orán al sureste. El agua es «L»: solo la cruzan los barcos. El jugador es la flota francesa, que ya no estaba en guerra tras el armisticio, y gana si un buque sale al mar abierto rumbo a Toulon, como hizo el Strasbourg. Los fuertes de la costa son artillería fija. Seis barcos franceses: los acorazados Bretagne, Provence, Dunkerque y Strasbourg y dos destructores. Seis británicos: el Hood, el Valiant, el Resolution, los cruceros Arethusa y Enterprise y uno de sus once destructores. Los demás destructores británicos, el portaaviones Ark Royal, las minas de la salida, los cazas franceses y los submarinos no están. Cuatro turnos en una tarde: el cañoneo duró unos minutos y la persecución hasta la noche.",
+  "ancho": 13,
+  "alto": 11,
+  "filas": [
+    "LLLLLLLLLLLLL",
+    "LLLLLLLLLLLLL",
+    "LLLLLLLLLLLLL",
+    "BCLLLLLLLLLLL",
+    "BBC...LLLLLLL",
+    "BB.LLLLLLLLLL",
+    "BBCLLLLLLLLLL",
+    "BBB.LLLLLLLLL",
+    "BBBB..LLLLLLL",
+    "BBBBB....LLLL",
+    "BBBBBB....C.."
+  ],
+  "lugares": [
+    {"nombre": "Mar abierto", "casilla": [12, 0]},
+    {"nombre": "Fuerte de Santon", "casilla": [1, 3]},
+    {"nombre": "Fuerte de Mers-el-Kébir", "casilla": [2, 4]},
+    {"nombre": "Muelle", "casilla": [4, 4]},
+    {"nombre": "Mers-el-Kébir", "casilla": [2, 6]},
+    {"nombre": "Bahía de Orán", "casilla": [9, 7]},
+    {"nombre": "Orán", "casilla": [10, 10]}
+  ],
+  "jugador": "fr",
+  "bandos": [
+    {"id": "fr", "nombre": "Francia", "color": "#2f4f9a"},
+    {"id": "gb", "nombre": "Reino Unido", "color": "#a8323e"}
+  ],
+  "objetivo": {"casilla": [12, 0], "turnos": 4},
+  "unidades": [
+    {"tipo": "barco", "bando": "fr", "casilla": [3, 5]},
+    {"tipo": "barco", "bando": "fr", "casilla": [4, 5]},
+    {"tipo": "barco", "bando": "fr", "casilla": [5, 5]},
+    {"tipo": "barco", "bando": "fr", "casilla": [6, 5]},
+    {"tipo": "barco", "bando": "fr", "casilla": [4, 6]},
+    {"tipo": "barco", "bando": "fr", "casilla": [6, 6]},
+    {"tipo": "artilleria", "bando": "fr", "casilla": [1, 3], "fija": true},
+    {"tipo": "artilleria", "bando": "fr", "casilla": [2, 4], "fija": true},
+    {"tipo": "barco", "bando": "gb", "casilla": [2, 0]},
+    {"tipo": "barco", "bando": "gb", "casilla": [4, 0]},
+    {"tipo": "barco", "bando": "gb", "casilla": [6, 0]},
+    {"tipo": "barco", "bando": "gb", "casilla": [9, 1]},
+    {"tipo": "barco", "bando": "gb", "casilla": [10, 3]},
+    {"tipo": "barco", "bando": "gb", "casilla": [11, 2]}
+  ],
+  "textos": {
+    "inicio": "Saca un buque al Mar abierto antes del anochecer, rumbo a Toulon",
+    "diario_inicio": "3 de julio de 1940. Francia firmó el armisticio y su flota del Atlántico está amarrada en Mers-el-Kébir, en Argelia. Delante del puerto espera la Fuerza H británica del vicealmirante James Somerville. Gran Bretaña teme que Alemania se quede con los barcos y le da al almirante Marcel-Bruno Gensoul tres opciones: unirse a ella, llevar los barcos a un puerto británico o a las Antillas, o hundirlos en seis horas. Gensoul responde que a la fuerza responderá con la fuerza.",
+    "victoria": "3 de julio de 1940. El acorazado Strasbourg salió del puerto con tres destructores y una cañonera, esquivó las minas y llegó a Toulon al día siguiente. Pero en el puerto el Bretagne explotó y se hundió en minutos, el Dunkerque quedó varado y el Provence muy dañado. Murieron 1.297 marinos franceses. El 8 de julio, el gobierno de Vichy rompió relaciones con Gran Bretaña. Churchill la llamó la decisión más odiosa y dolorosa en la que le había tocado participar.",
+    "derrota": "En la historia real, el Strasbourg escapó del puerto y llegó a Toulon. Esta vez la flota británica no dejó salir a ningún buque. Vuelve a intentarlo.",
+    "juegas_con": "Juegas con {bando}, la flota que trató de salir del puerto",
+    "objetivo_tarjeta": "Objetivo: sacar un buque al {lugar} en {turnos} turnos"
+  },
+  "notas": [
+    {"turno": 2, "texto": "La tercera salva británica le da al Bretagne y le hace explotar un polvorín. Los buques franceses estaban amarrados con la popa hacia el mar: sus cañones principales no podían apuntar enseguida."},
+    {"turno": 3, "texto": "Tras unas treinta salvas, los franceses dejan de disparar. El Strasbourg ya va saliendo del puerto, y Somerville ordena perseguirlo."},
+    {"turno": 4, "texto": "Los aviones Swordfish del portaaviones Ark Royal atacan a los buques que huyen; los antiaéreos franceses derriban a dos. A las 20:20, Somerville deja de perseguir al Strasbourg."}
+  ]
+}

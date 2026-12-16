@@ -6,7 +6,8 @@ extends Control
 ## Al costado: Laboratorio (mejorar el ejército de cada país), Fuentes y Pruebas (prototipos y versiones viejas).
 ## Se juega con el bando que ganó la batalla en la realidad, o, en las de «resistir», con el
 ## que la perdió pero aguantó más de lo que nadie esperaba (Westerplatte, Varsovia...). Alguna,
-## como Arras, se juega con el bando que contraatacó, y lo dice en su «textos.juegas_con».
+## como Arras, se juega con el bando que contraatacó, y lo dice en su «textos.juegas_con». Si el
+## objetivo no es «tomar» un lugar, la batalla lo dice en su «textos.objetivo_tarjeta».
 
 const Tema = preload("res://scripts/tema.gd")
 const Iconos = preload("res://scripts/iconos.gd")
@@ -536,6 +537,8 @@ func _texto_objetivo(datos: Dictionary) -> String:
 		if lugar.get("casilla", []) == casilla:
 			var clave := "objetivo_resistir" if objetivo.get("tipo", "") == "resistir" else "objetivo"
 			var plantilla: String = _textos.get(clave, "")
+			# Una batalla puede decirlo a su manera (Mers-el-Kébir: salir del puerto, no tomar un lugar).
+			plantilla = str(datos.get("textos", {}).get("objetivo_tarjeta", plantilla))
 			return plantilla.format({"lugar": lugar.get("nombre", ""), "turnos": int(objetivo.get("turnos", 0))})
 	return ""
 

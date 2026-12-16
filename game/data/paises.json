@@ -41,6 +41,13 @@
       "lema": "Defender cada puente y cada paso",
       "indicadores": ["Ejército"],
       "colores": {"fondo": "#1a2850", "fondo2": "#283b72", "acento": "#3b6fd4", "sobre_acento": "#ffffff", "suave": "#e1e7f4"}
+    },
+    {
+      "id": "gr",
+      "nombre": "Grecia",
+      "lema": "Frenar una invasión en los cerros",
+      "indicadores": ["Ejército"],
+      "colores": {"fondo": "#14315e", "fondo2": "#22477f", "acento": "#ffffff", "sobre_acento": "#14315e", "suave": "#dbe5f3"}
     }
 
   ]

@@ -1,5 +1,5 @@
-"""Hace assets/interfaz/bandera_fr.png (Francia) y bandera_it.png (Reino de Italia, con el escudo
-de Saboya) a partir del banderín polaco (bandera_pl.png): mismo marco de bronce y textura de tela.
+"""Hace assets/interfaz/bandera_fr.png (Francia), bandera_it.png (Reino de Italia, con el escudo
+de Saboya) y bandera_gr.png (Grecia, la cruz blanca sobre azul) a partir del banderín polaco (bandera_pl.png): mismo marco de bronce y textura de tela.
 Uso: python3 tools/interfaz/bandera_tricolor.py"""
 from pathlib import Path
 import numpy as np
@@ -62,3 +62,10 @@ italia[dentro_rojo] = np.array([205, 33, 42], float)
 cruz = dentro_rojo & ((np.abs(cu) < 0.03 * ancho) | (np.abs(cv + medio_alto * 0.1) < 0.06 * alto))
 italia[cruz] = BLANCO
 guardar(italia, "bandera_it.png")
+
+# Grecia: cruz blanca sobre azul, la versión de tierra de la bandera griega (la de franjas se usaba en el mar).
+grecia = np.empty(rgb.shape, float)
+grecia[...] = np.array([13, 94, 175], float)
+cruz_gr = (np.abs(u - 0.5) * ancho < 0.1 * alto) | (np.abs(v - 0.5) < 0.1)
+grecia[cruz_gr] = BLANCO
+guardar(grecia, "bandera_gr.png")
