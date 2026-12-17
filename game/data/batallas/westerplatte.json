@@ -7,7 +7,7 @@
   "dias_por_turno": 1,
   "historica": true,
   "verificado": true,
-  "fuentes": ["F088", "F089"],
+  "fuentes": ["F088", "F089", "F384"],
   "nota": "Mapa esquemático, no un plano exacto: la península de Westerplatte, entre el canal del puerto de Dánzig (oeste) y la bahía (este). Cada hexágono mide unos 150 m. El agua no se puede pisar. Las posiciones polacas (cuarteles, puesto de guardia n.º 5, puestos Prom y Fuerte) van donde las ubican F088 y F089, a ojo. El acorazado Schleswig-Holstein es una artillería fija en el canal. Un turno = un día, desde el 1 de septiembre. La guarnición polaca era de unos 182 soldados, 5 oficiales y un médico (F088; otras estimaciones llegan a 225).",
   "ancho": 13,
   "alto": 13,
@@ -59,6 +59,7 @@
     "inicio": "Resiste en los cuarteles de Westerplatte 7 turnos: que no los tomen",
     "diario_inicio": "1 de septiembre de 1939, 4:45. En el puerto de Dánzig, el acorazado alemán Schleswig-Holstein abre fuego contra Westerplatte, un depósito militar polaco en una península. Lo defienden unos 180 hombres del mayor Henryk Sucharski. Creen que la ayuda llegará pronto. Enseguida atacan los soldados de asalto bajados del barco.",
     "victoria": "Aguantaste siete días, como ellos. El 7 de septiembre, sin agua, sin medicinas para los heridos y después de una semana de bombardeos, Sucharski decidió capitular y colgaron una bandera blanca en una ventana de los cuarteles. El general alemán Eberhardt le dejó conservar su sable, en reconocimiento a la defensa. Murieron 15 defensores. Westerplatte se volvió el símbolo de la resistencia polaca.",
+    "despues": "A un oficial alemán le aseguraron que Westerplatte caería en 10 minutos; el general Eberhardt calculaba unas horas. Los mismos polacos esperaban aguantar unas 12, hasta que llegara ayuda. Mientras resistía, el acorazado Schleswig-Holstein no pudo apoyar los ataques a Gdynia y Hel. La radio polaca repetía: «Westerplatte broni się jeszcze», Westerplatte sigue peleando.",
     "derrota": "En la historia real, unos 180 hombres resistieron siete días, esperando una ayuda que nunca llegó. Esta vez los alemanes tomaron los cuarteles antes. Vuelve a intentarlo."
   },
   "notas": [

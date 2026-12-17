@@ -1051,10 +1051,12 @@ func _terminar(victoria: bool) -> void:
 	# Si ganas, lo principal es seguir la campaña (en el mapa se abre la batalla siguiente).
 	# Si pierdes, la única forma de seguir es reintentar.
 	var botones: Array[Button] = []
+	# La tarjeta se crea más abajo; el botón «Seguir» la necesita para cambiarla por la de después.
+	var tarjeta_ref: Array = []
 	if victoria:
 		var seguir := Button.new()
 		seguir.text = palabras.get("volver" if Juego.de_prueba else "seguir", "")
-		seguir.pressed.connect(func() -> void: get_tree().change_scene_to_file(INICIO))
+		seguir.pressed.connect(_seguir_despues_de_ganar.bind(tarjeta_ref))
 		botones.append(seguir)
 	var reintentar := Button.new()
 	reintentar.text = palabras.get("jugar_de_nuevo" if victoria else "reintentar", "")
@@ -1074,6 +1076,7 @@ func _terminar(victoria: bool) -> void:
 
 	# Sin fecha arriba: el texto final ya empieza con la fecha real («19 de septiembre…»).
 	var tarjeta := TarjetaFinal.new()
+	tarjeta_ref.append(tarjeta)
 	_hud.add_child(tarjeta)
 	tarjeta.armar(victoria, palabras.get("victoria" if victoria else "derrota", ""),
 		palabras.get("parte_victoria" if victoria else "parte_derrota", ""),
@@ -1081,6 +1084,25 @@ func _terminar(victoria: bool) -> void:
 	# La hoja del diario queda encima de la tarjeta; su botoncito se esconde (está en la tarjeta).
 	_hud.move_child(_panel_diario, -1)
 	_panel_diario.esconder_boton()
+
+
+## Al seguir después de ganar: si la batalla cuenta «Lo que vino después» (textos → despues),
+## esa tarjeta reemplaza a la de victoria; su botón lleva al mapa. Si no, va directo al mapa.
+func _seguir_despues_de_ganar(tarjeta_ref: Array) -> void:
+	var texto: String = str(_textos.get("despues", ""))
+	if texto.is_empty() or Juego.de_prueba:
+		get_tree().change_scene_to_file(INICIO)
+		return
+	for t: Node in tarjeta_ref:
+		t.queue_free()
+	_panel_diario.cerrar_hoja()
+	var palabras: Dictionary = _textos_generales.get("final", {})
+	var seguir := Button.new()
+	seguir.text = palabras.get("seguir", "")
+	seguir.pressed.connect(func() -> void: get_tree().change_scene_to_file(INICIO))
+	var despues := TarjetaFinal.new()
+	_hud.add_child(despues)
+	despues.armar_despues(palabras.get("despues", ""), str(_datos.get("nombre", "")), texto, seguir)
 
 
 # --- Recompensas ----------------------------------------------------------------

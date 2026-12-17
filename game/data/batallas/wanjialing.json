@@ -8,7 +8,7 @@
   "turnos_por_dia": 1,
   "historica": true,
   "verificado": true,
-  "fuentes": ["F328", "F337"],
+  "fuentes": ["F328", "F337", "F380"],
   "nota": "Mapa esquemático de Wanjialing, al norte de De'an y al sur de Jiujiang, junto al ferrocarril de Jiujiang a Nanchang (F328). Los cerros van como bosque porque el juego no tiene cerros. Es el final de una batalla que empezó en agosto, cuando la 106.ª División japonesa quedó rodeada en la zona. El jugador es China: las tropas de Xue Yue, con Wu Qiwei al frente. Gana si toma Wanjialing antes del 10 de octubre, cuando terminaron los combates.",
   "ancho": 14,
   "alto": 12,
@@ -61,6 +61,7 @@
     "objetivo_tarjeta": "Objetivo: tomar {lugar} en {turnos} días",
     "diario_inicio": "7 de octubre de 1938, al sur de Jiujiang. Japón avanza hacia Wuhan por la orilla sur del Yangtsé. Desde agosto, su 106.ª División, del teniente general Junrokurō Matsuura, quedó rodeada en los cerros de Wanjialing. Las tropas de Xue Yue la cercaron otra vez el 24 de septiembre, y los aviones japoneses lanzaron bombas incendiarias para abrirle una salida. Hoy los chinos atacan desde todos lados a la vez.",
     "victoria": "10 de octubre de 1938, el día nacional de China. Los combates terminan y los restos de la 106.ª División escapan a toda prisa. Según los chinos, las divisiones 101.ª y 106.ª perdieron más de 30.000 hombres. Wanjialing frena el avance japonés hacia Wuhan por la orilla sur del Yangtsé y da tiempo para llevar civiles e industrias hacia Chongqing. Las tropas chinas dejan el campo el 13 de octubre.",
+    "despues": "Wuhan, la capital de la guerra, cayó igual a fines de octubre. Pero el tiempo ganado sirvió para llevar soldados, máquinas y fábricas hacia Chongqing, tierra adentro. Con Wuhan terminó la etapa de las grandes batallas: la guerra en China quedó estancada y se volvió una lucha de combates más locales.",
     "derrota": "En la historia real, los chinos destrozaron a la 106.ª División en Wanjialing. Esta vez se les escapó. Vuelve a intentarlo."
   },
   "notas": [

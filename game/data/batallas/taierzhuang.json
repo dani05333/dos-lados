@@ -7,7 +7,7 @@
   "dias_por_turno": 2,
   "historica": true,
   "verificado": true,
-  "fuentes": ["F206", "F207", "F213"],
+  "fuentes": ["F206", "F207", "F213", "F378", "F379"],
   "nota": "Mapa esquemático: Taierzhuang, pueblo amurallado en la orilla norte y este del Gran Canal (F206), al final del ramal de ferrocarril que viene de Lincheng. Los chinos conservaron la Puerta Sur, por donde les llegaban víveres desde el otro lado del canal. El 20.º Cuerpo de Tang Enbo llega por el noreste, a la espalda de los japoneses. Los cañones de 37 mm chinos van como artillería. Un turno = dos días, desde el 22 de marzo. Posiciones de juego.",
   "ancho": 16,
   "alto": 12,
@@ -64,6 +64,7 @@
     "inicio": "Recupera el centro de Taierzhuang en 8 turnos",
     "diario_inicio": "22 de marzo de 1938. Japón avanza hacia Xuzhou, un cruce de ferrocarriles. En el camino está Taierzhuang, un pueblo amurallado junto al Gran Canal. Ese día llega la 31.ª División de Chi Fengcheng, y el general Li Zongren ordena una «defensa ofensiva»: aguantar en el pueblo mientras otras tropas rodean a los japoneses.",
     "victoria": "7 de abril de 1938. Rodeadas desde el norte y el sur, las tropas japonesas se retiraron. Fue la primera gran victoria china de la guerra y rompió la idea de que Japón no podía perder. Las bajas son muy discutidas: los cálculos van de menos de 2.500 a más de 20.000 japoneses, y unos 20.000 chinos.",
+    "despues": "Japón respondió juntando unos 400.000 soldados para rodear a los chinos cerca de Xuzhou. Entró en la ciudad el 19 de mayo, casi vacía: entre 200.000 y 300.000 soldados chinos se habían escapado de noche. Para frenar el avance, entre el 5 y el 7 de junio los nacionalistas rompieron los diques del río Amarillo en Huayuankou. La inundación y el hambre que vino después mataron a unas 400.000 a 500.000 personas.",
     "derrota": "En la historia real, los chinos aguantaron casa por casa y conservaron la Puerta Sur hasta que el cerco obligó a los japoneses a retirarse. Esta vez no lo lograste. Vuelve a intentarlo."
   },
   "notas": [

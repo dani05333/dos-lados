@@ -8,7 +8,7 @@
   "turnos_por_dia": 2,
   "historica": true,
   "verificado": true,
-  "fuentes": ["F092", "F093", "F094"],
+  "fuentes": ["F092", "F093", "F094", "F385"],
   "nota": "Mapa esquemático de la parte oeste de Varsovia: los barrios de Wola y Ochota, el centro (Śródmieście), el Vístula y, al otro lado, Praga. Cada hexágono mide unos 700 m. Es solo el primer ataque de tanques, el 8 y el 9 de septiembre: el sitio de la ciudad siguió después. Dos turnos por día, desde el 8 de septiembre. La posición de las unidades es de juego, no un orden de batalla exacto.",
   "ancho": 14,
   "alto": 13,
@@ -65,6 +65,7 @@
     "inicio": "Defiende el centro de Varsovia 4 turnos: que los tanques no lleguen a Śródmieście",
     "diario_inicio": "8 de septiembre de 1939. La 4.ª División Panzer del general Georg-Hans Reinhardt llega desde el suroeste, por Okęcie. El general Walerian Czuma manda la defensa de la ciudad. En las calles se levantan barricadas. El alcalde, Stefan Starzyński, habla por radio para darles ánimo.",
     "victoria": "Aguantaste, como Varsovia. El 9 de septiembre, los tanques de Reinhardt atacaron por las calles Grójecka y Wolska y chocaron con las barricadas. Su 35.º Regimiento Panzer empezó con unos 120 vehículos y le quedaron 57 en condiciones de pelear. Reinhardt retiró sus tanques. La ciudad no cayó con un golpe rápido.",
+    "despues": "Como Varsovia no cayó de un golpe, Alemania tuvo que sitiarla. El alcalde Stefan Starzyński habló por radio todos los días: pidió a los vecinos levantar barricadas y barreras contra los tanques, y organizó una guardia civil, el reparto de agua y comida, y los bomberos.",
     "derrota": "En la historia real, las barricadas de Ochota y Wola frenaron a los tanques alemanes. Esta vez llegaron al centro. Vuelve a intentarlo."
   },
   "notas": [

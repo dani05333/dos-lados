@@ -210,7 +210,7 @@ func _validar_textos_batalla() -> void:
 	for clave in ["titulo", "valores", "movimiento", "alcance_1", "alcance_n"]:
 		if not datos.get("ficha", {}).has(clave):
 			errores.append("textos_batalla.json: falta «ficha.%s»" % clave)
-	for clave in ["victoria", "derrota", "reintentar", "jugar_de_nuevo", "seguir", "volver"]:
+	for clave in ["victoria", "derrota", "reintentar", "jugar_de_nuevo", "seguir", "volver", "despues"]:
 		if not datos.get("final", {}).has(clave):
 			errores.append("textos_batalla.json: falta «final.%s»" % clave)
 
@@ -323,6 +323,13 @@ func _validar_lugares_y_notas() -> void:
 			errores.append("%s: una batalla histórica necesita «fecha_fin» (hasta ahí avanza el mapa)" % ruta)
 		_validar_apoyo_aereo(ruta, batalla, turnos)
 		_validar_vista(ruta, batalla)
+		# «Lo que vino después» (opcional): texto no vacío y solo en batallas históricas verificadas.
+		var textos_batalla: Dictionary = batalla.get("textos", {})
+		if textos_batalla.has("despues"):
+			if str(textos_batalla["despues"]).strip_edges().is_empty():
+				errores.append("%s: «textos.despues» está vacío" % ruta)
+			if not batalla.get("historica", false) or not batalla.get("verificado", false):
+				errores.append("%s: «textos.despues» solo va en batallas históricas verificadas" % ruta)
 
 
 ## El apoyo aéreo (si la batalla lo trae): usos, turnos dentro de la batalla, nombre, texto

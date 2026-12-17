@@ -9,7 +9,7 @@
   "partes_del_dia": ["de día", "de noche"],
   "historica": true,
   "verificado": true,
-  "fuentes": ["F202", "F203", "F204"],
+  "fuentes": ["F202", "F203", "F204", "F376", "F377"],
   "nota": "Mapa esquemático del barrio de Zhabei, en Shanghái: el almacén de los Cuatro Bancos (Sihang) en la orilla norte del arroyo Suzhou (la franja de agua de abajo), con el edificio del Banco de Comunicaciones al lado oeste (F202). Del otro lado del arroyo está la Concesión Internacional, neutral, fuera del mapa. Las ruinas del barrio van como ciudad o llano. Un turno = medio día, desde el 27 de octubre. Las piezas chinas son el batallón dentro y alrededor del almacén; la posición es de juego.",
   "ancho": 12,
   "alto": 11,
@@ -53,6 +53,7 @@
     "inicio": "Resiste en el almacén Sihang 7 turnos: que no lo tomen",
     "diario_inicio": "27 de octubre de 1937. La batalla de Shanghái está perdida y el ejército chino se retira de Zhabei. Para cubrir la retirada, el teniente coronel Xie Jinyuan se queda en el almacén Sihang, un edificio de hormigón junto al arroyo Suzhou, con poco más de 400 hombres. Les dicen a todos que son 800. Del otro lado del arroyo, en la Concesión Internacional, la gente mira.",
     "victoria": "Aguantaste, como ellos. La noche del 30 de octubre, con orden de Chiang Kai-shek, los defensores cruzaron en grupos chicos el puente Nuevo de Lese bajo el fuego japonés; los últimos pasaron a las 2 de la mañana. Escaparon unos 377. Las cifras de muertos chinos van de 10 a 35 según quién las dio. Los británicos los dejaron internados en su concesión, y China los recordó como «los 800 héroes».",
+    "despues": "Sihang se peleó a la vista del mundo. Chiang quería mostrar que China seguía en Shanghái mientras las potencias se reunían en Bruselas, del 3 al 24 de noviembre, pero esa conferencia no hizo nada para frenar a Japón. El 8 de noviembre China ordenó retirarse de todo el frente de Shanghái, y desde el 11 los japoneses marcharon hacia Nankín.",
     "derrota": "En la historia real, el batallón de Xie Jinyuan resistió cuatro días y se retiró de noche cruzando el arroyo. Esta vez los japoneses tomaron el almacén antes. Vuelve a intentarlo."
   },
   "notas": [
