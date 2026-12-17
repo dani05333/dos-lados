@@ -1,1 +1,1 @@
-Capturas de antes y después para el PR del arte de Gemini. No se mezcla con main.
+Capturas de antes y después para los PR del juego. No se mezcla con main.
