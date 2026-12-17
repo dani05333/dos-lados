@@ -2,12 +2,13 @@ extends SceneTree
 ## La tarjeta de abajo del inicio, con cada batalla de la campaña: el botón JUGAR tiene que quedar
 ## entero dentro de la pantalla y la tarjeta no puede tapar los botones redondos del costado.
 ## (En el iPhone, con «Batalla del puente Marco Polo», la tarjeta crecía y JUGAR quedaba bajo la barra de Safari.)
+## Revisa también que la tarjeta no se salga por la derecha con una fecha larga (Sihang).
 ## Lo revisa en el alto de diseño y en pantallas más altas. Saca fotos de los nombres más largos.
 ## Usa un guardado de prueba (no toca tu partida). Necesita ventana (no --headless). Correr con:
 ## godot --path game --script res://tests/captura_tarjeta_inicio.gd -- <carpeta>
 
 const TAMANOS: Array[Vector2i] = [Vector2i(720, 1280), Vector2i(720, 1456), Vector2i(820, 1280)]
-const FOTOS: Array[String] = ["marco-polo", "matapan", "creta"]
+const FOTOS: Array[String] = ["marco-polo", "sihang", "matapan", "creta"]
 
 var _carpeta: String = ""
 var _fallos: int = 0
@@ -38,6 +39,7 @@ func _revisar() -> void:
 		var tarjeta: Control = inicio.get("_tarjeta")
 		var boton: Control = inicio.get("_boton_jugar")
 		var alto_pantalla: float = inicio.get_viewport_rect().size.y
+		var ancho_pantalla: float = inicio.get_viewport_rect().size.x
 		var malas: Array[String] = []
 		for id: String in ids:
 			inicio.call("_elegir_batalla", id)
@@ -48,8 +50,11 @@ func _revisar() -> void:
 			for icono: Control in inicio.get("_iconos"):
 				if icono.visible and icono.get_global_rect().end.y > tarjeta.get_global_rect().position.y + 1.0:
 					tapa = true
+			var derecha := tarjeta.get_global_rect().end.x
 			if abajo > alto_pantalla - 4.0 or tarjeta.get_global_rect().end.y > alto_pantalla or tapa:
 				malas.append("%s (JUGAR termina en %d de %d)" % [id, abajo, alto_pantalla])
+			elif derecha > ancho_pantalla:
+				malas.append("%s (la tarjeta termina en x=%d de %d)" % [id, derecha, ancho_pantalla])
 			if tamano == TAMANOS[0] and id in FOTOS:
 				await _segundos(0.4)
 				_foto("%s_%dx%d" % [id, tamano.x, tamano.y])
@@ -57,7 +62,7 @@ func _revisar() -> void:
 			inicio.call("_elegir_batalla", "marco-polo")
 			await _segundos(0.4)
 			_foto("marco-polo_%dx%d" % [tamano.x, tamano.y])
-		_ver(malas.is_empty(), "%dx%d: JUGAR entero y sin tapar los botones en las %d batallas %s" % [tamano.x, tamano.y, ids.size(), "" if malas.is_empty() else str(malas)])
+		_ver(malas.is_empty(), "%dx%d: tarjeta dentro de la pantalla, JUGAR entero y sin tapar los botones en las %d batallas %s" % [tamano.x, tamano.y, ids.size(), "" if malas.is_empty() else str(malas)])
 	juego.call("borrar_guardado")
 	print("Tarjeta del inicio: %s" % ("todo bien" if _fallos == 0 else "%d fallaron" % _fallos))
 	quit(0 if _fallos == 0 else 1)

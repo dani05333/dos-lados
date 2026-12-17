@@ -237,11 +237,14 @@ func _cifra(c: Dictionary) -> Control:
 	caja.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	caja.custom_minimum_size = Vector2(180, 0)
 	var estilo := Marcos.caja("boton_cuadrado")
-	estilo.content_margin_top = 6
-	estilo.content_margin_bottom = 8
+	# Lo de adentro no pisa el marco de abajo (antes «destruidos» quedaba encima del borde).
+	estilo.content_margin_top = 10
+	estilo.content_margin_bottom = 20
 	caja.add_theme_stylebox_override("panel", estilo)
 	var dentro := VBoxContainer.new()
 	dentro.add_theme_constant_override("separation", 0)
+	# Si la caja de al lado es más alta (nombre en dos líneas), esta queda centrada.
+	dentro.alignment = BoxContainer.ALIGNMENT_CENTER
 	caja.add_child(dentro)
 	var arriba := HBoxContainer.new()
 	arriba.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -253,8 +256,8 @@ func _cifra(c: Dictionary) -> Control:
 		t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		arriba.add_child(t)
 	arriba.add_child(_etiqueta(str(c.get("valor", "")), Tema.FUENTE_TITULO, 800, 50, Color.WHITE))
-	var nombre := _etiqueta(str(c.get("nombre", "")), Tema.FUENTE_TEXTO, 600, 21, Marcos.TEXTO_SUAVE)
-	nombre.add_theme_constant_override("line_spacing", -6)
+	var nombre := _etiqueta(str(c.get("nombre", "")), Tema.FUENTE_TEXTO, 600, 20, Marcos.TEXTO_SUAVE)
+	nombre.add_theme_constant_override("line_spacing", -8)
 	nombre.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	nombre.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	dentro.add_child(nombre)

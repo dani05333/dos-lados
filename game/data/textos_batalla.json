@@ -81,6 +81,9 @@
   "hud": {
     "contador": "Turno {n} de {total}",
     "contador_sin_limite": "Turno {n}",
-    "terminar_turno": "Terminar turno"
+    "terminar_turno": "Terminar turno",
+    "juegas_con": "Tú",
+    "contra": "Contra",
+    "y": "y"
   }
 }

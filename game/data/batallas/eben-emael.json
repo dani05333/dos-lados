@@ -15,7 +15,7 @@
   "alto": 12,
   "vista": {"objetos": [{"casilla": [8, 2], "objeto": "bunker"}, {"casilla": [4, 9], "objeto": "bunker"}, {"casilla": [6, 3], "objeto": "casamata"}, {"casilla": [5, 5], "objeto": "casamata"}, {"casilla": [7, 7], "objeto": "casamata"}]},
   "filas": [
-    "..B...B.C.R..",
+    ".RB...B.C.R..",
     ".R.B......R..",
     ".R........R.B",
     "BR........R..",
