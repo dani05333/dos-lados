@@ -7,7 +7,7 @@
   "dias_por_turno": 1,
   "historica": true,
   "verificado": true,
-  "fuentes": ["F001", "F002", "F003", "F004", "F005"],
+  "fuentes": ["F001", "F002", "F003", "F004", "F005", "F386"],
   "nota": "Mapa aproximado: ciudades ubicadas por sus coordenadas (Wikidata) y ríos trazados a mano entre ellas. Cada hexágono mide unos 7 km. Un turno = un día, desde el 9 de septiembre. La posición de las unidades es de juego, no un orden de batalla exacto.",
   "ancho": 16,
   "alto": 13,
@@ -73,6 +73,7 @@
     "inicio": "Toma Sochaczew en 8 turnos y cierra la salida hacia Varsovia",
     "diario_inicio": "Alemania invadió Polonia el 1 de septiembre de 1939. Ahora, el 9, dos ejércitos polacos atacan por sorpresa el flanco del 8.º Ejército, junto al río Bzura. Hay que contenerlos y cercarlos.",
     "victoria": "19 de septiembre. Los polacos cercados se rinden: entre 100.000 y 170.000 soldados quedan prisioneros, y mueren unos 8.000 alemanes. Grupos polacos escapan de noche por el bosque de Kampinos hacia Varsovia. Tres días después, en Boryszew, cerca de Sochaczew, soldados alemanes fusilan a 50 prisioneros polacos de Bydgoszcz.",
+    "despues": "El Bzura fue la batalla más grande de la invasión de Polonia, y su único gran contraataque. Alemania tuvo que sacar tropas de su avance sobre Varsovia, y el ataque a la capital se frenó varios días. Los que escaparon del cerco llegaron a Varsovia y Modlin el 19 y el 20 de septiembre, para seguir peleando.",
     "derrota": "En la historia real, los alemanes aguantaron el golpe en el flanco y el cerco se cerró. Esta vez no llegaste a tiempo. Vuelve a intentarlo."
   },
   "notas": [

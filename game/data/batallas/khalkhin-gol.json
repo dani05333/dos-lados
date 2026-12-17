@@ -7,7 +7,7 @@
   "dias_por_turno": 2,
   "historica": true,
   "verificado": true,
-  "fuentes": ["F208", "F209"],
+  "fuentes": ["F208", "F209", "F381"],
   "nota": "Mapa esquemático: el río Khalkhin Gol corre de norte a sur, y el Holsten llega desde el este; Nomonhan queda al este (F208). Es estepa abierta: las manchas verdes son matorral y lomas bajas. La caballería representa a las dos divisiones de caballería mongolas. Un turno = dos días, desde el 20 de agosto. Posiciones de juego.",
   "ancho": 16,
   "alto": 11,
@@ -65,6 +65,7 @@
     "inicio": "Rodea a los japoneses y toma Nomonhan en 6 turnos",
     "diario_inicio": "20 de agosto de 1939. Desde mayo, Japón y la Unión Soviética pelean por la frontera entre Mongolia y Manchukuo, a orillas del río Khalkhin Gol. Georgi Zhukov, que llegó en junio, preparó en secreto un golpe con unos 50.000 soviéticos y mongoles y casi 500 tanques. Al frente tiene a la 23.ª División japonesa del general Komatsubara.",
     "victoria": "31 de agosto de 1939. Las dos alas de tanques se unieron en Nomonhan el 25 de agosto y la 23.ª División quedó rodeada. Al terminar el mes ya no quedaban japoneses del lado mongol de la frontera. Según los datos médicos japoneses, murieron 7.696 de sus soldados.",
+    "despues": "Mientras se peleaba en Mongolia, el 23 de agosto Alemania, con la que Japón negociaba una alianza, firmó un pacto con la Unión Soviética. En Tokio fue un golpe doble. Por el pacto y por la derrota en Khalkhin Gol, el gobierno de Kiichirō Hiranuma renunció el 28 de agosto.",
     "derrota": "En la historia real, los tanques soviéticos rodearon a la 23.ª División por el norte y por el sur, y se unieron en Nomonhan el 25 de agosto. Esta vez no lo lograste. Vuelve a intentarlo."
   },
   "notas": [

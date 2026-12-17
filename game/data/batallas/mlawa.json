@@ -8,7 +8,7 @@
   "turnos_por_dia": 2,
   "historica": true,
   "verificado": true,
-  "fuentes": ["F090", "F091"],
+  "fuentes": ["F090", "F091", "F383"],
   "nota": "Mapa aproximado: Mława, Działdowo, Nidzica, Rzęgnowo y Grudusk van por coordenadas aproximadas; el valle del Mławka y los pantanos de Niemyje, trazados a mano según F091. Cada hexágono mide unos 3,5 km. Dos turnos por día (mañana y tarde), desde el 1 de septiembre. Los búnkeres de la línea fortificada no se dibujan; los bosques hacen de cobertura. La posición de las unidades es de juego, no un orden de batalla exacto. Las bajas de cada bando difieren mucho entre fuentes (F090 y F091): el juego no da cifras.",
   "ancho": 16,
   "alto": 13,
@@ -67,6 +67,7 @@
     "inicio": "Defiende Mława 6 turnos: que ninguna unidad alemana llegue a la ciudad",
     "diario_inicio": "1 de septiembre de 1939. Al norte de Mława, la 20.ª División de Infantería polaca, del coronel Wilhelm Liszka-Lawicz, espera en una línea de búnkeres sobre el valle del Mławka. Del otro lado de la frontera, en Prusia Oriental, el 3.er Ejército alemán ataca hacia el sur, camino de Varsovia. Al mediodía empieza el asalto.",
     "victoria": "La línea de Mława aguantó tres días, como en la historia real. Los tanques no pasaron. Pero el 3 de septiembre, los alemanes la rodean por el este, por Grudusk, y la 8.ª División, que debía ayudar, se deshace en la confusión. La 20.ª queda casi cercada.",
+    "despues": "Los fortines de Mława se empezaron a construir el 14 de julio de 1939, y muchos no estaban terminados el día del ataque. Aun así frenaron tres días al ejército que bajaba de Prusia Oriental. El 4 de septiembre, las divisiones polacas dejaron la línea y se retiraron hacia Varsovia y Modlin bajo las bombas; los alemanes recién llegaron a Modlin el 13.",
     "derrota": "En la historia real, la 20.ª División aguantó tres días en sus búnkeres. Esta vez los alemanes entraron en Mława antes. Vuelve a intentarlo."
   },
   "notas": [

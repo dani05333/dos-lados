@@ -9,7 +9,7 @@
   "partes_del_dia": ["de madrugada", "por la mañana", "por la tarde", "de noche"],
   "historica": true,
   "verificado": true,
-  "fuentes": ["F198", "F199", "F200", "F201"],
+  "fuentes": ["F198", "F199", "F200", "F201", "F374", "F375", "F376"],
   "nota": "Mapa esquemático: el río Yongding corre de norte a sur, con el puente de Lugou (Marco Polo) y, más al norte, el del ferrocarril; la fortaleza de Wanping queda en la orilla este, como dice F200. Los japoneses llegan desde Fengtai, al este. Un turno = unas seis horas, desde la madrugada del 8 de julio. Los blindados japoneses de F201 van como un tanque. La posición de las unidades es de juego, no un orden de batalla exacto.",
   "ancho": 14,
   "alto": 10,
@@ -56,6 +56,7 @@
     "inicio": "Recupera el puente de Lugou en 6 turnos",
     "diario_inicio": "8 de julio de 1937, de madrugada. Cerca de Pekín, unas tropas japonesas hacían maniobras de noche. Sonaron disparos y faltó un soldado japonés; el coronel chino Ji Xingwen no los dejó entrar a buscarlo en Wanping, aunque el soldado ya había vuelto. Ahora los obuses japoneses caen sobre la fortaleza y el puente, y Ji tiene orden de defenderlo a toda costa.",
     "victoria": "9 de julio de 1937, por la mañana. Con los refuerzos que llegaron, los soldados de Ji Xingwen recuperaron el puente. El 11 de julio se firmó un alto el fuego en Pekín, pero Japón siguió mandando tropas.",
+    "despues": "El tiroteo del puente se volvió el comienzo de la guerra total entre China y Japón. El 17 de julio, en Lushan, Chiang Kai-shek dijo que China resistiría. Japón mandó más tropas: el 30 de julio los chinos dejaron Tianjin y el 8 de agosto los japoneses entraron en Pekín sin pelear. El 13 de agosto empezó la batalla de Shanghái.",
     "derrota": "En la historia real, los japoneses tomaron una punta del puente el 8 de julio, pero a la mañana siguiente los chinos lo recuperaron con refuerzos. Esta vez no lo lograste. Vuelve a intentarlo.",
     "juegas_con": "Juegas con {bando}, el bando que recuperó el puente"
   },

@@ -125,6 +125,60 @@ func armar(victoria: bool, titulo: String, parte: String, texto: String,
 	tween.tween_method(_subir, 60.0, 0.0, 0.45).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT).set_delay(0.15)
 
 
+## La segunda tarjeta, al seguir después de ganar: «Lo que vino después». Mismo panel, sin
+## emblema, cifras ni premio: un título, una cinta con el nombre de la batalla, el texto en
+## papel y un solo botón para seguir la campaña.
+func armar_despues(titulo: String, cinta: String, texto: String, boton: Button) -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var velo := ColorRect.new()
+	velo.color = Color(0, 0, 0, 0.65)
+	velo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(velo)
+
+	var centro := CenterContainer.new()
+	centro.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(centro)
+	_tarjeta = VBoxContainer.new()
+	_tarjeta.theme = Tema.crear(Tema.NEUTRO)
+	_tarjeta.custom_minimum_size = Vector2(ANCHO, 0)
+	centro.add_child(_tarjeta)
+
+	var panel := PanelContainer.new()
+	var estilo := Marcos.caja("panel")
+	estilo.content_margin_top = 30
+	estilo.content_margin_left = 28
+	estilo.content_margin_right = 28
+	estilo.content_margin_bottom = 26
+	panel.add_theme_stylebox_override("panel", estilo)
+	_tarjeta.add_child(panel)
+
+	var columna := VBoxContainer.new()
+	columna.add_theme_constant_override("separation", 16)
+	panel.add_child(columna)
+
+	var grande := _etiqueta(titulo.to_upper(), Tema.FUENTE_TITULO, 800, 56, DORADO)
+	grande.add_theme_color_override("font_outline_color", TINTA_TITULO)
+	grande.add_theme_constant_override("outline_size", 10)
+	grande.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	columna.add_child(grande)
+	if not cinta.is_empty():
+		columna.add_child(_cinta(cinta.to_upper(), true))
+	columna.add_child(_papel(texto))
+
+	var raya := ColorRect.new()
+	raya.color = Color(BRONCE, 0.55)
+	raya.custom_minimum_size = Vector2(0, 2)
+	columna.add_child(raya)
+	_boton_principal(boton)
+	columna.add_child(boton)
+
+	_tarjeta.resized.connect(_ajustar_escala)
+	_tarjeta.modulate.a = 0.0
+	var tween := create_tween().set_parallel()
+	tween.tween_property(_tarjeta, "modulate:a", 1.0, 0.3)
+	tween.tween_method(_subir, 60.0, 0.0, 0.45).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+
 ## Sube la tarjeta sin pelear con el CenterContainer: se corre con un margen arriba.
 func _subir(abajo: float) -> void:
 	_ajustar_escala()

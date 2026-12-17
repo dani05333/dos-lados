@@ -8,7 +8,7 @@
   "turnos_por_dia": 2,
   "historica": true,
   "verificado": true,
-  "fuentes": ["F036", "F044", "F048", "F050", "F051", "F002", "F165"],
+  "fuentes": ["F036", "F044", "F048", "F050", "F051", "F002", "F165", "F382"],
   "nota": "Mapa aproximado: Chojnice, Krojanty, Czersk, Tuchola y Świecie van por sus coordenadas (Wikidata, F051); los ríos Brda, Wda y Vístula y el bosque de Tuchola, trazados a mano entre ellas. Cada hexágono mide unos 7 km. Dos turnos por día (mañana y tarde), desde el 1 de septiembre. La posición de las unidades es de juego, no un orden de batalla exacto. Es la primera batalla: lleva el tutorial y es más fácil que las demás.",
   "ancho": 16,
   "alto": 13,
@@ -66,6 +66,7 @@
     "inicio": "Cruza el corredor y llega a Świecie, junto al Vístula, en 8 turnos",
     "diario_inicio": "Hacia las 4:45, el acorazado Schleswig-Holstein dispara sobre la Westerplatte, en Dánzig: empieza la guerra. Aquí, en el oeste, los tanques de Guderian entran en el corredor polaco, la franja que separa Prusia Oriental del resto de Alemania. Tienen que cruzarlo hasta el Vístula.",
     "victoria": "3 de septiembre. Las tropas alemanas que cruzaron el corredor se encuentran junto al Vístula con las que bajan de Prusia Oriental: el corredor queda cortado. Los alemanes informan de unos 15.000 prisioneros. El resto del Ejército Pomorze se retira hacia el sur; días después volverá a pelear en el Bzura.",
+    "despues": "El corredor era lo que Alemania reclamaba desde octubre de 1938. Ese mes, Ribbentrop pidió Danzig y caminos alemanes a través del corredor para unir Prusia Oriental con el resto del país, y Polonia dijo que no. En tres días de guerra, Alemania lo tomó por la fuerza.",
     "derrota": "En la historia real, los alemanes cruzaron el corredor en tres días. Esta vez no llegaste a tiempo. Vuelve a intentarlo."
   },
   "notas": [
