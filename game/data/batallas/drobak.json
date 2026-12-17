@@ -9,7 +9,7 @@
   "partes_del_dia": ["de madrugada", "al amanecer", "por la mañana", "por la tarde"],
   "historica": true,
   "verificado": true,
-  "fuentes": ["F108", "F109"],
+  "fuentes": ["F108", "F109", "F393"],
   "nota": "Mapa esquemático del estrecho de Drøbak, en el fiordo de Oslo, unos 25 km al sur de la capital (F108): el canal entre la isla de Håøya y la costa este, las dos islitas de Kaholmen con la fortaleza de Oscarsborg (el cañón principal en la del sur y la batería de torpedos en la del norte), las baterías de Kopås y Husvik en la costa este y el pueblo de Drøbak. El agua del fiordo es «L»: solo la cruzan los barcos. La lancha torpedera, los dragaminas y los aviones no están. Cuatro turnos en un día, porque el combate naval duró unas horas.",
   "ancho": 13,
   "alto": 13,
@@ -61,6 +61,7 @@
     "inicio": "Resiste 4 turnos: que la flota alemana no pase el estrecho hacia Oslo",
     "diario_inicio": "Madrugada del 9 de abril de 1940. Alemania invade Noruega. Por el fiordo sube hacia Oslo una flota alemana encabezada por el crucero pesado Blücher, con tropas a bordo para tomar la capital. En la fortaleza de Oscarsborg, el coronel Birger Eriksen, de 64 años, no tiene órdenes claras ni sabe si los barcos son alemanes o aliados.",
     "victoria": "9 de abril de 1940. Los cañones de Oscarsborg y Kopås y dos torpedos de la batería de Kaholmen hundieron al Blücher a las 6:22, y el resto de la flota se dio vuelta. Murieron entre 650 y 800 alemanes; en la fortaleza no murió nadie. El retraso dio tiempo para que el rey Haakon VII, el gobierno, el parlamento y las reservas de oro salieran de Oslo. Esa noche, sin infantería para seguir, Eriksen aceptó un alto el fuego.",
+    "despues": "Al día siguiente, el 10 de abril de 1940, el embajador alemán Curt Bräuer le exigió al rey Haakon VII que nombrara primer ministro a Vidkun Quisling. El rey le dijo a su gobierno: «Por mi parte, no puedo aceptar las exigencias alemanas», y ofreció abdicar si el gobierno pensaba distinto. El gobierno dijo que no por unanimidad, y esa misma noche la radio noruega anunció el rechazo.",
     "derrota": "En la historia real, Oscarsborg hundió al Blücher y la flota no pasó el estrecho, y así el rey y el gobierno pudieron salir de Oslo. Esta vez no lo lograste. Vuelve a intentarlo."
   },
   "notas": [

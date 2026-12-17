@@ -9,7 +9,7 @@
   "partes_del_dia": ["a primera hora de la tarde", "a media tarde", "a última hora de la tarde", "al anochecer", "de noche"],
   "historica": true,
   "verificado": true,
-  "fuentes": ["F117", "F031", "F118"],
+  "fuentes": ["F117", "F031", "F118", "F398"],
   "nota": "Mapa aproximado: Arras, el Scarpe, Maroeuil, Duisans, Dainville, Warlus, Berneville, Achicourt, Agny, Beaurains, Wailly, Mercatel, Tilloy, Wancourt y el río Cojeul van por su posición relativa (F117, F118). La cota 111, al noroeste de Wailly, es donde Rommel puso cañones de 88 mm. Cada hexágono mide algo más de 1 km. Cinco turnos en la tarde del 21 de mayo. Los tanques franceses de la 3.ª División Ligera Mecánica, que cubrían el flanco derecho, juegan en tu bando. La posición de las unidades es de juego, no un orden de batalla exacto. Los Stuka no están como unidad: aparecen en el diario.",
   "ancho": 14,
   "alto": 12,
@@ -79,6 +79,7 @@
     "juegas_con": "Juegas con {bando}, el bando que contraatacó",
     "diario_inicio": "21 de mayo de 1940. Desde que rompieron el frente en Sedán, los tanques alemanes avanzan hacia el oeste y amenazan con dejar rodeados a los aliados del norte. Al sur de Arras, el general Harold Franklyn contraataca con la «Frankforce»: dos columnas de tanques Matilda y batallones de la Infantería Ligera de Durham, con tanques franceses cubriendo el flanco derecho. A las 14:30 empiezan a avanzar. Enfrente está la 7.ª División Panzer de Erwin Rommel.",
     "victoria": "21 de mayo de 1940. Una parte del ataque británico llegó hasta Wancourt, junto al río Cojeul. Pero los cañones que Rommel hizo poner en línea frenaron a los tanques entre Mercatel y Tilloy, y al caer la noche Frankforce se retiró para no quedar rodeada. De unos 88 tanques, solo 28 volvieron a su punto de partida. Aun así, el golpe preocupó a los jefes alemanes, que se volvieron más cautos con sus flancos.",
+    "despues": "La preocupación por Arras pesó en la orden de Hitler de detener los tanques hasta que la situación ahí quedara resuelta. Los aliados usaron esa pausa para reforzar los puertos del canal y los caminos hacia Dunkerque. Según el historiador Karl-Heinz Frieser, si los tanques alemanes hubieran seguido a su ritmo, habrían tomado Boulogne y Calais, y también Dunkerque.",
     "derrota": "En la historia real, los tanques británicos llegaron hasta Wancourt antes de tener que retirarse. Esta vez no lo lograste. Vuelve a intentarlo."
   },
   "notas": [

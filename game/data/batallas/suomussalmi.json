@@ -7,7 +7,7 @@
   "dias_por_turno": 3,
   "historica": true,
   "verificado": true,
-  "fuentes": ["F016", "F017", "F018"],
+  "fuentes": ["F016", "F017", "F018", "F390"],
   "nota": "Mapa aproximado: el pueblo, el lago Kiantajärvi y Juntusranta van por sus coordenadas (Wikidata, F016); el resto (lagos de la carretera de Raate, Hulkonniemi, Piispajärvi) por su posición relativa según F017 y F018. Casi todo es bosque. Un turno = tres días, desde el 11 de diciembre. La posición de las unidades es de juego, no un orden de batalla exacto. Puolanka queda unos 60 km al oeste, fuera del mapa: el camino del borde izquierdo va hacia allá. El tanque y el cañón del borde derecho son la 44.ª División, que no llegó a juntarse con la 163.ª porque los finlandeses cortaron la carretera de Raate el 11 de diciembre (F017): no se mueven, solo disparan.",
   "ancho": 16,
   "alto": 13,
@@ -67,6 +67,7 @@
     "inicio": "Recupera Suomussalmi en 9 turnos y no dejes pasar a los que vienen por la carretera de Raate",
     "diario_inicio": "Es la Guerra de Invierno. El 8 de diciembre de 1939, la 163.ª División soviética llegó al pueblo de Suomussalmi, que estaba quemado. El 11, el grupo del coronel Siilasvuo ataca para rodearlo: no logra tomarlo, pero corta la carretera de Raate, por donde avanza la 44.ª División.",
     "victoria": "7 de enero de 1940. La 163.ª División huyó por el hielo del lago y la 44.ª quedó destrozada en la carretera de Raate, con casi todo su material pesado abandonado en el camino. Murieron miles de soldados soviéticos, muchos por el frío; las cifras discrepan mucho. Al comandante de la 44.ª, Vinogradov, lo fusilaron después los propios soviéticos.",
+    "despues": "En la carretera de Raate, los finlandeses juntaron lo que dejaron los soviéticos: 43 tanques, 70 cañones de campaña, 278 camiones, 1.170 caballos y unos 6.000 fusiles, que a su ejército le hacían mucha falta. Si los soviéticos hubieran llegado a Oulu, Finlandia habría quedado partida en dos y sin su tren hacia Suecia. La victoria le dio al ejército finlandés un gran empujón de ánimo.",
     "derrota": "En la historia real, los finlandeses rodearon el pueblo y cortaron la carretera, y las dos divisiones soviéticas quedaron atrapadas en el bosque. Esta vez no lo lograste. Vuelve a intentarlo."
   },
   "notas": [

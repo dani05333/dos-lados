@@ -9,7 +9,7 @@
   "partes_del_dia": ["por la mañana", "por la tarde", "de noche"],
   "historica": true,
   "verificado": true,
-  "fuentes": ["F104", "F105", "F106", "F107"],
+  "fuentes": ["F104", "F105", "F106", "F107", "F391"],
   "nota": "Mapa esquemático: el lago Hirvasjärvi al norte, el Tolvajärvi al sur con la isla Kotisaari, la cresta de Hirvasharju entre los dos, el hotel de turismo junto al camino y el paso de Kivisalmi hacia el este (F104, F106). Los lagos van helados. La batalla siguió hasta el 23 de diciembre (Ägläjärvi y el río Aittojoki); aquí se juega el ataque de Pajari del 12 y la retirada soviética del 13. La posición de las unidades es de juego, no un orden de batalla exacto. Las cifras de bajas no coinciden entre fuentes (F104), así que el juego no las da.",
   "ancho": 16,
   "alto": 13,
@@ -66,6 +66,7 @@
     "inicio": "Toma el hotel de turismo de Tolvajärvi en 5 turnos",
     "diario_inicio": "Es la Guerra de Invierno. La 139.ª División soviética avanza al norte del lago Ladoga, hacia la retaguardia del ejército finlandés. El 12 de diciembre de 1939, el teniente coronel Pajari ataca por la península de Tolvajärvi, mientras el destacamento de Malkamäki intenta rodear el lago Hirvasjärvi por el norte. Son unos 4.000 finlandeses contra unos 20.000 soviéticos.",
     "victoria": "13 de diciembre de 1939. Los finlandeses tomaron la colina del hotel y amenazaron el camino de abastecimiento en Kivisalmi, y el comandante soviético Beliáyev ordenó retirarse hacia Ristisalmi. Es la primera gran victoria finlandesa en un ataque durante la Guerra de Invierno. El grupo lo mandaba Paavo Talvela.",
+    "despues": "Con Tolvajärvi se acabó la amenaza sobre la Carelia del Ládoga, y los finlandeses volvieron a creer que su país podía sobrevivir. Pero costó caro: 630 finlandeses muertos y 1.320 heridos, en proporción las pérdidas más altas de toda la guerra. Los finlandeses siguieron hasta el río Aittojoki, donde Mannerheim ordenó parar y preparar defensas.",
     "derrota": "En la historia real, el ataque de Pajari tomó la colina del hotel el mismo 12 de diciembre y los soviéticos se retiraron. Esta vez no lo lograste. Vuelve a intentarlo."
   },
   "notas": [

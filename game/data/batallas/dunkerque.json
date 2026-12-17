@@ -7,7 +7,7 @@
   "dias_por_turno": 2,
   "historica": true,
   "verificado": true,
-  "fuentes": ["F120", "F079", "F121", "F125"],
+  "fuentes": ["F120", "F079", "F121", "F125", "F399", "F400"],
   "nota": "Mapa aproximado: Gravelinas, Dunkerque, Malo-les-Bains, Bray-Dunes, La Panne, Nieuport, Bergues, Furnes, los canales del perímetro y los pólderes inundados van por su posición relativa (F120, F121). Cada hexágono mide unos 3 km. Cada turno son dos días, desde el 26 de mayo. Los franceses que defendían el oeste del perímetro juegan en tu bando. La posición de las unidades es de juego, no un orden de batalla exacto. La aviación de los dos bandos no está como unidad: aparece en el diario.",
   "ancho": 16,
   "alto": 10,
@@ -71,6 +71,7 @@
     "inicio": "Resiste en Dunkerque 5 turnos: que salgan los barcos",
     "diario_inicio": "26 de mayo de 1940. El ejército británico y parte del francés quedaron rodeados contra el mar, en Dunkerque. Desde el 24 de mayo, los tanques alemanes estaban detenidos por orden de Hitler; esta noche se levanta la orden y vuelven a avanzar. Desde los túneles del castillo de Dover, el vicealmirante Bertram Ramsay dirige la operación Dynamo para sacarlos por mar. Hay que aguantar detrás de los canales, de Gravelinas a Nieuport.",
     "victoria": "4 de junio de 1940. A las 10:20, los alemanes izan su bandera en el puerto de Dunkerque, con la ciudad destruida en un 90 %. Pero en nueve días salieron unos 338.000 soldados, unos 215.000 británicos y 123.000 franceses, en 861 barcos, de los que se hundieron 243. Entre ellos iban los «pequeños barcos»: pesqueros, yates y ferris que se acercaban a la playa. Entre 30.000 y 40.000 soldados franceses, que cubrieron la retirada hasta el final, quedaron prisioneros.",
+    "despues": "Ese mismo 4 de junio, Churchill habló en la Cámara de los Comunes: «Lucharemos en las playas… nunca nos rendiremos». El ejército británico se había salvado, pero dejó en Francia 2.472 cañones, casi 65.000 vehículos y casi todos los 445 tanques que había mandado. Los más de 100.000 franceses rescatados pasaron por campamentos en el sur de Inglaterra y los devolvieron a Francia.",
     "derrota": "En la historia real, el perímetro aguantó lo suficiente para sacar por mar a más de 338.000 soldados. Esta vez los alemanes llegaron antes al puerto. Vuelve a intentarlo."
   },
   "notas": [

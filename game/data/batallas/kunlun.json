@@ -8,7 +8,7 @@
   "turnos_por_dia": 1,
   "historica": true,
   "verificado": true,
-  "fuentes": ["F329", "F330", "F331", "F332"],
+  "fuentes": ["F329", "F330", "F331", "F332", "F392"],
   "nota": "Mapa esquemático del paso de Kunlun, a 59 km al noreste de Nanning, en Guangxi, a unos 300 metros de altura y rodeado de montañas (F332), que van como bosque. Los japoneses tomaron Nanning en noviembre de 1939 para cortar el camino por el que llegaban armas a China desde la Indochina francesa. El jugador es China: el 5.º Cuerpo de Du Yuming, la única unidad china con tanques. La Nueva 22.ª División de Qiu Qingquan corta a los japoneses por detrás. Un turno = dos días, desde el 18 de diciembre.",
   "ancho": 14,
   "alto": 12,
@@ -61,6 +61,7 @@
     "objetivo_tarjeta": "Objetivo: tomar el {lugar} en {turnos} turnos",
     "diario_inicio": "18 de diciembre de 1939, Guangxi, al sur de China. Los japoneses tomaron Nanning en noviembre y luego el paso de Kunlun, para cortar el camino por el que llegan armas desde la Indochina francesa. Lo defiende la 21.ª Brigada de la 5.ª División, del general Masao Nakamura. Bai Chongxi pidió refuerzos, y Chiang Kai-shek mandó desde Hunan al 5.º Cuerpo de Du Yuming, la mejor unidad china y la única con tanques: tanques soviéticos T-26 y tanquetas italianas CV-35.",
     "victoria": "31 de diciembre de 1939. China declara la victoria en el paso de Kunlun. Los japoneses que quedaron atrapados en la zona no se rinden hasta mediados de enero. El 5.º Cuerpo pierde 123 oficiales y 5.560 soldados; según Japón, su 21.º Regimiento y las tropas agregadas tuvieron 376 muertos. Los japoneses no logran cortar el camino de Indochina.",
+    "despues": "Los japoneses se quedaron en Nanning casi un año más, pero el camino de Indochina lo cortaron por otro lado: en septiembre de 1940 entraron en Vietnam. Después dejaron Nanning por su cuenta, y el ejército chino volvió a la ciudad el 30 de octubre de 1940. A China le quedó la carretera de Birmania como su gran camino para recibir ayuda de afuera.",
     "derrota": "En la historia real, el 5.º Cuerpo tomó el paso de Kunlun. Esta vez no pudo. Vuelve a intentarlo."
   },
   "notas": [

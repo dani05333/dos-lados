@@ -28,7 +28,7 @@ Primero que funcione; después, que se vea bonito.
 - [x] Batalla en 3D (prueba en `scenes/batalla3d/`, 13-12-2026). Se usó desde el 14-12 y el 15-12 se volvió a 2D isométrico con el arte de Gemini y ataques animados; la 3D queda en el código.
 
 ## Después (en orden aproximado)
-- [ ] Entre batallas, un resumen didáctico: qué pasó en esa batalla y en el resto de Europa. Plan del 17-12-2026: 1) tarjeta «Lo que vino después» (hecha para las 10 primeras batallas; faltan 51), 2) noticias en los 22 saltos entre batallas que no tienen, 3) línea «Lo que viene» con la próxima batalla.
+- [ ] Entre batallas, un resumen didáctico: qué pasó en esa batalla y en el resto de Europa. Plan del 17-12-2026: 1) tarjeta «Lo que vino después» (hecha para las 20 primeras batallas, de Marco Polo a Narvik; faltan 41), 2) noticias en los 22 saltos entre batallas que no tienen, 3) línea «Lo que viene» con la próxima batalla.
 - [ ] Buscar fuente de museo o polaca para la carga de Krojanty y el corredor (hoy hay Kennedy, LeMO y una secundaria), y para el mito de la «puñalada» (tarjeta 1 de la intro).
 - [ ] Más batallas terrestres de 1940–1941, cada una con el país que ganó (por cada fecha nueva: sumar su foto en `tools/fronteras/fronteras.js` y sus ejércitos en `data/ejercitos.json`) (las aéreas o navales, como la Batalla de Inglaterra, no encajan con el mapa de hexágonos).
 - [x] Fronteras de 1939 en el mapa de Europa: cada país con su color y su nombre.

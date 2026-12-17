@@ -8,7 +8,7 @@
   "turnos_por_dia": 2,
   "historica": true,
   "verificado": true,
-  "fuentes": ["F096", "F097"],
+  "fuentes": ["F096", "F097", "F387", "F388", "F389"],
   "nota": "Mapa aproximado: Kock, Serokomla, Wola Gułowska, Adamów y Talczyn van por coordenadas aproximadas; el río Wieprz y los bosques, trazados a mano. Cada hexágono mide unos 2,5 km. Dos turnos por día, desde el 2 de octubre. La posición de las unidades es de juego, no un orden de batalla exacto: en la realidad el frente iba y venía y los dos bandos tomaron y perdieron los mismos pueblos.",
   "ancho": 16,
   "alto": 13,
@@ -62,6 +62,7 @@
     "inicio": "Toma Wola Gułowska en 8 turnos y abre paso al Grupo Polesie",
     "diario_inicio": "2 de octubre de 1939. Varsovia ya se rindió y los soviéticos ocupan el este del país, pero el Grupo Operativo Polesie del general Franciszek Kleeberg, unos 16.000 hombres, sigue peleando. Cerca de Kock le cierra el paso la 13.ª División Motorizada alemana. Por la mañana, los alemanes atacan Kock y Serokomla y son rechazados.",
     "victoria": "El 4 de octubre por la tarde, los polacos contraatacaron a la bayoneta y los alemanes empezaron a retirarse: en el campo de batalla, Kock fue una victoria polaca. Pero el Grupo Polesie estaba rodeado, casi sin municiones ni comida. El 5 de octubre a las 16:30, Kleeberg dio su última orden a sus soldados.",
+    "despues": "Kleeberg pasó el resto de su vida prisionero en el campo de oficiales de Königstein, donde perdió la vista y ya no pudo caminar. Murió en un hospital de Dresde el 5 de abril de 1941. En otros lugares de Polonia no todos dejaron las armas: el mayor Henryk Dobrzański, «Hubal», siguió peleando en los bosques con unos 50 voluntarios, hasta que lo mataron en una emboscada el 30 de abril de 1940.",
     "derrota": "En la historia real, los polacos de Kleeberg resistieron y contraatacaron hasta que se quedaron sin municiones. Esta vez no lograron abrirse paso. Vuelve a intentarlo."
   },
   "notas": [

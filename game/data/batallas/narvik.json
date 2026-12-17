@@ -9,7 +9,7 @@
   "partes_del_dia": ["pasada la medianoche", "de madrugada", "por la mañana", "por la tarde"],
   "historica": true,
   "verificado": true,
-  "fuentes": ["F110", "F111", "F069"],
+  "fuentes": ["F110", "F111", "F069", "F401"],
   "nota": "Mapa esquemático de la península de Narvik entre el Rombaksfjord (norte) y el Beisfjord (sur), con el Ofotfjord al oeste (F110). El cruce del Rombaksfjord ya pasó: las tropas empiezan desembarcadas en Ornes. Un solo bando aliado, «Noruega y aliados»: los batallones noruegos, la Legión Extranjera y los cazadores alpinos franceses, los polacos frente a Ankenes y los barcos británicos que bombardean desde el fiordo. Cuatro turnos para el 28 de mayo. La posición de las unidades es de juego, no un orden de batalla exacto.",
   "ancho": 16,
   "alto": 13,
@@ -66,6 +66,7 @@
     "inicio": "Recupera Narvik en 4 turnos",
     "diario_inicio": "Noruega, mayo de 1940. Desde el 9 de abril, los cazadores de montaña alemanes del general Dietl tienen Narvik, el puerto por donde sale el hierro de Suecia. A las 23:40 del 27 de mayo, los barcos aliados empiezan a bombardear desde el norte, y dos batallones franceses y uno noruego cruzan el Rombaksfjord en barcazas. Al sur, los polacos atacan hacia Ankenes.",
     "victoria": "28 de mayo de 1940. Antes de las 7 de la mañana, Dietl decidió dejar la ciudad y se retiró por el Beisfjord. Es la primera gran victoria aliada en tierra de la guerra. El general noruego Carl Gustav Fleischer coordinó a noruegos, franceses, polacos y británicos.",
+    "despues": "La victoria llegó tarde: Londres ya había decidido en secreto, el 24 de mayo, sacar a sus tropas del norte de Noruega. El ataque sirvió también para tapar la retirada y destruir el puerto por donde salía el hierro sueco. A los noruegos se lo dijeron a comienzos de junio, y la noticia cayó con incredulidad y amargura; el 7 de junio, el rey y el gobierno partieron hacia Gran Bretaña.",
     "derrota": "En la historia real, los aliados cruzaron el fiordo de noche y el 28 de mayo los alemanes dejaron Narvik. Esta vez no lo lograste. Vuelve a intentarlo."
   },
   "notas": [
