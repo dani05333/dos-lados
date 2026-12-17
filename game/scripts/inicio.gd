@@ -36,7 +36,13 @@ const PROTOTIPO_BASE := "res://scenes/prototipo/base_red.tscn"
 const FONDO := Color("#15161a")
 ## Lo alto de la placa del título y del panel de abajo: el mapa queda entre los dos.
 const ALTO_TITULO := 244.0
-const ALTO_PANEL := 392.0
+const ALTO_PANEL := 440.0
+## Distancia entre los botones redondos del costado (caben seis entre el título y la tarjeta).
+const PASO_ICONOS := 98.0
+## Tamaños del nombre de la batalla: el más grande que quepa en una línea.
+## El bando, como mucho así de ancho; si es más largo, en dos líneas.
+const ANCHO_MAX_BANDO := 210.0
+const TAMANOS_NOMBRE: Array[int] = [50, 46, 42, 38, 34, 30]
 const DORADO_SALUDO := Color("#e8c25a")
 const SEPARADOR := Color(0.79, 0.62, 0.35, 0.55)
 
@@ -401,15 +407,15 @@ func _armar_iconos() -> void:
 			laboratorio.draw_circle(Vector2(82, 16), 12.0, Color("#3a2a14"))
 			laboratorio.draw_circle(Vector2(82, 16), 9.0, Color(Tema.NEUTRO["acento"])))
 	var fuentes := _boton_icono("info", _abrir_info)
-	fuentes.position = Vector2(x, y + 108)
+	fuentes.position = Vector2(x, y + PASO_ICONOS)
 	var pruebas := _boton_icono("engranaje", _abrir_pruebas)
-	pruebas.position = Vector2(x, y + 216)
+	pruebas.position = Vector2(x, y + PASO_ICONOS * 2)
 	var sonido := _boton_icono("sonido", func() -> void: add_child(AjustesSonido.new()))
-	sonido.position = Vector2(x, y + 324)
+	sonido.position = Vector2(x, y + PASO_ICONOS * 3)
 	var libro := _boton_icono("libro", _abrir_libro)
-	libro.position = Vector2(x, y + 432)
+	libro.position = Vector2(x, y + PASO_ICONOS * 4)
 	var perfiles := _boton_icono("perfil", _abrir_perfiles)
-	perfiles.position = Vector2(x, y + 540)
+	perfiles.position = Vector2(x, y + PASO_ICONOS * 5)
 
 
 ## Arriba a la izquierda del mapa: el frente que se ve. Al tocarlo se elige otro.
@@ -537,10 +543,15 @@ func _armar_tarjeta() -> void:
 	_tarjeta.offset_right = -6
 	_tarjeta.offset_top = -ALTO_PANEL + 8
 	_tarjeta.offset_bottom = -6
-	_tarjeta.add_theme_stylebox_override("panel", Marcos.caja("panel"))
+	# Si algún día no cabe, que crezca hacia arriba (sobre el mapa) y no por debajo de la pantalla.
+	_tarjeta.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	var caja_tarjeta := Marcos.caja("panel")
+	caja_tarjeta.content_margin_top = 20
+	caja_tarjeta.content_margin_bottom = 20
+	_tarjeta.add_theme_stylebox_override("panel", caja_tarjeta)
 	add_child(_tarjeta)
 	var columna := VBoxContainer.new()
-	columna.add_theme_constant_override("separation", 6)
+	columna.add_theme_constant_override("separation", 5)
 	_tarjeta.add_child(columna)
 
 	# La fecha de la batalla en el banderín, con el calendario.
@@ -550,7 +561,29 @@ func _armar_tarjeta() -> void:
 	caja_banderin.content_margin_left = 64
 	caja_banderin.content_margin_right = 70
 	banderin.add_theme_stylebox_override("panel", caja_banderin)
-	columna.add_child(banderin)
+	# A la derecha del banderín, la dificultad en estrellas (así el objetivo cabe en una línea).
+	var fila_arriba := HBoxContainer.new()
+	fila_arriba.add_theme_constant_override("separation", 8)
+	columna.add_child(fila_arriba)
+	fila_arriba.add_child(banderin)
+	var hueco := Control.new()
+	hueco.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hueco.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fila_arriba.add_child(hueco)
+	var etiqueta_dificultad := _etiqueta(Tema.fuente(Tema.FUENTE_TEXTO, 400), 22, Marcos.TEXTO_CLARO, _textos.get("dificultad", ""))
+	etiqueta_dificultad.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	fila_arriba.add_child(etiqueta_dificultad)
+	for i in 3:
+		var estrella := TextureRect.new()
+		estrella.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		estrella.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		estrella.custom_minimum_size = Vector2(26, 26)
+		estrella.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		fila_arriba.add_child(estrella)
+		_estrellas.append(estrella)
+	var margen_derecho := Control.new()
+	margen_derecho.custom_minimum_size = Vector2(4, 0)
+	fila_arriba.add_child(margen_derecho)
 	var fila_fecha := HBoxContainer.new()
 	fila_fecha.add_theme_constant_override("separation", 12)
 	banderin.add_child(fila_fecha)
@@ -566,6 +599,8 @@ func _armar_tarjeta() -> void:
 	_nombre.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_nombre.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_nombre.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_nombre.max_lines_visible = 2
+	_nombre.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	fila_nombre.add_child(_nombre)
 	var raya := ColorRect.new()
 	raya.color = SEPARADOR
@@ -595,10 +630,17 @@ func _armar_tarjeta() -> void:
 	columna_bando.add_child(_etiqueta(Tema.fuente(Tema.FUENTE_TITULO, 700), 22, Marcos.TEXTO_SUAVE,
 			str(_textos.get("bando", "")).to_upper()))
 	_bando = _etiqueta(Tema.fuente(Tema.FUENTE_TEXTO, 600), 26, Marcos.TEXTO_CLARO)
+	# Un bando largo («Nueva Zelanda, Reino Unido y Grecia») va en dos líneas y no le quita el lugar al nombre.
+	_bando.max_lines_visible = 2
+	_bando.add_theme_constant_override("line_spacing", -6)
+	_bando.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	columna_bando.add_child(_bando)
 
 	_juegas_con = _etiqueta(Tema.fuente(Tema.FUENTE_TEXTO, 400), 25, Marcos.TEXTO_SUAVE)
 	_juegas_con.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	# Dos líneas como mucho, para que JUGAR quede siempre dentro de la pantalla.
+	_juegas_con.max_lines_visible = 2
+	_juegas_con.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	columna.add_child(_juegas_con)
 
 	# El objetivo con la mira y, a la derecha, la dificultad en estrellas.
@@ -609,23 +651,18 @@ func _armar_tarjeta() -> void:
 	_objetivo = _etiqueta(Tema.fuente(Tema.FUENTE_TEXTO, 400), 22, Marcos.TEXTO_CLARO)
 	_objetivo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_objetivo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_objetivo.max_lines_visible = 2
+	_objetivo.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	fila_objetivo.add_child(_objetivo)
-	fila_objetivo.add_child(_etiqueta(Tema.fuente(Tema.FUENTE_TEXTO, 400), 22, Marcos.TEXTO_CLARO, _textos.get("dificultad", "")))
-	for i in 3:
-		var estrella := TextureRect.new()
-		estrella.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		estrella.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		estrella.custom_minimum_size = Vector2(26, 26)
-		estrella.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		fila_objetivo.add_child(estrella)
-		_estrellas.append(estrella)
 
-	var espacio := Control.new()
-	espacio.custom_minimum_size = Vector2(0, 4)
-	columna.add_child(espacio)
+	# Lo que sobre de alto va antes de JUGAR, así el botón queda siempre abajo de la tarjeta.
+	var empuje := Control.new()
+	empuje.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	empuje.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	columna.add_child(empuje)
 	_boton_jugar = Button.new()
-	Marcos.boton_dorado(_boton_jugar, 42)
-	_boton_jugar.custom_minimum_size = Vector2(0, 92)
+	Marcos.boton_dorado(_boton_jugar, 40)
+	_boton_jugar.custom_minimum_size = Vector2(0, 86)
 	_boton_jugar.pressed.connect(_jugar)
 	# Las flechas van pegadas a la palabra, como en la imagen (el ícono de Button se iría al borde).
 	var flechas := Marcos.textura("icono_avanzar")
@@ -673,6 +710,13 @@ func _elegir_batalla(id: String) -> void:
 	_fecha.text = datos.get("fecha", "")
 	_nombre.text = str(datos.get("nombre", "")).to_upper()
 	_bando.text = nombre_bando
+	var ancho_bando := _bando.get_theme_font("font").get_string_size(nombre_bando, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x
+	var largo := ancho_bando > ANCHO_MAX_BANDO
+	_bando.add_theme_font_size_override("font_size", 21 if largo else 26)
+	_bando.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if largo else TextServer.AUTOWRAP_OFF
+	# Con el recorte de texto activado, la etiqueta no reserva su ancho: se lo damos a mano.
+	_bando.custom_minimum_size.x = ANCHO_MAX_BANDO if largo else ceilf(ancho_bando) + 4.0
+	_ajustar_nombre()
 	_poner_bandera(str(datos.get("jugador", "")), color_bando)
 	var resistir: bool = datos.get("objetivo", {}).get("tipo", "") == "resistir"
 	var plantilla: String = _textos.get("juegas_con_resistir" if resistir else "juegas_con", "")
@@ -680,6 +724,7 @@ func _elegir_batalla(id: String) -> void:
 	plantilla = str(datos.get("textos", {}).get("juegas_con", plantilla))
 	_juegas_con.text = plantilla.format({"bando": nombre_bando})
 	_objetivo.text = _texto_objetivo(datos)
+	_ajustar_objetivo()
 	var dificultad := 0
 	for b: Dictionary in Contenido.campana():
 		if b.get("id", "") == id:
@@ -703,6 +748,53 @@ func _elegir_batalla(id: String) -> void:
 	var tween := _tarjeta.create_tween()
 	tween.tween_property(_tarjeta, "scale", Vector2(1.03, 1.03), 0.1)
 	tween.tween_property(_tarjeta, "scale", Vector2.ONE, 0.15)
+
+
+## El nombre va en el tamaño más grande que quepa en una línea. Si ni el más chico cabe, va en
+## dos líneas con ese tamaño. Así la tarjeta no crece y JUGAR no se sale por abajo de la pantalla
+## (en el iPhone, «Batalla del puente Marco Polo» lo empujaba bajo la barra de Safari).
+func _ajustar_nombre() -> void:
+	var fuente := _nombre.get_theme_font("font")
+	var ancho := _ancho_para_el_nombre()
+	var elegido: int = TAMANOS_NOMBRE.back()
+	for tamano: int in TAMANOS_NOMBRE:
+		if fuente.get_string_size(_nombre.text, HORIZONTAL_ALIGNMENT_LEFT, -1, tamano).x <= ancho:
+			elegido = tamano
+			break
+	_nombre.add_theme_font_size_override("font_size", elegido)
+
+
+## Lo que queda para el nombre en su fila: el ancho de la tarjeta menos la raya, la bandera y el bando.
+func _ancho_para_el_nombre() -> float:
+	var caja := _tarjeta.get_theme_stylebox("panel")
+	var fila := _nombre.get_parent() as HBoxContainer
+	var ancho := get_viewport_rect().size.x - 12.0 - caja.get_margin(SIDE_LEFT) - caja.get_margin(SIDE_RIGHT)
+	var separacion := fila.get_theme_constant("separation")
+	for hijo: Control in fila.get_children():
+		if hijo == _nombre:
+			continue
+		ancho -= _ancho_minimo(hijo) + separacion
+	# Un poco de holgura: el ancho de la letra no siempre coincide al pixel.
+	return ancho - 6.0
+
+
+## Un objetivo largo va un punto más chico, para que quepa en una línea si se puede.
+func _ajustar_objetivo() -> void:
+	var fila := _objetivo.get_parent() as HBoxContainer
+	var caja := _tarjeta.get_theme_stylebox("panel")
+	var ancho := get_viewport_rect().size.x - 12.0 - caja.get_margin(SIDE_LEFT) - caja.get_margin(SIDE_RIGHT)
+	ancho -= 30.0 + fila.get_theme_constant("separation") + 6.0
+	var largo := _objetivo.get_theme_font("font").get_string_size(_objetivo.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
+	_objetivo.add_theme_font_size_override("font_size", 22 if largo <= ancho else 20)
+
+
+## El ancho mínimo, medido en el momento (el de los contenedores se actualiza recién al dibujar).
+func _ancho_minimo(control: Control) -> float:
+	var ancho := maxf(control.custom_minimum_size.x, control.get_minimum_size().x)
+	if control is VBoxContainer:
+		for hijo: Control in control.get_children():
+			ancho = maxf(ancho, _ancho_minimo(hijo))
+	return ancho
 
 
 ## La bandera del bando si hay dibujo (assets/interfaz/bandera_<id>.png); si no, un recuadro de su color.
