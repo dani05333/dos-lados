@@ -25,6 +25,8 @@ const Noticias = preload("res://scripts/inicio/noticias.gd")
 const LibroDeLaGuerra = preload("res://scripts/inicio/libro.gd")
 const Perfiles = preload("res://scripts/inicio/perfiles.gd")
 const Pantallas = preload("res://scripts/inicio/pantallas.gd")
+const BarraGuerra = preload("res://scripts/inicio/barra_guerra.gd")
+const Fechas = preload("res://scripts/reglas/fechas.gd")
 
 const BATALLA := "res://scenes/batalla/batalla.tscn"
 const LABORATORIO := "res://scenes/laboratorio.tscn"
@@ -33,7 +35,7 @@ const PROTOTIPO := "res://scenes/prototipo/escena_animada.tscn"
 const PROTOTIPO_BASE := "res://scenes/prototipo/base_red.tscn"
 const FONDO := Color("#15161a")
 ## Lo alto de la placa del título y del panel de abajo: el mapa queda entre los dos.
-const ALTO_TITULO := 214.0
+const ALTO_TITULO := 244.0
 const ALTO_PANEL := 392.0
 const DORADO_SALUDO := Color("#e8c25a")
 const SEPARADOR := Color(0.79, 0.62, 0.35, 0.55)
@@ -60,6 +62,9 @@ var _iconos: Array[Button] = []
 var _saludo: Label
 var _fila_saludo: HBoxContainer
 var _boton_frente: Button
+var _boton_mi_batalla: Button
+var _texto_progreso: Label
+var _barra_guerra: BarraGuerra
 var _frente: String = "europa"
 ## Zonas del mapa que tapan los botones (los ejércitos no se ponen ahí).
 var _zonas_mapa: Array[Rect2] = []
@@ -91,8 +96,9 @@ func _ready() -> void:
 	_armar_iconos()
 	_armar_tarjeta()
 	_armar_boton_frente()
-	# Los ejércitos del mapa no se ponen debajo de los botones redondos ni del de frentes.
-	for icono: Control in _iconos + [_boton_frente]:
+	_armar_boton_mi_batalla()
+	# Los ejércitos del mapa no se ponen debajo de los botones redondos ni de los de arriba.
+	for icono: Control in _iconos + [_boton_frente, _boton_mi_batalla]:
 		_zonas_mapa.append(Rect2(icono.position - Vector2(_mapa.offset_left, _mapa.offset_top), icono.size))
 	_mapa.obstaculos_extra = _zonas_mapa
 
@@ -172,14 +178,34 @@ func _armar_titulo() -> void:
 	cinta.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cinta.add_theme_stylebox_override("panel", Marcos.caja("cinta_oscura"))
 	titulo_entero.add_child(cinta)
-	var subtitulo := Label.new()
-	subtitulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	subtitulo.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	subtitulo.add_theme_font_override("font", Tema.fuente(Tema.FUENTE_TEXTO, 600))
-	subtitulo.add_theme_font_size_override("font_size", 23)
-	subtitulo.add_theme_color_override("font_color", Marcos.TEXTO_CLARO)
-	subtitulo.text = _textos.get("subtitulo", "")
-	cinta.add_child(subtitulo)
+	# En la cinta, en vez del subtítulo, cuánto llevas de la guerra: la fecha y la batalla
+	# que tocan, y una barra de 1937 a 1945.
+	var avance := VBoxContainer.new()
+	avance.alignment = BoxContainer.ALIGNMENT_CENTER
+	avance.add_theme_constant_override("separation", 2)
+	avance.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cinta.add_child(avance)
+	_texto_progreso = Label.new()
+	_texto_progreso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_texto_progreso.add_theme_font_override("font", Tema.fuente(Tema.FUENTE_TEXTO, 600))
+	_texto_progreso.add_theme_font_size_override("font_size", 21)
+	_texto_progreso.add_theme_color_override("font_color", Marcos.TEXTO_CLARO)
+	avance.add_child(_texto_progreso)
+	var fila := HBoxContainer.new()
+	fila.add_theme_constant_override("separation", 10)
+	fila.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	avance.add_child(fila)
+	var anio_inicio := _etiqueta(Tema.fuente(Tema.FUENTE_TEXTO, 700), 17, Marcos.TEXTO_SUAVE)
+	fila.add_child(anio_inicio)
+	_barra_guerra = BarraGuerra.new()
+	_barra_guerra.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_barra_guerra.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	fila.add_child(_barra_guerra)
+	var anio_fin := _etiqueta(Tema.fuente(Tema.FUENTE_TEXTO, 700), 17, Marcos.TEXTO_SUAVE)
+	fila.add_child(anio_fin)
+	_poner_progreso()
+	anio_inicio.text = _barra_guerra.inicio.substr(0, 4)
+	anio_fin.text = _barra_guerra.fin.substr(0, 4)
 
 
 ## «Hola, Ana» arriba del título (o «Hola, Comandante» si no puso nombre).
@@ -252,6 +278,52 @@ func _cambiar_frente(id: String) -> void:
 	move_child(_mapa, lugar)
 	_mapa.obstaculos_extra = _zonas_mapa
 	_mapa.elegir(_elegida)
+
+
+## La cinta del título: en qué fecha de la guerra vas (la de la batalla que toca) y cuántas
+## batallas llevas. Con todas ganadas, la barra llega al fin de la guerra.
+func _poner_progreso() -> void:
+	var ids := _ids_campana()
+	if ids.is_empty():
+		return
+	var ganadas := 0
+	for id: String in ids:
+		if Juego.mejores.has(id):
+			ganadas += 1
+	var toca := Campana.la_que_toca(ids, Juego.mejores)
+	var fecha := str(Contenido.batalla(toca).get("fecha_inicio", ""))
+	_barra_guerra.inicio = str(Contenido.batalla(ids[0]).get("fecha_inicio", ""))
+	_barra_guerra.fin = Contenido.fin_de_la_guerra()
+	var meses: Array = Contenido.textos_batalla().get("meses", [])
+	if ganadas >= ids.size():
+		_barra_guerra.fecha = _barra_guerra.fin
+		_texto_progreso.text = str(_textos.get("progreso_fin", "")).format({"total": ids.size()})
+	else:
+		_barra_guerra.fecha = fecha
+		var partes := fecha.split("-")
+		var mes: String = meses[int(partes[1]) - 1] if partes.size() == 3 and meses.size() == 12 else ""
+		_texto_progreso.text = str(_textos.get("progreso", "")).format({"mes": mes, "anio": partes[0],
+			"n": ids.find(toca) + 1, "total": ids.size()})
+	_barra_guerra.queue_redraw()
+
+
+## Te lleva a la batalla que toca: cambia al frente donde está, la muestra en el mapa y la
+## elige en la tarjeta. Para cuando uno se va mirando otras partes del mapa.
+func _ir_a_mi_batalla() -> void:
+	var ids := _ids_campana()
+	if ids.is_empty():
+		return
+	var toca := Campana.la_que_toca(ids, Juego.mejores)
+	var frente := Contenido.frente_de_batalla(toca)
+	if frente != _frente:
+		_cambiar_frente(frente)
+	else:
+		_mapa.alejar_todo()
+		for b: Dictionary in Contenido.campana():
+			var lugar: Array = b.get("lugar", [])
+			if b.get("id", "") == toca and lugar.size() == 2:
+				_mapa.mostrar_al_inicio(lugar[1], lugar[0])
+	_elegir_batalla(toca)
 
 
 ## El mapa muestra Europa en la fecha de la próxima batalla. Si desde la última visita la
@@ -359,6 +431,26 @@ func _armar_boton_frente() -> void:
 	_boton_frente.pressed.connect(_abrir_frentes)
 	add_child(_boton_frente)
 	_boton_frente.reset_size()
+
+
+## Al lado del frente: «Mi batalla», que te lleva a la batalla que toca jugar.
+func _armar_boton_mi_batalla() -> void:
+	_boton_mi_batalla = Button.new()
+	Pantallas.boton_metal(_boton_mi_batalla, str(_textos.get("mi_batalla", "Mi batalla")), 30, 72)
+	_boton_mi_batalla.icon = Marcos.textura("icono_mira")
+	_boton_mi_batalla.expand_icon = false
+	_boton_mi_batalla.add_theme_constant_override("icon_max_width", 36)
+	_boton_mi_batalla.add_theme_constant_override("h_separation", 10)
+	_boton_mi_batalla.pressed.connect(_ir_a_mi_batalla)
+	add_child(_boton_mi_batalla)
+	_boton_mi_batalla.reset_size()
+	_acomodar_boton_mi_batalla()
+	_boton_frente.resized.connect(_acomodar_boton_mi_batalla)
+
+
+func _acomodar_boton_mi_batalla() -> void:
+	if _boton_mi_batalla != null:
+		_boton_mi_batalla.position = Vector2(_boton_frente.position.x + _boton_frente.size.x + 10, _boton_frente.position.y)
 
 
 func _nombre_frente(id: String) -> String:
@@ -652,7 +744,7 @@ func _jugar() -> void:
 	var tween := create_tween().set_parallel()
 	tween.tween_property(_mapa, "scale", Vector2(5, 5), 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 	tween.tween_property(negro, "color:a", 1.0, 0.7).set_ease(Tween.EASE_IN)
-	var a_esconder: Array[Control] = [_tarjeta, _titulo, _cinta_fecha, _boton_frente]
+	var a_esconder: Array[Control] = [_tarjeta, _titulo, _cinta_fecha, _boton_frente, _boton_mi_batalla]
 	a_esconder.append_array(_iconos)
 	for otro: Control in a_esconder:
 		tween.tween_property(otro, "modulate:a", 0.0, 0.25)
@@ -772,7 +864,7 @@ func _frente_para_introduccion(id: String) -> MapaEuropa:
 func _mostrar_interfaz(mostrar: bool) -> void:
 	_mapa.mostrar_marcadores(mostrar)
 	var tween := create_tween().set_parallel()
-	var controles: Array[Control] = [_tarjeta, _titulo, _boton_frente]
+	var controles: Array[Control] = [_tarjeta, _titulo, _boton_frente, _boton_mi_batalla]
 	controles.append_array(_iconos)
 	if not _texto_cinta.text.is_empty():
 		controles.append(_cinta_fecha)
