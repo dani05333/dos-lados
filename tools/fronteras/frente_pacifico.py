@@ -272,10 +272,97 @@ def planos(anillos):
     return salida
 
 
+# --- De 1941 a 1945 -------------------------------------------------------------------------------
+# Pedazos que cambian de manos en la guerra, sacados de un país de hoy con una prueba sobre el centro
+# de cada isla: (id, nombre, país, prueba). Mientras no cambian, son del mismo dueño y color que el
+# resto (con el nombre de la colonia, que no se ve porque no cabe en islas tan chicas).
+PIEZAS = [
+    ("nueva_bretana", "Nueva Bretaña y Nueva Irlanda", "PNG", lambda lon, lat: 149.4 < lon < 154.0 and -6.8 < lat < -1.0),
+    ("bougainville", "Bougainville", "PNG", lambda lon, lat: lon >= 154.0 and lat > -7.0),
+    ("almirantazgo", "Islas del Almirantazgo", "PNG", lambda lon, lat: 146.5 < lon < 148.5 and lat > -2.7),
+    ("guadalcanal", "Guadalcanal y Tulagi", "SLB", lambda lon, lat: 158.9 < lon < 160.7 and -10.0 < lat < -8.9),
+    ("gilbert_norte", "Makin y Abaiang", "KIR", lambda lon, lat: 172.0 < lon < 174.0 and lat > 1.6),
+    ("gilbert_centro", "Tarawa", "KIR", lambda lon, lat: 172.0 < lon < 174.3 and 0.0 < lat <= 1.6),
+    ("attu", "Attu", "USA", lambda lon, lat: lat > 50 and 172.0 < lon < 174.5),
+    ("kiska", "Kiska", "USA", lambda lon, lat: lat > 50 and 177.2 < lon < 177.9),
+    ("saipan_tinian", "Saipán y Tinián", "MNP", lambda lon, lat: 14.8 < lat < 15.4),
+    ("majuro", "Majuro", "MHL", lambda lon, lat: 171.0 < lon < 171.45),
+    ("okinawa", "Okinawa", "JPN", lambda lon, lat: 127.5 < lon < 128.5 and 26.0 < lat < 27.0),
+]
+# El golfo de Huon (Lae, Salamaua y Finschhafen), recortado de Nueva Guinea con un convexo, aproximado:
+# Japón tenía los puertos de la costa, no el interior.
+HUON = [(146.6, -7.4), (147.6, -7.4), (148.4, -6.6), (148.4, -5.8), (147.2, -5.8), (146.6, -6.3)]
+# Lo que se arma con los países de Natural Earth que la tabla de arriba deja.
+RESTOS = {"mandato_jp": ["PLW", "FSM"], "marianas": ["MNP"], "marshall": ["MHL"]}
+# Las fotos de después de julio de 1940: (fecha, nombre, cambios). ("jp", id): lo toma Japón;
+# ("us", id): lo toma Estados Unidos; ("vuelve", id): vuelve a quien lo tenía en 1940. Las que
+# comparten fecha con fronteras_asia.json repiten su cambio. Fuentes en docs/historia/fuentes.md.
+CAMBIOS = [
+    ("1941-05-09", "9 de mayo de 1941", ["cesion_tailandia"]),
+    ("1941-12-10", "10 de diciembre de 1941", [("jp", "guam"), ("jp", "gilbert_norte")]),
+    ("1941-12-25", "25 de diciembre de 1941", [("jp", "hong_kong")]),
+    ("1942-01-23", "23 de enero de 1942", [("jp", "nueva_bretana")]),  # Rabaul y Kavieng
+    ("1942-03-09", "9 de marzo de 1942", [("jp", "malaya"), ("jp", "borneo_gb"), ("jp", "indias_nl"),
+                                          ("jp", "timor_pt"), ("jp", "huon")]),  # Java; Lae y Salamaua el 8
+    ("1942-05-28", "28 de mayo de 1942", [("jp", "filipinas"), ("jp", "bougainville"), ("jp", "almirantazgo"),
+                                          ("jp", "guadalcanal")]),  # Corregidor; Buka y Bougainville; Manus; Tulagi
+    ("1942-06-07", "7 de junio de 1942", [("jp", "attu"), ("jp", "kiska")]),
+    ("1942-09-15", "15 de septiembre de 1942", [("jp", "nauru"), ("jp", "gilbert_centro")]),
+    ("1943-02-09", "9 de febrero de 1943", [("vuelve", "guadalcanal")]),
+    ("1943-05-29", "29 de mayo de 1943", [("vuelve", "attu")]),
+    ("1943-08-15", "15 de agosto de 1943", [("vuelve", "kiska")]),
+    ("1943-09-16", "16 de septiembre de 1943", [("vuelve", "huon")]),  # Lae
+    ("1943-11-23", "23 de noviembre de 1943", [("vuelve", "gilbert_norte"), ("vuelve", "gilbert_centro")]),
+    ("1944-02-23", "23 de febrero de 1944", [("us", "majuro")]),  # Majuro, Kwajalein, Eniwetok
+    ("1944-03-18", "18 de marzo de 1944", [("vuelve", "almirantazgo")]),  # Lorengau
+    ("1944-08-10", "10 de agosto de 1944", [("us", "saipan_tinian"), ("vuelve", "guam")]),
+    ("1944-11-11", "11 de noviembre de 1944", ["ichi_go"]),
+    ("1945-03-09", "9 de marzo de 1945", [("jp", "indochina")]),
+    ("1945-06-22", "22 de junio de 1945", [("us", "okinawa")]),
+    ("1945-07-05", "5 de julio de 1945", [("vuelve", "filipinas")]),
+    ("1945-09-02", "2 de septiembre de 1945", ["rendicion"]),
+]
+AREA_MINIMA_PIEZAS = 0.001
+ISLAS_CHICAS = {"nauru", "guam", "gilbert"}  # colonias que son islas chicas y que la guerra toca
+ACLARE_OCUPADO = 0.15   # lo que Japón conquista en la guerra, como la China ocupada (como en Asia)
+ACLARE_TOMADO = 0.3     # lo que toman Estados Unidos o la Unión Soviética
+
+
+def _se_cruza_dibujado(self, anillo):
+    return se_cruza([self.pixel(lon, lat) for lon, lat in anillo])
+
+
+Dibujo.se_cruza_dibujado = _se_cruza_dibujado
+PROBLEMAS = []
+
+
+def planos_firmes(anillos, nombre="", area_minima=AREA_MINIMA):
+    """Como planos(), con los cuidados de frente_asia.py: los lados largos de los recortes se parten
+    (si no, se curvan en el dibujo y cruzan la costa) y se avisa si un anillo se cruza en el dibujo."""
+    import frente_asia as asia
+    salida = []
+    for anillo in (parte for a in anillos for parte in partir_pellizcos(list(a))):
+        for recortado in recortar(anillo, CAJA):
+            if len(recortado) < 3 or not DIBUJO.se_ve(recortado):
+                continue
+            # Los atolones se dejan como vienen: simplificados se quedan sin puntos.
+            simple = recortado if abs(med.area(recortado)) < 0.05 else simplificar(recortado)
+            listo = asia.redondear(asia.densificar(simple))
+            if se_cruza(listo) or DIBUJO.se_cruza_dibujado(listo):
+                listo = asia.redondear(simple)
+            for parte in partir_pellizcos(listo):
+                if len(parte) >= 3 and abs(med.area(parte)) >= area_minima and DIBUJO.se_ve(parte):
+                    if DIBUJO.se_cruza_dibujado(parte):
+                        PROBLEMAS.append(nombre)
+                    salida.append([v for p in parte for v in p])
+    return salida
+
+
 def main():
     global DIBUJO
     if len(sys.argv) < 2:
         sys.exit(__doc__)
+    import frente_asia as asia  # aquí y no arriba: frente_asia importa este archivo
     DIBUJO = Dibujo()
     paises = {f["properties"]["ADM0_A3"]: f["geometry"] for f in json.loads(Path(sys.argv[1]).read_text())["features"]}
 
@@ -292,55 +379,196 @@ def main():
         return {"id": id_, "nombre": nombre, "manda": manda, "ocupado": ocupado, "color": color,
                 "rotulo": rotulo or med.centro(poligonos), "poligonos": poligonos}
 
+    # Las islas de las piezas salen de su país; el resto del país queda como antes.
+    piezas = {}
+    for id_, nombre, codigo, prueba in PIEZAS:
+        elegidos = [a for a in anillos(codigo) if prueba(*medio(a))]
+        piezas[id_] = (nombre, codigo, elegidos)
+    cache = {}
+
+    def sin_piezas(codigo):
+        if codigo not in cache:
+            cache[codigo] = anillos(codigo)
+        quitar = set()
+        for id_, (nombre, c, elegidos) in piezas.items():
+            if c == codigo:
+                quitar |= {json.dumps(a) for a in elegidos}
+        return [a for a in cache[codigo] if json.dumps(a) not in quitar]
+
     rusia = anillos("RUS")
     kuriles = [a for a in rusia if es_kuril(*medio(a)) and abs(med.area(a)) < 3.0]
     rusia = [a for a in rusia if not (es_kuril(*medio(a)) and abs(med.area(a)) < 3.0)]
+    papua = sin_piezas("PNG")
+    grande = max(papua, key=lambda a: abs(med.area(a)))  # Nueva Guinea, de donde sale el golfo de Huon
+    papua_sin_huon = [a for a in papua if a is not grande] + asia.quitar_todos([grande], [HUON])
+    huon = asia.disolver_recortes([grande], [HUON])
 
-    regiones = []
+    base = {}
     for id_, nombre, color, rotulo, codigos in ESTADOS:
         if id_ == "su":
-            poligonos = planos(med.disolver(rusia))
+            poligonos = planos_firmes(med.disolver(rusia), nombre)
         elif id_ == "jp":
-            poligonos = planos(med.disolver(anillos("JPN")) + kuriles)
+            poligonos = planos_firmes(med.disolver(sin_piezas("JPN")) + kuriles, nombre)
         else:
-            poligonos = planos(med.disolver([a for c in codigos for a in anillos(c)]))
+            poligonos = planos_firmes(med.disolver([a for c in codigos for a in sin_piezas(c)]), nombre)
         if poligonos:
-            regiones.append(region(id_, nombre, id_, rotulo, poligonos, color, False))
+            base[id_] = region(id_, nombre, id_, rotulo, poligonos, color, False)
     for id_, nombre, manda, rotulo, codigos in COLONIAS:
-        poligonos = planos(med.disolver([a for c in codigos for a in anillos(c)]))
+        if id_ == "mandato_jp":
+            for clave, codigos_resto in RESTOS.items():
+                nombre_resto = {"mandato_jp": nombre, "marianas": "Islas Marianas", "marshall": "Islas Marshall"}[clave]
+                poligonos = planos_firmes(med.disolver([a for c in codigos_resto for a in sin_piezas(c)]), nombre_resto)
+                if poligonos:
+                    base[clave] = region(clave, nombre_resto, manda, rotulo if clave == "mandato_jp" else None, poligonos,
+                                         med.aclarar(colores[manda], ACLARE_COLONIA), True)
+            continue
+        if id_ == "papua":
+            anillos_colonia = papua_sin_huon
+        else:
+            anillos_colonia = [a for c in codigos for a in sin_piezas(c)]
+        minima = AREA_MINIMA_PIEZAS if id_ in ISLAS_CHICAS else AREA_MINIMA
+        poligonos = planos_firmes(med.disolver(anillos_colonia), nombre, minima)
         if poligonos:
-            regiones.append(region(id_, nombre, manda, rotulo, poligonos, med.aclarar(colores[manda], ACLARE_COLONIA), True))
+            base[id_] = region(id_, nombre, manda, rotulo, poligonos, med.aclarar(colores[manda], ACLARE_COLONIA), True)
     pedazos = {}
     for id_, nombre, manda, rotulo, codigo, prueba in PEDAZOS:
-        elegidos = [a for a in anillos(codigo) if prueba(*medio(a))]
+        elegidos = [a for a in sin_piezas(codigo) if prueba(*medio(a))]
         if id_ in pedazos:
             pedazos[id_]["anillos"] += elegidos
         else:
             pedazos[id_] = {"nombre": nombre, "manda": manda, "rotulo": rotulo, "anillos": elegidos}
     for id_, p in pedazos.items():
-        poligonos = planos(p["anillos"])
+        poligonos = planos_firmes(p["anillos"], p["nombre"])
         if poligonos:
-            regiones.append(region(id_, p["nombre"], p["manda"], p["rotulo"], poligonos, med.aclarar(colores[p["manda"]], ACLARE_COLONIA), True))
-    # Los recortes van al final para quedar encima de China y de la Unión Soviética.
+            base[id_] = region(id_, p["nombre"], p["manda"], p["rotulo"], poligonos, med.aclarar(colores[p["manda"]], ACLARE_COLONIA), True)
+    # Las piezas, del dueño y color de lo que eran en 1940.
+    # Las piezas que son atolones (Tarawa, Makin, Majuro) quedan bajo AREA_MINIMA: para ellas se baja.
+    duenos = {"PNG": "au", "SLB": "gb", "KIR": "gb", "USA": "us", "MNP": "jp", "MHL": "jp", "JPN": "jp"}
+    for id_, (nombre, codigo, elegidos) in piezas.items():
+        poligonos = planos_firmes(med.disolver(elegidos), nombre, AREA_MINIMA_PIEZAS)
+        if not poligonos:
+            print("Pieza sin tierra en el dibujo:", id_)
+            continue
+        manda = duenos[codigo]
+        color = colores[manda] if codigo == "JPN" else med.aclarar(colores[manda], ACLARE_COLONIA)
+        base[id_] = region(id_, nombre, manda, None, poligonos, color, codigo != "JPN")
+    poligonos = planos_firmes(huon, "Golfo de Huon")
+    base["huon"] = region("huon", "Golfo de Huon", "au", [-6.6, 147.4], poligonos, base["papua"]["color"], True)
+    # Los recortes van al final para quedar encima de China y de la Unión Soviética. La China ocupada es
+    # la de frente_asia.py (con Cantón y Hainan, que Japón tiene desde 1938 y 1939).
     china = anillos("CHN")
-    ocupada = planos(r for c in CHINA_OCUPADA for a in china for r in recortar(a, c))
-    regiones.append(region("china_ocupada", "China ocupada", "jp", [35.5, 116.8], ocupada, med.aclarar(colores["jp"], 0.15), True))
-    manchukuo = planos(r for c in MANCHUKUO for a in china for r in recortar(a, c))
-    regiones.append(region("manchukuo", "Manchukuo", "jp", [45.5, 126.0], manchukuo, med.aclarar(colores["jp"], 0.4), True))
-    karafuto = planos(r for a in rusia for r in recortar(a, KARAFUTO))
-    regiones.append(region("karafuto", "Karafuto", "jp", None, karafuto, med.aclarar(colores["jp"], ACLARE_COLONIA), True))
+    encima = {
+        "china_ocupada": region("china_ocupada", "China ocupada", "jp", [35.5, 116.8],
+                                planos_firmes(asia.disolver_recortes(china, asia.CHINA_OCUPADA), "China ocupada"),
+                                med.aclarar(colores["jp"], 0.15), True),
+        "manchukuo": region("manchukuo", "Manchukuo", "jp", [45.5, 126.0],
+                            planos_firmes(asia.disolver_recortes(china, MANCHUKUO), "Manchukuo"),
+                            med.aclarar(colores["jp"], 0.4), True),
+        "karafuto": region("karafuto", "Karafuto", "jp", None,
+                           planos_firmes((r for a in rusia for r in recortar(a, KARAFUTO)), "Karafuto"),
+                           med.aclarar(colores["jp"], ACLARE_COLONIA), True),
+    }
+    base.update(encima)
+    ARRIBA = ("china_ocupada", "manchukuo", "karafuto")
+
+    def foto(fecha, nombre, actual):
+        regiones = [r for k, r in actual.items() if k not in ARRIBA] + [actual[k] for k in ARRIBA if k in actual]
+        return {"fecha": fecha, "nombre": nombre, "regiones": regiones}
 
     europa = json.loads((DATOS / "fronteras.json").read_text())
-    estados = [{"fecha": foto["fecha"], "nombre": foto["nombre"], "regiones": regiones} for foto in europa["estados"]]
+    estados = [foto(f["fecha"], f["nombre"], base) for f in europa["estados"]]
+
+    actual = dict(base)
+
+    def tomada(clave, manda, aclare):
+        return dict(base[clave], manda=manda, ocupado=True, color=med.aclarar(colores[manda], aclare))
+
+    for poligono in asia.CESION_TAILANDIA + asia.ICHI_GO:
+        assert asia.es_convexo(poligono), poligono
+    indochina = med.disolver([a for c in ("VNM", "LAO", "KHM") for a in anillos(c)])
+    for fecha, nombre, cambios in CAMBIOS:
+        for cambio in cambios:
+            if cambio == "cesion_tailandia" and "th" not in base:
+                continue  # Tailandia e Indochina quedan fuera de este dibujo
+            if cambio == "cesion_tailandia":
+                tailandia = planos_firmes(asia.sumar(anillos("THA"), indochina, asia.CESION_TAILANDIA), "Tailandia")
+                actual["th"] = dict(base["th"], poligonos=tailandia, rotulo=med.centro(tailandia))
+                resto = planos_firmes(asia.quitar_todos(indochina, asia.CESION_TAILANDIA), "Indochina francesa")
+                base["indochina"] = dict(base["indochina"], poligonos=resto, rotulo=med.centro(resto))
+                actual["indochina"] = base["indochina"]
+                base["th"] = actual["th"]
+            elif cambio == "ichi_go":
+                mas = planos_firmes(asia.disolver_recortes(china, asia.CHINA_OCUPADA + asia.ICHI_GO), "China ocupada")
+                actual["china_ocupada"] = dict(actual["china_ocupada"], poligonos=mas)
+            elif cambio == "rendicion":
+                # Japón firma la rendición: lo que ocupaba vuelve a quien lo gobernaba (la entrega tardó
+                # semanas); el mandato del Pacífico Sur queda en manos de Estados Unidos, que lo capturó
+                # en la guerra; lo que tomó la Unión Soviética en agosto, como en frente_asia.py.
+                for clave in list(actual):
+                    if actual[clave].get("manda") == "jp" and clave in base and base[clave]["manda"] != "jp":
+                        actual[clave] = base[clave]
+                for clave in ("mandato_jp", "marianas", "marshall"):
+                    if clave in base:
+                        actual[clave] = tomada(clave, "us", ACLARE_TOMADO)
+                actual.pop("china_ocupada")
+                corea = [a for c in ("KOR", "PRK") for a in anillos(c)]
+                actual["corea"] = dict(base["corea"], poligonos=planos_firmes(asia.disolver_recortes(corea, [asia.COREA_SUR]), "Corea"),
+                                       rotulo=[36.4, 127.9])
+                norte = planos_firmes(asia.disolver_recortes(corea, [asia.COREA_NORTE]), "Corea ocupada")
+                actual["corea_norte"] = region("corea_norte", "Corea ocupada", "su", [40.2, 127.2], norte,
+                                               med.aclarar(colores["su"], ACLARE_TOMADO), True)
+                actual["jp"] = dict(base["jp"], poligonos=planos_firmes(med.disolver(sin_piezas("JPN")), "Japón"))
+                actual["kuriles"] = region("kuriles", "Kuriles", "su", [46.5, 151.0], planos_firmes(kuriles, "Kuriles"),
+                                           med.aclarar(colores["su"], ACLARE_TOMADO), True)
+                actual["manchuria"] = dict(base["manchukuo"], id="manchuria", nombre="Manchuria", manda="su", ocupado=True,
+                                           color=med.aclarar(colores["su"], ACLARE_TOMADO))
+                actual.pop("manchukuo")
+                actual["karafuto"] = tomada("karafuto", "su", ACLARE_TOMADO)
+            else:
+                que, clave = cambio
+                if clave not in base:
+                    print("Fuera del dibujo:", clave)
+                    continue
+                if que == "vuelve":
+                    actual[clave] = base[clave]
+                elif que == "jp":
+                    actual[clave] = tomada(clave, "jp", ACLARE_OCUPADO)
+                else:
+                    actual[clave] = tomada(clave, que, ACLARE_TOMADO)
+        estados.append(foto(fecha, nombre, actual))
+
+    # Las regiones que no cambian se repiten en muchas fotos: sus polígonos van una sola vez en «formas».
+    formas, claves = {}, {}
+    for f in estados:
+        for r in f["regiones"]:
+            firma = json.dumps(r["poligonos"])
+            if firma not in claves:
+                nombre = r["id"]
+                n = 2
+                while nombre in formas:
+                    nombre, n = f"{r['id']}_{n}", n + 1
+                claves[firma] = nombre
+                formas[nombre] = r["poligonos"]
+        f["regiones"] = [{k: v for k, v in r.items() if k != "poligonos"} | {"forma": claves[json.dumps(r["poligonos"])]}
+                         for r in f["regiones"]]
     salida = {
-        "fuente": "Natural Earth admin 0, 1:50m (dominio público), agrupado en los estados, colonias y mandatos de 1939.",
+        "fuente": "Natural Earth admin 0, 1:50m (dominio público), agrupado en los estados, colonias y mandatos de 1939 a 1945.",
         "nota": "Generado con tools/fronteras/frente_pacifico.py: no editar a mano. Las longitudes van de 0 a 360 (el mapa cruza la "
-                "línea de cambio de fecha). Manchukuo, la China ocupada y Karafuto se recortan con rectas, aproximado. Las fotos tienen "
-                "las fechas de fronteras.json. «rotulo» es [latitud, longitud].",
+                "línea de cambio de fecha). Manchukuo, la China ocupada, Karafuto, el golfo de Huon y Corea al norte del paralelo 38 "
+                "se recortan con rectas, aproximado. Las fotos de 1939 y 1940 tienen las fechas de fronteras.json; las de después, "
+                "las de lo que cambió en el Pacífico. Aproximado: Guadalcanal sigue del color de Japón hasta que Japón la deja "
+                "(febrero de 1943) aunque se peleó desde agosto de 1942; no se dibujan el centro de las Salomón, la costa de Madang "
+                "a Wewak, las islas que Estados Unidos dejó atrás en las Marshall ni Wake, Iwo Jima y Kwajalein (Natural Earth "
+                "1:50m no las trae). En la última foto, la del día de la rendición de Japón, lo que Japón ocupaba vuelve a quien lo "
+                "gobernaba antes y el mandato del Pacífico Sur queda en manos de Estados Unidos. «rotulo» es [latitud, longitud]. "
+                "Cada región trae «forma», la clave de sus polígonos en «formas».",
+        "formas": formas,
         "estados": estados,
     }
     (DATOS / "fronteras_pacifico.json").write_text(json.dumps(salida, ensure_ascii=False, separators=(",", ":")))
-    print(f"Listo: {len(estados)} fotos, {len(regiones)} regiones, "
+    if PROBLEMAS:
+        print("Anillos que se cruzan en el dibujo:", sorted(set(PROBLEMAS)))
+    print(f"Listo: {len(estados)} fotos, {len(estados[-1]['regiones'])} regiones en la última, "
           f"{(DATOS / 'fronteras_pacifico.json').stat().st_size // 1024} KB")
 
 

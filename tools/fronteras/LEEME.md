@@ -13,3 +13,12 @@
 4. Correr `validar_datos.gd` y, para mirarlas, `godot --path game --script res://tests/captura_fronteras.gd -- <carpeta>`.
 
 Para agregar una foto: sumar una línea a `FOTOS` en `fronteras.js`. Fuente: F065 en `docs/historia/fuentes.md`.
+
+## Pacífico (y Asia)
+
+`frente_pacifico.py` arma `game/data/fronteras_pacifico.json` con las 25 fotos de 1939 a 1945 (y `frente_asia.py`, `fronteras_asia.json`). Usan el mapa de países de Natural Earth 1:50m (`ne_50m_admin_0_countries.geojson`).
+
+1. Desde esta carpeta: `python3 -I frente_pacifico.py <ruta al geojson>`.
+2. Correr `validar_datos.gd` y, para mirarlas, `godot --path game --script res://tests/captura_fronteras_pacifico.gd -- <carpeta>`.
+
+Para agregar una foto: sumar una línea a `CAMBIOS` en `frente_pacifico.py`. Si la isla no está en el mapa, sumarla a `PIEZAS`. Fuentes: F361–F373.
