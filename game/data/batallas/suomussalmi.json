@@ -8,7 +8,7 @@
   "historica": true,
   "verificado": true,
   "fuentes": ["F016", "F017", "F018"],
-  "nota": "Mapa aproximado: el pueblo, el lago Kiantajärvi y Juntusranta van por sus coordenadas (Wikidata, F016); el resto (lagos de la carretera de Raate, Hulkonniemi, Piispajärvi) por su posición relativa según F017 y F018. Casi todo es bosque. Un turno = tres días, desde el 11 de diciembre. La posición de las unidades es de juego, no un orden de batalla exacto. Puolanka queda unos 60 km al oeste, fuera del mapa: el camino del borde izquierdo va hacia allá.",
+  "nota": "Mapa aproximado: el pueblo, el lago Kiantajärvi y Juntusranta van por sus coordenadas (Wikidata, F016); el resto (lagos de la carretera de Raate, Hulkonniemi, Piispajärvi) por su posición relativa según F017 y F018. Casi todo es bosque. Un turno = tres días, desde el 11 de diciembre. La posición de las unidades es de juego, no un orden de batalla exacto. Puolanka queda unos 60 km al oeste, fuera del mapa: el camino del borde izquierdo va hacia allá. El tanque y el cañón del borde derecho son la 44.ª División, que no llegó a juntarse con la 163.ª porque los finlandeses cortaron la carretera de Raate el 11 de diciembre (F017): no se mueven, solo disparan.",
   "ancho": 16,
   "alto": 13,
   "filas": [
@@ -60,8 +60,8 @@
     { "tipo": "artilleria", "bando": "su", "casilla": [5, 8], "defiende": true },
     { "tipo": "tanque",     "bando": "su", "casilla": [12, 7] },
     { "tipo": "infanteria", "bando": "su", "casilla": [13, 7] },
-    { "tipo": "tanque",     "bando": "su", "casilla": [14, 7] },
-    { "tipo": "artilleria", "bando": "su", "casilla": [15, 7] }
+    { "tipo": "tanque",     "bando": "su", "casilla": [14, 7], "defiende": true },
+    { "tipo": "artilleria", "bando": "su", "casilla": [15, 7], "defiende": true }
   ],
   "textos": {
     "inicio": "Recupera Suomussalmi en 9 turnos y no dejes pasar a los que vienen por la carretera de Raate",
