@@ -37,6 +37,9 @@ const COLOR_AGUA := Color("#5ea5cc")
 const COLOR_AGUA_BORDE := Color("#2f5f7c")
 const COLOR_AGUA_CLARA := Color("#a9d6ec")
 const COLOR_HIELO := Color("#dfeaef")
+const COLOR_PIEDRA := Color("#b8ab92")
+const COLOR_PIEDRA_JUNTA := Color("#8c7f68")
+const COLOR_PIEDRA_BARANDA := Color("#7a6d58")
 
 const SUELO_PASTO := preload("res://assets/batalla/suelo_pasto.png")
 const SUELO_TRIGO := preload("res://assets/batalla/suelo_trigo.png")
@@ -95,6 +98,12 @@ var lugares: Array = []
 var suelo: String = ""
 var ciudad: String = ""
 var objetos_puestos: Dictionary = {}
+## Casillas donde el agua pasa bajo un puente: el terreno «puente» y las ciudades que unen
+## dos tramos de un río (Arras, Bergues, la isla de Offard en Saumur, Kalach) o un río con el
+## mar. Para cada una, «rio» si el agua es un río o «lago» si cruza un canal ancho o un lago
+## (el puente Nuevo de Lese en Sihang, el puente Pegaso), y la dirección del agua ahí.
+var _cruces: Dictionary = {}
+var _direccion_agua: Dictionary = {}
 var _fuente: Font
 var _caja_cartel: StyleBoxTexture
 var _rotulos: Node2D
@@ -149,6 +158,7 @@ func cargar(batalla: Dictionary, tipos_de_terreno: Dictionary) -> void:
 	for o: Dictionary in vista.get("objetos", []):
 		var c: Array = o.get("casilla", [0, 0])
 		objetos_puestos[Vector2i(int(c[0]), int(c[1]))] = str(o.get("objeto", ""))
+	_buscar_cruces()
 	_fuente = Tema.fuente(Tema.FUENTE_TEXTO, 700)
 	# Los nombres van en una capa propia, debajo de las unidades. Para que una unidad parada
 	# en el lugar no tape su nombre, el nombre baja hasta debajo de ella (ver _process).
@@ -222,6 +232,164 @@ static func _azar(casilla: Vector2i, semilla: int = 0) -> int:
 	return absi(h) % 100
 
 
+# --- Puentes ---------------------------------------------------------------------
+
+func _buscar_cruces() -> void:
+	_cruces = {}
+	_direccion_agua = {}
+	# Tramos de río (con los puentes) separados, para saber si una ciudad une dos.
+	var tramo: Dictionary = {}
+	var numero := 0
+	for y in alto:
+		for x in ancho:
+			var c := Vector2i(x, y)
+			if tramo.has(c) or not _id_terreno(c) in ["rio", "puente"]:
+				continue
+			var pila: Array[Vector2i] = [c]
+			tramo[c] = numero
+			while not pila.is_empty():
+				var a: Vector2i = pila.pop_back()
+				for v in Hex.vecinos(a):
+					if not tramo.has(v) and _id_terreno(v) in ["rio", "puente"]:
+						tramo[v] = numero
+						pila.append(v)
+			numero += 1
+	for y in alto:
+		for x in ancho:
+			var c := Vector2i(x, y)
+			var id := _id_terreno(c)
+			if id != "puente" and id != "ciudad":
+				continue
+			var vecinos := Hex.vecinos(c)
+			var rios: Array[Vector2i] = []
+			var tramos_vecinos: Dictionary = {}
+			var lagos: Array[int] = []
+			for i in 6:
+				var v := vecinos[i]
+				if tramo.has(v) and _id_terreno(v) == "rio" or id == "ciudad" and tramo.has(v):
+					rios.append(v)
+					tramos_vecinos[tramo[v]] = true
+				elif _id_terreno(v) == "lago":
+					lagos.append(i)
+			var opuestos := -1
+			for i in lagos:
+				if (i + 3) % 6 in lagos:
+					opuestos = i
+			var tipo := ""
+			if id == "puente":
+				tipo = "rio" if not rios.is_empty() else ("lago" if not lagos.is_empty() else "")
+			elif tramos_vecinos.size() >= 2:
+				tipo = "rio"
+			elif rios.size() >= 1 and not lagos.is_empty() and _punta_suelta(rios[0]):
+				tipo = "rio"
+			elif rios.is_empty() and opuestos >= 0:
+				tipo = "lago"
+			if tipo == "":
+				continue
+			_cruces[c] = tipo
+			# Por dónde corre el agua: entre dos vecinos de agua (los más separados).
+			var aguas: Array[Vector2] = []
+			for v in rios:
+				aguas.append(Hex.centro(v, RADIO))
+			if tipo == "lago" and opuestos >= 0:
+				aguas = [Hex.centro(vecinos[opuestos], RADIO), Hex.centro(vecinos[(opuestos + 3) % 6], RADIO)]
+			elif aguas.size() < 2:
+				for i in lagos:
+					aguas.append(Hex.centro(vecinos[i], RADIO))
+			var centro := Hex.centro(c, RADIO)
+			var direccion := Vector2.DOWN
+			if aguas.size() >= 2:
+				var mejor := -1.0
+				for i in aguas.size():
+					for j in range(i + 1, aguas.size()):
+						if aguas[i].distance_to(aguas[j]) > mejor:
+							mejor = aguas[i].distance_to(aguas[j])
+							direccion = (aguas[j] - aguas[i]).normalized()
+			elif aguas.size() == 1:
+				direccion = (aguas[0] - centro).normalized()
+			_direccion_agua[c] = direccion
+
+
+func _toca_rio(c: Vector2i) -> bool:
+	for v in Hex.vecinos(c):
+		if _id_terreno(v) == "rio" or _cruces.get(v, "") == "rio":
+			return true
+	return false
+
+
+## Un río que termina en esta casilla (tiene un solo vecino de río y no toca el mar).
+func _punta_suelta(c: Vector2i) -> bool:
+	var agua := 0
+	for v in Hex.vecinos(c):
+		var id := _id_terreno(v)
+		if id == "rio" or id == "puente":
+			agua += 1
+		elif id == "lago":
+			return false
+	return agua <= 1
+
+
+## El agua ancha bajo un puente que cruza un canal o un lago: una franja de lado a lado.
+func _dibujar_agua_ancha(casilla: Vector2i) -> void:
+	var c := Hex.centro(casilla, RADIO)
+	var d: Vector2 = _direccion_agua[casilla]
+	var n := Vector2(-d.y, d.x)
+	var largo := RADIO * 1.0
+	var ancho_agua := RADIO * 0.86
+	var franja := PackedVector2Array()
+	for p: Vector2 in [c - d * largo - n * ancho_agua, c + d * largo - n * ancho_agua, c + d * largo + n * ancho_agua, c - d * largo + n * ancho_agua]:
+		franja.append(Vector2(p.x, p.y * APLASTADO))
+	if _id_terreno(casilla) == "puente":
+		draw_colored_polygon(esquinas_vista(casilla), COLOR_AGUA)
+	else:
+		draw_colored_polygon(franja, COLOR_AGUA)
+
+
+## El puente de piedra sobre el agua, atravesado a la corriente.
+func _dibujar_puente(casilla: Vector2i) -> void:
+	var c := Hex.centro(casilla, RADIO)
+	var d: Vector2 = _direccion_agua[casilla]
+	var n := Vector2(-d.y, d.x)
+	if n.x < 0.0:
+		n = -n
+	var largo := RADIO * (0.86 if _cruces[casilla] == "lago" else 0.72)
+	var ancho_puente := 15.0
+	var aplastar := func(p: Vector2) -> Vector2: return Vector2(p.x, p.y * APLASTADO)
+	var tablero := PackedVector2Array()
+	for p: Vector2 in [c - n * largo - d * ancho_puente, c + n * largo - d * ancho_puente, c + n * largo + d * ancho_puente, c - n * largo + d * ancho_puente]:
+		tablero.append(aplastar.call(p))
+	var sombra := PackedVector2Array()
+	for p in tablero:
+		sombra.append(p + Vector2(0, 6))
+	draw_colored_polygon(sombra, Color(0.1, 0.16, 0.2, 0.45))
+	draw_colored_polygon(tablero, COLOR_PIEDRA)
+	# Juntas de las piedras, cruzadas al camino.
+	for i in range(1, 6):
+		var t := -1.0 + i / 3.0
+		var a: Vector2 = aplastar.call(c + n * largo * t - d * ancho_puente)
+		var b: Vector2 = aplastar.call(c + n * largo * t + d * ancho_puente)
+		draw_line(a, b, COLOR_PIEDRA_JUNTA, 1.5, true)
+	# Barandas a los dos lados.
+	for lado in [-1.0, 1.0]:
+		var a: Vector2 = aplastar.call(c - n * (largo + 2.0) + d * ancho_puente * lado)
+		var b: Vector2 = aplastar.call(c + n * (largo + 2.0) + d * ancho_puente * lado)
+		draw_line(a, b, COLOR_PIEDRA_BARANDA, 5.0, true)
+	tablero.append(tablero[0])
+	draw_polyline(tablero, COLOR_TINTA, 2.0, true)
+
+
+## Dónde van las casas de una ciudad partida por el agua: a cada orilla.
+func _orillas(casilla: Vector2i) -> Array[Vector2]:
+	var d: Vector2 = _direccion_agua[casilla]
+	var n := Vector2(d.y, -d.x)
+	if n.y < 0.0:
+		n = -n
+	var lejos := RADIO * 0.5
+	var lado := Vector2(n.x * lejos, n.y * lejos * APLASTADO)
+	# Si el agua corre casi de lado a lado, las casas quedan una arriba y otra abajo.
+	return [-lado, lado]
+
+
 # --- Suelo -----------------------------------------------------------------------
 
 func _draw() -> void:
@@ -231,7 +399,19 @@ func _draw() -> void:
 	for y in alto:
 		for x in ancho:
 			_dibujar_suelo(Vector2i(x, y))
+	for c: Vector2i in _cruces:
+		if _cruces[c] == "lago":
+			_dibujar_agua_ancha(c)
 	_dibujar_rios()
+	# El río entra al lago o al mar: el agua quieta va encima, así la boca no deja un borde.
+	for y in alto:
+		for x in ancho:
+			var c := Vector2i(x, y)
+			if _id_terreno(c) == "lago" and _toca_rio(c):
+				draw_colored_polygon(esquinas_vista(c), COLOR_AGUA)
+				_dibujar_olas(centro_vista(c))
+	for c: Vector2i in _cruces:
+		_dibujar_puente(c)
 	for y in alto:
 		for x in ancho:
 			var borde := esquinas_vista(Vector2i(x, y))
@@ -394,15 +574,16 @@ func _curvas_de_rios() -> Array[PackedVector2Array]:
 	var rios: Array[Vector2i] = []
 	for y in alto:
 		for x in ancho:
-			if _id_terreno(Vector2i(x, y)) == "rio":
-				rios.append(Vector2i(x, y))
+			var c := Vector2i(x, y)
+			if _id_terreno(c) == "rio" or _cruces.get(c, "") == "rio":
+				rios.append(c)
 	# Tramos entre ríos vecinos, sin cerrar vueltas (como un árbol): primero los de las
 	# casillas con menos vecinos de río, que son los que siguen el curso del río.
 	var vecinos_rio: Dictionary = {}
 	for c in rios:
 		var lista: Array[Vector2i] = []
 		for v in Hex.vecinos(c):
-			if _id_terreno(v) == "rio":
+			if _id_terreno(v) == "rio" or _cruces.get(v, "") == "rio":
 				lista.append(v)
 		vecinos_rio[c] = lista
 	var tramos: Array = []
@@ -432,9 +613,24 @@ func _curvas_de_rios() -> Array[PackedVector2Array]:
 	# Lagos y bordes del mapa.
 	for c in rios:
 		var centro := Hex.centro(c, RADIO)
-		for v in Hex.vecinos(c):
-			if _id_terreno(v) == "lago":
-				puertas[c].append(centro.lerp(Hex.centro(v, RADIO), 0.65))
+		if _cruces.has(c):
+			# Una ciudad en la boca del río (Gravelinas, Nieuport): el agua sale al mar por
+			# un solo lado, el más derecho desde donde llega el río.
+			var llega_rio: Vector2 = (puertas[c][0] - centro).normalized() if puertas[c].size() == 1 else Vector2.ZERO
+			var mejor_lago := Vector2i(-99, -99)
+			var mejor_recto := 2.0
+			for v in Hex.vecinos(c):
+				if _id_terreno(v) == "lago":
+					var recto := (Hex.centro(v, RADIO) - centro).normalized().dot(llega_rio)
+					if recto < mejor_recto:
+						mejor_recto = recto
+						mejor_lago = v
+			if mejor_lago != Vector2i(-99, -99) and puertas[c].size() < 2:
+				puertas[c].append(centro.lerp(Hex.centro(mejor_lago, RADIO), 0.65))
+		else:
+			for v in Hex.vecinos(c):
+				if _id_terreno(v) == "lago":
+					puertas[c].append(centro.lerp(Hex.centro(v, RADIO), 0.65))
 		if puertas[c].size() >= 2:
 			continue
 		# Un extremo del río: si está en el borde del mapa, sigue hasta el borde, del lado
@@ -525,6 +721,11 @@ func poner_objetos(capa: Node2D) -> void:
 					# Las ciudades con nombre tienen iglesia.
 					var atras: Texture2D = OBJETO_IGLESIA if con_nombre.has(c) else OBJETO_CASA_ROJA
 					var adelante: Texture2D = OBJETO_CASA_GRIS if con_nombre.has(c) or _azar(c, 5) < 50 else OBJETO_CASA_ROJA
+					if _cruces.has(c):
+						var orillas := _orillas(c)
+						_objeto(capa, c, atras, orillas[0], 0.56, espejo)
+						_objeto(capa, c, adelante, orillas[1], 0.5, not espejo)
+						continue
 					_objeto(capa, c, atras, Vector2(-18 * lado, -8), 0.62, espejo)
 					_objeto(capa, c, adelante, Vector2(20 * lado, 7), 0.56, not espejo)
 	if dentro(objetivo):

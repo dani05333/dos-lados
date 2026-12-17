@@ -221,6 +221,18 @@ static func cinta(texto: String, tamano: int = 34) -> PanelContainer:
 	return c
 
 
+## Achica la letra de una cinta hasta que entre en «ancho» (la cinta no corta el texto en
+## líneas, y un titular largo la estiraba fuera de la pantalla). No baja de «minimo».
+static func ajustar_cinta(c: PanelContainer, ancho: float, tamano: int = 34, minimo: int = 20) -> void:
+	var e := c.get_meta("texto") as Label
+	var caja := c.get_theme_stylebox("panel")
+	var fuente := e.get_theme_font("font")
+	var libre := ancho - caja.get_margin(SIDE_LEFT) - caja.get_margin(SIDE_RIGHT)
+	while tamano > minimo and fuente.get_string_size(e.text, HORIZONTAL_ALIGNMENT_LEFT, -1, tamano).x > libre:
+		tamano -= 1
+	e.add_theme_font_size_override("font_size", tamano)
+
+
 ## Una foto con marco claro y sombra, en sepia (para que todas combinen).
 static func foto(textura: Texture2D, alto: float) -> PanelContainer:
 	var marco := PanelContainer.new()

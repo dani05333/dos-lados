@@ -76,6 +76,9 @@ var _escala := 1.0
 var _mascara_viejas: TextureRect
 var _mascara_paises: TextureRect
 var _mascara_fronteras: TextureRect
+## Las fronteras entre dos países (las que comparten un tramo): se recortan con la tierra entera,
+## así llegan hasta la costa. Las demás líneas (costas de los datos) van con la tierra achicada.
+var _mascara_limites: TextureRect
 var _encima: Control
 var _fuente_nombres: Font
 var _tierras: Array = []
@@ -158,10 +161,12 @@ func cargar_fondo(datos: Dictionary) -> void:
 	for r: Dictionary in _regiones + _viejas:
 		r.erase("_en_dibujo_poligonos")
 		r.erase("_en_dibujo_lineas")
+		r.erase("_en_dibujo_limites")
 	_armar_capas()
 	_mascara_paises.texture = load(datos.get("tierra", ""))
 	_mascara_viejas.texture = _mascara_paises.texture
 	_mascara_fronteras.texture = load(datos.get("tierra_adentro", ""))
+	_mascara_limites.texture = _mascara_paises.texture
 	_recalcular()
 
 
@@ -187,6 +192,10 @@ func _armar_capas() -> void:
 	var pintor_fronteras := Node2D.new()
 	pintor_fronteras.draw.connect(func() -> void: _pintar_fronteras(pintor_fronteras))
 	_mascara_fronteras.add_child(pintor_fronteras)
+	_mascara_limites = _mascara()
+	var pintor_limites := Node2D.new()
+	pintor_limites.draw.connect(func() -> void: _pintar_fronteras(pintor_limites, "limites"))
+	_mascara_limites.add_child(pintor_limites)
 	_encima = Control.new()
 	_encima.name = "Encima"
 	_encima.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -250,7 +259,23 @@ func mostrar_foto(indice: int, animar: bool = false) -> void:
 ## Cada región con su color. Los polígonos que no se pueden triangular se saltan con aviso.
 func _armar_regiones(foto: Dictionary) -> Array[Dictionary]:
 	var resultado: Array[Dictionary] = []
-	for r: Dictionary in foto.get("regiones", []):
+	# Qué tramos comparten dos regiones (los datos usan los mismos puntos a cada lado).
+	var duenos: Dictionary = {}
+	for n in foto.get("regiones", []).size():
+		var r: Dictionary = foto["regiones"][n]
+		if r.has("bordes"):
+			continue
+		for plano: Array in r.get("poligonos", _formas.get(r.get("forma", ""), [])):
+			var cuantos := plano.size() / 2
+			for i in cuantos:
+				var j := (i + 1) % cuantos
+				var clave := _clave_tramo(plano[2 * i], plano[2 * i + 1], plano[2 * j], plano[2 * j + 1])
+				if not duenos.has(clave):
+					duenos[clave] = n
+				elif duenos[clave] != n:
+					duenos[clave] = -1
+	for n in foto.get("regiones", []).size():
+		var r: Dictionary = foto["regiones"][n]
 		var poligonos: Array[PackedVector2Array] = []
 		for plano: Array in r.get("poligonos", _formas.get(r.get("forma", ""), [])):
 			var puntos := PackedVector2Array()
@@ -262,6 +287,7 @@ func _armar_regiones(foto: Dictionary) -> Array[Dictionary]:
 			poligonos.append(puntos)
 		# Las líneas de frontera: el borde de cada polígono, o las de «bordes» si la región las trae.
 		var lineas: Array[PackedVector2Array] = []
+		var limites: Array[PackedVector2Array] = []
 		if r.has("bordes"):
 			for plano: Array in r["bordes"]:
 				var linea := PackedVector2Array()
@@ -270,9 +296,7 @@ func _armar_regiones(foto: Dictionary) -> Array[Dictionary]:
 				lineas.append(linea)
 		else:
 			for puntos in poligonos:
-				var cerrado := puntos.duplicate()
-				cerrado.append(puntos[0])
-				lineas.append(cerrado)
+				_partir_borde(puntos, duenos, lineas, limites)
 		var rotulo: Array = r.get("rotulo", [0, 0])
 		resultado.append({
 			"nombre": r.get("nombre", ""),
@@ -280,8 +304,43 @@ func _armar_regiones(foto: Dictionary) -> Array[Dictionary]:
 			"rotulo": Vector2(rotulo[1], rotulo[0]),
 			"poligonos": poligonos,
 			"lineas": lineas,
+			"limites": limites,
 		})
 	return resultado
+
+
+static func _clave_tramo(x1: float, y1: float, x2: float, y2: float) -> String:
+	var a := "%.4f,%.4f" % [x1, y1]
+	var b := "%.4f,%.4f" % [x2, y2]
+	return a + "|" + b if a < b else b + "|" + a
+
+
+## Parte el borde de un polígono en tramos seguidos: los que comparte con otra región van a
+## «limites» (fronteras de tierra) y los demás a «lineas» (costas, que se esconden bajo la tierra).
+func _partir_borde(puntos: PackedVector2Array, duenos: Dictionary, lineas: Array[PackedVector2Array],
+		limites: Array[PackedVector2Array]) -> void:
+	var n := puntos.size()
+	if n < 2:
+		return
+	var compartido: Array[bool] = []
+	for i in n:
+		var a := puntos[i]
+		var b := puntos[(i + 1) % n]
+		compartido.append(duenos.get(_clave_tramo(a.x, a.y, b.x, b.y), 0) == -1)
+	# Empieza donde cambia, para no partir un tramo en dos al dar la vuelta.
+	var inicio := 0
+	for i in n:
+		if compartido[i] != compartido[(i - 1 + n) % n]:
+			inicio = i
+			break
+	var linea := PackedVector2Array([puntos[inicio]])
+	for k in n:
+		var i := (inicio + k) % n
+		linea.append(puntos[(i + 1) % n])
+		var termina := k == n - 1 or compartido[(i + 1) % n] != compartido[i]
+		if termina:
+			(limites if compartido[i] else lineas).append(linea)
+			linea = PackedVector2Array([puntos[(i + 1) % n]])
 
 
 func _sobre_papel(color: Color) -> Color:
@@ -500,7 +559,7 @@ func _recalcular() -> void:
 			_centro_puesto = true
 		_centro = _limitar_centro(_centro)
 		_origen = size / 2.0 - _centro * _escala
-		for mascara in [_mascara_viejas, _mascara_paises, _mascara_fronteras]:
+		for mascara in [_mascara_viejas, _mascara_paises, _mascara_fronteras, _mascara_limites]:
 			mascara.position = _origen
 			mascara.size = _tamano_fondo * _escala
 			# Los pintores dibujan en coordenadas de este Control.
@@ -711,11 +770,15 @@ func _a_pantalla(regiones: Array[Dictionary]) -> Array[Dictionary]:
 		var lineas: Array[PackedVector2Array] = []
 		for linea: PackedVector2Array in _en_el_dibujo(r, "lineas"):
 			lineas.append(al_mapa * linea)
+		var limites: Array[PackedVector2Array] = []
+		for linea: PackedVector2Array in _en_el_dibujo(r, "limites"):
+			limites.append(al_mapa * linea)
 		var rotulo: Vector2 = r["rotulo"]
 		resultado.append({
 			"color": r["color"],
 			"poligonos": en_pantalla,
 			"lineas": lineas,
+			"limites": limites,
 			"nombre": r["nombre"],
 			"rotulo": proyectar(rotulo.x, rotulo.y),
 			"ancho": ancho,
@@ -817,6 +880,7 @@ func _redibujar() -> void:
 		return
 	_encima.queue_redraw()
 	_mascara_fronteras.get_child(0).queue_redraw()
+	_mascara_limites.get_child(0).queue_redraw()
 	_mascara_paises.get_child(0).queue_redraw()
 	_mascara_viejas.get_child(0).queue_redraw()
 	_mascara_paises.self_modulate.a = COLOR_PAISES * _mezcla
@@ -862,7 +926,7 @@ func _pintar_colores(lienzo: CanvasItem, regiones: Array[Dictionary]) -> void:
 
 
 ## Las fronteras: el borde de cada región. Donde da contra el mar lo tapa la máscara.
-func _pintar_fronteras(lienzo: CanvasItem) -> void:
+func _pintar_fronteras(lienzo: CanvasItem, clave: String = "lineas") -> void:
 	for par in [[_regiones_en_pantalla, _mezcla], [_viejas_en_pantalla, 1.0 - _mezcla]]:
 		var opacidad: float = par[1]
 		if opacidad <= 0.0:
@@ -870,7 +934,7 @@ func _pintar_fronteras(lienzo: CanvasItem) -> void:
 		var borde := FRONTERA
 		borde.a *= opacidad
 		for r: Dictionary in par[0]:
-			for linea: PackedVector2Array in r["lineas"]:
+			for linea: PackedVector2Array in r[clave]:
 				lienzo.draw_polyline(linea, borde, 1.6, true)
 
 

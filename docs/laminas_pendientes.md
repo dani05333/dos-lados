@@ -30,3 +30,6 @@ Mismo pedido que las hojas anteriores, para que combinen:
 
 ## Hoja 5: Reino Unido, Francia y Grecia (lista)
 Llegó el 2026-12-16 y está recortada (tanda «5»): `gb_25_libras`, `gb_matilda_ii`, `fr_fm2429`, `fr_75`, `fr_somua`, `fr_char_b1`, `gr_mannlicher` y `gr_danglis`.
+
+## Hoja 6: China, URSS y Estados Unidos (lista)
+Llegó el 2026-12-17 y está recortada (tanda «6»): `cn_zb26`, `su_mosin`, `su_53k`, `su_bt7` y `us_garand`. El cañón de 37 mm de China (`cn_pak36`) usa la misma lámina que `de_antitanque_37`.

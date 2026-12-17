@@ -58,6 +58,7 @@ var _bandera_color: ColorRect
 var _objetivo: Label
 var _estrellas: Array[TextureRect] = []
 var _cinta_fecha: PanelContainer
+var _etiqueta_dificultad: Label
 var _texto_cinta: Label
 var _boton_jugar: Button
 var _estados: Dictionary = {}
@@ -570,9 +571,9 @@ func _armar_tarjeta() -> void:
 	hueco.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hueco.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	fila_arriba.add_child(hueco)
-	var etiqueta_dificultad := _etiqueta(Tema.fuente(Tema.FUENTE_TEXTO, 400), 22, Marcos.TEXTO_CLARO, _textos.get("dificultad", ""))
-	etiqueta_dificultad.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	fila_arriba.add_child(etiqueta_dificultad)
+	_etiqueta_dificultad = _etiqueta(Tema.fuente(Tema.FUENTE_TEXTO, 400), 22, Marcos.TEXTO_CLARO, _textos.get("dificultad", ""))
+	_etiqueta_dificultad.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	fila_arriba.add_child(_etiqueta_dificultad)
 	for i in 3:
 		var estrella := TextureRect.new()
 		estrella.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -708,6 +709,7 @@ func _elegir_batalla(id: String) -> void:
 			nombre_bando = b.get("nombre", "")
 			color_bando = Color(str(b.get("color", "#8c99a6")))
 	_fecha.text = datos.get("fecha", "")
+	_ajustar_fila_de_arriba()
 	_nombre.text = str(datos.get("nombre", "")).to_upper()
 	_bando.text = nombre_bando
 	var ancho_bando := _bando.get_theme_font("font").get_string_size(nombre_bando, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x
@@ -776,6 +778,27 @@ func _ancho_para_el_nombre() -> float:
 		ancho -= _ancho_minimo(hijo) + separacion
 	# Un poco de holgura: el ancho de la letra no siempre coincide al pixel.
 	return ancho - 6.0
+
+
+## La fecha en el banderín y la dificultad tienen que caber a lo ancho: con una fecha larga
+## («27 al 30 de octubre de 1937») se saca la palabra «Dificultad» y, si no alcanza, la fecha
+## va más chica. Si no, la tarjeta se ensancha y se sale por la derecha de la pantalla.
+func _ajustar_fila_de_arriba() -> void:
+	var caja := _tarjeta.get_theme_stylebox("panel")
+	var ancho := get_viewport_rect().size.x - 12.0 - caja.get_margin(SIDE_LEFT) - caja.get_margin(SIDE_RIGHT)
+	var banderin := _fecha.get_parent().get_parent() as PanelContainer
+	var caja_banderin := banderin.get_theme_stylebox("panel")
+	var fija := caja_banderin.get_margin(SIDE_LEFT) + caja_banderin.get_margin(SIDE_RIGHT) + 32.0 + 12.0
+	var estrellas := 3.0 * 26.0 + 4.0 * 8.0 + 4.0 + 8.0
+	var fuente := _fecha.get_theme_font("font")
+	var palabra := fuente.get_string_size(_etiqueta_dificultad.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x + 8.0
+	var tamano := 24
+	var texto := fuente.get_string_size(_fecha.text, HORIZONTAL_ALIGNMENT_LEFT, -1, tamano).x
+	_etiqueta_dificultad.visible = fija + texto + estrellas + palabra + 8.0 <= ancho
+	while tamano > 16 and fija + texto + estrellas + 8.0 > ancho:
+		tamano -= 1
+		texto = fuente.get_string_size(_fecha.text, HORIZONTAL_ALIGNMENT_LEFT, -1, tamano).x
+	_fecha.add_theme_font_size_override("font_size", tamano)
 
 
 ## Un objetivo largo va un punto más chico, para que quepa en una línea si se puede.

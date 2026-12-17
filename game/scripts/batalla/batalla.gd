@@ -21,6 +21,7 @@ const Recompensas = preload("res://scripts/reglas/recompensas.gd")
 const Laboratorio = preload("res://scripts/reglas/laboratorio.gd")
 const Avisos = preload("res://scripts/batalla/avisos.gd")
 const TarjetaObjetivo = preload("res://scripts/batalla/tarjeta_objetivo.gd")
+const PlacaBandos = preload("res://scripts/batalla/placa_bandos.gd")
 const PanelDiario = preload("res://scripts/batalla/panel_diario.gd")
 const Tutorial = preload("res://scripts/batalla/tutorial.gd")
 const FichaUnidad = preload("res://scripts/batalla/ficha_unidad.gd")
@@ -482,6 +483,12 @@ func _armar_hud() -> void:
 	_hud.add_child(sonido)
 
 	_armar_boton_aviones()
+
+	# Con quién juegas y contra quién, al lado del sonido.
+	var placa := PlacaBandos.new()
+	_hud.add_child(placa)
+	placa.armar(_datos.get("bandos", []), jugador, _textos_generales.get("hud", {}))
+	placa.ajustar(get_viewport().get_visible_rect().size.x)
 
 	# El diario, debajo del botón de volver.
 	_panel_diario = PanelDiario.new()

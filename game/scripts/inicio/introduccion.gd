@@ -161,6 +161,10 @@ func _mostrar_tarjeta() -> void:
 	var tarjeta := _tarjeta_actual()
 	_fecha.text = str(tarjeta.get("fecha", "")).to_upper()
 	(_titulo.get_meta("texto") as Label).text = str(tarjeta.get("titulo", "")).to_upper()
+	# Lo que queda dentro del panel de metal, para que un titular largo no lo saque de la pantalla.
+	var metal := _contenido.get_parent() as PanelContainer
+	var caja := metal.get_theme_stylebox("panel")
+	Pantallas.ajustar_cinta(_titulo, get_viewport_rect().size.x - 44.0 - caja.get_margin(SIDE_LEFT) - caja.get_margin(SIDE_RIGHT))
 	_texto.text = tarjeta.get("texto", "")
 	_poner_foto(str(tarjeta.get("id", "")))
 	_atras.visible = _numero > 0

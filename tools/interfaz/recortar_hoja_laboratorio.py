@@ -1,6 +1,6 @@
 """Recorta las hojas del laboratorio de Gemini (fondo magenta) en láminas sueltas.
 
-Uso:  python tools/interfaz/recortar_hoja_laboratorio.py <tanda 1|2|5> <hoja.jpeg>
+Uso:  python tools/interfaz/recortar_hoja_laboratorio.py <tanda 1|2|5|6> <hoja.jpeg>
 Escribe en game/assets/interfaz/. Necesita Pillow y numpy.
 Las cajas son las de las tandas del 2026-12-15 y 16 (1728 × 2304 px cada una).
 Cada mejora con lámina se llama «mejora_<id de la mejora>»; una mejora sin lámina
@@ -47,6 +47,15 @@ TANDAS = {
         "mejora_fr_char_b1": (1159, 968, 1662, 1378, 0.42),
         "mejora_gr_mannlicher": (66, 1773, 569, 2102, 0.42),
         "mejora_gr_danglis": (612, 1774, 1117, 2115, 0.42),
+    },
+    # Hoja 6 (2026-12-17): China, URSS y Estados Unidos. Más grande (2496 × 1664), así que
+    # la escala baja para que las láminas queden del mismo tamaño que las otras.
+    "6": {
+        "mejora_cn_zb26": (66, 182, 795, 730, 0.29),
+        "mejora_su_mosin": (863, 169, 1670, 725, 0.29),
+        "mejora_su_53k": (1709, 234, 2426, 719, 0.29),
+        "mejora_su_bt7": (60, 1041, 794, 1558, 0.29),
+        "mejora_us_garand": (876, 1004, 1617, 1533, 0.29),
     },
 }
 
