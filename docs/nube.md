@@ -52,3 +52,5 @@ Los nombres de los menús pueden cambiar un poco.
   pierde, el segundo intento cambia esa misma fila (no la repite).
 - En la web, el nombre del perfil nuevo se pide con la ventanita del navegador: en el iPhone el teclado
   tapaba el campo y el botón de crear.
+- Lo mismo con el nombre de la bienvenida (`bienvenida.gd`): en la web el campo no se puede escribir
+  directo y, al tocarlo, se abre la ventanita del navegador. Así le aparece el teclado al celular.
