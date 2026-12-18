@@ -78,7 +78,10 @@ def es_kuril(lon, lat):
 
 # Recortes convexos (antihorarios) dibujados encima del país del que salen.
 MANCHUKUO = [
-    [(119.8, 40.0), (121.0, 38.3), (126.0, 39.5), (135.5, 48.0), (127.5, 54.0), (119.8, 54.0)],
+    # Al este, el recorte pasa por Corea y la Unión Soviética (que no se tocan): así llega hasta el
+    # Yalu, el Tumen y el Ussuri, y no deja tiras de China entre Manchukuo y sus vecinos.
+    [(119.8, 40.0), (121.0, 38.3), (125.5, 38.5), (131.5, 41.5), (136.5, 47.0), (135.5, 49.5),
+     (127.5, 54.0), (119.8, 54.0)],
     [(115.3, 44.0), (115.6, 42.2), (117.2, 40.4), (119.8, 40.0), (119.8, 54.0), (115.3, 48.0)],
 ]
 CHINA_OCUPADA = [
