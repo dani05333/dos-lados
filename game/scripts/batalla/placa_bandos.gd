@@ -1,7 +1,7 @@
 extends PanelContainer
-## La plaquita de al lado del sonido que dice con quién juegas y contra quién:
-## «TÚ  [bandera] CHINA» y debajo «CONTRA  [bandera] JAPÓN». Así, entrando a cualquier
-## batalla, se sabe de qué lado estás sin abrir el objetivo.
+## La plaquita de al lado del sonido que dice en qué batalla estás y con quién juegas:
+## arriba el nombre de la batalla, y debajo «TÚ  [bandera] CHINA» y «CONTRA  [bandera] JAPÓN».
+## Así, entrando a cualquier batalla, se sabe dónde estás y de qué lado sin abrir el objetivo.
 
 const Tema = preload("res://scripts/tema.gd")
 const Marcos = preload("res://scripts/marcos.gd")
@@ -14,10 +14,15 @@ const IZQUIERDA := 236.0
 const ARRIBA := 132.0
 const MARGEN_DERECHO := 20.0
 const LADO_BANDERA := 30.0
+const TAMANO_TITULO := 24
+
+var _titulo: Label
+var _columnas: GridContainer
 
 
 ## «bandos»: los de la batalla ([{id, nombre}]). «jugador»: el id del tuyo.
-func armar(bandos: Array, jugador: String, textos: Dictionary) -> void:
+## «batalla»: el nombre de la batalla (si viene vacío, no se pone esa línea).
+func armar(bandos: Array, jugador: String, textos: Dictionary, batalla: String = "") -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var e := StyleBoxFlat.new()
 	e.bg_color = COLOR_PLACA
@@ -36,12 +41,25 @@ func armar(bandos: Array, jugador: String, textos: Dictionary) -> void:
 	var enemigos: Array = []
 	for b: Dictionary in bandos:
 		(tuyo if str(b.get("id", "")) == jugador else enemigos).append(b)
-	var columnas := GridContainer.new()
+	var pila := VBoxContainer.new()
+	pila.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pila.add_theme_constant_override("separation", 2)
+	add_child(pila)
+	if batalla != "":
+		_titulo = _etiqueta(batalla.to_upper(), Tema.fuente(Tema.FUENTE_TITULO, 700), TAMANO_TITULO, ORO)
+		pila.add_child(_titulo)
+		var raya := ColorRect.new()
+		raya.color = Color(BRONCE, 0.6)
+		raya.custom_minimum_size = Vector2(0, 2)
+		raya.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		pila.add_child(raya)
+	_columnas = GridContainer.new()
+	var columnas := _columnas
 	columnas.columns = 2
 	columnas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	columnas.add_theme_constant_override("h_separation", 12)
 	columnas.add_theme_constant_override("v_separation", 2)
-	add_child(columnas)
+	pila.add_child(columnas)
 	_fila(columnas, str(textos.get("juegas_con", "Tú")), tuyo, textos)
 	_fila(columnas, str(textos.get("contra", "Contra")), enemigos, textos)
 
@@ -83,6 +101,8 @@ func ajustar(ancho_pantalla: float) -> void:
 	for tamano in [26, 24, 22, 20, 18, 16]:
 		for n in _nombres():
 			n.add_theme_font_size_override("font_size", tamano)
+		if _titulo != null:
+			_titulo.add_theme_font_size_override("font_size", mini(tamano, TAMANO_TITULO))
 		reset_size()
 		if get_combined_minimum_size().x <= libre:
 			return
@@ -90,7 +110,7 @@ func ajustar(ancho_pantalla: float) -> void:
 
 func _nombres() -> Array[Label]:
 	var lista: Array[Label] = []
-	for fila in get_child(0).get_children():
+	for fila in _columnas.get_children():
 		if fila is HBoxContainer:
 			for hijo in fila.get_children():
 				if hijo is Label and hijo.get_theme_font("font") == Tema.fuente(Tema.FUENTE_TITULO, 700):
