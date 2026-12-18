@@ -14,6 +14,8 @@ signal cambio_tamano
 
 ## Debajo de los botones de volver, del diario y del sonido (que terminan en y = 216).
 const ARRIBA := 230.0
+## Dónde empieza de verdad: ARRIBA, o más abajo si la plaquita de los bandos es más alta (ver batalla.gd).
+var arriba: float = ARRIBA
 const MARGEN := 20.0
 ## Si nadie la toca, se achica sola después de esto.
 const SEGUNDOS_ABIERTA := 7.0
@@ -56,11 +58,11 @@ func abrir(sola: bool = true) -> void:
 	_tarjeta.visible = true
 	_tarjeta.reset_size()
 	_tarjeta.size.x = size.x - MARGEN * 2.0
-	_tarjeta.position = Vector2(MARGEN, ARRIBA - 30.0)
+	_tarjeta.position = Vector2(MARGEN, arriba - 30.0)
 	_tarjeta.modulate.a = 0.0
 	_animar()
 	_animacion.set_parallel()
-	_animacion.tween_property(_tarjeta, "position:y", ARRIBA, 0.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_animacion.tween_property(_tarjeta, "position:y", arriba, 0.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_animacion.tween_property(_tarjeta, "modulate:a", 1.0, 0.25)
 	cambio_tamano.emit()
 	if sola:
@@ -108,10 +110,10 @@ func poner_turnos(quedan: int) -> void:
 ## Hasta dónde llega lo que se ve (para poner los avisos debajo).
 func borde_abajo() -> float:
 	if _abierta:
-		return ARRIBA + _tarjeta.get_combined_minimum_size().y
+		return arriba + _tarjeta.get_combined_minimum_size().y
 	if _plaquita.visible:
-		return ARRIBA + _plaquita.get_combined_minimum_size().y
-	return ARRIBA
+		return arriba + _plaquita.get_combined_minimum_size().y
+	return arriba
 
 
 ## Pone en dorado (o en «color») los nombres de «lugares» que aparezcan en «texto», y las
@@ -289,7 +291,7 @@ func _armar_plaquita() -> void:
 	estilo.content_margin_right = 50
 	for nombre in ["normal", "hover", "pressed", "focus"]:
 		_plaquita.add_theme_stylebox_override(nombre, estilo)
-	_plaquita.position = Vector2(MARGEN, ARRIBA)
+	_plaquita.position = Vector2(MARGEN, arriba)
 	var fila := HBoxContainer.new()
 	fila.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	fila.add_theme_constant_override("separation", 10)

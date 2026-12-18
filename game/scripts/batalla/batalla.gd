@@ -455,8 +455,16 @@ func _armar_hud() -> void:
 	_hud.add_child(_boton_terminar)
 	_actualizar_turno()
 
+	# En qué batalla estás y con quién juegas contra quién, al lado del sonido. Va antes que
+	# el objetivo, que empieza debajo de ella y se dibuja encima cuando se abre.
+	var placa := PlacaBandos.new()
+	_hud.add_child(placa)
+	placa.armar(_datos.get("bandos", []), jugador, _textos_generales.get("hud", {}), str(_datos.get("nombre", "")))
+	placa.ajustar(get_viewport().get_visible_rect().size.x)
+
 	# La tarjeta del objetivo (arriba, se achica sola) y debajo de ella los avisos.
 	_objetivo = TarjetaObjetivo.new()
+	_objetivo.arriba = maxf(TarjetaObjetivo.ARRIBA, placa.position.y + placa.get_combined_minimum_size().y + 14.0)
 	_hud.add_child(_objetivo)
 	var lugares: Array = []
 	for l: Dictionary in _datos.get("lugares", []):
@@ -483,12 +491,6 @@ func _armar_hud() -> void:
 	_hud.add_child(sonido)
 
 	_armar_boton_aviones()
-
-	# Con quién juegas y contra quién, al lado del sonido.
-	var placa := PlacaBandos.new()
-	_hud.add_child(placa)
-	placa.armar(_datos.get("bandos", []), jugador, _textos_generales.get("hud", {}))
-	placa.ajustar(get_viewport().get_visible_rect().size.x)
 
 	# El diario, debajo del botón de volver.
 	_panel_diario = PanelDiario.new()
