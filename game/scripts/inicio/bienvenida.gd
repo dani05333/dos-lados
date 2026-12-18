@@ -137,12 +137,43 @@ func _mostrar_pagina() -> void:
 		_campo_nombre.custom_minimum_size = Vector2(0, 92)
 		_campo_nombre.add_theme_font_size_override("font_size", 32)
 		_campo_nombre.text_submitted.connect(func(_texto: String) -> void: _ir_a(1))
+		if _en_la_web():
+			_pedir_con_ventanita(_campo_nombre)
 		_contenido.add_child(_campo_nombre)
 
 	_atras.visible = _pagina > 0
 	var ultima := _pagina == _paginas.size() - 1
 	_siguiente.text = str(_textos.get("empezar" if ultima else "siguiente", "")).to_upper()
 	Pantallas.marcar_punto(_puntos, _pagina)
+
+
+## En la web, el campo no abre el teclado del celular (Godot no lo muestra en el iPhone ni en
+## Android): al tocarlo, el nombre se pide con la ventanita del propio navegador, como en
+## «Perfiles». El campo queda solo para mostrar lo que se escribió.
+func _pedir_con_ventanita(campo: LineEdit) -> void:
+	campo.editable = false
+	campo.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	campo.add_theme_stylebox_override("read_only", campo.get_theme_stylebox("normal"))
+	campo.add_theme_color_override("font_uneditable_color", campo.get_theme_color("font_color"))
+	campo.gui_input.connect(_al_tocar_campo.bind(campo))
+
+
+func _al_tocar_campo(evento: InputEvent, campo: LineEdit) -> void:
+	var boton := evento as InputEventMouseButton
+	if boton == null or boton.button_index != MOUSE_BUTTON_LEFT or boton.pressed:
+		return
+	campo.accept_event()
+	var pregunta: String = JSON.stringify(str(_textos.get("pregunta_nombre", "")))
+	var actual: String = JSON.stringify(campo.text)
+	var escrito: Variant = JavaScriptBridge.eval("window.prompt(%s, %s)" % [pregunta, actual], true)
+	if escrito == null:
+		return   # tocó Cancelar
+	campo.text = str(escrito).strip_edges().left(Juego.LARGO_NOMBRE).strip_edges()
+	Juego.poner_nombre(campo.text)
+
+
+func _en_la_web() -> bool:
+	return OS.has_feature("web") or Cuenta.como_en_la_web
 
 
 func _guardar_nombre_escrito() -> void:
