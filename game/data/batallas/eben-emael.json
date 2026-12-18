@@ -9,7 +9,7 @@
   "partes_del_dia": ["al amanecer", "a mediodía", "de noche"],
   "historica": true,
   "verificado": true,
-  "fuentes": ["F114", "F115", "F116", "F124"],
+  "fuentes": ["F114", "F115", "F116", "F124", "F394", "F395"],
   "nota": "Mapa aproximado: el fuerte, el canal Alberto al este, el río Jeker al oeste, el pueblo de Eben-Emael, Kanne y Lanaye van por su posición relativa (F115, F116). Los bloques del fuerte que se ven (Maastricht 2, las cúpulas Norte, Sur y de 120 mm, y la entrada) van donde caen en el juego, no en su lugar exacto; los demás, como Maastricht 1 y Visé 1, se dan por inutilizados al empezar. Cada hexágono mide unos 150 m. Tres turnos por día (al amanecer, a mediodía y de noche), desde el 10 de mayo. Los cañones del fuerte están fijos: disparan pero no se mueven. Los puentes de Veldwezelt y Vroenhoven quedan fuera del mapa y aparecen en el diario.",
   "ancho": 13,
   "alto": 12,
@@ -71,6 +71,7 @@
     "inicio": "Toma la entrada del fuerte en 5 turnos",
     "diario_inicio": "10 de mayo de 1940. Alemania ataca Bélgica, los Países Bajos, Luxemburgo y Francia. Al amanecer, once planeadores bajan en silencio sobre el techo del fuerte Eben-Emael, que vigila el canal Alberto cerca de Maastricht. Son unos 85 hombres del grupo Granito, con cargas explosivas para inutilizar los cañones. Adentro hay unos 750 soldados belgas del mayor Jean Jottrand. El planeador del jefe del grupo, el teniente Rudolf Witzig, bajó en Alemania: por ahora manda el sargento Helmut Wenzel.",
     "victoria": "11 de mayo de 1940, 12:30. La guarnición del fuerte Eben-Emael se rinde a las tropas alemanas que llegaron a la entrada. El grupo Granito tuvo 6 muertos y 19 heridos; los belgas, 23 muertos y 59 heridos, y más de 1.000 prisioneros. Con los puentes del canal Alberto en sus manos, el ejército alemán entra en Bélgica.",
+    "despues": "Con el fuerte callado, el 18.º Ejército alemán pasó de largo las otras defensas belgas y entró al corazón de Bélgica. Los aliados hicieron lo que tenían planeado: sus mejores ejércitos, con los británicos, avanzaron hacia el río Dyle para frenarlo. Pero el ataque en Bélgica era un señuelo para llevarlos al norte; el golpe principal venía por las Ardenas, hacia Sedán.",
     "derrota": "En la historia real, los hombres de los planeadores dejaron fuera de combate los cañones del fuerte y lo mantuvieron cerrado hasta que llegó la ayuda; la guarnición se rindió el 11 de mayo. Esta vez no lo lograste. Vuelve a intentarlo."
   },
   "notas": [

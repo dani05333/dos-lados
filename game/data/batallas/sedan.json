@@ -8,7 +8,7 @@
   "turnos_por_dia": 2,
   "historica": true,
   "verificado": true,
-  "fuentes": ["F026", "F027", "F028", "F029"],
+  "fuentes": ["F026", "F027", "F028", "F029", "F396", "F397"],
   "nota": "Mapa aproximado: Sedán, Donchery, Bazeilles, Frénois, Wadelincourt, Chéhéry, Bulson, Chémery y Stonne van por sus coordenadas (Wikidata, F026); la Marfée y el curso del Mosa, por su posición relativa (F027, F028). Cada hexágono mide unos 2 km. Dos turnos por día (mañana y tarde), desde el 13 de mayo. La posición de las unidades es de juego, no un orden de batalla exacto. La aviación alemana no está como unidad: aparece en el diario.",
   "ancho": 16,
   "alto": 13,
@@ -76,6 +76,7 @@
     "inicio": "Cruza el Mosa y toma Stonne en 9 turnos",
     "diario_inicio": "El 10 de mayo de 1940, Alemania atacó Francia, Bélgica y los Países Bajos. Las divisiones Panzer de Guderian cruzaron el bosque de las Ardenas y llegaron al río Mosa, en Sedán. Hoy, 13 de mayo, desde las 7 de la mañana, los aviones alemanes bombardean la orilla francesa durante unas ocho horas.",
     "victoria": "17 de mayo de 1940. Stonne queda en manos alemanas. El frente francés se rompió en Sedán y el camino hacia el canal de la Mancha quedó abierto. Hubo miles de muertos y heridos en los dos bandos; las cifras exactas todavía se discuten.",
+    "despues": "El 15 de mayo de 1940, el primer ministro francés Paul Reynaud le dijo a Churchill: «Hemos sido derrotados… perdimos la batalla. El frente está roto cerca de Sedán». Cinco días después, el 20 de mayo, los tanques alemanes llegaron al canal de la Mancha. Unos 1.700.000 soldados aliados quedaron atrapados en el norte.",
     "derrota": "En la historia real, los alemanes cruzaron el Mosa en un día y aguantaron los contraataques franceses. Esta vez no lo lograste. Vuelve a intentarlo."
   },
   "notas": [
