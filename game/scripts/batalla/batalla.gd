@@ -126,6 +126,7 @@ func _ready() -> void:
 	_apoyo = ApoyoAereo.de_batalla(_datos)
 	_armar_vista()
 	mapa.objetivo = Vector2i(int(lugar[0]), int(lugar[1]))
+	mapa.defender = resistir
 	_poner_objetos()
 	_crear_unidades()
 	_orientar_unidades()
