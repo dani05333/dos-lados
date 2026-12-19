@@ -40,6 +40,12 @@ Llegó el 2026-12-17 y está recortada (tanda «6»): `cn_zb26`, `su_mosin`, `su
 
 ## Fichas de batalla que faltan (pedido del 2026-12-19)
 
+Llegaron el 2026-12-19 en tres hojas chicas (`recortar_hoja_fichas.py fichas_1|fichas_2|fichas_3`). Entraron `fi_infanteria`, `no_infanteria`, `no_artilleria` (una fortaleza de piedra con su cañón) y `be_artilleria`. Faltan las otras cinco: el cañón finlandés salió moderno, con ruedas de goma y freno de boca; los soviéticos de 1939 y los belgas, con casco de plato británico; el tanque de Kunlun no es un T-26; y los jinetes, con sombrero de vaquero. Pedido más corto para esas cinco, en dos partes:
+
+> Hoja de figuras de juguete pintadas a mano para un juego de mesa de historia, mismo estilo que las anteriores: colores apagados, vista en tres cuartos desde arriba, todas miran a la derecha, sin base, con sombra suave, sin texto ni símbolos. Fondo magenta liso (#FF00FF), con espacio entre las figuras. 3 figuras en una fila, 2576 × 859 px. 1. Cañón de campaña antiguo pintado de blanco, con ruedas de madera de radios y un escudo plano, con dos artilleros vestidos de blanco con capucha. 2. Cuatro soldados con capote largo, fusil y casco de acero de ala ancha que baja sobre las orejas, con una cresta arriba. 3. Cuatro soldados con uniforme caqui, fusil y casco redondo con una cresta arriba, como el casco francés.
+
+> Hoja de figuras de juguete pintadas a mano para un juego de mesa de historia, mismo estilo que las anteriores: colores apagados, vista en tres cuartos desde arriba, todas miran a la derecha, sin base, con sombra suave, sin texto ni símbolos. Fondo magenta liso (#FF00FF), con espacio entre las figuras. 2 figuras en una fila, 2576 × 859 px. 1. Tanque ligero chico con torreta redonda, cañón corto y muchas ruedas chicas a los costados. 2. Dos jinetes con capote, sable y casco de acero de ala ancha que baja sobre las orejas, con una cresta arriba.
+
 Estas unidades usan la ficha de Alemania o de Polonia con la base teñida. Con la hoja de abajo tendrían figura propia. Se recortaría con una caja nueva en `tools/interfaz/recortar_hoja_fichas.py`, como «soldados» (2048 × 2048), y se suman a `FIGURAS_PROPIAS` en `unidad.gd`.
 
 | Casilla | Nombre | Dónde se usa |

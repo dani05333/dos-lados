@@ -47,6 +47,11 @@ const FIGURAS_PROPIAS := {
 	"jp": {"infanteria": "jp_infanteria", "tanque": "jp_tanque", "artilleria": "jp_artilleria", "barco": "jp_acorazado"},
 	"su": {"infanteria": "su_infanteria", "tanque": "su_tanque", "artilleria": "su_artilleria"},
 	"cn": {"infanteria": "cn_infanteria", "artilleria": "cn_artilleria"},
+	# Hojas de Gemini del 2026-12-19: soldados finlandeses de invierno, noruegos de gris con
+	# la fortaleza de Oscarsborg (Drøbak) y la cúpula del fuerte de Eben-Emael.
+	"fi": {"infanteria": "fi_infanteria"},
+	"no": {"infanteria": "no_infanteria", "artilleria": "no_artilleria"},
+	"be": {"artilleria": "be_artilleria"},
 }
 ## Desde qué fecha existe lo que muestra una figura propia. En batallas anteriores la unidad usa
 ## el juego de fichas, como antes. El soldado soviético lleva el casco SSh-40 y el subfusil PPSh-41,
