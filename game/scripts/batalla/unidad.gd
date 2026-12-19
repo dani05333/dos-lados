@@ -46,12 +46,13 @@ const FIGURAS_PROPIAS := {
 	"us": {"infanteria": "us_infanteria", "tanque": "us_tanque", "artilleria": "us_artilleria", "barco": "us_acorazado"},
 	"jp": {"infanteria": "jp_infanteria", "tanque": "jp_tanque", "artilleria": "jp_artilleria", "barco": "jp_acorazado"},
 	"su": {"infanteria": "su_infanteria", "tanque": "su_tanque", "artilleria": "su_artilleria"},
-	"cn": {"infanteria": "cn_infanteria", "artilleria": "cn_artilleria"},
+	"cn": {"infanteria": "cn_infanteria", "artilleria": "cn_artilleria", "tanque": "cn_tanque"},
 	# Hojas de Gemini del 2026-12-19: soldados finlandeses de invierno, noruegos de gris con
-	# la fortaleza de Oscarsborg (Drøbak) y la cúpula del fuerte de Eben-Emael.
-	"fi": {"infanteria": "fi_infanteria"},
+	# la fortaleza de Oscarsborg (Drøbak), la cúpula del fuerte de Eben-Emael, el cañón finlandés,
+	# los soldados belgas y el tanque ligero chino de Kunlun.
+	"fi": {"infanteria": "fi_infanteria", "artilleria": "fi_artilleria"},
 	"no": {"infanteria": "no_infanteria", "artilleria": "no_artilleria"},
-	"be": {"artilleria": "be_artilleria"},
+	"be": {"infanteria": "be_infanteria", "artilleria": "be_artilleria"},
 }
 ## Desde qué fecha existe lo que muestra una figura propia. En batallas anteriores la unidad usa
 ## el juego de fichas, como antes. El soldado soviético lleva el casco SSh-40 y el subfusil PPSh-41,
