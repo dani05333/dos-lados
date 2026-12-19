@@ -346,7 +346,7 @@ def main():
     ocupada = planos(disolver_recortes(china, CHINA_OCUPADA), "China ocupada")
     encima = [
         region("tuva", "Tuvá", "su", [51.7, 94.5], tuva, med.aclarar(colores["su"], 0.3), True),
-        region("manchukuo", "Manchukuo", "jp", [45.5, 126.0], manchukuo, med.aclarar(colores["jp"], 0.4), True),
+        region("manchukuo", "Manchukuo", "jp", [45.5, 126.0], manchukuo, pac.COLOR_MANCHUKUO, True),
         region("karafuto", "Karafuto", "jp", None, karafuto, med.aclarar(colores["jp"], ACLARE_COLONIA), True),
     ]
     china_ocupada = region("china_ocupada", "China ocupada", "jp", [35.5, 116.8], ocupada, med.aclarar(colores["jp"], 0.15), True)

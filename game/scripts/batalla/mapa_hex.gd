@@ -15,6 +15,16 @@ const RADIO := 56.0
 ## Los nombres de lugares van encima de árboles y casas, y debajo de las unidades.
 const Z_UNIDADES := 2
 const Z_ROTULOS := 1
+## La marca del objetivo flota encima de todo, para que ninguna unidad la tape.
+const Z_MARCA_OBJETIVO := 3
+## La marca del objetivo, en píxeles de pantalla (mide lo mismo con cualquier acercamiento):
+## un alfiler dorado con una bandera (tomar) o un escudo (resistir), sobre la cabeza de la unidad.
+const MARCA_RADIO := 22.0
+const MARCA_ALTO := 56.0
+## A qué altura de la casilla va la punta del alfiler (en el mapa): sobre las figuras.
+const MARCA_SOBRE_CASILLA := 64.0
+## Cada cuánto late el aro del objetivo (segundos).
+const LATIDO := 1.6
 ## Si hay una unidad en un lugar con nombre, el nombre baja hasta debajo de su barra de vida.
 const ROTULO_BAJO_UNIDAD := 54.0
 ## Cuánto se aplasta el mapa en vertical. Es el mismo ángulo de las casillas del arte.
@@ -117,6 +127,8 @@ var zoom_camara: float = 1.0:
 		zoom_camara = maxf(valor, 0.01)
 		if _rotulos != null:
 			_rotulos.queue_redraw()
+		if _marca != null:
+			_marca.queue_redraw()
 ## Tamaño de los nombres de lugares en la pantalla (en píxeles), con cualquier acercamiento.
 const TAMANO_ROTULO := 26.0
 ## La casilla tocada. Vector2i(-1, -1) si no hay ninguna.
@@ -143,6 +155,17 @@ var objetivo := Vector2i(-1, -1):
 	set(valor):
 		objetivo = valor
 		queue_redraw()
+## true si la casilla objetivo hay que defenderla («resistir»): el alfiler lleva un escudo.
+var defender: bool = false:
+	set(valor):
+		defender = valor
+		if _marca != null:
+			_marca.queue_redraw()
+## El objetivo se ve aunque haya una unidad encima: un aro que late en la casilla (debajo de
+## las unidades) y un alfiler que flota sobre ellas.
+var _latido: Node2D
+var _marca: Node2D
+var _tiempo: float = 0.0
 
 
 func cargar(batalla: Dictionary, tipos_de_terreno: Dictionary) -> void:
@@ -168,6 +191,15 @@ func cargar(batalla: Dictionary, tipos_de_terreno: Dictionary) -> void:
 		_rotulos.z_index = Z_ROTULOS
 		add_child(_rotulos)
 	_rotulos.queue_redraw()
+	if _marca == null:
+		_latido = Node2D.new()
+		_latido.draw.connect(_dibujar_latido)
+		_latido.z_index = Z_ROTULOS
+		add_child(_latido)
+		_marca = Node2D.new()
+		_marca.draw.connect(_dibujar_marca)
+		_marca.z_index = Z_MARCA_OBJETIVO
+		add_child(_marca)
 	queue_redraw()
 
 
@@ -754,7 +786,11 @@ func _objeto(capa: Node2D, casilla: Vector2i, textura: Texture2D, desplazado: Ve
 # --- Nombres de lugares ------------------------------------------------------------
 
 ## Si cambiaron las casillas con unidades, vuelve a acomodar los nombres.
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if _marca != null and dentro(objetivo):
+		_tiempo += delta
+		_latido.queue_redraw()
+		_marca.queue_redraw()
 	if _capa == null:
 		return
 	var ahora: Dictionary = {}
@@ -765,6 +801,46 @@ func _process(_delta: float) -> void:
 	if ahora != _ocupadas:
 		_ocupadas = ahora
 		_rotulos.queue_redraw()
+
+
+## El aro que late en la casilla objetivo: la casilla se tiñe de dorado y un aro crece y se
+## apaga, una y otra vez. Va debajo de las unidades.
+func _dibujar_latido() -> void:
+	if not dentro(objetivo):
+		return
+	_latido.draw_colored_polygon(esquinas_vista(objetivo, RADIO - 4), Color(COLOR_OBJETIVO, 0.22))
+	var fase := fmod(_tiempo, LATIDO) / LATIDO
+	var aro := esquinas_vista(objetivo, lerpf(RADIO * 0.55, RADIO * 1.15, fase))
+	aro.append(aro[0])
+	_latido.draw_polyline(aro, Color(COLOR_OBJETIVO, 0.9 * (1.0 - fase)), 5.0, true)
+
+
+## El alfiler dorado sobre la casilla objetivo: se ve siempre del mismo tamaño en la pantalla y
+## sube y baja un poco, para que se note aunque haya una unidad (o varias figuras) encima.
+func _dibujar_marca() -> void:
+	if not dentro(objetivo):
+		return
+	var a_mundo := 1.0 / zoom_camara
+	var punta := centro_vista(objetivo) - Vector2(0, MARCA_SOBRE_CASILLA)
+	var vaiven := sin(_tiempo * TAU / LATIDO) * 4.0
+	_marca.draw_set_transform(punta, 0.0, Vector2(a_mundo, a_mundo))
+	var centro := Vector2(0, -MARCA_ALTO + MARCA_RADIO + vaiven)
+	# Sombra, punta y círculo con borde oscuro.
+	_marca.draw_circle(centro + Vector2(2, 3), MARCA_RADIO + 3.0, Color(0, 0, 0, 0.35))
+	var pico := PackedVector2Array([centro + Vector2(-MARCA_RADIO * 0.62, MARCA_RADIO * 0.62),
+		centro + Vector2(MARCA_RADIO * 0.62, MARCA_RADIO * 0.62), Vector2(0, vaiven)])
+	_marca.draw_colored_polygon(pico, COLOR_TINTA)
+	_marca.draw_circle(centro, MARCA_RADIO + 3.0, COLOR_TINTA)
+	_marca.draw_circle(centro, MARCA_RADIO, COLOR_OBJETIVO)
+	if defender:
+		var escudo := PackedVector2Array([centro + Vector2(-11, -12), centro + Vector2(11, -12),
+			centro + Vector2(11, 1), centro + Vector2(0, 13), centro + Vector2(-11, 1)])
+		_marca.draw_colored_polygon(escudo, COLOR_TINTA)
+	else:
+		_marca.draw_line(centro + Vector2(-8, -13), centro + Vector2(-8, 13), COLOR_TINTA, 3.5)
+		_marca.draw_colored_polygon(PackedVector2Array([centro + Vector2(-8, -13),
+			centro + Vector2(12, -7), centro + Vector2(-8, -1)]), COLOR_TINTA)
+	_marca.draw_set_transform(Vector2.ZERO)
 
 
 ## El nombre de cada lugar, sobre el borde de abajo de su casilla, en un cartelito de metal

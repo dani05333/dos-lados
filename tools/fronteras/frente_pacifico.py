@@ -90,6 +90,9 @@ CHINA_OCUPADA = [
     # El Yangtsé: Shanghái, Nankín, Hangzhou y Wuhan.
     [(114.0, 29.8), (118.5, 29.6), (120.8, 29.6), (122.3, 30.6), (121.9, 32.0), (120.3, 34.3), (116.5, 33.8), (114.0, 31.5)],
 ]
+# Manchukuo va en un malva propio: con el rosado de Japón aclarado no se distinguía de Corea ni de
+# la Unión Soviética, que lo rodean.
+COLOR_MANCHUKUO = "#b9a0c8"
 KARAFUTO = [(140.5, 45.6), (146.0, 45.6), (146.0, 50.0), (140.5, 50.0)]  # Sajalín al sur del paralelo 50
 
 # Las de Europa, salvo Holanda: su beige casi no se ve sobre el papel, y aquí sus Indias son medio mapa.
@@ -466,7 +469,7 @@ def main():
                                 med.aclarar(colores["jp"], 0.15), True),
         "manchukuo": region("manchukuo", "Manchukuo", "jp", [45.5, 126.0],
                             planos_firmes(asia.disolver_recortes(china, MANCHUKUO), "Manchukuo"),
-                            med.aclarar(colores["jp"], 0.4), True),
+                            COLOR_MANCHUKUO, True),
         "karafuto": region("karafuto", "Karafuto", "jp", None,
                            planos_firmes((r for a in rusia for r in recortar(a, KARAFUTO)), "Karafuto"),
                            med.aclarar(colores["jp"], ACLARE_COLONIA), True),
