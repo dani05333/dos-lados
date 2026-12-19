@@ -6,7 +6,9 @@ Mismo pedido que las hojas anteriores, para que combinen:
 
 > Hoja de ilustraciones para un juego de mesa de la Segunda Guerra Mundial, mismo estilo que las anteriores: dibujo pintado a mano, colores apagados, cada objeto solo sobre una base de madera pequeña, vista en tres cuartos, sin texto, sin letras, sin números, sin banderas ni símbolos políticos. Fondo magenta liso (#FF00FF) entre los objetos, con bastante espacio entre uno y otro. 3 columnas × 3 filas, 1728 × 2304 px.
 
-## Hoja 3: Alemania y Polonia
+## Hoja 3: Alemania y Polonia (llegó en parte)
+Llegó el 2026-12-19 (tanda «3»): `de_panzer_38t`, `de_panzer_iii`, `de_lefh18`, `de_panzer_iv_largo`, `de_tiger` y `pl_tren_blindado`. Faltan `de_stuka`, `de_mg42` y `pl_ckm_wz30` (ver «Hoja 7» abajo).
+
 1. `de_panzer_38t`: tanque ligero checo 38(t), gris, con remaches
 2. `de_panzer_iii`: Panzer III de 1940, cañón corto de 37 mm
 3. `de_lefh18`: obús de 105 mm leFH 18 con ruedas de radios
@@ -17,7 +19,9 @@ Mismo pedido que las hojas anteriores, para que combinen:
 8. `pl_ckm_wz30`: ametralladora pesada polaca wz. 30 sobre trípode
 9. `pl_tren_blindado`: vagón de tren blindado polaco con torreta
 
-## Hoja 4: Finlandia, Noruega y Reino Unido
+## Hoja 4: Finlandia, Noruega y Reino Unido (llegó en parte)
+Llegó el 2026-12-19 (tanda «4»): `fi_bofors_37`, `no_krupp_28`, `no_krag_m1925`, `gb_bren` y `gb_boys`. Faltan `fi_lahti`, `fi_vickers`, `no_torpedos` y `gb_2_libras` (ver «Hoja 7» abajo).
+
 1. `fi_bofors_37`: cañón antitanque Bofors de 37 mm, pintado de blanco invierno
 2. `fi_lahti`: fusil antitanque Lahti de 20 mm, muy largo, sobre un esquí
 3. `fi_vickers`: tanque Vickers de 6 toneladas con camuflaje de invierno
@@ -56,3 +60,10 @@ Estas unidades usan la ficha de Alemania o de Polonia con la base teñida. Con l
 > Fila 3: 7. Cúpula de acero de una fortaleza, con un cañón, sobre un bloque de hormigón. 8. Tanque ligero T-26 con un cañón corto, en colores apagados. 9. Dos jinetes de caballería soviética de 1939 con casco SSh-36 y sable, a caballo.
 
 Fuentes de los detalles: casco SSh-36 en Jaljin Gol y la guerra de Invierno (Wikipedia, «SSh-36»); T-26 de la 200.ª División en Kunlun (Wikipedia, «Battle of Kunlun Pass»); cañón 76 K 02 en la guerra de Invierno (museomilitaria.fi); casco belga modelo 1931 caqui con cresta (maplecreekmilitaria.com); fusil Krag-Jørgensen de la infantería noruega (ww2-weapons.com); uniforme noruego gris de montaña con quepis (Lofoten Krigsminnemuseum, foto en Wikimedia Commons).
+
+## Hoja 7: las 7 láminas que salieron mal en las hojas 3 y 4
+Gemini dibujó otra cosa: un caza en vez del Stuka, una ametralladora con cargador arriba en vez de la MG 42 y de la wz. 30, un fusil común en vez del Lahti, otro tanque en vez del Vickers, un cañón en vez de los torpedos y un cañón de campaña en vez del de 2 libras. Se recortan con una tanda nueva en `recortar_hoja_laboratorio.py`.
+
+> Hoja de piezas de colección en miniatura para un juego de mesa de historia, mismo estilo que las anteriores: dibujo pintado a mano, colores apagados, cada pieza sola sobre una base de madera pequeña con una plaquita de bronce lisa, vista en tres cuartos, sin texto, sin letras, sin números, sin banderas ni símbolos. Fondo magenta liso (#FF00FF), con bastante espacio entre las piezas. 3 columnas × 3 filas, 1728 × 2304 px. 1. Maqueta del avión Ju 87 Stuka: alas con forma de W, tren de aterrizaje fijo con carenados grandes sobre las ruedas, cabina larga para dos. 2. Ametralladora MG 42 sobre bípode, con una cinta de balas que entra por el costado, sin cargador arriba, con el cañón dentro de una camisa con agujeros. 3. Ametralladora pesada sobre trípode con el cañón dentro de una camisa gruesa para agua, como la Browning M1917. 4. Fusil antitanque Lahti de 20 mm: muy largo, con un freno de boca grande y un cargador recto arriba, apoyado en un soporte con dos esquís cortos. 5. Tanque ligero Vickers de 6 toneladas: casco chico, torreta cuadrada, ruedas chicas de a pares, camuflaje de invierno. 6. Tubo lanzatorpedos dentro de una cueva de roca junto al agua, con un torpedo sobre su riel. 7. Cañón antitanque de 2 libras sobre su cureña de tres patas apoyadas en el suelo, con las ruedas levantadas y un escudo bajo.
+
+Fuentes: wz. 30, copia polaca de la Browning M1917 enfriada por agua (Wikipedia, «Ckm wz. 30»); cureña de tres patas del 2 libras (Wikipedia, «Ordnance QF 2-pounder»).

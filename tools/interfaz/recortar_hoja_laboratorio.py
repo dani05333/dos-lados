@@ -1,6 +1,6 @@
 """Recorta las hojas del laboratorio de Gemini (fondo magenta) en láminas sueltas.
 
-Uso:  python tools/interfaz/recortar_hoja_laboratorio.py <tanda 1|2|5|6> <hoja.jpeg>
+Uso:  python tools/interfaz/recortar_hoja_laboratorio.py <tanda 1|2|3|4|5|6> <hoja.jpeg>
 Escribe en game/assets/interfaz/. Necesita Pillow y numpy.
 Las cajas son las de las tandas del 2026-12-15 y 16 (1728 × 2304 px cada una).
 Cada mejora con lámina se llama «mejora_<id de la mejora>»; una mejora sin lámina
@@ -57,6 +57,27 @@ TANDAS = {
         "mejora_su_bt7": (60, 1041, 794, 1558, 0.29),
         "mejora_us_garand": (876, 1004, 1617, 1533, 0.29),
     },
+    # Hoja 3 (2026-12-19): Alemania y Polonia. No se usan el «Stuka» (Gemini dibujó un caza con
+    # tren retráctil, no el Ju 87), la «MG 42» (salió con cargador arriba, como una Bren) ni la
+    # «wz. 30» (salió como una ametralladora enfriada por aire, no la copia de la Browning M1917).
+    "3": {
+        "mejora_de_panzer_38t": (47, 253, 538, 645, 0.42),
+        "mejora_de_panzer_iii": (604, 264, 1128, 646, 0.42),
+        "mejora_de_lefh18": (1182, 294, 1704, 645, 0.42),
+        "mejora_de_panzer_iv_largo": (1171, 974, 1711, 1379, 0.42),
+        "mejora_de_tiger": (20, 1721, 561, 2131, 0.42),
+        "mejora_pl_tren_blindado": (1173, 1719, 1703, 2130, 0.42),
+    },
+    # Hoja 4 (2026-12-19): Finlandia, Noruega y Reino Unido. No se usan el «Lahti» (un fusil común
+    # sobre un esquí), el «Vickers» (otro tanque), los «torpedos» (un cañón en una cueva) ni el
+    # «2 libras» (un cañón de campaña con ruedas de radios, sin la cureña de tres patas).
+    "4": {
+        "mejora_fi_bofors_37": (36, 279, 539, 627, 0.42),
+        "mejora_no_krupp_28": (33, 955, 544, 1414, 0.42),
+        "mejora_no_krag_m1925": (1191, 974, 1689, 1401, 0.42),
+        "mejora_gb_bren": (44, 1772, 548, 2150, 0.42),
+        "mejora_gb_boys": (592, 1726, 1139, 2161, 0.42),
+    },
 }
 
 # Marcas que Gemini pintó y que no corresponden: (x0, y0, x1, y1, solo_beige).
@@ -69,6 +90,7 @@ TAPAR = {
         (863, 352, 885, 376, False),  # marca en el escudo del cañón de 37 mm
         (846, 377, 868, 399, False),
     ],
+    "3": [(926, 328, 949, 350, False)],  # garabato en la escotilla de la torreta del Panzer III
 }
 
 
