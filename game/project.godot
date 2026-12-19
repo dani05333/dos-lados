@@ -8,6 +8,10 @@ config/name="Dos lados del frente"
 config/description="La Segunda Guerra Mundial vista desde dos países."
 run/main_scene="res://scenes/inicio.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
+; En el celular (la web) se dibuja a 30 cuadros por segundo y no se redibuja si nada cambió:
+; a 60 cuadros sin pausa el teléfono se calentaba. En la PC sigue igual.
+run/low_processor_mode=true
+run/max_fps.web=30
 
 [autoload]
 
