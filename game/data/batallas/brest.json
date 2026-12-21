@@ -8,7 +8,7 @@
   "turnos_por_dia": 1,
   "historica": true,
   "verificado": true,
-  "fuentes": ["F191", "F196"],
+  "fuentes": ["F191", "F196", "F411", "F412"],
   "nota": "Mapa esquemático de la fortaleza de Brest, en la frontera entre la Unión Soviética y la zona alemana de Polonia (F191): el río Bug al oeste, la ciudadela (C) en el medio y el Fuerte del Este (C) al noreste. El jugador es la guarnición soviética: unos 9.000 soldados, tanquistas, guardias de frontera y agentes de la NKVD. Gana si la ciudadela no cae en cuatro días, del 22 al 25 de junio. Alemania ataca con la 45.ª División de Infantería, unos 17.000 hombres, con artillería y lanzacohetes, y esperaba tomar Brest el primer día. Las 300 familias que vivían en la fortaleza no están como unidades.",
   "ancho": 15,
   "alto": 11,
@@ -69,6 +69,7 @@
     "inicio": "Resiste 4 días: que Alemania no tome la Ciudadela de Brest",
     "diario_inicio": "22 de junio de 1941. De madrugada, Alemania invade la Unión Soviética con más de 3,8 millones de soldados, en un frente de 2.900 kilómetros. En la frontera, sobre el río Bug, la fortaleza de Brest despierta con 29 minutos de artillería y lanzacohetes. Adentro hay unos 9.000 soldados y 300 familias de militares. La 45.ª División alemana espera tomarla hoy.",
     "victoria": "25 de junio de 1941. La ciudadela sigue resistiendo: Alemania esperaba tomar Brest el primer día y tardó una semana. El 29 de junio la aviación alemana bombardeó dos veces el Fuerte del Este y sus unos 360 defensores se rindieron. Murieron unos 2.000 soldados soviéticos y unos 6.800 cayeron prisioneros; los alemanes tuvieron unos 429 muertos. En un muro alguien escribió: «Muero, pero no me rindo. Adiós, Patria. 20.VII.41». En 1965 la fortaleza recibió el título de Fortaleza Heroica.",
+    "despues": "El mayor Piotr Gavrílov fue capturado el 23 de julio de 1941, después de resistir 31 días, y estuvo prisionero hasta el fin de la guerra. En 1957, después de que el escritor Serguéi Smirnov contara la defensa en sus libros, Gavrílov recibió el título de Héroe de la Unión Soviética. En 1971 se abrió en la fortaleza un gran monumento, con el museo de la defensa en el centro.",
     "derrota": "En la historia real, la fortaleza de Brest resistió una semana entera, mucho más de lo que Alemania esperaba. Esta vez cayó antes. Vuelve a intentarlo."
   },
   "notas": [

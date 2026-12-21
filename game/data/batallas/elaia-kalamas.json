@@ -8,7 +8,7 @@
   "turnos_por_dia": 1,
   "historica": true,
   "verificado": true,
-  "fuentes": ["F171", "F172", "F174"],
+  "fuentes": ["F171", "F172", "F174", "F406"],
   "nota": "Mapa esquemático de la línea griega en el Epiro, unos 25 km al sur de la frontera con Albania (F171): el río Kalamas al oeste, los cerros de Elaia, Grabala y Kleftis, y detrás el cruce de Kalpaki, en el camino a Ioánina. Los cerros son «B» (dan defensa) y los barrizales del valle son «P» (frenan a los tanques, como pasó el 3 de noviembre). El jugador es la 8.ª División griega de Katsimitros y gana si Kalpaki no cae en siete días, uno por turno. Italia ataca con infantería de las divisiones Ferrara y Siena, tanques de la Centauro y artillería; los de la Siena llegan después. Las minas, la aviación italiana y el Grupo del Litoral, que cruzó el Kalamas cerca del mar, no están.",
   "ancho": 16,
   "alto": 10,
@@ -64,6 +64,7 @@
     "inicio": "Resiste 7 días: que Italia no tome Kalpaki, el camino a Ioánina",
     "diario_inicio": "2 de noviembre de 1940. El 28 de octubre, Italia le exigió a Grecia dejar pasar a sus tropas, y el primer ministro Metaxas respondió: «Entonces es la guerra». Desde Albania avanzan unos 42.000 italianos con 170 tanques ligeros. En el Epiro, el general Charalambos Katsimitros no sigue las instrucciones del Estado Mayor y planta su 8.ª División en los cerros de Elaia y en el río Kalamas, delante de Kalpaki.",
     "victoria": "8 de noviembre de 1940. Italia suspende el ataque: la línea de Elaia–Kalamas aguantó. Los tanques de la Centauro se hundieron en el barro de los cerros, y al este, en los montes del Pindo, los griegos frenaron a la división alpina Julia. Al día siguiente, Italia destituyó a su comandante, Sebastiano Visconti Prasca. El 14 de noviembre Grecia pasó al ataque y entró en Albania: el 22 tomó Korçë.",
+    "despues": "El ejército griego siguió avanzando dentro de Albania. Italia mandó refuerzos: a fines de febrero de 1941 tenía 25 divisiones en ese frente. El 9 de marzo lanzó una gran ofensiva, que Mussolini vino a dirigir y mirar desde Tirana, y una semana después había fracasado, con más de 11.800 italianos muertos o heridos.",
     "derrota": "En la historia real, la línea de Elaia–Kalamas aguantó y la invasión italiana fracasó. Esta vez Kalpaki cayó. Vuelve a intentarlo."
   },
   "notas": [

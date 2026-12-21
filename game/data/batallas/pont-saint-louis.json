@@ -7,7 +7,7 @@
   "dias_por_turno": 1,
   "historica": true,
   "verificado": true,
-  "fuentes": ["F135", "F136", "F137", "F138"],
+  "fuentes": ["F135", "F136", "F137", "F138", "F404"],
   "nota": "Mapa esquemático, no un plano exacto: la costa entre Cap Martin y la frontera italiana, con Menton, el barrio de Garavan, el barranco de Saint-Louis y Grimaldi, del lado italiano (F135, F139). Los fuertes de Cap Martin y Mont Agel disparaban desde varios kilómetros; en el mapa están más cerca, como cañones fijos. El puesto de Pont Saint-Louis también es fijo: no se mueve. Un turno = un día, desde el 20 de junio. La posición de las unidades es de juego, no un orden de batalla exacto.",
   "ancho": 14,
   "alto": 9,
@@ -57,6 +57,7 @@
     "inicio": "Resiste en el puesto de Pont Saint-Louis 5 turnos: que no pasen",
     "diario_inicio": "20 de junio de 1940. Italia le declaró la guerra a Francia el 10 de junio. En la frontera, junto al mar, el puesto de Pont Saint-Louis cierra la carretera de la costa con un cañón antitanque de 37 mm y ametralladoras. Lo manda desde el 17 de junio el subteniente Charles Gros, con nueve hombres. Desde las montañas los apoyan los cañones de los fuertes de Cap Martin y Mont Agel. Hoy ataca la división italiana Cosseria.",
     "victoria": "25 de junio de 1940. A las 0:35 entra en vigor el armisticio con Italia. Hacia las 8:45 aparece una bandera blanca, pero el subteniente Gros sigue en guardia hasta que oficiales franceses le confirman el armisticio. Los italianos nunca tomaron el puesto: a las 18:00, la guarnición sale con sus armas. Aun así, Italia se queda con lo que ocupó, entre ello Menton.",
+    "despues": "Lo que ocupó Italia era muy poco: 832 km² con unas 28.500 personas, casi todas de Menton. Del lado francés, el armisticio dejó una franja sin soldados de 50 km de ancho, y una comisión en Turín vigilaba que Francia cumpliera. Italia esperó hasta noviembre de 1942 para ocupar el sureste de Francia hasta el Ródano.",
     "derrota": "En la historia real, el puesto de Pont Saint-Louis nunca fue tomado: aguantó hasta el armisticio. Esta vez los italianos pasaron. Vuelve a intentarlo."
   },
   "notas": [

@@ -9,7 +9,7 @@
   "partes_del_dia": ["por la mañana", "por la tarde"],
   "historica": true,
   "verificado": true,
-  "fuentes": ["F188", "F189"],
+  "fuentes": ["F188", "F189", "F410"],
   "nota": "Mapa esquemático del oeste de Creta, junto al aeródromo de Maleme (F188): el mar arriba, el río Tavronitis al oeste del aeródromo y el cerro 107 (B), que lo domina. El jugador es la defensa aliada: los batallones neozelandeses 22.º (en el cerro y en el borde del aeródromo, donde una compañía atrincherada no se mueve), 21.º y 23.º, los tanques Matilda (una sola ficha), artillería y soldados griegos, todos en el mismo bando. Gana si el aeródromo sigue en manos aliadas al terminar el 21 de mayo (cuatro turnos: mañana y tarde). Los paracaidistas alemanes empiezan ya en tierra, al oeste y al sur, y llegan más en los turnos siguientes. La aviación alemana, que dominaba el cielo, no está como unidad. Las tropas de montaña que llegaron en aviones Ju 52 solo pudieron aterrizar cuando el aeródromo ya era alemán, así que no están.",
   "ancho": 15,
   "alto": 10,
@@ -65,6 +65,7 @@
     "inicio": "Resiste hasta el anochecer del 21: que Alemania no tome el Aeródromo de Maleme",
     "diario_inicio": "20 de mayo de 1941. Grecia cayó en abril, y unos 32.000 soldados británicos, australianos y neozelandeses que salieron del continente están en Creta, junto a soldados griegos. A las 8:00, los paracaidistas alemanes saltan de los aviones Ju 52 sobre el aeródromo de Maleme y La Canea, y los planeadores bajan en el lecho del río Tavronitis. En el cerro 107, el teniente coronel Leslie Andrew manda al 22.º Batallón neozelandés.",
     "victoria": "21 de mayo de 1941. Esta vez el aeródromo de Maleme resistió. En la historia real, en la noche del 20 al 21 el 22.º Batallón dejó el cerro 107 sin saber cómo estaban sus compañías, los alemanes tomaron el aeródromo y los aviones Ju 52 trajeron tropas de montaña. El contraataque de la noche del 21 al 22 fracasó. Creta cayó el 1 de junio; unos 18.600 de los 32.000 soldados británicos fueron evacuados. Alemania perdió tantos paracaidistas que Hitler no volvió a hacer una gran operación aerotransportada.",
+    "despues": "Como castigo porque cretenses habían peleado en la batalla, el general Kurt Student ordenó represalias. El 2 de junio de 1941, paracaidistas alemanes fusilaron a hombres del pueblo de Kondomari: 23 según los registros alemanes, unos 60 según otras fuentes. Al día siguiente arrasaron el pueblo de Kandanos y mataron a la mayoría de su gente.",
     "derrota": "En la historia real, los alemanes tomaron el aeródromo de Maleme el 21 de mayo y desde ahí ganaron la isla. Esta vez también. Vuelve a intentarlo."
   },
   "notas": [
