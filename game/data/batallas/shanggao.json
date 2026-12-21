@@ -8,7 +8,7 @@
   "turnos_por_dia": 1,
   "historica": true,
   "verificado": true,
-  "fuentes": ["F333", "F339"],
+  "fuentes": ["F333", "F339", "F407"],
   "nota": "Mapa esquemático de Shanggao, en el noroeste de la provincia de Jiangxi (F343). Después de perder su base el 15 de marzo, los chinos cavaron tres líneas de defensa; las lomas van como bosque. El jugador es China: el 19.º Grupo de Ejércitos de Luo Zhuoying, con el 74.º Cuerpo de Wang Yaowu. Ataca el XI Ejército japonés de Korechika Anami. Gana si no le quitan Shanggao hasta el 24 de marzo, cuando fracasó el último gran ataque. Un turno = dos días.",
   "ancho": 14,
   "alto": 12,
@@ -56,6 +56,7 @@
     "objetivo_tarjeta": "Objetivo: que no tomen {lugar} en {turnos} turnos",
     "diario_inicio": "15 de marzo de 1941, Jiangxi. Ayer el XI Ejército japonés de Korechika Anami atacó el cuartel del 19.º Grupo de Ejércitos de Luo Zhuoying, y hoy lo tomó. Pero los aviones chinos destruyeron la comida y las municiones de reserva de los japoneses, y los chinos cavan tres líneas de defensa alrededor de Shanggao, con el 74.º Cuerpo de Wang Yaowu, uno de los mejores del ejército chino.",
     "victoria": "24 de marzo de 1941. El ataque total japonés, con aviones, tanques e infantería, choca con las líneas chinas y es rechazado. El 1 de abril los japoneses empiezan a retirarse y dejan atrás armas y heridos. En mayo, el 19.º Grupo de Ejércitos recuerda a sus 9.682 muertos, y en junio el 74.º Cuerpo recibe la bandera del Tigre Volador.",
+    "despues": "Fue una victoria clara para China: los japoneses dejaron armas y provisiones, y la noticia levantó el ánimo en China. También costó caro: según las cifras chinas, unos 20.500 soldados chinos murieron, quedaron heridos o desaparecieron. Desde entonces, según se cuenta, el 11.º Ejército japonés tuvo al 74.º Cuerpo chino como su enemigo jurado.",
     "derrota": "En la historia real, las líneas chinas aguantaron en Shanggao. Esta vez cayeron. Vuelve a intentarlo."
   },
   "notas": [

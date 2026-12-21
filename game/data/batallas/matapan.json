@@ -9,7 +9,7 @@
   "partes_del_dia": ["al anochecer", "a las 21:00", "a las 22:00", "a las 22:30", "a las 23:30"],
   "historica": true,
   "verificado": true,
-  "fuentes": ["F176", "F177"],
+  "fuentes": ["F176", "F177", "F408"],
   "nota": "Mapa esquemático del mar al suroeste del cabo Matapán, la punta sur del Peloponeso, en Grecia (F176). Todo es agua «L» salvo la punta del cabo, arriba a la derecha. El jugador es la flota británica de Cunningham, que de noche y con radar encuentra a los italianos, que no tenían radar. Gana si llega hasta el crucero Pola, que quedó detenido sin máquinas (barco fijo), o si hunde a todos. Seis barcos británicos: los acorazados Warspite, Barham y Valiant y tres destructores. Seis italianos: el Pola, los cruceros Zara y Fiume y los destructores Alfieri, Carducci y Oriani. El acorazado Vittorio Veneto y el resto de la flota italiana, que se alejaron, y los cruceros de Pridham-Wippell no están. Los aviones son los Albacore y Swordfish del portaaviones Formidable, que al anochecer dejaron al Pola sin máquinas: se pueden llamar una vez, en el primer turno. El Pola empieza ya detenido.",
   "ancho": 14,
   "alto": 11,
@@ -64,6 +64,7 @@
     "inicio": "Llega hasta el Crucero Pola antes de la medianoche, o hunde a toda la escuadra italiana",
     "diario_inicio": "28 de marzo de 1941. En Bletchley Park, una joven de 19 años, Mavis Batey, y su equipo descifraron los mensajes de la marina italiana: su flota sale a atacar un convoy británico que lleva suministros de Egipto a Grecia. El almirante Andrew Cunningham salió de Alejandría a escondidas. Esta tarde, el capitán de corbeta John Dalyell-Stead torpedeó al acorazado italiano Vittorio Veneto y murió con su tripulación. Ahora anochece, y los aviones del portaaviones Formidable pueden atacar una vez más.",
     "victoria": "28 de marzo de 1941. Con el radar, los acorazados británicos se acercaron hasta unos 3.500 metros y abrieron fuego con los reflectores encendidos: los italianos creyeron al principio que eran barcos propios. Se hundieron los cruceros Zara, Fiume y Pola y los destructores Alfieri y Carducci; murieron unos 2.300 italianos, y los británicos rescataron a más de mil. Los británicos perdieron un avión y sus tres tripulantes. El Vittorio Veneto escapó.",
+    "despues": "En los dos meses siguientes, la flota italiana no volvió al Mediterráneo oriental. No salió otra vez con todas sus fuerzas hasta junio de 1942. Su almirante, Iachino, culpó sobre todo al atraso de sus barcos para pelear de noche: no tenían radar y no se esperaban un combate en la oscuridad.",
     "derrota": "En la historia real, la flota británica hundió tres cruceros y dos destructores italianos esa noche. Esta vez la escuadra italiana se salvó. Vuelve a intentarlo.",
     "objetivo_tarjeta": "Objetivo: llegar al {lugar} o hundir a la escuadra en {turnos} turnos"
   },

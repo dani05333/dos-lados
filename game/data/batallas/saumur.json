@@ -9,7 +9,7 @@
   "partes_del_dia": ["al amanecer", "por la tarde", "de noche"],
   "historica": true,
   "verificado": true,
-  "fuentes": ["F127", "F128", "F130"],
+  "fuentes": ["F127", "F128", "F130", "F403"],
   "nota": "Mapa aproximado: Gennes, la isla de Offard, Saumur y su castillo, Le Petit-Puy, la granja de Aunis y Montsoreau van por su posición relativa a lo largo del Loira (F127). Cada hexágono mide algo más de 1 km. Los puentes ya están volados: cruzar el río es lento. Cada día tiene tres turnos, desde el 19 de junio. Los alumnos de la Escuela de Caballería, los tiradores argelinos y los soldados que se sumaron juegan juntos. La posición de las unidades es de juego, no un orden de batalla exacto.",
   "ancho": 16,
   "alto": 10,
@@ -71,6 +71,7 @@
     "inicio": "Resiste en el castillo de Saumur 6 turnos: que no crucen el Loira",
     "diario_inicio": "19 de junio de 1940. El 17 de junio, el mariscal Pétain pidió por radio dejar de combatir, pero en Saumur el coronel Charles Michon, director de la Escuela de Caballería, decide defender el Loira. Tiene a sus alumnos, a tiradores argelinos y a soldados que se retiraban: unos 2.200 hombres con fusiles, ametralladoras y cañones viejos. Esta madrugada volaron los puentes. Al otro lado llega la 1.ª División de Caballería alemana del general Kurt Feldt.",
     "victoria": "20 de junio de 1940, 21:00. Con los alemanes ya en Tours y en Angers, el coronel Michon ordena la retirada al sur, y muchos cadetes se van en bicicleta hacia la abadía de Fontevraud. En dos días frenaron a una división entera. De 560 alumnos oficiales, 79 murieron y 47 quedaron heridos. Del lado alemán murieron 132 soldados.",
+    "despues": "Los alemanes no encerraron a los 218 cadetes que capturaron: los soltaron a los pocos días. Su general, Kurt Feldt, los elogió en su informe y fue el primero en llamarlos «los cadetes de Saumur». Desde Londres, De Gaulle consideró esa defensa el primer acto de la Resistencia, y hoy el puente Napoleón de Saumur se llama puente de los Cadetes.",
     "derrota": "En la historia real, los cadetes de Saumur aguantaron dos días en el Loira, hasta que les ordenaron retirarse. Esta vez los alemanes llegaron antes al castillo. Vuelve a intentarlo."
   },
   "notas": [
