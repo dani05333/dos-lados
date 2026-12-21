@@ -8,7 +8,7 @@
   "turnos_por_dia": 1,
   "historica": true,
   "verificado": true,
-  "fuentes": ["F237", "F238"],
+  "fuentes": ["F237", "F238", "F420"],
   "nota": "Mapa esquemático de Bir Hakeim, un fuerte otomano viejo junto a un oasis en el desierto de Libia, al suroeste de Tobruk (F237). El juego todavía no tiene desierto ni campos minados: el fuerte y las posiciones son «C», y las unas 50.000 minas que lo rodeaban no están. El jugador es la 1.ª Brigada de la Francia Libre del general Marie-Pierre Kœnig, unos 3.700 hombres: legionarios de la 13.ª Media Brigada, batallones coloniales del Pacífico y de Ubangui, infantes de marina y artilleros de Senegal, África Ecuatorial y Madagascar. Gana si aguanta cinco turnos de tres días, hasta el 10 de junio. Atacan el Panzerarmee Afrika de Erwin Rommel con las divisiones italianas Ariete y Trieste y la 90.ª División Ligera alemana; después llegan tanques de la 15.ª División Panzer. La aviación británica del desierto es el apoyo aéreo.",
   "ancho": 16,
   "alto": 12,
@@ -59,6 +59,7 @@
     "juegas_con": "Juegas con {bando}, la brigada del general Kœnig",
     "diario_inicio": "26 de mayo de 1942. En el desierto de Libia, Rommel empieza la batalla de Gazala. En el extremo sur de la línea británica, en el fuerte viejo de Bir Hakeim, espera la 1.ª Brigada de la Francia Libre, los franceses que siguieron peleando después de la derrota de 1940. La rodean unas 50.000 minas y unas 1.200 trincheras y refugios.",
     "victoria": "10 de junio de 1942. Después de quince días, Kœnig ordena salir de noche. Los zapadores solo alcanzan a abrir un paso angosto entre las minas, pero unos 2.700 de los 3.600 hombres escapan, con 200 heridos, y a las 7 de la mañana del 11 llegan a Gasr-el-Arid. Alrededor del fuerte, el Eje tuvo unas 3.300 bajas.",
+    "despues": "La defensa retrasó la ofensiva del Eje e influyó en que se cancelara la invasión de Malta. Desde entonces, los franceses libres pasaron a llamarse «Francia combatiente», y el general británico Auchinleck dijo el 12 de junio que merecían «admiración y gratitud». En París, un puente y una estación de metro llevan el nombre de Bir-Hakeim.",
     "derrota": "En la historia real, la brigada de Kœnig aguantó quince días en Bir Hakeim y después escapó de noche. Esta vez no aguantó. Vuelve a intentarlo."
   },
   "notas": [

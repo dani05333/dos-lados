@@ -9,7 +9,7 @@
   "partes_del_dia": ["al amanecer", "por la mañana", "a media mañana", "al mediodía", "por la tarde"],
   "historica": true,
   "verificado": true,
-  "fuentes": ["F239", "F240", "F241"],
+  "fuentes": ["F239", "F240", "F241", "F421"],
   "nota": "Mapa esquemático del mar al noroeste del atolón de Midway, en el Pacífico (F239, F240): las islas Sand y Eastern, a la derecha, alrededor de una laguna. El agua es «L»: solo la cruzan los barcos. En la batalla real las flotas nunca se vieron: pelearon los aviones, a unos 290 km de distancia. Como el juego no tiene aviones como fichas, las fichas de barco son los grupos de portaaviones: cuatro de Japón (Akagi, Kaga, Sōryū e Hiryū) y tres de Estados Unidos (Enterprise, Hornet y Yorktown). Los cañones de la isla son las seis fichas de artillería fija, y los bombarderos en picada son el apoyo aéreo. Gana si en cinco turnos la flota japonesa no llega a la laguna de Midway, donde iba a desembarcar.",
   "ancho": 18,
   "alto": 11,
@@ -57,6 +57,7 @@
     "objetivo_tarjeta": "Objetivo: que la flota no llegue a la {lugar} en {turnos} turnos",
     "diario_inicio": "4 de junio de 1942. Los descifradores del comandante Joseph Rochefort averiguaron que el blanco japonés «AF» era Midway, así que tres portaaviones de Estados Unidos esperan escondidos al noreste del atolón. Al amanecer, 108 aviones japoneses bombardean la base, y los cazas de los marines salen a pelear con muchas pérdidas.",
     "victoria": "4 de junio de 1942. En unos minutos, desde las 10:20, los bombarderos en picada dejan en llamas al Akagi, al Kaga y al Sōryū; más tarde cae también el Hiryū. Japón pierde sus cuatro portaaviones y 3.057 hombres, y Estados Unidos pierde el Yorktown y 307 hombres. La flota japonesa se vuelve sin tomar Midway.",
+    "despues": "En Japón, las noticias anunciaron una gran victoria: solo el emperador Hirohito y los altos jefes de la marina supieron cuántos barcos y hombres se perdieron. A los marinos heridos los aislaron como «pacientes secretos», lejos de los demás enfermos y de sus familias. Mientras Japón ponía en servicio tres portaaviones grandes, Estados Unidos sumó más de dos docenas.",
     "derrota": "En la historia real, los aviones de Estados Unidos hundieron los cuatro portaaviones japoneses y Midway no cayó. Esta vez la flota llegó. Vuelve a intentarlo."
   },
   "notas": [
