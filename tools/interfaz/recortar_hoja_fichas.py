@@ -4,7 +4,7 @@ Uso:  python tools/interfaz/recortar_hoja_fichas.py soldados <hoja.jpeg>
       python tools/interfaz/recortar_hoja_fichas.py barcos <hoja.jpeg>
       python tools/interfaz/recortar_hoja_fichas.py ejercitos <hoja.png>        (EE. UU., Japón, URSS y China, en filas por país)
       python tools/interfaz/recortar_hoja_fichas.py barcos_pacifico <hoja.png>  (barcos de EE. UU. y Japón; tanque y cañón de Francia)
-      python tools/interfaz/recortar_hoja_fichas.py fichas_1 … fichas_5 <hoja.jpeg>  (Finlandia, Noruega, Bélgica y el tanque chino)
+      python tools/interfaz/recortar_hoja_fichas.py fichas_1 … fichas_6 <hoja.jpeg>  (Finlandia, Noruega, Bélgica, el tanque chino y los soviéticos de 1939)
 Escribe en game/assets/batalla/ «figura_<nombre>.png» (238 × 259, como las demás fichas) y su
 máscara «figura_<nombre>_base.png» vacía (estas figuras traen sus propios colores y no se
 tiñen). Para el laboratorio escribe además «figura_<país>_<tipo>.png» en game/assets/interfaz/.
@@ -90,13 +90,18 @@ HOJAS = {
         "be_artilleria": (0, 0, 859, 859),
     },
     # Las dos hojas repetidas del 2026-12-19. Los soviéticos de 1939 y los jinetes salieron
-    # otra vez con casco francés (no el SSh-36): no se usan.
+    # otra vez con casco francés (no el SSh-36): se usan los de «fichas_6».
     "fichas_4": {
         "fi_artilleria": (0, 0, 859, 859),
         "be_infanteria": (1717, 0, 2576, 859),
     },
     "fichas_5": {
         "cn_tanque": (300, 120, 1250, 780),
+    },
+    # Cuarta prueba de los soviéticos (2026-12-21): casco redondo soviético, sin cresta.
+    "fichas_6": {
+        "su_infanteria_1939": (0, 0, 1200, 859),
+        "su_caballeria": (1350, 0, 2576, 859),
     },
 }
 # Fichas de una hoja que van con otra medida máxima (los tanques de la hoja de barcos).

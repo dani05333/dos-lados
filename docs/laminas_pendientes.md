@@ -40,9 +40,7 @@ Llegó el 2026-12-17 y está recortada (tanda «6»): `cn_zb26`, `su_mosin`, `su
 
 ## Fichas de batalla que faltan (pedido del 2026-12-19)
 
-Llegaron el 2026-12-19 en cinco hojas chicas (`recortar_hoja_fichas.py fichas_1` a `fichas_5`). Entraron `fi_infanteria`, `fi_artilleria`, `no_infanteria`, `no_artilleria` (una fortaleza de piedra con su cañón), `be_infanteria`, `be_artilleria` y `cn_tanque`. Faltan `su_infanteria_1939` y `su_caballeria`: Gemini los dibujó dos veces con casco francés o británico, no con el SSh-36. Pedido para esos dos:
-
-> Hoja de figuras de juguete pintadas a mano para un juego de mesa de historia, mismo estilo que las anteriores: colores apagados, vista en tres cuartos desde arriba, todas miran a la derecha, sin base, con sombra suave, sin texto ni símbolos. Fondo magenta liso (#FF00FF), con espacio entre las figuras. 2 figuras en una fila, 2576 × 859 px. 1. Cuatro soldados con capote largo color verde grisáceo y fusil, con un casco de acero liso, sin insignia, de ala muy ancha que se abre hacia los costados y atrás como un sombrero, con una pequeña cresta arriba. 2. Dos jinetes con el mismo casco y capote, con sable, a caballo.
+Llegaron el 2026-12-19 y el 21 en seis hojas chicas (`recortar_hoja_fichas.py fichas_1` a `fichas_6`) y entraron las nueve: `fi_infanteria`, `fi_artilleria`, `no_infanteria`, `no_artilleria` (una fortaleza de piedra con su cañón), `be_infanteria`, `be_artilleria`, `cn_tanque` (un tanque ligero de la época, no un T-26 exacto), `su_infanteria_1939` y `su_caballeria`. Los soviéticos llevan un casco redondo sin cresta, más parecido al de 1939-40 que al SSh-36 de ala ancha: tras tres pruebas con casco francés, es lo más cercano que dio Gemini.
 
 ## Hoja 7: las 7 láminas que salieron mal en las hojas 3 y 4
 Gemini dibujó otra cosa: un caza en vez del Stuka, una ametralladora con cargador arriba en vez de la MG 42 y de la wz. 30, un fusil común en vez del Lahti, otro tanque en vez del Vickers, un cañón en vez de los torpedos y un cañón de campaña en vez del de 2 libras. Se recortan con una tanda nueva en `recortar_hoja_laboratorio.py`.
