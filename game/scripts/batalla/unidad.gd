@@ -45,8 +45,14 @@ const FIGURAS_PROPIAS := {
 	# Hojas de Gemini del 2026-12-16 (segunda tanda).
 	"us": {"infanteria": "us_infanteria", "tanque": "us_tanque", "artilleria": "us_artilleria", "barco": "us_acorazado"},
 	"jp": {"infanteria": "jp_infanteria", "tanque": "jp_tanque", "artilleria": "jp_artilleria", "barco": "jp_acorazado"},
-	"su": {"infanteria": "su_infanteria", "tanque": "su_tanque", "artilleria": "su_artilleria"},
-	"cn": {"infanteria": "cn_infanteria", "artilleria": "cn_artilleria"},
+	"su": {"infanteria": "su_infanteria", "tanque": "su_tanque", "artilleria": "su_artilleria", "caballeria": "su_caballeria"},
+	"cn": {"infanteria": "cn_infanteria", "artilleria": "cn_artilleria", "tanque": "cn_tanque"},
+	# Hojas de Gemini del 2026-12-19: soldados finlandeses de invierno, noruegos de gris con
+	# la fortaleza de Oscarsborg (Drøbak), la cúpula del fuerte de Eben-Emael, el cañón finlandés,
+	# los soldados belgas y el tanque ligero chino de Kunlun.
+	"fi": {"infanteria": "fi_infanteria", "artilleria": "fi_artilleria"},
+	"no": {"infanteria": "no_infanteria", "artilleria": "no_artilleria"},
+	"be": {"infanteria": "be_infanteria", "artilleria": "be_artilleria"},
 }
 ## Desde qué fecha existe lo que muestra una figura propia. En batallas anteriores la unidad usa
 ## el juego de fichas, como antes. El soldado soviético lleva el casco SSh-40 y el subfusil PPSh-41,
@@ -59,6 +65,10 @@ const FIGURAS_DESDE := {
 	"su_artilleria": "1941-06-22",
 	"jp_tanque": "1939-01-01",
 }
+## Qué figura propia se usa antes de la fecha de FIGURAS_DESDE (hoja de Gemini del 2026-12-21):
+## el soldado soviético de capote y fusil, con un casco redondo más viejo que el SSh-40, para
+## Jaljin Gol y la guerra de Invierno.
+const FIGURAS_ANTES := {"su_infanteria": "su_infanteria_1939"}
 ## La fecha de la batalla que se está jugando («1939-09-01»), para FIGURAS_DESDE. La pone batalla.gd.
 static var fecha_batalla: String = ""
 ## Imágenes que en el arte miran a la izquierda (las demás miran a la derecha).
@@ -164,6 +174,8 @@ static func imagen_de(id_bando: String, id_tipo: String, variante: String = "") 
 		var desde: String = FIGURAS_DESDE.get(propia, "")
 		if desde == "" or fecha_batalla == "" or fecha_batalla >= desde:
 			return propia
+		if FIGURAS_ANTES.has(propia):
+			return FIGURAS_ANTES[propia]
 	var juego: String = JUEGO_DE_FICHAS.get(id_bando, "pl")
 	return IMAGEN[juego].get(id_tipo, IMAGEN[juego]["infanteria"])
 

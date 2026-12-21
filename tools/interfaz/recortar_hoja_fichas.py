@@ -4,6 +4,7 @@ Uso:  python tools/interfaz/recortar_hoja_fichas.py soldados <hoja.jpeg>
       python tools/interfaz/recortar_hoja_fichas.py barcos <hoja.jpeg>
       python tools/interfaz/recortar_hoja_fichas.py ejercitos <hoja.png>        (EE. UU., Japón, URSS y China, en filas por país)
       python tools/interfaz/recortar_hoja_fichas.py barcos_pacifico <hoja.png>  (barcos de EE. UU. y Japón; tanque y cañón de Francia)
+      python tools/interfaz/recortar_hoja_fichas.py fichas_1 … fichas_6 <hoja.jpeg>  (Finlandia, Noruega, Bélgica, el tanque chino y los soviéticos de 1939)
 Escribe en game/assets/batalla/ «figura_<nombre>.png» (238 × 259, como las demás fichas) y su
 máscara «figura_<nombre>_base.png» vacía (estas figuras traen sus propios colores y no se
 tiñen). Para el laboratorio escribe además «figura_<país>_<tipo>.png» en game/assets/interfaz/.
@@ -73,6 +74,34 @@ HOJAS = {
         "jp_destructor": (744, 904, 1360, 1264),
         "fr_tanque": (1488, 824, 2040, 1272),
         "fr_artilleria": (2184, 896, 2744, 1248),
+    },
+    # Las tres hojas chicas del 2026-12-19 (2576 × 859, tres figuras en fila). Solo las que
+    # salieron bien: el cañón finlandés (moderno, con ruedas de goma), los soviéticos de 1939 y
+    # los belgas (con casco de plato británico), el tanque de Kunlun (no es un T-26) y los
+    # jinetes (con sombrero de vaquero) quedan para otra hoja.
+    "fichas_1": {
+        "fi_infanteria": (0, 0, 859, 859),
+    },
+    "fichas_2": {
+        "no_infanteria": (0, 0, 859, 859),
+        "no_artilleria": (859, 0, 1717, 859),
+    },
+    "fichas_3": {
+        "be_artilleria": (0, 0, 859, 859),
+    },
+    # Las dos hojas repetidas del 2026-12-19. Los soviéticos de 1939 y los jinetes salieron
+    # otra vez con casco francés (no el SSh-36): se usan los de «fichas_6».
+    "fichas_4": {
+        "fi_artilleria": (0, 0, 859, 859),
+        "be_infanteria": (1717, 0, 2576, 859),
+    },
+    "fichas_5": {
+        "cn_tanque": (300, 120, 1250, 780),
+    },
+    # Cuarta prueba de los soviéticos (2026-12-21): casco redondo soviético, sin cresta.
+    "fichas_6": {
+        "su_infanteria_1939": (0, 0, 1200, 859),
+        "su_caballeria": (1350, 0, 2576, 859),
     },
 }
 # Fichas de una hoja que van con otra medida máxima (los tanques de la hoja de barcos).

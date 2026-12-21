@@ -40,26 +40,7 @@ Llegó el 2026-12-17 y está recortada (tanda «6»): `cn_zb26`, `su_mosin`, `su
 
 ## Fichas de batalla que faltan (pedido del 2026-12-19)
 
-Estas unidades usan la ficha de Alemania o de Polonia con la base teñida. Con la hoja de abajo tendrían figura propia. Se recortaría con una caja nueva en `tools/interfaz/recortar_hoja_fichas.py`, como «soldados» (2048 × 2048), y se suman a `FIGURAS_PROPIAS` en `unidad.gd`.
-
-| Casilla | Nombre | Dónde se usa |
-|---|---|---|
-| 1 | `fi_infanteria` | Suomussalmi, Tolvajärvi |
-| 2 | `fi_artilleria` | Tolvajärvi |
-| 3 | `su_infanteria_1939` | Jaljin Gol, Suomussalmi, Tolvajärvi (antes de 1941; `su_infanteria` lleva el casco de 1940) |
-| 4 | `no_infanteria` | Drøbak, Narvik |
-| 5 | `no_artilleria` | Drøbak (los cañones de Oscarsborg) |
-| 6 | `be_infanteria` | Eben-Emael |
-| 7 | `be_artilleria` | Eben-Emael (las cúpulas del fuerte) |
-| 8 | `cn_tanque` | Kunlun (la 200.ª División tenía T-26 soviéticos) |
-| 9 | `su_caballeria` | Jaljin Gol |
-
-> Hoja de figuras para un juego de estrategia de la Segunda Guerra Mundial, mismo estilo que las hojas anteriores de soldados, tanques y cañones: dibujo pintado a mano, colores apagados, vista isométrica en tres cuartos desde arriba, todas las figuras miran a la derecha. Cada figura sola, sin base ni suelo debajo, con una sombra suave. Sin texto, sin letras, sin números, sin banderas ni símbolos políticos. Fondo magenta liso (#FF00FF) entre las figuras, con bastante espacio entre una y otra. 3 columnas × 3 filas, 2048 × 2048 px.
-> Fila 1: 1. Cuatro soldados finlandeses del invierno de 1939 con capa y capucha blancas de nieve sobre el uniforme gris, con fusil. 2. Cañón de campaña ruso de 76 mm de 1902, pintado de blanco, con dos artilleros finlandeses vestidos de blanco. 3. Cuatro soldados soviéticos de 1939 con casco de acero SSh-36 (ala ancha, bordes abiertos sobre las orejas y una cresta arriba), capote largo y fusil Mosin.
-> Fila 2: 4. Cuatro soldados noruegos de 1940 con uniforme gris de montaña y quepis, con fusil Krag-Jørgensen. 5. Cañón de costa pesado en un emplazamiento de piedra, con dos artilleros noruegos. 6. Cuatro soldados belgas de 1940 con uniforme caqui y casco de acero redondo con una cresta arriba, con fusil.
-> Fila 3: 7. Cúpula de acero de una fortaleza, con un cañón, sobre un bloque de hormigón. 8. Tanque ligero T-26 con un cañón corto, en colores apagados. 9. Dos jinetes de caballería soviética de 1939 con casco SSh-36 y sable, a caballo.
-
-Fuentes de los detalles: casco SSh-36 en Jaljin Gol y la guerra de Invierno (Wikipedia, «SSh-36»); T-26 de la 200.ª División en Kunlun (Wikipedia, «Battle of Kunlun Pass»); cañón 76 K 02 en la guerra de Invierno (museomilitaria.fi); casco belga modelo 1931 caqui con cresta (maplecreekmilitaria.com); fusil Krag-Jørgensen de la infantería noruega (ww2-weapons.com); uniforme noruego gris de montaña con quepis (Lofoten Krigsminnemuseum, foto en Wikimedia Commons).
+Llegaron el 2026-12-19 y el 21 en seis hojas chicas (`recortar_hoja_fichas.py fichas_1` a `fichas_6`) y entraron las nueve: `fi_infanteria`, `fi_artilleria`, `no_infanteria`, `no_artilleria` (una fortaleza de piedra con su cañón), `be_infanteria`, `be_artilleria`, `cn_tanque` (un tanque ligero de la época, no un T-26 exacto), `su_infanteria_1939` y `su_caballeria`. Los soviéticos llevan un casco redondo sin cresta, más parecido al de 1939-40 que al SSh-36 de ala ancha: tras tres pruebas con casco francés, es lo más cercano que dio Gemini.
 
 ## Hoja 7: las 7 láminas que salieron mal en las hojas 3 y 4
 Gemini dibujó otra cosa: un caza en vez del Stuka, una ametralladora con cargador arriba en vez de la MG 42 y de la wz. 30, un fusil común en vez del Lahti, otro tanque en vez del Vickers, un cañón en vez de los torpedos y un cañón de campaña en vez del de 2 libras. Se recortan con una tanda nueva en `recortar_hoja_laboratorio.py`.
