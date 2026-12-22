@@ -8,7 +8,7 @@
   "turnos_por_dia": 1,
   "historica": true,
   "verificado": true,
-  "fuentes": ["F227", "F232"],
+  "fuentes": ["F227", "F232", "F417"],
   "nota": "Mapa esquemático de Klin, a 85 km al noroeste de Moscú (F232), con bosques alrededor. El juego no tiene nieve, así que el campo se ve como en verano. El jugador es la Unión Soviética: tropas de los frentes de Kalinin y del Oeste que atacan desde el norte y el sur, y otro ejército que llega desde el este. Gana si toma Klin en nueve días, del 7 al 15 de diciembre (F227). Alemania defiende con el 3.er Grupo Panzer; su cuartel del LVI Cuerpo Panzer está afuera del pueblo. La aviación no está.",
   "ancho": 16,
   "alto": 12,
@@ -64,6 +64,7 @@
     "juegas_con": "Juegas con {bando}, en la contraofensiva frente a Moscú",
     "diario_inicio": "7 de diciembre de 1941. El 2 de diciembre los alemanes llegaron a unos 30 km del Kremlin, pero el 5 empezó la contraofensiva soviética. Klin, a 85 km al noroeste de Moscú, está ocupado desde el 23 de noviembre. Hoy las tropas soviéticas llegan hasta el pueblo y caen sobre el cuartel del LVI Cuerpo Panzer, que estaba afuera.",
     "victoria": "15 de diciembre de 1941. Las tropas soviéticas recuperan Klin. El general Iván Kónev quiso rodear al 3.er Ejército Panzer, pero los alemanes se retiraron a tiempo. Hasta el 7 de enero de 1942, la contraofensiva los empujó entre 100 y 250 km lejos de Moscú.",
+    "despues": "El 5 de enero de 1942, contra la opinión de Zhukov, Stalin anunció una ofensiva general, pero el Ejército Rojo, agotado, no logró atrapar al Grupo de Ejércitos Centro. Cerca de Rzhev el frente quedó con una saliente alemana, que duró hasta marzo de 1943. Entre el 30 de septiembre de 1941 y el 7 de enero de 1942, la batalla de Moscú le costó a la Unión Soviética más de un millón de muertos, desaparecidos y heridos.",
     "derrota": "En la historia real, las tropas soviéticas recuperaron Klin el 15 de diciembre. Esta vez no lo lograron. Vuelve a intentarlo."
   },
   "notas": [

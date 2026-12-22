@@ -9,7 +9,7 @@
   "partes_del_dia": ["antes del amanecer", "al amanecer", "por la mañana", "al mediodía"],
   "historica": true,
   "verificado": true,
-  "fuentes": ["F222", "F223", "F224"],
+  "fuentes": ["F222", "F223", "F224", "F416"],
   "nota": "Mapa esquemático del atolón de Wake, en medio del Pacífico (F223): tres islotes, Wilkes, Wake y Peale, alrededor de una laguna, con la pista de aterrizaje en Wake. El agua es «L»: solo la cruzan los barcos. El jugador es la guarnición de Estados Unidos: los seis cañones de costa de 5 pulgadas y los antiaéreos de 3 pulgadas del 1.er Batallón de Defensa de los marines, que acá son seis fichas de artillería fijas en sus baterías, los marines junto a la pista y los cuatro aviones Wildcat que quedaban (el apoyo aéreo). Gana si en cuatro turnos la flota japonesa no llega al fondeadero frente a la punta este de Wake, donde iban a bajar las tropas. Japón atacó con tres cruceros ligeros y seis destructores, que acá son tres fichas de barco; los transportes con unos 450 soldados no están. Los 1.221 trabajadores civiles no pelean en el juego.",
   "ancho": 18,
   "alto": 11,
@@ -57,6 +57,7 @@
     "objetivo_tarjeta": "Objetivo: que la flota no llegue al {lugar} en {turnos} turnos",
     "diario_inicio": "11 de diciembre de 1941. El 8 de diciembre, horas después del ataque a Pearl Harbor, aviones japoneses bombardearon Wake, un atolón de Estados Unidos en medio del Pacífico, y destruyeron en tierra 8 de sus 12 aviones Wildcat. En la isla hay unos 450 marines, unos 70 marinos y soldados y 1.221 trabajadores civiles. Antes del amanecer, una flota japonesa se acerca para desembarcar.",
     "victoria": "11 de diciembre de 1941. La batería L hundió al destructor Hayate, que explotó y se hundió en dos minutos, y los Wildcat hundieron al Kisaragi. La flota japonesa se retiró con 340 muertos. Japón volvió el 23 de diciembre con unos 1.500 soldados, y Wake se rindió. Ese día murió el capitán Henry Elrod, el primer aviador con la Medalla de Honor en esta guerra.",
+    "despues": "Japón dejó en la isla a 98 civiles estadounidenses capturados y los obligó a construir defensas. El 7 de octubre de 1943, el jefe japonés, Shigematsu Sakaibara, los mandó fusilar; uno escapó y grabó un mensaje en una roca, hasta que lo volvieron a atrapar. Sakaibara fue condenado por crímenes de guerra y ahorcado en Guam el 19 de junio de 1947.",
     "derrota": "En la historia real, los cañones y los aviones de Wake hundieron dos destructores y la flota japonesa se retiró el 11 de diciembre. Esta vez no lo lograste. Vuelve a intentarlo."
   },
   "notas": [

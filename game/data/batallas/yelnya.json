@@ -8,7 +8,7 @@
   "turnos_por_dia": 1,
   "historica": true,
   "verificado": true,
-  "fuentes": ["F214", "F215", "F216"],
+  "fuentes": ["F214", "F215", "F216", "F413"],
   "nota": "Mapa esquemático del saliente de Yelnya, a 82 km de Smolensk (F214, F216): el pueblo (C) sobre el río Desna, con un puente hacia Smolensk. El jugador es la Unión Soviética: el 24.º Ejército del general Konstantin Rakutin y otras tropas del Frente de Reserva de Georgi Zhukov, que atacan desde el norte, el este y el sur. Gana si toma Yelnya en cinco turnos de dos días, del 30 de agosto al 8 de septiembre. El XX Cuerpo alemán defiende el saliente con infantería, artillería y cañones de asalto StuG III (la ficha de tanque). La aviación no está.",
   "ancho": 16,
   "alto": 12,
@@ -67,6 +67,7 @@
     "inicio": "Recupera Yelnya en 5 turnos",
     "diario_inicio": "30 de agosto de 1941. Hace dos meses que Alemania invadió la Unión Soviética. Al este de Smolensk, los alemanes tienen un saliente alrededor del pueblo de Yelnya, sobre el río Desna, con unos 70.000 soldados y unos 500 cañones. Desde el 8 de agosto los soviéticos lo atacan sin romperlo. Hoy Georgi Zhukov lanza una nueva ofensiva con el 24.º Ejército del general Konstantin Rakutin.",
     "victoria": "6 de septiembre de 1941. Las tropas soviéticas entran en Yelnya. Los alemanes empezaron a retirarse el 3 de septiembre y el 8 el saliente quedó vacío. Fue el primer revés del ejército alemán desde la invasión y la primera ofensiva soviética exitosa de la guerra, pero costó caro: 31.853 soviéticos muertos, desaparecidos o heridos en diez días. El 26 de septiembre, varias de estas divisiones pasaron a llamarse «de la Guardia», un título nuevo para las mejores unidades.",
+    "despues": "La propaganda soviética la presentó como un gran triunfo, y entre el 15 y el 22 de septiembre llevó por primera vez a periodistas extranjeros al frente. Uno de ellos, Alexander Werth, encontró el pueblo de 15.000 habitantes completamente destruido: los alemanes se habían llevado a casi todos los adultos a trabajar a la fuerza. Según el historiador David Glantz, la ofensiva le costó al 24.º Ejército casi el 40 % de su fuerza y debilitó a las tropas que defendían el camino a Moscú.",
     "derrota": "En la historia real, los soviéticos recuperaron Yelnya el 6 de septiembre: fue la primera vez que el ejército alemán tuvo que retroceder desde la invasión. Esta vez no lo lograste. Vuelve a intentarlo."
   },
   "notas": [

@@ -8,7 +8,7 @@
   "turnos_por_dia": 1,
   "historica": true,
   "verificado": true,
-  "fuentes": ["F233", "F234", "F235"],
+  "fuentes": ["F233", "F234", "F235", "F419"],
   "nota": "Mapa esquemático de la costa oeste del sur de Bataan, en Filipinas (F233, F235): el mar a la izquierda, la selva (B) y la punta Quinauan, donde desembarcaron unos 600 japoneses del 2.º Batallón del 20.º Regimiento la noche del 22 de enero. El jugador es la defensa de Estados Unidos y Filipinas: los Philippine Scouts de los regimientos 45.º y 57.º, la Policía filipina, aviadores de escuadrones de caza que pelean a pie, tanques del 192.º Batallón y la artillería. Gana si recupera la punta en nueve turnos de dos días, hasta el 8 de febrero. El 2 de febrero desembarca el 1.er Batallón japonés, unos 500 hombres. Los otros desembarcos, en Longoskawayan y Silalim-Anyasan, no están.",
   "ancho": 14,
   "alto": 11,
@@ -56,6 +56,7 @@
     "juegas_con": "Juegas con {bando}, la defensa de Bataan",
     "diario_inicio": "22 de enero de 1942. Japón invadió Filipinas en diciembre, y el ejército de Estados Unidos y Filipinas se encerró en la península de Bataan, al lado de la bahía de Manila. Esta noche, unos 900 soldados japoneses bajan en botes por la costa oeste, detrás de la línea: unos 300 en Longoskawayan y unos 600 en la punta Quinauan.",
     "victoria": "8 de febrero de 1942. Se acaba la pelea en la punta Quinauan. Los dos batallones japoneses que desembarcaron en los «Puntos» quedan destruidos, y sus intentos de escapar por mar fallan. Ese mismo día, el general Masaharu Homma, que solo tiene tres batallones de infantería en condiciones, detiene los ataques en Bataan y espera refuerzos.",
+    "despues": "Roosevelt le había ordenado al general MacArthur irse a Australia. En la noche del 12 de marzo de 1942, MacArthur dejó Corregidor con su familia en una lancha torpedera, por un mar con barcos japoneses. El 20 de marzo, en la estación de tren de Terowie, en Australia, dijo: «Lo logré y volveré».",
     "derrota": "En la historia real, los Philippine Scouts y sus compañeros destruyeron a los japoneses que desembarcaron en los «Puntos». Esta vez no lo lograron. Vuelve a intentarlo."
   },
   "notas": [

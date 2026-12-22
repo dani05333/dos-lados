@@ -8,7 +8,7 @@
   "turnos_por_dia": 1,
   "historica": true,
   "verificado": true,
-  "fuentes": ["F334", "F341"],
+  "fuentes": ["F334", "F341", "F418"],
   "nota": "Mapa esquemático de Changsha, capital de Hunan, a orillas del río Xiang, que corre hacia el norte (F341); la ciudad está en la orilla este. La defiende el 10.º Cuerpo de Li Yutang. Atacan la 3.ª División japonesa por el sudeste y la 6.ª por el norte, del XI Ejército de Korechika Anami. Las demás tropas de Xue Yue llegan desde afuera para cerrar el cerco. El jugador gana si no le quitan Changsha hasta el 4 de enero, cuando los japoneses empezaron a retirarse.",
   "ancho": 14,
   "alto": 12,
@@ -59,6 +59,7 @@
     "objetivo_tarjeta": "Objetivo: que no tomen {lugar} en {turnos} días",
     "diario_inicio": "1 de enero de 1942, Hunan. El 24 de diciembre, el XI Ejército japonés de Korechika Anami lanzó una ofensiva. El 29 de diciembre, Anami creyó que Changsha estaba mal defendida y decidió tomarla, contra las órdenes del Cuartel General Imperial. Hoy la 3.ª División ataca los altos de Shiziling: en la «loma del cementerio», la posición cambia de manos 11 veces en menos de 72 horas. En la ciudad espera el 10.º Cuerpo de Li Yutang, y afuera las tropas de Xue Yue, el «Tigre de Changsha».",
     "victoria": "4 de enero de 1942. La 3.ª División japonesa entra en el sudeste de la ciudad, pero no avanza más. Los chinos le cortaron los suministros, y a algunos soldados les quedan de 10 a 15 balas. Los japoneses se retiran perseguidos por unas 20 divisiones chinas. Es la tercera vez que Changsha resiste, y el único lugar donde Japón es derrotado a comienzos de 1942. El 24 de enero, Xue Yue y Li Yutang reciben la Orden del Cielo Azul y el Sol Blanco.",
+    "despues": "La cuarta vez, Changsha no resistió. En 1944, Japón lanzó la operación Ichi-Go para abrirse paso por el continente, y la batalla de Changsha que empezó el 26 de mayo terminó en victoria japonesa. Más al sur, la ciudad de Hengyang aguantó 47 días de combates, hasta que su jefe, Fang Xianjue, la rindió el 8 de agosto.",
     "derrota": "En la historia real, el 10.º Cuerpo aguantó en Changsha hasta que los japoneses se retiraron. Esta vez cayó. Vuelve a intentarlo."
   },
   "notas": [

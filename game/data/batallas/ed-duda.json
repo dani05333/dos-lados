@@ -8,7 +8,7 @@
   "turnos_por_dia": 1,
   "historica": true,
   "verificado": true,
-  "fuentes": ["F219", "F221"],
+  "fuentes": ["F219", "F221", "F415"],
   "nota": "Mapa esquemático del sureste de Tobruk, en Libia (F219): el puerto arriba a la izquierda, el mar arriba, el punto fuerte «Tiger» y otras posiciones del Eje, y al sureste la cresta de Ed Duda. El juego todavía no tiene desierto ni cerros, así que las posiciones fortificadas y la cresta son «C». El jugador es la guarnición: la 70.ª División británica del general Ronald Scobie, con tanques; la Brigada polaca de los Cárpatos y el batallón checoslovaco se quedaron en el perímetro y no están. Gana si toma Ed Duda en siete días, del 21 al 27 de noviembre. Los neozelandeses que venían del sur llegan como refuerzo.",
   "ancho": 16,
   "alto": 11,
@@ -66,6 +66,7 @@
     "juegas_con": "Juegas con {bando}, la guarnición que salió a romper el cerco",
     "diario_inicio": "21 de noviembre de 1941. Tobruk, el mejor puerto natural del norte de África, está rodeado por alemanes e italianos desde el 10 de abril. Hace tres días empezó la Operación Crusader: los británicos vienen desde Egipto a romper el cerco. Hoy la guarnición, ahora la 70.ª División del general Ronald Scobie, sale a su encuentro.",
     "victoria": "27 de noviembre de 1941. De madrugada, la guarnición tomó la cresta de Ed Duda y ahí se encontró con los neozelandeses que venían del sur: el sitio de Tobruk, que empezó el 10 de abril, había terminado. Desde la salida del 21, la 70.ª División tuvo 2.153 bajas; solo el ataque de los Black Watch al punto fuerte «Tiger» le costó 201.",
+    "despues": "La ofensiva británica, la operación Crusader, siguió adelante: el 15 de diciembre Rommel empezó a retirarse de Gazala, y en las dos primeras semanas de enero de 1942 el Eje se replegó hasta El Agheila. Recuperar la Cirenaica costó unas 17.700 bajas británicas y aliadas. Del otro lado, las bajas pasaron de 38.000 alemanes e italianos, la mayoría desaparecidos.",
     "derrota": "En la historia real, la guarnición de Tobruk tomó Ed Duda el 27 de noviembre y se unió a los neozelandeses. Esta vez no llegó. Vuelve a intentarlo."
   },
   "notas": [

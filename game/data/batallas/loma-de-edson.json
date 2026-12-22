@@ -9,7 +9,7 @@
   "partes_del_dia": ["al anochecer", "a medianoche", "de madrugada"],
   "historica": true,
   "verificado": true,
-  "fuentes": ["F244", "F245", "F246"],
+  "fuentes": ["F244", "F245", "F246", "F422"],
   "nota": "Mapa esquemático de la loma al sur del campo Henderson, en Guadalcanal (F244): una loma angosta de pasto, de unos 1.000 m, paralela al río Lunga y rodeada de selva espesa (B). El juego no tiene cerros, así que la loma es llano. El jugador es Estados Unidos: unos 840 infantes de marina del 1.er Batallón de Asalto y del 1.er Batallón de Paracaidistas, al mando del teniente coronel Merritt Edson, y los obuses de 105 mm del 11.º de Marines. Gana si en seis turnos, en dos noches, los japoneses no llegan al campo de aviación. Ataca la 35.ª Brigada del general Kiyotake Kawaguchi: unos 3.000 soldados en el ataque a la loma.",
   "ancho": 14,
   "alto": 12,
@@ -59,6 +59,7 @@
     "objetivo_tarjeta": "Objetivo: que no lleguen al {lugar} en {turnos} turnos",
     "diario_inicio": "12 de septiembre de 1942. El 7 de agosto los marines de Estados Unidos desembarcaron en Guadalcanal, en las islas Salomón, y tomaron un aeródromo japonés, que llamaron campo Henderson. Ahora Japón quiere recuperarlo. Al sur de la pista, en una loma de pasto rodeada de selva, esperan los marines del teniente coronel Merritt Edson.",
     "victoria": "14 de septiembre de 1942. Los marines aguantan dos noches en la loma, con ayuda de los obuses del 11.º de Marines. Murieron o desaparecieron entre 104 y 111 marines; alrededor de la loma contaron unos 500 japoneses muertos. Fue lo más cerca que estuvo Japón de ganar en Guadalcanal, y desde entonces el lugar se llama la loma de Edson.",
+    "despues": "Desde Rabaul, el general Hyakutake detuvo el avance japonés hacia Port Moresby, en Nueva Guinea, y Japón nunca pudo retomarlo. El mando japonés llegó a la conclusión de que Guadalcanal podía ser la batalla decisiva de la guerra. El general Vandegrift dijo después que esa fue la única vez en la campaña en que dudó del resultado.",
     "derrota": "En la historia real, los marines de Edson aguantaron en la loma y los japoneses no llegaron al campo Henderson. Esta vez llegaron. Vuelve a intentarlo."
   },
   "notas": [
